@@ -56,10 +56,10 @@ To run some scenarios:
 
 |**overview**|
 |:-----------|
-|![run.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/run.jpg)|
+|![run.jpg](/img/screenshots/run.jpg)|
 |**livegraph**|
-|![livegraph.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/livegraph.jpg)|
+|![livegraph.jpg](/img/screenshots/livegraph.jpg)|
 |**editor**|
-|![editor.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/editor.jpg)|
+|![editor.jpg](/img/screenshots/editor.jpg)|
 |**experiment creator**|
-|![experiment_creator.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/experiment_creator.jpg)|
+|![experiment_creator.jpg](/img/screenshots/experiment_creator.jpg)|
