@@ -56,10 +56,10 @@ To run some scenarios:
 
 |**overview**|
 |:-----------|
-|![run.jpg](/img/screenshots/run.jpg)|
+|![run.jpg](img/screenshots/run.jpg)|
 |**livegraph**|
-|![livegraph.jpg](/img/screenshots/livegraph.jpg)|
+|![livegraph.jpg](img/screenshots/livegraph.jpg)|
 |**editor**|
-|![editor.jpg](/img/screenshots/editor.jpg)|
+|![editor.jpg](img/screenshots/editor.jpg)|
 |**experiment creator**|
-|![experiment_creator.jpg](/img/screenshots/experiment_creator.jpg)|
+|![experiment_creator.jpg](img/screenshots/experiment_creator.jpg)|

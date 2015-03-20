@@ -162,4 +162,4 @@ The following costs are considered:<br>
 
 A rough diagram of the model processes is below (states and state choices in blue). The diagram ignores the time component (most notably: change in parasite density over a severe bout is what input the parasite density has on chance of death).<br>
 <br>
-![EV-PKPD-model.png](/images/graphs/EV-PKPD-model.png)
+![EV-PKPD-model.png](img/graphs/EV-PKPD-model.png)
