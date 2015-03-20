@@ -56,10 +56,10 @@ To run some scenarios:
 
 |**overview**|
 |:-----------|
-|<a href='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/run.jpg'><img src='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/run.jpg' width='600' /></a>|
+|![run.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/run.jpg)|
 |**livegraph**|
-|<a href='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/livegraph.jpg'><img src='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/livegraph.jpg' width='600' /></a>|
+|![livegraph.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/livegraph.jpg)|
 |**editor**|
-|<a href='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/editor.jpg'><img src='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/editor.jpg' width='600' /></a>|
+|![editor.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/editor.jpg)|
 |**experiment creator**|
-|<a href='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/experiment_creator.jpg'><img src='http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/experiment_creator.jpg' width='600' /></a>|
+|![experiment_creator.jpg](http://openmalaria.googlecode.com/svn/application_deployment/screenshots/beta_3/experiment_creator.jpg)|
