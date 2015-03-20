@@ -9,7 +9,7 @@ Welcome to the **OpenMalaria** wiki on google-code.
 
 **OpenMalaria** is a general platform for comparing, fitting, and evaluating different malaria models, to ensure that the models reproduce patterns of infection and disease observed in the field in malaria-endemic areas.
 
-For public discussion, please use the [OpenMalaria](http://groups.google.com/group/openmalaria) google group.   A glossary of useful terms related to OpenMalaria can be found [here](http://code.google.com/p/openmalaria/wiki/Terminology)
+For public discussion, please use the [OpenMalaria](http://groups.google.com/group/openmalaria) google group.   A glossary of useful terms related to OpenMalaria can be found [here](../Terminology)
 
 # Software #
 
@@ -47,7 +47,7 @@ The main applications of **OpenMalaria** are:
 
 Simulations of _status quo_ malaria situations can be used to estimate parameters that have not been measured from field data.  For instance, models can be used to predict mortality rates from entomological data. Such simulations are also useful for validating models.
 
-Guidance on how to apply **OpenMalaria** to simulate malaria at a field site can be found [here](http://code.google.com/p/openmalaria/wiki/Instructions).
+Guidance on how to apply **OpenMalaria** to simulate malaria at a field site can be found [here](../Instructions).
 
 ## Prediction of epidemiological impacts of interventions ##
 
