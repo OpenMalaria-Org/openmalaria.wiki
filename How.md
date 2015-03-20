@@ -4,7 +4,7 @@ Individuals interested in simulating malaria in a particular field site may find
 
 # Details #
 
-A glossary of useful terms related to the OpenMalaria wiki can be found: [here](../Terminology)
+A glossary of useful terms related to the OpenMalaria wiki can be found: [here](Terminology)
 
 **1.	Download OpenMalaria**
 
