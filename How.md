@@ -11,7 +11,7 @@ A glossary of useful terms related to the OpenMalaria wiki can be found: [here](
 The model is written in C++ with Fortran roots. In order to run the model you need to download the simulator that contains all the necessary code. As of April 2011 the current version of the OpenMalaria schema is version 26.  Check back periodically to ensure you have the most up to date version. If you are in doubt contact the OpenMalaria administrator. To run the OpenMalaria simulator you need to create an XML file that contains all the data on malaria in your study area (described in later steps).
 
 A description of how to download OpenMalaria for a PC can be found
-[here](../openmalariaTools). Note: OpenMalaria is not available yet as an executable for Mac users –contact the administrator if you would like to run OpenMalaria on a Mac.
+[here](openmalariaTools). Note: OpenMalaria is not available yet as an executable for Mac users –contact the administrator if you would like to run OpenMalaria on a Mac.
 
 **2.	Decide on what you will be simulating**
 
@@ -20,7 +20,7 @@ Before doing anything else, collaborate with the research team and/or control pr
 It is important for this step to happen early on because you don’t want to get to the end of running simulations and find out your analysis is not relevant in the field. It will help immensely if everyone is on the same page at the beginning with what you are simulating and why.
 
 The full list of outputs that OpenMalaria is able to simulate can be found
-[here](../XmlMonitoring)
+[here](XmlMonitoring)
 
 **3.	Choose model(s)**
 
@@ -30,7 +30,7 @@ What you want to simulate (Step #2) will determine which model(s) to use from th
 -Clinical/sickness (morbidity/pathogenesis or neonatal mortality)
 -Interventions (human stage, mosquito stage, and/or “special” interventions)
 
-Full descriptions of each model and how they work can be found [here](../ModelsOverview)
+Full descriptions of each model and how they work can be found [here](ModelsOverview)
 
 **4.	Design your scenario**
 
@@ -47,10 +47,10 @@ In general, the types of information include:
 -Human availability
 -Parameters
 
-A full list of these parameters as well as their definitions can be found [here](../ScenarioDesign)
+A full list of these parameters as well as their definitions can be found [here](ScenarioDesign)
 
 A description of the XML syntax required for the scenario files can be found
-[here](../XmlScenario)
+[here](XmlScenario)
 
 
 **5.	Gather data**
@@ -70,7 +70,7 @@ The run time of the model is dependent on the population size, so to make sure y
 
 **8.	Analyze outputs (statistical, visual, etc)**
 
-The simulation results of the outputs you have chosen from Step #2 are produced in the form of two separate .txt files (ctsout.txt and output.txt) that can be imported into your program of choice for analysis (i.e. Excel, R, STATA, etc).  A guide to interpreting the output files can be found [here](../OutputFiles)
+The simulation results of the outputs you have chosen from Step #2 are produced in the form of two separate .txt files (ctsout.txt and output.txt) that can be imported into your program of choice for analysis (i.e. Excel, R, STATA, etc).  A guide to interpreting the output files can be found [here](OutputFiles)
 
 Creating graphs that overlay observed field data onto the simulations will give you an idea of how much stochasticity exists in the model. Because there are many runs, consider showing the minimum, maximum and median simulation values as well as the inter-quartile range and compare this to the observed field data with its 95% CIs. There is no consensus in the modeling community on how to quantify how well the model “fits” the data so in practice this will evolve over time. For example, there is currently a debate over whether you can average the simulation runs for analysis. Picking a method and making sure to acknowledge its limitations is the best we can do at this point. Visually comparing model outputs to observed field data is a first step, then determining what proportion of model runs fall within the 95% CIs of the field data, and finally the sum of least squares if relevant.
 
