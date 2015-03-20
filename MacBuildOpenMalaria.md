@@ -1,6 +1,6 @@
 # Dependencies #
 
-Dependencies for the mac build are  similar to those required for the [unix build](UnixBuildOpenMalaria.md). However, be aware that several libraries and toolkits haven't yet been ported over to MAC OS X 10.7 Snow Leopard, and in particular, for Xcode 4.3 does not support gcc tools.  For that specific reason, we suggest you go no higher than Xcode 4.2.
+Dependencies for the mac build are  similar to those required for the [unix build](UnixBuildOpenMalaria). However, be aware that several libraries and toolkits haven't yet been ported over to MAC OS X 10.7 Snow Leopard, and in particular, for Xcode 4.3 does not support gcc tools.  For that specific reason, we suggest you go no higher than Xcode 4.2.
 
 For example, you will need to build python GTK from source, which as of this writing has not yet been ported to snow leopard and is required to build the OpenMalariaTools front end.   If you can't be persuaded to  save yourself some trouble, and run OpenMalaria and OpenMalariaTools under ubuntu on a linux virtual machine, then be prepared to roll up your sleeve and get a cup of coffee before diving in. Let us know how you get on.
 
@@ -13,7 +13,7 @@ To ensure backward compatibility, specify the older SDK version you'd like to us
 After checking out the source code, and building all the dependencies that haven't yet been ported to MAC OS X,  you have two options to build OpenMalaria:
 
   * Use Xcode (see below)
-  * Use Makefiles (well described on the [unix](UnixBuildOpenMalaria.md) page - in this case, recall that you must specify the use of the gcc complier and linker)
+  * Use Makefiles (well described on the [unix](UnixBuildOpenMalaria) page - in this case, recall that you must specify the use of the gcc complier and linker)
 
 
 ## Xcode ##

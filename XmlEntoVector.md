@@ -19,7 +19,7 @@ Each anopheles elements has the following sub-elements: either `EIR` or `monthly
 
 ### Entomological Inoculation Rate (EIR) ###
 
-The level and seasonality of transmission are input via a description of the approximate seasonal pattern of the EIR.  EIR can be specified either via 5 Fourier coefficients and a rotation factor (`EIR` element) or via 12 monthly values plus an annual level (`monthlyEIR` element). Exactly one of these elements must appear. Details are given [here](EIRSeasonDynamic.md)
+The level and seasonality of transmission are input via a description of the approximate seasonal pattern of the EIR.  EIR can be specified either via 5 Fourier coefficients and a rotation factor (`EIR` element) or via 12 monthly values plus an annual level (`monthlyEIR` element). Exactly one of these elements must appear. Details are given [here](EIRSeasonDynamic)
 
 ### Mosquito lifecycle and human-interaction parameters ###
 

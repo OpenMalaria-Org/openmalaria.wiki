@@ -8,7 +8,7 @@ To ease configuration of OpenMalaria scenarios, a library of parameterised "snip
 
 ## Format ##
 
-The library contains a separate section for each OpenMalaria schema version. It is the responsibility of OpenMalaria developers to update snippets to the latest version. [OpenMalaria changelog](Changelog.md)
+The library contains a separate section for each OpenMalaria schema version. It is the responsibility of OpenMalaria developers to update snippets to the latest version. [OpenMalaria changelog](Changelog)
 
 The snippets provided are sections of XML which can be copied into a scenario description under development. Template documents into which these snippets can be pasted should also be provided.
 

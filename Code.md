@@ -6,8 +6,8 @@ Code is stored with the 'git' version control system. Click on the 'source' tab 
 | [default](http://code.google.com/p/openmalaria/source/browse/) | OpenMalaria code |
 | [wiki](http://code.google.com/p/openmalaria/source/browse?repo=wiki) | the data for this wiki |
 | [web-portal](http://code.google.com/p/openmalaria/source/browse?repo=web-portal) | Web portal |
-| [omtools](http://code.google.com/p/openmalaria/source/browse?repo=omtools) | [OpenMalaria-Tools (GUI frontend)](openmalariaTools.md) |
-| [experiment-creator](http://code.google.com/p/openmalaria/source/browse?repo=experiment-creator) | [Tool for generating experiments](ExperimentDesign.md) |
+| [omtools](http://code.google.com/p/openmalaria/source/browse?repo=omtools) | [OpenMalaria-Tools (GUI frontend)](openmalariaTools) |
+| [experiment-creator](http://code.google.com/p/openmalaria/source/browse?repo=experiment-creator) | [Tool for generating experiments](ExperimentDesign) |
 | [svn-archive](http://code.google.com/p/openmalaria/source/browse?repo=svn-archive) | Git repository containing a complete checkout of the old subversion repository (for history, old tags) |
 
 To check out a complete copy of one of the repositories and to commit changes, you need to use git. The [Git Pro](http://git-scm.com/book) book should help get you started.

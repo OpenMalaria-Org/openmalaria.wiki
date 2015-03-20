@@ -5,23 +5,23 @@ OpenMalaria comes with several [test scenarios](http://code.google.com/p/openmal
 
 ## Schema versions ##
 
-OpenMalaria's [scenarios](ScenarioDesign.md) are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the `--version` command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. `scenario_23.xsd`) must be present, usually in the working directory, when running a scenario.
+OpenMalaria's [scenarios](ScenarioDesign) are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the `--version` command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. `scenario_23.xsd`) must be present, usually in the working directory, when running a scenario.
 
-Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) is needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the [SchemaTranslator](XmlUpdateScenario.md) tool.
+Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) is needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the [SchemaTranslator](XmlUpdateScenario) tool.
 
 ## Running scenarios ##
 
 ### Test scenarios ###
 
-If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#Running_the_tests.md).
+If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#Running_the_tests).
 
 ### General scenarios ###
 
 Individual and batches of scenarios can be run using
 
-  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#Running_the_tests.md) (sometimes useful, such as when forcing checkpointing or using GDB)
+  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#Running_the_tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * By running OpenMalaria directly from a command-line or shell script, as below
-  * [OpenMalariaTools](openmalariaTools.md) (this tool needs updating manually)
+  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually)
 
 In theory, one could also just (double) click on `openMalaria[.exe]` to run it. This, however, has some problems:
   * If errors occur, you can't see the error messages can't do any more than guess at the problem
@@ -32,7 +32,7 @@ In theory, one could also just (double) click on `openMalaria[.exe]` to run it. 
 
 OpenMalaria can be launched using a simple script file.
 
-On Windows, create a text file called `runOpenMalaria.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`), and add the following contents (using Notepad or a [better text editor](UtilsWindows.md)):
+On Windows, create a text file called `runOpenMalaria.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`), and add the following contents (using Notepad or a [better text editor](UtilsWindows)):
 ```
 del output.txt
 openMalaria.exe --scenario scenario.xml

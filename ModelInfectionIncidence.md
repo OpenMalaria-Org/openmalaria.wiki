@@ -1,6 +1,6 @@
 # Introduction #
 
-The [transmission model](ModelTransmission.md) is able to simulate each human's exposure (Entomological Infection Rate, or EIR, as bites per person per day), and the [within-host model](ModelWithinHost.md) simulates infection development, but between these we need a model to simulate the start of infections based on EIR.
+The [transmission model](ModelTransmission) is able to simulate each human's exposure (Entomological Infection Rate, or EIR, as bites per person per day), and the [within-host model](ModelWithinHost) simulates infection development, but between these we need a model to simulate the start of infections based on EIR.
 
 This model is what we call, in the code, the `InfectionIncidenceModel`. This component of the simulator has four implementations, differing primarily in the expected number of infections calculated. In all cases, the expected number of infections is reduced by any preerythrocytic vaccines' effectiveness, and the number of infections introduced is sampled from a poisson distribution with mean the (vaccine-affected) expected number of infections.
 

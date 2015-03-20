@@ -39,7 +39,7 @@ The `monitoring` element is used to describe two types of output: continuous (or
 
 The `continuous` and `SurveyOptions` elements describe which outputs to enable for the two outputs, using a list of sub-elements of the form `<option name="NAME" value="true"/>`; lists of valid options are below.
 
-[Tables of continuous and survey measures.](XmlMonitoring.md)
+[Tables of continuous and survey measures.](XmlMonitoring)
 
 ### Continuous reporting: `continuous` ###
 
@@ -53,7 +53,7 @@ The `surveys` element has a list of `surveyTime` sub-elements, each with the tim
 
 Timestep 0 will always correspond to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the `maximumAgeYrs` attribute of `demography` was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence `(n * 365 / days_per_timestep)` is always the beginning of the n-th year of the intervention period (excepting above offset).
 
-Note: The largest `surveyTime` sub-element value determines the length of the intervention period (and thus the number of post-warmup time steps that the simulation will run; see [Model Time Updates.](ModelTimeUpdates.md)).
+Note: The largest `surveyTime` sub-element value determines the length of the intervention period (and thus the number of post-warmup time steps that the simulation will run; see [Model Time Updates.](ModelTimeUpdates)).
 
 The `ageGroup` element contains a list of `group` sub-elements, each of which has an `upperbound` attribute. These (and the `lowerbound` attribute of `ageGroup`) define the age-groups which reports are divided into. The age-group specified in output data is the index within these groups, ordered by age (youngest to oldest), with the first age-group having index `1`.
 
@@ -127,7 +127,7 @@ The `ModelOptions` sub-element is a list of binary options, in the same format a
 
 The `clinical` element currently simply has a `healthSystemMemory` attribute: if, when a sickness bout occurs, the previous episode was less than or equal to this many time-steps ago, the new bout is considered a second case (second-line treatment may be used and the two bouts will likely be reported as a single episode). The `healthSystemMemory` is defined in time steps. In the 5 day model, a value of 6 corresponds to 35 days (_not the 30 days previously claimed_).
 
-(The main health-system description is [above](XmlScenario#Health_system.md).)
+(The main health-system description is [above](XmlScenario#Health_system).)
 
 ### `parameters` ###
 

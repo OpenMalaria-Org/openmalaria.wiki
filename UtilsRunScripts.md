@@ -2,10 +2,10 @@
 
 We have developed a few scripts to ease running and analysing the output of individual or small numbers of scenarios:
 
-  * [run.py](UtilsRunScripts#run.py.md)
-  * [compareOutput.py](UtilsRunScripts#compareOutput.py.md)
-  * [compareCtsout.py](UtilsRunScripts#compareCtsout.py.md)
-  * [plotResult.py](UtilsRunScripts#plotResult.py.md)
+  * [run.py](UtilsRunScripts#run.py)
+  * [compareOutput.py](UtilsRunScripts#compareOutput.py)
+  * [compareCtsout.py](UtilsRunScripts#compareCtsout.py)
+  * [plotResult.py](UtilsRunScripts#plotResult.py)
 
 The first of these is used by [ctest](http://cmake.org/) to [run the built-in tests](BuildSystem#Running_the_tests).
 
@@ -14,11 +14,11 @@ The first of these is used by [ctest](http://cmake.org/) to [run the built-in te
 
 Code: [test/run.py](http://code.google.com/p/openmalaria/source/browse/trunk/test/run.py)
 
-This script can run one or more scenarios in a temporary directory with various options and test the output is as expected. It is designed for running the built-in test scenarios and aiding further analysis when these do not work as expected, and thus is sometimes more convenient than [running scenarios directly](UtilsRunning.md).
+This script can run one or more scenarios in a temporary directory with various options and test the output is as expected. It is designed for running the built-in test scenarios and aiding further analysis when these do not work as expected, and thus is sometimes more convenient than [running scenarios directly](UtilsRunning).
 
 Scenarios to be run must be in the `test` directory and named `scenarioX.xml` for some `X`. Passing run.py the argument `ABC` will then run `scenarioABC.xml` etc. — multiple names may be passed, or none, in which case run.py will attempt to run all XML files of this form in the `test` dir.
 
-The run.py script in the test directory cannot be run directly but is translated by cmake into the build directory. Thus, after [building OpenMalaria](BuildSystem.md), from the build directory, run.py can be run as
+The run.py script in the test directory cannot be run directly but is translated by cmake into the build directory. Thus, after [building OpenMalaria](BuildSystem), from the build directory, run.py can be run as
 
 ```
 # run scenarios 1, 2 and 3.

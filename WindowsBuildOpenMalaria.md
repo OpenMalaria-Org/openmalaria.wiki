@@ -76,7 +76,7 @@ I don't know which is the oldest compatible version; I know 1.41.0 and most newe
 
 # Build #
 
-Clone OpenMalaria with git, then follow the CMake instructions [above](WindowsBuildOpenMalaria#Common_steps.md). You _will_ need to tweak the configuration to point out various libraries and headers.
+Clone OpenMalaria with git, then follow the CMake instructions [above](WindowsBuildOpenMalaria#Common_steps). You _will_ need to tweak the configuration to point out various libraries and headers.
 
 Build in Visual Studio. Fix bugs in the source (most testing happens on Linux, so inevitably a few little fixes are needed).
 
@@ -100,7 +100,7 @@ If on Visual Studio 2005 (and maybe others), when inside VS5, open the Propertie
 
 Please remember that you have to use the xerces static library, which is not given precompiled in the xsd install.
 
-Further explanations in chapter [Dependencies](Dependencies.md).
+Further explanations in chapter [Dependencies](Dependencies).
 
 TODO: Add XERCES\_STATIC\_LIBRARY to OpenMalaria compile targets.
 

@@ -5,10 +5,10 @@ The following table lists these pseudo-interventions and the deployment methods 
 
 | pseudo-intervention | mass-deployment | continuous-deployment |
 |:--------------------|:----------------|:----------------------|
-| [Import infections](ModelIntervMisc#Import_Infections.md) | yes | no |
-| [InsertR\_0Case](ModelIntervMisc#Insert_R_0_case.md) | yes | no |
-| [immuneSuppression](ModelIntervMisc#Immune_suppression.md) | yes | no |
-| [recruitmentOnly (sub-populations)](ModelIntervMisc#Subpopulations.md) | yes | yes |
+| [Import infections](ModelIntervMisc#Import_Infections) | yes | no |
+| [InsertR\_0Case](ModelIntervMisc#Insert_R_0_case) | yes | no |
+| [immuneSuppression](ModelIntervMisc#Immune_suppression) | yes | no |
+| [recruitmentOnly (sub-populations)](ModelIntervMisc#Subpopulations) | yes | yes |
 
 ## Import Infections ##
 
@@ -59,7 +59,7 @@ XML description accepts no configuration other than time:
 
 The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.
 
-It is described with standard [timed deployment](ModelInterventions#Timed_descriptions.md):
+It is described with standard [timed deployment](ModelInterventions#Timed_descriptions):
 ```
     <immuneSuppression>
       <timed coverage="1" time="78"/>
@@ -83,4 +83,4 @@ To allow recruitment into a sub-population without an associated intervention de
 </interventions>
 ```
 
-Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#Order_of_deployments.md).
+Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#Order_of_deployments).

@@ -16,13 +16,13 @@ Below is a list of the most significant changes in each release, together with t
 
 #### Mass drug deployment interventions (MDA/MSAT/T&T) ####
 
-> The ["MDA1D"](ModelIntervHuman#MDA1D.md) component has been replaced with ["decisionTree"](ModelIntervHuman#decisionTree.md), a component
+> The ["MDA1D"](ModelIntervHuman#MDA1D) component has been replaced with ["decisionTree"](ModelIntervHuman#decisionTree), a component
 > which runs a case management decision tree on deployment; this is now
 > usable with 5-day timestep models and gives a flexible way to implement T&T
 > or similar campaigns.
 
-> The ["MDA"](ModelIntervHuman#MDA_(versions_<=_32).md) component has been replaced with ["screen"](ModelIntervHuman#screen.md), ["treatSimple"](ModelIntervHuman#treatSimple.md) and
-> ["treatPKPD"](ModelIntervHuman#treatPKPD.md) components. The first of these uses a diagnostic and optionally
+> The ["MDA"](ModelIntervHuman#MDA_(versions_<=_32)) component has been replaced with ["screen"](ModelIntervHuman#screen), ["treatSimple"](ModelIntervHuman#treatSimple) and
+> ["treatPKPD"](ModelIntervHuman#treatPKPD) components. The first of these uses a diagnostic and optionally
 > triggers deployment of one or more other components on positive and/or
 > negative outcomes while the latter offer two ways of treating infections.
 
@@ -105,25 +105,25 @@ results by cohort and genotype (on x-axis as separate lines).
 [supplementary changelog](https://code.google.com/p/openmalaria/source/browse/doc/changelog.txt?name=schema-32)
 
   * Many changes to human-targeting intervention descriptions as well as a few changes elsewhere in the XML
-  * [Human-targeting interventions can have multiple descriptions and be deployed simultaneously with other human-targeting interventions](ModelInterventions#Human_targeting_interventions.md)
+  * [Human-targeting interventions can have multiple descriptions and be deployed simultaneously with other human-targeting interventions](ModelInterventions#Human_targeting_interventions)
   * Sub-populations replace "cohort" for intervention deployment purposes
   * Sub-population removal replaces cohort on-first-event and cumulative intervention deployment's age; resetting of health-system memory works slightly differently
-  * [Monitoring of multiple cohorts](Monitoring#Cohort-modes.md) (derived from sub-populations)
-  * More generic vector interventions targeting humans: the new [Generic Vector Intervention (GVI)](ModelIntervVector#Generic_vector_intervention_(GVI).md) model replaces the old vector deterrent and IRS v1, [what was IRS v2 is now just IRS](ModelIntervVector#Indoor_residual_spraying_(IRS).md)
+  * [Monitoring of multiple cohorts](Monitoring#Cohort-modes) (derived from sub-populations)
+  * More generic vector interventions targeting humans: the new [Generic Vector Intervention (GVI)](ModelIntervVector#Generic_vector_intervention_(GVI)) model replaces the old vector deterrent and IRS v1, [what was IRS v2 is now just IRS](ModelIntervVector#Indoor_residual_spraying_(IRS))
   * New non-PK/PD treatment model for 5-day timestep health system and for MDA/MSAT. Allows delayed treatment, treating only liver and only blood stages, and prophylactic effects.
   * Case management can use diagnostics before treating patients
   * Case management can trigger deployment of any intervention
   * New 'screen' intervention component which uses a diagnostic, then deploys interventions from a list depending on outcome (replaces MDA's diagnostic)
-  * Removed the [IPT model](ModelIntervHuman#Intermittent_Preventive_Treatment_(IPT).md) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
-  * [Vaccines: vaccine effects (PEV, BSV, TBV) are now described independently](ModelIntervHuman#Vaccines.md)
-  * [Vaccine schedules: removed the implicit schedules used previously by all age-based deployments and added explicit schedules](ModelIntervHuman#Doses_and_schedules.md)
+  * Removed the [IPT model](ModelIntervHuman#Intermittent_Preventive_Treatment_(IPT)) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
+  * [Vaccines: vaccine effects (PEV, BSV, TBV) are now described independently](ModelIntervHuman#Vaccines)
+  * [Vaccine schedules: removed the implicit schedules used previously by all age-based deployments and added explicit schedules](ModelIntervHuman#Doses_and_schedules)
   * Bugfix: [treat and apply indirect mortality correctly](http://code.google.com/p/openmalaria/source/browse/include/util/ModelOptions.h?name=schema-32#244) (this is an option, enabled by default).
-  * The [R\_0 special intervention](ModelIntervMisc#Insert_R_0_case.md) has been disabled (purely to avoid maintenance work; it can be re-enabled if needed)
-  * [New output/monitoring measures](XmlMonitoring#Added_in_schema_32.md) (56 - 60)
+  * The [R\_0 special intervention](ModelIntervMisc#Insert_R_0_case) has been disabled (purely to avoid maintenance work; it can be re-enabled if needed)
+  * [New output/monitoring measures](XmlMonitoring#Added_in_schema_32) (56 - 60)
   * Removed some "continuous" monitoring measures
   * Included simple _P. vivax_ model (originally developed on top of version 31)
-  * Explicit namespace in XML: [scenario → om:scenario and XML header changes](ScenarioDesign#XML.md)
-  * [Clarified the order in which intervention effects are deployed](ModelInterventions#Order_of_deployments.md), [making sure that cohort selection happens first](http://code.google.com/p/openmalaria/source/detail?r=dd7506e85d878f6578f9d3ba48bb8cdb8a88716a).
+  * Explicit namespace in XML: [scenario → om:scenario and XML header changes](ScenarioDesign#XML)
+  * [Clarified the order in which intervention effects are deployed](ModelInterventions#Order_of_deployments), [making sure that cohort selection happens first](http://code.google.com/p/openmalaria/source/detail?r=dd7506e85d878f6578f9d3ba48bb8cdb8a88716a).
   * _Reorganise intervention code: most now lives in the [interventions folder](http://code.google.com/p/openmalaria/source/browse/#git%2Finclude%2Finterventions) and namesake namespace; details commonly needed elsewhere in the code now live in [Interfaces.hpp](http://code.google.com/p/openmalaria/source/browse/include/interventions/Interfaces.hpp)._
   * _Reorganise XML loading code: what was in inputData.h/cpp has moved to [Parameters.h](http://code.google.com/p/openmalaria/source/browse/include/Parameters.h)/[.cpp](http://code.google.com/p/openmalaria/source/browse/model/Population.cpp) and [util::DocumentLoader.h](http://code.google.com/p/openmalaria/source/browse/include/util/DocumentLoader.h)/[.cpp](http://code.google.com/p/openmalaria/source/browse/model/util/DocumentLoader.cpp)_
   * _Partial implementation of a Vivax model (which would be used instead of any Falciparum infection models in the simulator). Not yet usable but motivated some code changes: the old WithinHostModel class has been replaced by [WHInterface](http://code.google.com/p/openmalaria/source/browse/include/WithinHost/WHInterface.h) and [WHFalciparum](http://code.google.com/p/openmalaria/source/browse/include/WithinHost/WHFalciparum.h) and the [Pathogenesis](http://code.google.com/p/openmalaria/source/browse/include/WithinHost/Pathogenesis/PathogenesisModel.h), [Diagnostic](http://code.google.com/p/openmalaria/source/browse/include/WithinHost/Diagnostic.h) and [(new, non-PK/PD) Treatments](http://code.google.com/p/openmalaria/source/browse/include/WithinHost/Treatments.h) models have moved within the `WithinHost` namespace/directory._
@@ -131,10 +131,10 @@ results by cohort and genotype (on x-axis as separate lines).
 
 Updating scenarios from schema 31:
 
-  * Any human-targeting interventions need to be updated to the [new syntax](ModelInterventions#Human_targeting_interventions.md)
-  * The health system needs a description of [treatment actions](ScenarioHealthSystem#Treatment_actions.md) (5-day timestep)
+  * Any human-targeting interventions need to be updated to the [new syntax](ModelInterventions#Human_targeting_interventions)
+  * The health system needs a description of [treatment actions](ScenarioHealthSystem#Treatment_actions) (5-day timestep)
 
-There is [a tool to do this in an automated fashion](XmlUpdateScenario.md). Note that the tool will ask what behaviour to use for health system treatment actions, but just not MDA treatment actions. You may want to review these after the update.
+There is [a tool to do this in an automated fashion](XmlUpdateScenario). Note that the tool will ask what behaviour to use for health system treatment actions, but just not MDA treatment actions. You may want to review these after the update.
 
 ## Schema Version 31 ##
 

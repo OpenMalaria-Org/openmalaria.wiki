@@ -1,9 +1,9 @@
 ## Building OpenMalaria ##
 Instructions are included for building OpenMalaria on three operating systems:
 
-  * [Linux](UnixBuildOpenMalaria.md) (and Unix in general)
-  * [Windows](WindowsBuildOpenMalaria.md)
-  * [Mac OS X](MacBuildOpenMalaria.md)
+  * [Linux](UnixBuildOpenMalaria) (and Unix in general)
+  * [Windows](WindowsBuildOpenMalaria)
+  * [Mac OS X](MacBuildOpenMalaria)
 
 ### Configuration details ###
 Regardless of operating system, building OpenMalaria requires some configuration of the build tool. Below we give some detail on the most relevant build configuration options.

@@ -9,7 +9,7 @@ CMake creates a build target which is never actually built, but "building" this 
 
 CTest (part of [cmake.org CMake]) has the advantage that you can use options like `-R` to select individual tests to run and (CMake 2.8 and later) `-j2` to run 2 or more jobs in parallel.
 
-Most likely, you'll pass with flying colors. In the event that a test fails, look at the `BUILD_DIR/Testing/Temporary/LastTest.log` file, or call [run.py](UtilsRunScripts#run.py.md) directly. Example:
+Most likely, you'll pass with flying colors. In the event that a test fails, look at the `BUILD_DIR/Testing/Temporary/LastTest.log` file, or call [run.py](UtilsRunScripts#run.py) directly. Example:
 ```
 cd build
 test/run.py 2 IPT -- --checkpoint

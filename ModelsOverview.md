@@ -6,7 +6,7 @@ The OpenMalaria simulator uses discrete time step updates of one and/or five day
 
 Prior to simulating the outcomes of an intervention or steady-state scenario in what we term the **intervention phase**, the code runs through a **warm-up phase**.
 
-[More on time...](ModelTimeUpdates.md)
+[More on time...](ModelTimeUpdates)
 
 ## Model diagrams ##
 
@@ -19,7 +19,7 @@ quantities without a process in view of the diagram.
 
 ### Population-oriented views ###
 
-Some perspectives for looking at model processes are those of [human population](ModelDemography.md) processes or of [mosquito population](ModelTransmission#Vector_transmission.md) processes.
+Some perspectives for looking at model processes are those of [human population](ModelDemography) processes or of [mosquito population](ModelTransmission#Vector_transmission) processes.
 
 ### Infection cycle ###
 

@@ -1,6 +1,6 @@
 # Mosquito Population Dynamics #
 
-In the default vector model, emergence of nulliparous vectors from breeding sites follows a periodic orbit (seasonal pattern) that is calculated from that of the EIR used to drive the simulations.  This seasonal pattern may be varied by simulating [larviciding](ModelIntervVector#Larviciding.md), (which acts by explicitly reducing the emergence rate, proportionately to the coverage).
+In the default vector model, emergence of nulliparous vectors from breeding sites follows a periodic orbit (seasonal pattern) that is calculated from that of the EIR used to drive the simulations.  This seasonal pattern may be varied by simulating [larviciding](ModelIntervVector#Larviciding), (which acts by explicitly reducing the emergence rate, proportionately to the coverage).
 
 The Mosquito Population Dynamics Models described here are alternatives, that allow for feedback from the densities of ovipositing female mosquitoes on subsequent emergence.  This allows the user to specify varying degrees of density-dependent regulation of populations immature mosquitoes, so that adulticiding interventions may reduce emergence rates.
 The Mosquito Population Dynamics Models must be explicitly activated.

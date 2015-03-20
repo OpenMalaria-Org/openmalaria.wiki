@@ -2,9 +2,9 @@
 
 The simulator can be:
 
-  * run via the command line (download [below](Binaries#Releases.md) then see [UtilsRunning](UtilsRunning.md)
-  * used with a graphical user interface (outdated; see [OpenMalariaTools](openmalariaTools.md) )
-  * complied from source and run via command line, see [BuildSystem](BuildSystem.md)
+  * run via the command line (download [below](Binaries#Releases) then see [UtilsRunning](UtilsRunning)
+  * used with a graphical user interface (outdated; see [OpenMalariaTools](openmalariaTools) )
+  * complied from source and run via command line, see [BuildSystem](BuildSystem)
   * run over the BOINC volunteer computing network, see [malariacontrol.net ](http://malariacontrol.net/)
 
 We can, upon request, create packages with binaries of the **OpenMalaria** simulator and a few examples for win32/OS X/linux 32/64-bit platforms. Mac users are invited to follow the build instructions for their operating system. Please ask us for more information if none of the links above provide what you need.
@@ -35,7 +35,7 @@ A [list of archives](http://code.google.com/p/openmalaria/source/browse?repo=wik
 
 ## Troubleshooting ##
 
-Note that, for Windows, in addition to the other [Dependencies](Dependencies.md), the Microsoft .net framework is a prerequisite. If you don't have .net, it can be downloaded from [Microsoft](http://www.microsoft.com/net/).
+Note that, for Windows, in addition to the other [Dependencies](Dependencies), the Microsoft .net framework is a prerequisite. If you don't have .net, it can be downloaded from [Microsoft](http://www.microsoft.com/net/).
 
 If you get an error message like "The Program can't start because MSVCR110.dll is missing from your computer.", install it for your system x64 or x86 (for 32 bit) from http://www.microsoft.com/en-us/download/confirmation.aspx?id=30679.
 
@@ -45,9 +45,9 @@ Still have problems? We want to know! Send us an e-mail, or, better yet open an 
 
 # Experiment creator #
 
-The experiment creator tool is designed to produce a full set of XML files for an experiment from a set of sweeps (factors) each with one or more arms (values). [more ... ](ExperimentDesign.md)
+The experiment creator tool is designed to produce a full set of XML files for an experiment from a set of sweeps (factors) each with one or more arms (values). [more ... ](ExperimentDesign)
 
 
 # Schema translator #
 
-The scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario.md)
+The scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)

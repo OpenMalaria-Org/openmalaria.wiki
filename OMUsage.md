@@ -4,6 +4,6 @@
 
 Documented here:
 
-  * [Installing](SetupOverview.md) **OpenMalaria** and using it to run some example scenarios
-  * How to [design and configure](ScenarioDesign.md) experimental scenarios
+  * [Installing](SetupOverview) **OpenMalaria** and using it to run some example scenarios
+  * How to [design and configure](ScenarioDesign) experimental scenarios
   * Some guidance on how simulator results might be analyzed

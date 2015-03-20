@@ -1,6 +1,6 @@
 # Introduction #
 
-[LiveGraph](http://www.live-graph.org/) is a useful graph-plotting program that can directly plot OpenMalaria's [continuous output](Monitoring#Continuous.md) files (other than this, it has nothing to do with OpenMalaria).
+[LiveGraph](http://www.live-graph.org/) is a useful graph-plotting program that can directly plot OpenMalaria's [continuous output](Monitoring#Continuous) files (other than this, it has nothing to do with OpenMalaria).
 
 
 ## Installing ##
@@ -21,7 +21,7 @@ Note that configuration files are stored in the current directory when livegraph
 
 ## Usage ##
 
-Make sure the scenario of interest is generating continuous output (requires schema version >= 19; see [configuration](XmlScenario#Continuous_reporting.md)).
+Make sure the scenario of interest is generating continuous output (requires schema version >= 19; see [configuration](XmlScenario#Continuous_reporting)).
 
 Open the `ctsout.txt` file; for the test scenarios run with the `run.py` script these should be in the `build/test/NAME-RAND` directory where the scenario file is called `scenarioNAME.xml` and `RAND` is a random sequence of characters. (This can be read live while the simulation is running, though normally no data is output during initialization which accounts for the majority of the run-time.)
 

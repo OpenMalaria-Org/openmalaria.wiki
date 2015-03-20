@@ -17,17 +17,17 @@ For public discussion, please use the [OpenMalaria](http://groups.google.com/gro
 
 The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
-The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the google code repository [repository](http://code.google.com/p/openmalaria/source/browse/). Instructions for compiling the code from source can be found on this wiki [site](BuildSystem.md).
+The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the google code repository [repository](http://code.google.com/p/openmalaria/source/browse/). Instructions for compiling the code from source can be found on this wiki [site](BuildSystem).
 
 ## Models ##
 
-Each simulation requires implementation of various submodels, or model components, from transmission to within-host parasite dynamics to drug action. These model components are detailed in our publications, and on this website [here](ModelsOverview.md).
+Each simulation requires implementation of various submodels, or model components, from transmission to within-host parasite dynamics to drug action. These model components are detailed in our publications, and on this website [here](ModelsOverview).
 
 ## Running **OpenMalaria** ##
 
 There are several methods for running **OpenMalaria** simulations:
 
-  * as a [stand-alone program](SetupOverview.md), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
+  * as a [stand-alone program](SetupOverview), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
 
 Users with login credentials can also run **OpenMalaria** via:
 
@@ -74,7 +74,7 @@ and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk).
 
 # References #
 
-The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References.md).
+The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References).
 
 # Offline Documentation #
 

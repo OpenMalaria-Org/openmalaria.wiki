@@ -1,6 +1,6 @@
 # Transmission models #
 
-While the malaria parasite cycle within humans is modelled by using an agent-based [model](ModelWithinHost.md), the entomological part of malaria transmission must be modelled in a less detailed manner. We currently have two [models available](ModelTransmission.md).
+While the malaria parasite cycle within humans is modelled by using an agent-based [model](ModelWithinHost), the entomological part of malaria transmission must be modelled in a less detailed manner. We currently have two [models available](ModelTransmission).
 
 ## Common entomological data ##
 
@@ -30,7 +30,7 @@ Note that prior to schema 24, the vector model used EIR in units of infectious b
 
 ### Vector parameters: `vector` ###
 
-[Vector-model parameter description.](XmlEntoVector.md)
+[Vector-model parameter description.](XmlEntoVector)
 
 ### Non-vector parameters: `nonVector` ###
 

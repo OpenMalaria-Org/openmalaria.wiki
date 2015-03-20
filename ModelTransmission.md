@@ -12,11 +12,11 @@ The vector transmission model used by **OpenMalaria** is required for modeling i
 
 Simulations that include non-periodic changes in the vectorial capacity use a seasonally forced version of the difference equation model for vector dynamics of [Chitnis et al (2008)Journal of Biological Dynamics Vol. 2, No. 3, July 2008, 259–285](http://dx.doi.org/10.1080/17513750701769857), further described in [Chitnis et al (2010) American Journal of Tropical Medicine and Hygiene Vol. 83, No. 2, 230--240](http://www.ajtmh.org/cgi/content/full/83/2/230).
 
-XML parameters for specifying this sub-model are described [here](XmlEntoVector.md).
+XML parameters for specifying this sub-model are described [here](XmlEntoVector).
 
 ### Mosquito Population Dynamics ###
 
-Extensions to the vector model, described [here](ModelMosqPopDynamics.md).
+Extensions to the vector model, described [here](ModelMosqPopDynamics).
 
 ## Non-vector transmission ##
 
@@ -33,7 +33,7 @@ kappa = sum_{i in pop}( alpha_i * kappa_i ) / sum_i( alpha_i )
 ```
 where `pop` is the human population, `alpha_i` is the availability of human `i` relative to the population's mean availability, and `kappa_i` is the infectiousness of human `i` (units?).
 
-The Entomological Infection Rate [EIR](EIR.md) can be calculated in three modes: `equilibriumMode`, where the daily EIR from the scenario file is used directly, `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. When commencing the intervention phase of the simulation, the mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+The Entomological Infection Rate [EIR](EIR) can be calculated in three modes: `equilibriumMode`, where the daily EIR from the scenario file is used directly, `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. When commencing the intervention phase of the simulation, the mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this by `kappa_d / initialKappa_d` where `d` is the day-of-year.
 
 #### Notes ####
 

@@ -2,14 +2,14 @@
 
 The following table lists interventions which have been implemented in **OpenMalaria**, and which deployment method(s) are available for them:
 
-| Intervention | Deployment method | [Transmission model(s)](ModelTransmission.md) |
+| Intervention | Deployment method | [Transmission model(s)](ModelTransmission) |
 |:-------------|:------------------|:----------------------------------------------|
-| [changeEIR](ModelIntervVector#Change_EIR.md) | timed | [non-vector](ModelTransmission#Non-vector_transmission.md) |
-| [GVI](ModelIntervVector#Generic_vector_intervention_(GVI).md) | [human targeting](ModelInterventions#Human_targeting_interventions.md) | [vector](ModelTransmission#Vector_transmission.md) |
-| [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs).md) | [human targeting](ModelInterventions#Human_targeting_interventions.md) | [vector](ModelTransmission#Vector_transmission.md) |
-| [IRS](ModelIntervVector#Indoor_residual_spraying_(IRS).md) | [human targeting](ModelInterventions#Human_targeting_interventions.md) | [vector](ModelTransmission#Vector_transmission.md) |
-| [uninfectVectors](ModelIntervVector#Uninfect_vectors.md) | timed | both |
-| [vectorPop](ModelIntervVector#Vector_population_interventions.md) | [vector population](ModelInterventions#Host-independent_vector_interventions.md) | [vector](ModelTransmission#Vector_transmission.md) |
+| [changeEIR](ModelIntervVector#Change_EIR) | timed | [non-vector](ModelTransmission#Non-vector_transmission) |
+| [GVI](ModelIntervVector#Generic_vector_intervention_(GVI)) | [human targeting](ModelInterventions#Human_targeting_interventions) | [vector](ModelTransmission#Vector_transmission) |
+| [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs)) | [human targeting](ModelInterventions#Human_targeting_interventions) | [vector](ModelTransmission#Vector_transmission) |
+| [IRS](ModelIntervVector#Indoor_residual_spraying_(IRS)) | [human targeting](ModelInterventions#Human_targeting_interventions) | [vector](ModelTransmission#Vector_transmission) |
+| [uninfectVectors](ModelIntervVector#Uninfect_vectors) | timed | both |
+| [vectorPop](ModelIntervVector#Vector_population_interventions) | [vector population](ModelInterventions#Host-independent_vector_interventions) | [vector](ModelTransmission#Vector_transmission) |
 
 ## Change EIR ##
 
@@ -33,25 +33,25 @@ This intervention updates the health-system by providing an entirely new descrip
 
 The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
 
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#Non-vector_parameters:_nonVector.md) element used to describe the initial transmission.
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#Non-vector_parameters:_nonVector) element used to describe the initial transmission.
 
 Deployming a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
 ## Net / indoor spraying interventions ##
 
-The following interventions all work by multiplying [vector model](XmlEntoVector.md) parameters affecting individual humans:
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans:
 
   * `deterrency` describes a parameter _x_ such that the availability of a protected host to mosquitoes becomes (1 - _x_) × _preInterventionAvailability_
   * `preprandialKillingEffect` describes a parameter _y_ such that the probability of a mosquito successfully biting a chosen protected host (instead of dying) becomes (1 - _y_) × _preInterventionProbability_
   * `postprandialKillingEffect` describes a parameter _z_ such that the probability of a mosquito successfully escaping from a protected human after feeding (instead of dying) becomes (1 - _z_) × _preInterventionProbability_
 
-The interventions use the generic [decay functions framework](ModelDecayFunctions.md) to describe decays — see [configuration](ModelDecayFunctions#Configuration.md) (`DecayFunctionValue` elements).
+The interventions use the generic [decay functions framework](ModelDecayFunctions) to describe decays — see [configuration](ModelDecayFunctions#Configuration) (`DecayFunctionValue` elements).
 
-They are deployed as [human-targeting interventions](ModelInterventions#Human_targeting_interventions.md).
+They are deployed as [human-targeting interventions](ModelInterventions#Human_targeting_interventions).
 
 ### Generic vector intervention (GVI) ###
 
-This model can simulate the effects bed nets, IRS, deterrents, and maybe even ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs).md) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#Indoor_residual_spraying_(IRS).md) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
+This model can simulate the effects bed nets, IRS, deterrents, and maybe even ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs)) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#Indoor_residual_spraying_(IRS)) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
 
 GVI effects are described like this:
 
@@ -104,13 +104,13 @@ GVI is a new name introduced in schema 32; prior to this IRS (v1) did the same t
 
 The preprandialKillingEffect is only available as of schema 30, the other two previously (but the XML has a slightly different structure).
 
-All effects decay to zero as described by the [decay function](ModelDecayFunctions.md) described (in the first case, exponential decay with a half-life of 0.5 years).
+All effects decay to zero as described by the [decay function](ModelDecayFunctions) described (in the first case, exponential decay with a half-life of 0.5 years).
 
 From schema 30 onwards, the propActive option indicates the proportion of bites for which the intervention has any action whatsoever on the mosquito. This is helpful for accounting for preferential biting times and location (indoors vs outdoors) (see also under ITNs).
 
 ### Insecticide treated nets (ITNs) ###
 
-ITNs act via the same [three factors described above](ModelIntervVector#Net_/_indoor_spraying_interventions.md), and are also deployed as [human-targeting interventions](ModelInterventions#Human_targeting_interventions.md).
+ITNs act via the same [three factors described above](ModelIntervVector#Net_/_indoor_spraying_interventions), and are also deployed as [human-targeting interventions](ModelInterventions#Human_targeting_interventions).
 
 From schema 29 onwards, the ITN physical state (measured through a hole index) and chemical state (measured through insecticide concentration) decay with time. The hole index does this through formation of holes, the insecticide concentration through wear and aging. The effects of the net, depending on its state, are calculated using functions describing the relationship between effect and state.
 
@@ -150,8 +150,8 @@ Description of parameters:
 | ripFactor: value | Type: real; min: 0; no max | This factor expresses how important rips are in increasing the hole. The hole index of a net is the count of holes plus the "ripFactor" multiplied with the cumulative number of rips. |
 | initialInsecticide: mu, sigma | Units: mg/m²; min: 0 |
 The insecticide concentration of new nets is Gaussian distributed. Negative sampled values are set to 0. The `insecticideScalingFactor` under `anophelesParams` should be adjusted depending on the size of mu. The deltamethrin declared content is 1.8 g/kg corresponding to 68.4 mg/msq for long-lasting (incorporated into filaments) insecticidal nets according to [WHO interim specification 333/LN/3 (August 2010)](http://www.who.int/whopes/quality/Deltamethrin_LN_incorporated_into_filaments_WHO_spec_eval_Aug_2010.pdf) 
-| insecticideDecay | Units: years | A [decay function](ModelDecayFunctions.md) describing the decay of insecticide. "exponential" is suggested as a decay function. |
-| attritionOfNets | Units: years | A [decay function](ModelDecayFunctions.md) describing how nets are discarded by users. Note also that humans who are ["outmigrated" by the demography model](ScenarioDesign#Demography.md) and humans who die **also** remove nets from the population since there is no redistribution or sharing of nets in the model. Currently, this is independent of net state, and the time until disappearance is predefined according to the decay function when a net is first distributed. |
+| insecticideDecay | Units: years | A [decay function](ModelDecayFunctions) describing the decay of insecticide. "exponential" is suggested as a decay function. |
+| attritionOfNets | Units: years | A [decay function](ModelDecayFunctions) describing how nets are discarded by users. Note also that humans who are ["outmigrated" by the demography model](ScenarioDesign#Demography) and humans who die **also** remove nets from the population since there is no redistribution or sharing of nets in the model. Currently, this is independent of net state, and the time until disappearance is predefined according to the decay function when a net is first distributed. |
 
 Parameters described per anopheles species/subspecies:
 
@@ -218,9 +218,9 @@ The minimum targetAgeYrs has to be > timestep/365 in order to correspond to time
 
 ### Indoor residual spraying (IRS) ###
 
-IRS acts via the same [three factors described above](ModelIntervVector#Net_/_indoor_spraying_interventions.md), and is also deployed as a [human-targeting intervention](ModelInterventions#Human_targeting_interventions.md).
+IRS acts via the same [three factors described above](ModelIntervVector#Net_/_indoor_spraying_interventions), and is also deployed as a [human-targeting intervention](ModelInterventions#Human_targeting_interventions).
 
-IRS can be modelled via a simple model (see [GVI](ModelIntervVector#Generic_vector_intervention_(GVI).md)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
+IRS can be modelled via a simple model (see [GVI](ModelIntervVector#Generic_vector_intervention_(GVI))) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
 
 The description is as follows:
 ```
@@ -303,11 +303,11 @@ Example, clearing vector infections multiple times in line with above note about
 
 ## Vector population interventions ##
 
-The following interventions are all applied at the vector population level (not to specific human or non-human hosts). [Their description in the XML and deployment is described here.](ModelInterventions#Host-independent_vector_interventions.md)
+The following interventions are all applied at the vector population level (not to specific human or non-human hosts). [Their description in the XML and deployment is described here.](ModelInterventions#Host-independent_vector_interventions)
 
 ### Seeking death rate increase (or decrease) ###
 
-The [vector model](ModelTransmission#Vector_transmission.md) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions.md) (thus with any decay function except `constant` the increase will decay towards 0). Example:
+The [vector model](ModelTransmission#Vector_transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
 
 ```
 <anopheles mosquito="...">
@@ -321,7 +321,7 @@ Initial must be greater than or equal to -1; a (post-decay) value of -1 implies 
 
 ### Probability of death while ovipositing ###
 
-The [vector model](ModelTransmission#Vector_transmission.md) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions.md) (thus with any decay function except `constant` the factor will decay towards 0). Example:
+The [vector model](ModelTransmission#Vector_transmission) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
 ```
 <anopheles mosquito="...">
@@ -335,7 +335,7 @@ Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional
 
 ### Emergence reduction (or increase) ###
 
-Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. This intervention acts on top of whichever emergence model is in use by specifying a killing factor; the emergence rate becomes `"old rate" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions.md) (thus with any decay function except `constant` the factor will decay towards 0). Example:
+Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. This intervention acts on top of whichever emergence model is in use by specifying a killing factor; the emergence rate becomes `"old rate" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
 ```
 <anopheles mosquito="...">
