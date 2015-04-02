@@ -38,7 +38,7 @@ As describe before the experiment creator takes a description of sweeps and arms
 
 _Figure 1 : Experiment Folder strucutre_
 
-![http://openmalaria.googlecode.com/svn/wiki/images/expc_fs_structi.png](http://openmalaria.googlecode.com/svn/wiki/images/expc_fs_structi.png)
+![img/images/expc_fs_structi.png](img/images/expc_fs_structi.png)
 
 The "description" sub-directory should contain:
 

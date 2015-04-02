@@ -22,7 +22,7 @@ The smooth-compact, step, and linear decay functions reach zero at time L, where
 Weibull, Hill and exponential functions never reach zero and have half their
 original efficacies at time L.
 
-![http://openmalaria.googlecode.com/svn/wiki/graphs/decay-functions.png](http://openmalaria.googlecode.com/svn/wiki/graphs/decay-functions.png)
+![img/graphs/decay-functions.png](img/graphs/decay-functions.png)
 
 ## Configuration ##
 

@@ -103,9 +103,9 @@ Code: [util/plotResult.py](https://code.google.com/p/openmalaria/source/browse/u
 
 This is a command-line script designed to produce rapid visualisations of output.txt files. A couple of examples:
 
-![http://openmalaria.googlecode.com/svn/wiki/graphs/plotResults-example1.png](http://openmalaria.googlecode.com/svn/wiki/graphs/plotResults-example1.png)
+![img/graphs/plotResults-example1.png](img/graphs/plotResults-example1.png)
 
-![http://openmalaria.googlecode.com/svn/wiki/graphs/plotResults-example2.png](http://openmalaria.googlecode.com/svn/wiki/graphs/plotResults-example2.png)
+![img/graphs/plotResults-example2.png](img/graphs/plotResults-example2.png)
 
 The simplest way to plot outputs from a single scenario is:
 

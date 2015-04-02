@@ -42,8 +42,8 @@ In practice, we always use the same data-set here. Some graphs, showing non-inte
 <a href='Hidden comment: 
 Graphs generated with the trunk/unittest/AgeGroupInterpolationSuite.py script.
 '></a>
-![http://openmalaria.googlecode.com/svn/wiki/graphs/CFR_age.png](http://openmalaria.googlecode.com/svn/wiki/graphs/CFR_age.png)
-![http://openmalaria.googlecode.com/svn/wiki/graphs/prob_sequelae_age.png](http://openmalaria.googlecode.com/svn/wiki/graphs/prob_sequelae_age.png)
+![img/graphs/CFR_age.png](img/graphs/CFR_age.png)
+![img/graphs/prob_sequelae_age.png](img/graphs/prob_sequelae_age.png)
 
 ## 5-day timestep: `ImmediateOutcomes` ##
 

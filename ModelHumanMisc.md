@@ -54,4 +54,4 @@ The `weight` data is only required for 1-day timestep models (it is used by the 
 <a href='Hidden comment: 
 Graphs generated with the trunk/unittest/AgeGroupInterpolationSuite.py script.
 '></a>
-![http://openmalaria.googlecode.com/svn/wiki/graphs/human_avail_and_mass_age.png](http://openmalaria.googlecode.com/svn/wiki/graphs/human_avail_and_mass_age.png)
+![img/graphs/human_avail_and_mass_age.png](img/graphs/human_avail_and_mass_age.png)

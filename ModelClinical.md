@@ -31,7 +31,7 @@ Table 1:
 
 **Model** We found a sigmoidal function a good match for this data. Note that since the probability of obtaining a positive outcome when testing a sample with no parasites is non-zero, we need to scale the sigmoidal. With a parasite density of Y, probability of a positive outcome with zero parasites α, and parameter β, this gives us the probability of a positive test outcome as a function of parasite density:
 
-![http://openmalaria.googlecode.com/svn/wiki/eqns/P_of_positive_test.png](http://openmalaria.googlecode.com/svn/wiki/eqns/P_of_positive_test.png)
+![img/eqns/P_of_positive_test.png](img/eqns/P_of_positive_test.png)
 
 and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
@@ -52,7 +52,7 @@ Table 2:
 
 Figure 1:
 
-http://openmalaria.googlecode.com/svn/wiki/graphs/RDT_model_correlation.PNG
+![img/graphs/RDT_model_correlation.png]
 
 ## Five-day timestep ##
 

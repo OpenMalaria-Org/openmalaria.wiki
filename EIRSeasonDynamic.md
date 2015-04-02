@@ -28,7 +28,7 @@ This is the older method (the only available method before schema version 22).
 
 The `EIR` element describes the Entomological Infection Rate for this mosquito species, which is used as a target when fitting the emergence rate of adult mosquitoes. The EIR is given via a [Fourier series](http://en.wikipedia.org/wiki/Fourier_series) and a rotation offset; more accurately, the exposed EIR, in units of bites per day, is:
 
-![http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier.png](http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier.png)
+![img/eqns/EIR_Fourier.png](img/eqns/EIR_Fourier.png)
 
 <a href='Hidden comment: 
 Above image rendered as latex from:
@@ -44,7 +44,7 @@ Here, Ξ<sub>t</sub> is the number of innoculations per person per day, where `t
 
 If we introduce the function `f(t)` dependent on a<sub>n</sub> and b<sub>n</sub> for n≥1, we can reformulate Ξ<sub>t</sub> as
 
-![http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier_f.png](http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier_f.png)
+![img/eqns/EIR_Fourier_f.png](img/eqns/EIR_Fourier_f.png)
 <a href='Hidden comment: 
 \begin{align*}
 \Xi_t &= e^{a_0 + f(t)} \\
@@ -52,9 +52,9 @@ If we introduce the function `f(t)` dependent on a<sub>n</sub> and b<sub>n</sub>
 \end{align*}
 '></a>
 
-and thus show that the annual EIR is scaled by ![http://openmalaria.googlecode.com/svn/wiki/eqns/exp_a0.png](http://openmalaria.googlecode.com/svn/wiki/eqns/exp_a0.png):
+and thus show that the annual EIR is scaled by ![img/eqns/exp_a0.png](img/eqns/exp_a0.png):
 
-![http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier_annual.png](http://openmalaria.googlecode.com/svn/wiki/eqns/EIR_Fourier_annual.png)
+![img/eqns/EIR_Fourier_annual.png](img/eqns/EIR_Fourier_annual.png)
 <a href='Hidden comment: 
 \begin{align*}
 \Xi &= \int_{t=0}{365} e{a_0} e^{f(t)} dt \\

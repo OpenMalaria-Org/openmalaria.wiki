@@ -26,4 +26,4 @@ Some perspectives for looking at model processes are those of [human population]
 A common perspective is that of the malarial infection cycle. The following graph shows the cycle assumed by the model. Blood-stage parasite densities are
 one of the most important aspects here. The effects of interventions are not shown.
 
-![http://openmalaria.googlecode.com/svn/wiki/graphs/infection-cycle.png](http://openmalaria.googlecode.com/svn/wiki/graphs/infection-cycle.png)
+![img/graphs/infection-cycle.png](img/graphs/infection-cycle.png)
