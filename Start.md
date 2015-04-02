@@ -78,6 +78,6 @@ The project publishes descriptions of the models and their use in the scientific
 
 # Offline Documentation #
 
-In case you wish to have access to the documentation on this wiki without an internet connection, you can download and extract the following:
+In case you wish to have access to the documentation on this wiki without an internet connection, you can clone this repository:
 
-  * [OM\_wiki\_dump\_2011\_02\_17.zip](http://openmalaria.googlecode.com/svn/download/wiki-dumps/OM_wiki_dump_2011_02_17.zip)
+`git clone https://github.com/SwissTPH/openmalaria.wiki.git`
