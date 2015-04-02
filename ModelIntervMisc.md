@@ -5,10 +5,10 @@ The following table lists these pseudo-interventions and the deployment methods 
 
 | pseudo-intervention | mass-deployment | continuous-deployment |
 |:--------------------|:----------------|:----------------------|
-| [Import infections](ModelIntervMisc#Import_Infections) | yes | no |
-| [InsertR\_0Case](ModelIntervMisc#Insert_R_0_case) | yes | no |
-| [immuneSuppression](ModelIntervMisc#Immune_suppression) | yes | no |
-| [recruitmentOnly (sub-populations)](ModelIntervMisc#Subpopulations) | yes | yes |
+| [Import infections](ModelIntervMisc#import-infections) | yes | no |
+| [InsertR\_0Case](ModelIntervMisc#insert-r_0-case) | yes | no |
+| [immuneSuppression](ModelIntervMisc#immune-suppression) | yes | no |
+| [recruitmentOnly (sub-populations)](ModelIntervMisc#recruitment-only) | yes | yes |
 
 ## Import Infections ##
 
