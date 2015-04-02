@@ -36,9 +36,9 @@ With experiment creator, this can be done in an automated way.
 
 As describe before the experiment creator takes a description of sweeps and arms from a bunch of files and folders. The folders and files has to be structured as follow :
 
-_Figure 1 : Experiment Folder strucutre_
+_Figure 1 : Experiment Folder structure_
 
-![img/images/expc_fs_structi.png](img/images/expc_fs_structi.png)
+![img/expc_fs_structi.png](img/expc_fs_structi.png)
 
 The "description" sub-directory should contain:
 
