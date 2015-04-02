@@ -4,13 +4,13 @@ Below is a list of the most significant changes in each release, together with t
 
 ## Current development ##
 
-[Development code](http://code.google.com/p/openmalaria/source/browse/?name=develop)
+[Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
 ## Schema version 33 ##
 
-[Schema 33 code — released December 2014](https://code.google.com/p/openmalaria/source/browse/?name=schema-33)
+[Schema 33 code — released December 2014](https://github.com/SwissTPH/openmalaria/tree/schema-33)
 
-[supplementary changelog](https://code.google.com/p/openmalaria/source/browse/doc/changelog.txt?name=develop)
+[supplementary changelog](https://github.com/SwissTPH/openmalaria/blob/develop/doc/changelog.txt)
 
 ### Schema changes requiring updates to scenario XMLs ###
 
@@ -100,7 +100,7 @@ results by cohort and genotype (on x-axis as separate lines).
 
 ## Schema version 32 ##
 
-[Schema-32 code - released 24th June 2014](http://code.google.com/p/openmalaria/source/browse/?name=schema-32)
+[Schema-32 code - released 24th June 2014](https://github.com/SwissTPH/openmalaria/tree/schema-32)
 
 [supplementary changelog](https://code.google.com/p/openmalaria/source/browse/doc/changelog.txt?name=schema-32)
 
@@ -138,7 +138,7 @@ There is [a tool to do this in an automated fashion](XmlUpdateScenario). Note th
 
 ## Schema Version 31 ##
 
-[Released 8th July 2013](http://code.google.com/p/openmalaria/source/browse/?name=schema-31)
+[Released 8th July 2013](https://github.com/SwissTPH/openmalaria/tree/schema-31)
 
   * Simple mosquito population dynamics model: model allowing reduced numbers of adult mosquitoes to reduce the numbers of eggs laid.
   * Enabled INNATE\_MAX\_DENS by default
@@ -150,7 +150,7 @@ There is [a tool to do this in an automated fashion](XmlUpdateScenario). Note th
 
 ## Schema Version 30.4 ##
 
-[Parallel development in July 2013 to add new models to the fitting runs](http://code.google.com/p/openmalaria/source/browse/?name=schema-30.4)
+[Parallel development in July 2013 to add new models to the fitting runs](https://github.com/SwissTPH/openmalaria/tree/schema-30.4)
 
   * Make the _sigma_ parameter of the Penny infection model fittable
   * `PENNY_JULY_2013` variant of the Penny 1-day-timestep model
