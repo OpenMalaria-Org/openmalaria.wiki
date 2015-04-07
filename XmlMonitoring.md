@@ -156,9 +156,9 @@ output is per cohort).
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
-| 56 | nMassGVI | age group | y | Report the number of mass deployments of [generic vector interventions](ModelIntervVector#Generic_vector_intervention_(GVI)) |
-| 57 | nCtsIRS | age group | y | Report the number of [IRS](ModelIntervVector#Indoor_residual_spraying_(IRS)) deployments via age-based deployment |
-| 58 | nCtsGVI | age group | y | Report the number of [GVI](ModelIntervVector#Generic_vector_intervention_(GVI)) deployments via age-based deployment |
+| 56 | nMassGVI | age group | y | Report the number of mass deployments of [generic vector interventions](ModelIntervVector#generic-vector-intervention-gvi) |
+| 57 | nCtsIRS | age group | y | Report the number of [IRS](ModelIntervVector#indoor-residual-spraying-irs) deployments via age-based deployment |
+| 58 | nCtsGVI | age group | y | Report the number of [GVI](ModelIntervVector#generic-vector-intervention-gvi) deployments via age-based deployment |
 | 59 | nCtsMDA | age group | y | Report the number of [MDA](ModelIntervHuman#mass-drug-administration) deployments via age-based deployment |
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |

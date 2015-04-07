@@ -1,6 +1,6 @@
 # Clinical models and health systems #
 
-We have two different [clinical models](ModelClinical) implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the ["model" element](ScenarioDesign#model) of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
+We have two different [clinical models](ModelClinical) implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the ["model" element](ScenarioDesign#model-of-natural-history) of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
 
 Parameters unaffected by the health system include the [incidence of malaria fevers](ModelPathogenesis) and the incidence and severity of non-malaria fevers (model to be documented).
 
@@ -327,7 +327,7 @@ By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARI
 
 Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated.
 
-Incidence of NMF and the probability that the NMF requires treatment are described within the ["model" element](ScenarioDesign#model):
+Incidence of NMF and the probability that the NMF requires treatment are described within the ["model" element](ScenarioDesign#model-of-natural-history):
 ```
 <model>
   <clinical healthSystemMemory="14">

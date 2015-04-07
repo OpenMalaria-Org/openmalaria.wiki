@@ -5,9 +5,9 @@ The following table lists interventions which have been implemented in **OpenMal
 | Intervention | Deployment method | [Transmission model(s)](ModelTransmission) |
 |:-------------|:------------------|:----------------------------------------------|
 | [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
-| [GVI](ModelIntervVector#Generic_vector_intervention_(GVI)) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs)) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| [IRS](ModelIntervVector#Indoor_residual_spraying_(IRS)) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 | [uninfectVectors](ModelIntervVector#uninfect-vectors) | timed | both |
 | [vectorPop](ModelIntervVector#vector-population-interventions) | [vector population](ModelInterventions#host-independent-vector-interventions) | [vector](ModelTransmission#vector-transmission) |
 
@@ -51,7 +51,7 @@ They are deployed as [human-targeting interventions](ModelInterventions#human-ta
 
 ### Generic vector intervention (GVI) ###
 
-This model can simulate the effects bed nets, IRS, deterrents, and maybe even ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#Insecticide_treated_nets_(ITNs)) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#Indoor_residual_spraying_(IRS)) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
+This model can simulate the effects bed nets, IRS, deterrents, and maybe even ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
 
 GVI effects are described like this:
 
@@ -220,7 +220,7 @@ The minimum targetAgeYrs has to be > timestep/365 in order to correspond to time
 
 IRS acts via the same [three factors described above](ModelIntervVector#net--indoor-spraying-interventions), and is also deployed as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
 
-IRS can be modelled via a simple model (see [GVI](ModelIntervVector#Generic_vector_intervention_(GVI))) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
+IRS can be modelled via a simple model (see [GVI](ModelIntervVector#generic-vector-intervention-gvi)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
 
 The description is as follows:
 ```

@@ -21,7 +21,7 @@ Below is a list of the most significant changes in each release, together with t
 > usable with 5-day timestep models and gives a flexible way to implement T&T
 > or similar campaigns.
 
-> The ["MDA"](ModelIntervHuman#MDA_(versions_<=_32)) component has been replaced with ["screen"](ModelIntervHuman#screen), ["treatSimple"](ModelIntervHuman#treatsimple) and
+> The ["MDA"](ModelIntervHuman#mda-versions--32) component has been replaced with ["screen"](ModelIntervHuman#screen), ["treatSimple"](ModelIntervHuman#treatsimple) and
 > ["treatPKPD"](ModelIntervHuman#treatpkpd) components. The first of these uses a diagnostic and optionally
 > triggers deployment of one or more other components on positive and/or
 > negative outcomes while the latter offer two ways of treating infections.
@@ -109,12 +109,12 @@ results by cohort and genotype (on x-axis as separate lines).
   * Sub-populations replace "cohort" for intervention deployment purposes
   * Sub-population removal replaces cohort on-first-event and cumulative intervention deployment's age; resetting of health-system memory works slightly differently
   * [Monitoring of multiple cohorts](Monitoring#cohort-modes) (derived from sub-populations)
-  * More generic vector interventions targeting humans: the new [Generic Vector Intervention (GVI)](ModelIntervVector#Generic_vector_intervention_(GVI)) model replaces the old vector deterrent and IRS v1, [what was IRS v2 is now just IRS](ModelIntervVector#Indoor_residual_spraying_(IRS))
+  * More generic vector interventions targeting humans: the new [Generic Vector Intervention (GVI)](ModelIntervVector#generic-vector-intervention-gvi) model replaces the old vector deterrent and IRS v1, [what was IRS v2 is now just IRS](ModelIntervVector#indoor-residual-spraying-irs)
   * New non-PK/PD treatment model for 5-day timestep health system and for MDA/MSAT. Allows delayed treatment, treating only liver and only blood stages, and prophylactic effects.
   * Case management can use diagnostics before treating patients
   * Case management can trigger deployment of any intervention
   * New 'screen' intervention component which uses a diagnostic, then deploys interventions from a list depending on outcome (replaces MDA's diagnostic)
-  * Removed the [IPT model](ModelIntervHuman#Intermittent_Preventive_Treatment_(IPT)) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
+  * Removed the [IPT model](ModelIntervHuman#intermittent-preventive-treatment-ipt) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
   * [Vaccines: vaccine effects (PEV, BSV, TBV) are now described independently](ModelIntervHuman#vaccines)
   * [Vaccine schedules: removed the implicit schedules used previously by all age-based deployments and added explicit schedules](ModelIntervHuman#doses-and-schedules)
   * Bugfix: [treat and apply indirect mortality correctly](http://code.google.com/p/openmalaria/source/browse/include/util/ModelOptions.h?name=schema-32#244) (this is an option, enabled by default).
