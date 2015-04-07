@@ -33,7 +33,7 @@ Exactly which measures will be output by a simulation depends on the `SurveyOpti
 
 (The `value` attribute is optional and can be omitted as in the last example. It can also be explicitly set to "false" which is the same as omitting the option entirely.)
 
-A list of all outputs currently implemented can be found [here](XmlMonitoring#Survey_measures).
+A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
 ### Cohort-modes ###
 
@@ -57,7 +57,7 @@ By default, survey data comes from the whole simulated population. In order to r
 
 If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population. It is currently not possible to get outputs for both the cohort and the entire population except by running the simulation twice; this will be addressed in the future.
 
-A cohort must also be selected. To do this, (pseudo-)interventions have been added to select individuals either from a proportion of the population at some time point, and to continuously select some proportion of individuals as they reach a set age. See [cohort-selecting pseudo interventions](ModelIntervMisc#Cohort_selection).
+A cohort must also be selected. To do this, (pseudo-)interventions have been added to select individuals either from a proportion of the population at some time point, and to continuously select some proportion of individuals as they reach a set age. See [cohort-selecting pseudo interventions](ModelIntervMisc#cohort-selection).
 
 Note: as of schema 32, multiple cohorts may be used, but the output format has not been updated to handle per-cohort outputs. In this version, `cohortOnly="true"` means output comes from humans enrolled in _any cohort_.
 
@@ -93,7 +93,7 @@ The timing of these is described as in the XML fragment below. The first valid t
 </surveys>
 ```
 
-This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#Surveys) file as surveys 1, 2, 3 and 4. (The `detectionLimit` attribute describes the minimum parasite density (parasites per µl/microlitre) at which a human is counted as having a patent infection.)
+This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `detectionLimit` attribute describes the minimum parasite density (parasites per µl/microlitre) at which a human is counted as having a patent infection.)
 
 Timestep 0 will always correspond to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the maximumAgeYrs attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
 
@@ -156,4 +156,4 @@ To enable continuous reporting, add a `continuous` sub-element to the `monitorin
 ```
 The `period` attribute specifies the number of time-steps between reports. `duringInit` is mostly used for debugging and can be omitted entirely; if set to true it enables reporting during the warm-up period and an extra column in the output (simulation time, the time-step counting from the beginning of the simulation rather than the beginning of the intervention period).
 
-A list of available outputs is [here](XmlMonitoring#Continuous_measures).
+A list of available outputs is [here](XmlMonitoring#continuous_measures).

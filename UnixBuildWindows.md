@@ -56,7 +56,7 @@ You should edit Makefile.incl (once; it's not generated):
 make
 make install
 ```
-(Instructions ripped from the [clam wiki](http://clam-project.org/wiki/Devel/Windows_MinGW_cross_compile#Xerces-C).)
+(Instructions ripped from the [clam wiki](http://clam-project.org/wiki/Devel/Windows_MinGW_cross_compile#xerces-c).)
 
 This should successfully install the library, however I still get some missing xerces symbols when linking OpenMalaria.
 

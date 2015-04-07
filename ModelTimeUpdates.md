@@ -29,7 +29,7 @@ The purpose of this period is to give all simulated humans a life-time's history
 
 At this point, the transmission model's **`initIterate()`** method is called. This method reports either that the transmission model is sufficiently well initialized (in which case the next phase is immediately started) or gives a length of time to continue the simulation for before this method is called again.
 
-In the [non-vector model](ModelTransmission#Non-vector_transmission),  **`initIterate()`** prepares the model to switch to dynamic transmission mode (if enabled) and indicates the next phase should be started.
+In the [non-vector model](ModelTransmission#non-vector-transmission),  **`initIterate()`** prepares the model to switch to dynamic transmission mode (if enabled) and indicates the next phase should be started.
 
 In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks whether or not the simulated EIR could significantly better reproduce the EIR requested in the scenario file or not. If so, it makes some adjustments and indicates the simulation should continue for six years before calling **`initIterate()`** again.  Once it is confirmed that the simulated EIR sufficiently approximates the requested EIR, tje simulator indicates the simulation should be run for another year to let mosquito parameters stabilize before indicating that the next phase, dynamic transmission, may begin.
 
@@ -76,7 +76,7 @@ This function updates a single human:
   * infectiousness of human is calculated
   * Humans who reach the end of the human life span (see calculation of **`tWL`** above) die at the end of the timestep (after continuous and discrete survey measures are taken)
 
-Note that in five-day step models parasite density, ensuing disease, treatment seeking and most outcomes are all simulated as happening during the same step. [This may hide high parasite densities from the monitoring system by treating or killing the host before monitoring happens, at the end of the step.](ScenarioHealthSystem#Treatment_actions)
+Note that in five-day step models parasite density, ensuing disease, treatment seeking and most outcomes are all simulated as happening during the same step. [This may hide high parasite densities from the monitoring system by treating or killing the host before monitoring happens, at the end of the step.](ScenarioHealthSystem#treatment_actions)
 
 # Specifying times #
 
@@ -111,7 +111,7 @@ Used on this page:
 
 | variable | name in code | description |
 |:---------|:-------------|:------------|
-| **`t`** | TimeStep::simulation | Timestep being updated or last complete (see [#Timestep\_updates](#Timestep_updates)) |
+| **`t`** | TimeStep::simulation | Timestep being updated or last complete (see [#Timestep\_updates](#timestep-updates)) |
 | **`tI`**| TimeStep::interventionPeriod | Before the intervention period, **`tI < 0`**; during this period **`tI = t + tI₀`** |
 | **`tWL`** | humanWarmupLength | Length of first phase and time of its end |
 | **`tI₀`** | (none) | **`t`** at the start of the intervention period (only known when **`t ≥ tI₀ `**) |

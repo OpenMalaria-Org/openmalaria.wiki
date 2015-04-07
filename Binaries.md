@@ -2,7 +2,7 @@
 
 The simulator can be:
 
-  * run via the command line (download [below](Binaries#Releases) then see [UtilsRunning](UtilsRunning)
+  * run via the command line (download [below](Binaries#releases) then see [UtilsRunning](UtilsRunning)
   * used with a graphical user interface (outdated; see [OpenMalariaTools](openmalariaTools) )
   * complied from source and run via command line, see [BuildSystem](BuildSystem)
   * run over the BOINC volunteer computing network, see [malariacontrol.net ](http://malariacontrol.net/)

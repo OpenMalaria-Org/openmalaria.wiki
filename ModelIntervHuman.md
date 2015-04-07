@@ -4,15 +4,15 @@ The following table lists interventions which have been implemented in OpenMalar
 
 | intervention | applicable | timed deployment | age-based deployment |
 |:-------------|:-----------|:-----------------|:---------------------|
-| [changeHS](ModelIntervHuman#Change_heath_system) | all versions | yes | no |
-| [vaccine](ModelIntervHuman#Vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#Doses_and_schedules)) |
+| [changeHS](ModelIntervHuman#change-heath-system) | all versions | yes | no |
+| [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
 | [IPT](ModelIntervHuman#Intermittent_Preventive_Treatment_(IPT)) | up to version 31 | yes | yes |
-| [MDA](ModelIntervHuman#Mass_Drug_Administration) | up to version 32 | yes | from version 32 |
-| [MDA1D](ModelIntervHuman#MDA1D) | up to version 32, 1 day time step only | yes | yes |
-| [treatSimple](ModelIntervHuman#treatSimple) | from version 33 | yes | yes |
-| [treatPKPD](ModelIntervHuman#treatPKPD) | from version 33 | yes | yes |
+| [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
+| [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
+| [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
+| [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
-| [decisionTree](ModelIntervHuman#decisionTree) | from version 33 | yes | yes |
+| [decisionTree](ModelIntervHuman#decisiontree) | from version 33 | yes | yes |
 
 ## Change heath system ##
 
@@ -36,7 +36,7 @@ Any number of `timedDeployment` elements may be used, each of which specifies a 
 
 ## Vaccines ##
 
-These are [human-targeting interventions](ModelInterventions#Human_targeting_interventions).
+These are [human-targeting interventions](ModelInterventions#human-targeting-interventions).
 
 Three vaccine types are simulated. Prior to schema 32, all configured vaccine types are administered simultaneously; from version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
 
@@ -133,7 +133,7 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 ### Efficacy ###
 
-Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [configuration](ModelDecayFunctions#Configuration)).
+Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [configuration](ModelDecayFunctions#configuration)).
 
 The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
 
@@ -141,7 +141,7 @@ Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "
 
 ### Doses and schedules ###
 
-Use standard [continuous](ModelInterventions#Continuous_descriptions) and [mass deployment](ModelInterventions#Timed_descriptions) descriptions.
+Use standard [continuous](ModelInterventions#continuous-descriptions) and [mass deployment](ModelInterventions#timed-descriptions) descriptions.
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
@@ -150,7 +150,7 @@ From schema 32, both mass and continuous deployments act, by default, like any o
 
 ## Mass Drug Administration ##
 
-This is a [human-targeting intervention](ModelInterventions#Human_targeting_interventions). It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions). It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
 
 ### Components for versions >= 33 ###
 
@@ -165,11 +165,11 @@ This component uses a simple treatment model to clear infections from humans to 
       </component>
 ```
 
-[Description of duration parameters](ScenarioHealthSystem#Treatment_actions) (note that the syntax is slightly different).
+[Description of duration parameters](ScenarioHealthSystem#treatment_actions) (note that the syntax is slightly different).
 
 #### treatPKPD ####
 
-This component uses [PK & PD modeling of treatment](ScenarioHealthSystem#PK/PD_Models) (only available on a 1-day time step). Example:
+This component uses [PK & PD modeling of treatment](ScenarioHealthSystem#pkpd-models) (only available on a 1-day time step). Example:
 ```
       <component id="MDA">
         <treatPKPD schedule="MQ1" dosage="MQ1"/>
@@ -247,7 +247,7 @@ Here the test outcome is positive if the density is at least the minimum given (
 
 #### Treatment ####
 
-From schema 32, treatment is configurable. This allows the same actions as [health system treatment](ScenarioHealthSystem#Treatment_actions), but adding stochastic selection from multiple options. A simple example:
+From schema 32, treatment is configurable. This allows the same actions as [health system treatment](ScenarioHealthSystem#treatment_actions), but adding stochastic selection from multiple options. A simple example:
 ```
 <component id="mda" name="example with screening">
   <MDA>
@@ -303,7 +303,7 @@ Since less configuration was available prior to schema 32, the `<MDA>` element w
 
 ### MDA1D ###
 
-This is a [human-targeting intervention](ModelInterventions#Human_targeting_interventions). It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
+This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions). It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
 
 With the 1-day time-step model MDA interventions are more flexible and can, for example, be configured as short-action anti-malarial deployment, deployment of SP-like drugs with a long prophylactic effect and mass screen and treat.
 
@@ -335,7 +335,7 @@ Configuration: an MDADescription element must be included, as, for example, belo
 </component>
 ```
 
-This has the same format as part of the [EventScheduler complicated/uncomplicated trees](ScenarioHealthSystem#1-day_timestep:_EventScheduler). The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
+This has the same format as part of the [EventScheduler complicated/uncomplicated trees](ScenarioHealthSystem#1-day-timestep-eventscheduler). The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
 
 Note: prior to schema version 32, the `<MDA1D>` element was just `<MDA>`:
 ```

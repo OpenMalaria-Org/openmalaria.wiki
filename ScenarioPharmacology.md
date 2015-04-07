@@ -3,7 +3,7 @@
 We consider three options for modeling antimalarials in OpenMalaria:
 
   1. A simple success/failure model which clears all infections (`treatSimple` option in health system / intervention component) or does nothing. This has been extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
-  1. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#Vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
+  1. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
   1. Pharmacokinetic and pharmacodynamic modeling of drugs (`treatPKPD` option in health system / intervention component)
 
 This page is about the last option.

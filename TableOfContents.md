@@ -46,7 +46,7 @@
       * [Decay of intervention effects](ModelDecayFunctions)
   * **Code development**
     * [Changelog](Changelog)
-    * [Source code](Code#Source_code)
+    * [Source code](Code#source-code)
     * [Building and Testing](BuildSystem)
       * [Building on Linux](UnixBuildOpenMalaria)
       * [Building on Mac](MacBuildOpenMalaria)

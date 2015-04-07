@@ -71,7 +71,7 @@ The following pages describe other models used:
 
 The `model` element of he scenario file defines the model of the natural history of an individual malaria infection. A critical element here is the `parameters` element which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. Some models of natural history work on a 5-day time-step, and some on a 1-day time-step (which has extra capabilities but results in a more complex and slower model). Note that several other parts of the configuration are entered using units of the length of a time-step.
 
-The main choices to make with regards to the model to use is the [within-host / infection model](ModelWithinHost#Asexual_infection_models):
+The main choices to make with regards to the model to use is the [within-host / infection model](ModelWithinHost#asexual-infection-models):
   * "Descriptive" model: 5-day time-step; several parameterizations have been fit for this model
   * "Empirical" model: 1-day time-step; currently has not been parameterized
   * Molineaux model: 1-day time-step; parameter fitting is currently in progress

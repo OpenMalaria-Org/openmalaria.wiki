@@ -3,11 +3,11 @@
 We have developed a few scripts to ease running and analysing the output of individual or small numbers of scenarios:
 
   * [run.py](UtilsRunScripts#run.py)
-  * [compareOutput.py](UtilsRunScripts#compareOutput.py)
-  * [compareCtsout.py](UtilsRunScripts#compareCtsout.py)
-  * [plotResult.py](UtilsRunScripts#plotResult.py)
+  * [compareOutput.py](UtilsRunScripts#compareoutput.py)
+  * [compareCtsout.py](UtilsRunScripts#comparectsout.py)
+  * [plotResult.py](UtilsRunScripts#plotresult.py)
 
-The first of these is used by [ctest](http://cmake.org/) to [run the built-in tests](BuildSystem#Running_the_tests).
+The first of these is used by [ctest](http://cmake.org/) to [run the built-in tests](BuildSystem#running-the-tests).
 
 
 # run.py #
@@ -60,7 +60,7 @@ Various options can also be given to run.py:
 
 As an example, `test/run.py Cohort -c` runs the Cohort scenario, but doesn't delete expected temporary files from the output directory so you can inspect what's there (or run OpenMalaria directly from there). Note that any unexpected files and output files which are different from expectation are not deleted in any case.
 
-After running scenarios, the generated output ([output.txt](OutputFiles#Surveys) and [ctsout.txt](OutputFiles#Continuous_monitoring)) is compared against that in [`OMROOT/test/expected`](http://code.google.com/p/openmalaria/source/browse/#svn%2Ftrunk%2Ftest%2Fexpected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
+After running scenarios, the generated output ([output.txt](OutputFiles#surveys) and [ctsout.txt](OutputFiles#continuous_monitoring)) is compared against that in [`OMROOT/test/expected`](http://code.google.com/p/openmalaria/source/browse/#svn%2Ftrunk%2Ftest%2Fexpected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
 
 ## compareOutput.py ##
 

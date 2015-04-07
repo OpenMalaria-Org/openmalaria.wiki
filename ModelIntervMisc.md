@@ -59,7 +59,7 @@ XML description accepts no configuration other than time:
 
 The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.
 
-It is described with standard [timed deployment](ModelInterventions#Timed_descriptions):
+It is described with standard [timed deployment](ModelInterventions#timed-descriptions):
 ```
     <immuneSuppression>
       <timed coverage="1" time="78"/>
@@ -83,4 +83,4 @@ To allow recruitment into a sub-population without an associated intervention de
 </interventions>
 ```
 
-Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#Order_of_deployments).
+Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#order-of-deployments).

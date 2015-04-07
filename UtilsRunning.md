@@ -13,13 +13,13 @@ Usually new schema versions introduce new features, and in some cases no changes
 
 ### Test scenarios ###
 
-If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#Running_the_tests).
+If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
 
 ### General scenarios ###
 
 Individual and batches of scenarios can be run using
 
-  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#Running_the_tests) (sometimes useful, such as when forcing checkpointing or using GDB)
+  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * By running OpenMalaria directly from a command-line or shell script, as below
   * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually)
 

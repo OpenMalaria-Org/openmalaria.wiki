@@ -65,8 +65,8 @@ All options not otherwise specified are point-time outputs. The 'versions' colum
 | GVI coverage | 32 | The number of people currently protected by any GVI (generic vector intervention) divided by the population size. Note that even if "GVI" is used to model two very different interventions (e.g. deterrents and nets), this is the coverage by "at least one of" these interventions, not separate coverage levels. This includes nets, IRS and other interventions modelled using the "GVI" intervention model but not those using the separate "ITN" or "IRS" models. |
 | mean hole index | 30 - 31 | Average hole-index of all nets (will be not-a-number when no nets are owned) |
 | mean insecticide content | 30 - 31 | Average insecticide content of all nets in mg/m² (will be not-a-number when no nets are owned) |
-| IRS insecticide content | 30.1 - 31 | Average insecticide content of hut walls over all houses ([new IRS model](ModelIntervVector#Newer_model) version 2 only); added in schema 30 |
-| IRS effects | 30.1 - 31 | Average effect of IRS on the following three factors: availablity to mosquitoes, preprandial killing, postprandial killing; mean across all humans; both [IRS models](ModelIntervVector#Indoor_Residual_Spraying) version 1 and 2; added in schema 30 |
+| IRS insecticide content | 30.1 - 31 | Average insecticide content of hut walls over all houses ([new IRS model](ModelIntervVector#newer-model) version 2 only); added in schema 30 |
+| IRS effects | 30.1 - 31 | Average effect of IRS on the following three factors: availablity to mosquitoes, preprandial killing, postprandial killing; mean across all humans; both [IRS models](ModelIntervVector#indoor-residual-spraying) version 1 and 2; added in schema 30 |
 | resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
 | requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
 
@@ -159,7 +159,7 @@ output is per cohort).
 | 56 | nMassGVI | age group | y | Report the number of mass deployments of [generic vector interventions](ModelIntervVector#Generic_vector_intervention_(GVI)) |
 | 57 | nCtsIRS | age group | y | Report the number of [IRS](ModelIntervVector#Indoor_residual_spraying_(IRS)) deployments via age-based deployment |
 | 58 | nCtsGVI | age group | y | Report the number of [GVI](ModelIntervVector#Generic_vector_intervention_(GVI)) deployments via age-based deployment |
-| 59 | nCtsMDA | age group | y | Report the number of [MDA](ModelIntervHuman#Mass_Drug_Administration) deployments via age-based deployment |
+| 59 | nCtsMDA | age group | y | Report the number of [MDA](ModelIntervHuman#mass-drug-administration) deployments via age-based deployment |
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |

@@ -7,9 +7,9 @@ The initial case-management system functions during the warm-up period of the si
 Some models can be used to simulate established strategies (e.g. mass drug administration), while some have effects that do not correspond to any currently known intervention (e.g. "uninfect vectors"). Some do not directly affect malaria dynamics, but instead change the status of the simulated hosts in some other way (e.g. sub-population recruitment).
 
 Intervention models can be usefully divided into three groups:
-  * [those targeting individual humans](ModelInterventions#Human_targeting_interventions),
-  * [those that act at the human population level with effects specific to the vector type](ModelInterventions#Host-independent_vector_interventions),
-  * [the rest](ModelInterventions#Other_interventions).
+  * [those targeting individual humans](ModelInterventions#human-targeting-interventions),
+  * [those that act at the human population level with effects specific to the vector type](ModelInterventions#host-independent-vector-interventions),
+  * [the rest](ModelInterventions#other-interventions).
 These are specified as follows.
 
 ```
@@ -110,7 +110,7 @@ Deployment times and coverage details are described by the `continuous` and `tim
 </timed>
 ```
 
-**Timed** (mass-deployment) campaigns: at each time given (units: time steps from start of intervention period), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#Doses_and_schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
+**Timed** (mass-deployment) campaigns: at each time given (units: time steps from start of intervention period), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
 
 The target population is normally the entire simulated population, but attributes of the `deploy` elements and the `restrictToSubPop` element (see below) can change this. Attributes allowed in `deploy` elements:
 
@@ -120,15 +120,15 @@ The target population is normally the entire simulated population, but attribute
 | `end` |  timestep (integer) | Time from the beginning of the intervention period at which deployment stops, plus 1 (previous timestep is the last on which deployment occurs) | continuous |
 | minAge | years (floating-point) | Minimum age (inclusive) at which humans are considered eligible in years | timed |
 | maxAge | years (floating-point) | Maximum age (exclusive) at which humans are considered eligible in years | timed |
-| vaccMinPrevDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#Doses_and_schedules); only affects vaccines | both |
-| vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#Doses_and_schedules); only affects vaccines | both |
+| vaccMinPrevDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
+| vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 
 `restrictToSubPop` and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
 
 
 ## Subpopulations ##
 
-This is a [human-targeting intervention](ModelInterventions#Human_targeting_interventions).
+This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
 
 ### Motivations ###
 
@@ -143,7 +143,7 @@ To address these issues, OpenMalaria (from version 32) features the following co
 
 ### Sub-populations, recruitment and expiry ###
 
-Every [human-targeting intervention component](https://code.google.com/p/openmalaria/wiki/ModelInterventions#Human_targeting_interventions) defines a sub-population: the sub-population is identified by the same `id` (identifier) as the intervention component.
+Every [human-targeting intervention component](https://code.google.com/p/openmalaria/wiki/ModelInterventions#human-targeting-interventions) defines a sub-population: the sub-population is identified by the same `id` (identifier) as the intervention component.
 
 The members of a sub-population are determined by recruitment and expiry rules; each sub-population initially has no members. _Recruitment_ is tied to intervention deployment: each human receiving this intervention automatically becomes a member of the associated sub-population. A human's membership to the sub-population _expires_ when any of the following happens:
   * Attrition of bed-nets: when owners dispose of nets using the [ITN model](https://code.google.com/p/openmalaria/wiki/ModelIntervVector#Insecticide_treated_nets_%28ITNs%29), they also lose membership in the linked sub-population
@@ -212,7 +212,7 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
 
 TODO
 
-[cohort](Monitoring#Cohort-modes)
+[cohort](Monitoring#cohort-modes)
 
 ## Host-independent vector interventions ##
 
@@ -250,7 +250,7 @@ Deployment times are given in time steps; unlike human targeting deployments the
 
 Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
 
-[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelIntervVector#Vector_population_interventions) An example of their configuration is below:
+[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelIntervVector#vector-population-interventions) An example of their configuration is below:
 
 ```
 <anopheles mosquito="arabiensis">
@@ -271,8 +271,8 @@ Effects are described per anopheles species; there must be exactly one `anophele
 
 Besides `vectorPop` and `human`, the following interventions are available:
 
-  * [Change the health system](ModelIntervHuman#Change_heath_system)
-  * [Change EIR (non-vector model)](ModelIntervVector#Change_EIR)
-  * [Import infections](ModelIntervMisc#Import_Infections)
+  * [Change the health system](ModelIntervHuman#change-heath-system)
+  * [Change EIR (non-vector model)](ModelIntervVector#change-eir)
+  * [Import infections](ModelIntervMisc#import-infections)
   * [Special R\_0 intervention](ModelIntervMisc#Insert_R_0_case)
-  * [Uninfect vectors](ModelIntervVector#Uninfect_vectors)
+  * [Uninfect vectors](ModelIntervVector#uninfect-vectors)

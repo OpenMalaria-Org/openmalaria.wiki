@@ -76,7 +76,7 @@ I don't know which is the oldest compatible version; I know 1.41.0 and most newe
 
 # Build #
 
-Clone OpenMalaria with git, then follow the CMake instructions [above](WindowsBuildOpenMalaria#Common_steps). You _will_ need to tweak the configuration to point out various libraries and headers.
+Clone OpenMalaria with git, then follow the CMake instructions [above](WindowsBuildOpenMalaria#common-steps). You _will_ need to tweak the configuration to point out various libraries and headers.
 
 Build in Visual Studio. Fix bugs in the source (most testing happens on Linux, so inevitably a few little fixes are needed).
 
