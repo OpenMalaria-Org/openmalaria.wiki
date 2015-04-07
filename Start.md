@@ -69,8 +69,7 @@ The value of a point estimate is greatly enhanced when the variability associate
 
 # Team #
 
-The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](http://www.swisstph.ch/en/about-us/departments/epidemiology-and-public-health-eph/health-systems-research-and-dynamical-modelling/dynamical-modelling.html), the [Network Dynamics and Simulation Science Laboratory at Virginia Bioinformatics Institute](http://ndssl.vbi.vt.edu/index.php)
-and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk).  Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx)
+The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](http://www.swisstph.ch/en/about-us/departments/epidemiology-and-public-health-eph/health-systems-research-and-dynamical-modelling/dynamical-modelling.html), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk).  Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx)
 
 # References #
 
