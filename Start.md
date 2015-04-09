@@ -1,6 +1,6 @@
 # OpenMalaria #
 
-Welcome to the **OpenMalaria** wiki on google-code.
+Welcome to the **OpenMalaria** wiki on GitHub.
 
 **OpenMalaria** is an open source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  It is based on microsimulations of _Plasmodium falciparum_ malaria in humans, originally developed for simulating malaria vaccines and described
 [here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations. The original models have been extended to include simulation of the dynamics of malaria in the mosquito vector, and by including alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
@@ -17,7 +17,7 @@ For public discussion, please use the [OpenMalaria](http://groups.google.com/gro
 
 The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
-The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the google code repository [repository](http://code.google.com/p/openmalaria/source/browse/). Instructions for compiling the code from source can be found on this wiki [site](BuildSystem).
+The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the github repository [repository](https://github.com/SwissTPH/openmalaria/). Instructions for compiling the code from source can be found on this wiki [site](BuildSystem).
 
 ## Models ##
 

@@ -2,7 +2,7 @@ Note: the following is an older piece of documentation, kept in case it is still
 
 # Introduction #
 
-The main input to the simulator is an [XML](http://www.w3schools.com/xml/default.asp) file generally called `scenario.xml` (though it may be named something different if the `--scenario FILE` command-line option is passed to OpenMalaria). The XML file has several sections corresponding to specific model blocks.   If you are new to XML, there is a nice tutorial of the XSD schema  [here](http://www.w3schools.com/schema/default.asp). You can view our base scenario [here](http://code.google.com/p/openmalaria/source/browse/trunk/schema/scenario.xsd).
+The main input to the simulator is an [XML](http://www.w3schools.com/xml/default.asp) file generally called `scenario.xml` (though it may be named something different if the `--scenario FILE` command-line option is passed to OpenMalaria). The XML file has several sections corresponding to specific model blocks.   If you are new to XML, there is a nice tutorial of the XSD schema  [here](http://www.w3schools.com/schema/default.asp). You can view our base scenario [here](https://github.com/SwissTPH/openmalaria/commits/master/schema/scenario.xsd).
 
 
 ## Scope of documentation ##

@@ -143,10 +143,10 @@ To address these issues, OpenMalaria (from version 32) features the following co
 
 ### Sub-populations, recruitment and expiry ###
 
-Every [human-targeting intervention component](https://code.google.com/p/openmalaria/wiki/ModelInterventions#human-targeting-interventions) defines a sub-population: the sub-population is identified by the same `id` (identifier) as the intervention component.
+Every [human-targeting intervention component](ModelInterventions#human-targeting-interventions) defines a sub-population: the sub-population is identified by the same `id` (identifier) as the intervention component.
 
 The members of a sub-population are determined by recruitment and expiry rules; each sub-population initially has no members. _Recruitment_ is tied to intervention deployment: each human receiving this intervention automatically becomes a member of the associated sub-population. A human's membership to the sub-population _expires_ when any of the following happens:
-  * Attrition of bed-nets: when owners dispose of nets using the [ITN model](https://code.google.com/p/openmalaria/wiki/ModelIntervVector#Insecticide_treated_nets_%28ITNs%29), they also lose membership in the linked sub-population
+  * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelIntervVector#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
   * Intervention age: if the time since the last deployment of the associated intervention component exceeds a given number of years, membership expires. This only applies if configured for the intervention component.
   * On first bout/treatment/infection: an intervention component can also be configured to expire membership the first time some event happens to the target human since intervention deployment.
 

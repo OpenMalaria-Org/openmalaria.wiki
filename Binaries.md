@@ -40,7 +40,7 @@ Note that, for Windows, in addition to the other [Dependencies](Dependencies), t
 If you get an error message like "The Program can't start because MSVCR110.dll is missing from your computer.", install it for your system x64 or x86 (for 32 bit) from http://www.microsoft.com/en-us/download/confirmation.aspx?id=30679.
 
 
-Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](http://code.google.com/p/openmalaria/issues/list). However you contact us, please include a copy of the error message that is generated.
+Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues). However you contact us, please include a copy of the error message that is generated.
 
 
 # Experiment creator #
