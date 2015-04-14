@@ -21,7 +21,7 @@ It has the following attributes:
 
 | attribute         | data type | purpose                                         |
 |:------------------|:----------|:------------------------------------------------|
-| schemaVersion     | int       | Version of XSD schema to use; should correspond to one of the `scenario_VER.xsd` files in [test](http://code.google.com/p/openmalaria/source/browse/#svn/trunk/test) |
+| schemaVersion     | int       | Version of XSD schema to use; should correspond to one of the `scenario_VER.xsd` files in [test](https://github.com/SwissTPH/openmalaria/tree/master/test) |
 | analysisNo        | int       |                                                 |
 | name              | string    | user-friendly name for the scenario             |
 | wuID              | int       | BOINC workunit number (automatically set when needed) |
@@ -121,7 +121,7 @@ The `ModelOptions` sub-element is a list of binary options, in the same format a
 
 
 
-(For now, see [ModelOptions.hpp](https://code.google.com/p/openmalaria/source/browse/include/util/ModelOptions.h).)
+(For now, see [ModelOptions.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/util/ModelOptions.h).)
 
 ### `clinical` ###
 
@@ -133,7 +133,7 @@ The `clinical` element currently simply has a `healthSystemMemory` attribute: if
 
 The `parameters` element describes a list of parameters which are fitted. Usually, one can just copy this section from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters. Ideally we should make a list of all fit parameter sets, together with the conditions under which they are valid, publically available somewhere.
 
-A list of which parameters may be specified can be found here: [inputData.h](http://code.google.com/p/openmalaria/source/browse/trunk/include/inputData.h) (the numbers, rather than names, are used to specify each parameter in scenario files).
+A list of which parameters may be specified can be found here: [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (the numbers, rather than names, are used to specify each parameter in scenario files).
 
 This element also contains some attributes (placed _here_ for historical reasons):
 

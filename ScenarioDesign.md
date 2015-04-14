@@ -27,7 +27,7 @@ A [library of XML snippets](snippets) has been started to collect templates and 
 
 #### XML overview ####
 
-(If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://code.google.com/p/openmalaria/source/browse/v32/scenario.xml?repo=snippets)). It should have this layout:
+(If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -86,6 +86,6 @@ The `model` element also includes data for some [small human-related models](Mod
 
 Our standard set of 14 parameterisations for the 5-day timestep can be downloaded from the link below (models-VER-5-day.7z where VER is the [schema version](Changelog)). There are some example experiments listed alongside. You will need a [7-zip archive program](http://7-zip.org/).
 
-http://code.google.com/p/openmalaria/source/browse?repo=svn-archive#git%2Fdownload%2Fexperiments
+https://github.com/SwissTPH/openmalaria.svn-archive/tree/master/download/experiments
 
 The `pharmacology` element is only required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source).

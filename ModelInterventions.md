@@ -28,7 +28,7 @@ These are specified as follows.
 
 In most cases where multiple interventions are deployed at the same time, the exact order in which they are deployed does not matter, but in some cases it does, e.g. where intervention deployment is restricted to members of a sub-population who are recruited on the same timestep.
 
-Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](http://code.google.com/p/openmalaria/source/browse/include/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
+Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
 
 ## Human targeting interventions ##
 

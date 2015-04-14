@@ -1,6 +1,6 @@
 # Introduction #
 
-OpenMalaria comes with several [test scenarios](http://code.google.com/p/openmalaria/source/browse/#git%2Ftest) which can be used both as template scenarios and to check that OpenMalaria is working as usual. This page describes how one can run these tests and run other scenarios.  **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
+OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual. This page describes how one can run these tests and run other scenarios.  **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
 [examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
 
 ## Schema versions ##

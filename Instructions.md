@@ -71,7 +71,7 @@ The next step is to gather the necessary data to include in the scenario file to
 ## 6.	Create XML scenario file ##
 
 The easiest way to do this is to use an example file and replace the values with those you compiled in Step #5. Keep in mind that while you can replace the individual values, the overall structure of the file (i.e. the order the parameters are listed) cannot change or the simulator will not work. Examples of the XML syntax that can be adapted and edited to fit your particular scenario file can be found
-[here](http://code.google.com/p/openmalaria/source/browse/#svn%2Ftrunk%2Ftest)
+[here](https://github.com/SwissTPH/openmalaria/tree/master/test)
 
 These files are updated on a continual basis so be sure you download a file with a recent date. For troubleshooting contact the administrator.
 

@@ -6,7 +6,7 @@ The schema translator can be used within [openmalariaTools](openmalariaTools) or
 
 ## Stand-alone ##
 
-You need Java version 7 or later (open a command prompt: does `java -version` or `java.exe -version` work and tell you it is version 7 (or 1.7) or later?). Then either [checkout the OpenMalaria code](http://code.google.com/p/openmalaria/source/checkout) and go to the util/SchemaTranslator directory or download the jar files from [this directory](http://code.google.com/p/openmalaria/source/browse/#git%2Futil%2FSchemaTranslator%2Fbin) (optionally also a schema (.xsd) file). Create a `scenarios` directory and put the XML files there. Then run something like `java -jar bin/schema-translator.jar --help`.
+You need Java version 7 or later (open a command prompt: does `java -version` or `java.exe -version` work and tell you it is version 7 (or 1.7) or later?). Then either [checkout the OpenMalaria code](https://github.com/SwissTPH/openmalaria.git) and go to the util/SchemaTranslator directory or download the jar files from [this directory](https://github.com/SwissTPH/openmalaria/tree/master/util/SchemaTranslator/bin) (optionally also a schema (.xsd) file). Create a `scenarios` directory and put the XML files there. Then run something like `java -jar bin/schema-translator.jar --help`.
 
 You will likely need to either use `--no-validation` or `--schema-folder PATH` (substituting PATH with the location of the directory where the XSD file is). You may be asked to specify other options when you try running the tool; if so just add them to the command line and try again (no need to remove existing translated scenarios first).
 
