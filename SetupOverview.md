@@ -25,7 +25,7 @@ The configuration files for **OpenMalaria** are in XML format, which allows them
 
   * [Windows](UtilsWindows) — a convenient text editor, and archive tool
   * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
-  * [run.py script](UtilsRunScripts#run.py) — sometimes useful for running test scenarios
+  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
   * [plotResult.py script](UtilsRunScripts#plotresult.py) — provides a quick way to plot outputs from one or a small number of scenarios
 
 ## Resources ##
