@@ -2,8 +2,7 @@
 
 To ease configuration of OpenMalaria scenarios, a library of parameterised "snippets" of XML is available.
 
-  * [You can browse the library here](https://code.google.com/p/openmalaria/source/browse/?repo=snippets)
-  * [You can clone the library here (required to commit edits)](https://code.google.com/p/openmalaria/source/checkout?repo=snippets)
+  * [You can browse and clone the library here](https://github.com/SwissTPH/openmalaria.snippets)
 
 
 ## Format ##
