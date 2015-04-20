@@ -22,8 +22,5 @@ You can find a little more information about organisation of the repository in t
 
 The OpenMalaria code is, to a large extent, documented with [Doxygen](http://www.doxygen.org/)-style comments. At one point in time this was used to generate HTML documentation of the code, but due to lack of use and some minor issues we no longer do this. It is suggested to read the code instead.
 
-<a href='Hidden comment: 
-(This is used to autonomously generate html documentation of various interfaces in the code, largely aimed at software developers.) The latest build of this documentation (generated daily) is at:
+[Outdated documentation](http://www.malariacontrol.net/openmalaria/html/)
 
-http://www.malariacontrol.net/openmalaria/html/
-'></a>
