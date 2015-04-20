@@ -31,12 +31,12 @@ This intervention updates the health-system by providing an entirely new descrip
 </interventions>
 ```
 
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [healthSystem](ScenarioHealthSystem) element used to describe the initial health system.
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [[healthSystem|ScenarioHealthSystem]] element used to describe the initial health system.
 
 
 ## Vaccines ##
 
-These are [human-targeting interventions](ModelInterventions#human-targeting-interventions).
+These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
 
 Three vaccine types are simulated. Prior to schema 32, all configured vaccine types are administered simultaneously; from version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
 
@@ -46,7 +46,7 @@ Three vaccine types are simulated. Prior to schema 32, all configured vaccine ty
 
 ### Description in XML ###
 
-For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [ModelDecayFunctions](ModelDecayFunctions)).
+For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]).
 
 Vaccines need to be configured per-scenario. From schema 32, each vaccine effect is described separately, then deployed within one or more interventions:
 ```xml
@@ -133,7 +133,7 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 ### Efficacy ###
 
-Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [configuration](ModelDecayFunctions#configuration)).
+Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
 
 The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
 
@@ -141,7 +141,7 @@ Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "
 
 ### Doses and schedules ###
 
-Use standard [continuous](ModelInterventions#continuous-descriptions) and [mass deployment](ModelInterventions#timed-descriptions) descriptions.
+Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
@@ -150,7 +150,7 @@ From schema 32, both mass and continuous deployments act, by default, like any o
 
 ## Mass Drug Administration ##
 
-This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions). It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
 
 ### Components for versions >= 33 ###
 
@@ -165,11 +165,11 @@ This component uses a simple treatment model to clear infections from humans to 
 </component>
 ```
 
-[Description of duration parameters](ScenarioHealthSystem#treatment_actions) (note that the syntax is slightly different).
+[[Description of duration parameters|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different).
 
 #### treatPKPD ####
 
-This component uses [PK & PD modeling of treatment](ScenarioHealthSystem#pkpd-models) (only available on a 1-day time step). Example:
+This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step). Example:
 ```xml
 <component id="MDA">
   <treatPKPD schedule="MQ1" dosage="MQ1"/>
@@ -247,7 +247,7 @@ Here the test outcome is positive if the density is at least the minimum given (
 
 #### Treatment ####
 
-From schema 32, treatment is configurable. This allows the same actions as [health system treatment](ScenarioHealthSystem#treatment_actions), but adding stochastic selection from multiple options. A simple example:
+From schema 32, treatment is configurable. This allows the same actions as [[health system treatment|ScenarioHealthSystem#treatment-actions]], but adding stochastic selection from multiple options. A simple example:
 ```xml
 <component id="mda" name="example with screening">
   <MDA>
@@ -303,7 +303,7 @@ Since less configuration was available prior to schema 32, the `<MDA>` element w
 
 ### MDA1D ###
 
-This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions). It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
+This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
 
 With the 1-day time-step model MDA interventions are more flexible and can, for example, be configured as short-action anti-malarial deployment, deployment of SP-like drugs with a long prophylactic effect and mass screen and treat.
 
@@ -335,7 +335,7 @@ Configuration: an MDADescription element must be included, as, for example, belo
 </component>
 ```
 
-This has the same format as part of the [EventScheduler complicated/uncomplicated trees](ScenarioHealthSystem#1-day-timestep-eventscheduler). The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
+This has the same format as part of the [[EventScheduler complicated/uncomplicated trees|ScenarioHealthSystem#1-day-timestep-eventscheduler]]. The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
 
 Note: prior to schema version 32, the `<MDA1D>` element was just `<MDA>`:
 ```xml
