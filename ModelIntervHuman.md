@@ -18,7 +18,7 @@ The following table lists interventions which have been implemented in OpenMalar
 
 This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. It is described like:
 
-```
+```xml
 <interventions>
   <changeHS name="name of new health system">
     <timedDeployment time="0">
@@ -49,84 +49,84 @@ Three vaccine types are simulated. Prior to schema 32, all configured vaccine ty
 For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [ModelDecayFunctions](ModelDecayFunctions)).
 
 Vaccines need to be configured per-scenario. From schema 32, each vaccine effect is described separately, then deployed within one or more interventions:
-```
-  <interventions name="...">
-    <human>
-      ...
-      <component id="my_TBV_effect">
-        <TBV>
-          <decay L="10.0" function="exponential"/>
-          <efficacyB value="10"/>
-          <initialEfficacy value="0.512"/>
-          <initialEfficacy value="0.64"/>
-          <initialEfficacy value="0.8"/>
-        </TBV>
-      </component>
-      <component id="some_PEV">
-        <PEV>
-          <decay L="10.0" function="exponential" mu="0" sigma="0.2"/>
-          <efficacyB value="10"/>
-          <initialEfficacy value="0.512"/>
-          <initialEfficacy value="0.64"/>
-          <initialEfficacy value="0.8"/>
-        </PEV>
-      </component>
-      ...
-      <deployment>
-        <component id="my_TBV_effect"/>
-        <component id="some_PEV"/>
-        <continuous>
-          <deploy coverage="0.95" targetAgeYrs="0.0833" vaccMaxCumDoses="1" vaccMinPrevDoses="0"/>
-          <deploy coverage="0.95" targetAgeYrs="0.17" vaccMaxCumDoses="2" vaccMinPrevDoses="1"/>
-          <deploy coverage="0.95" targetAgeYrs="0.25" vaccMaxCumDoses="3" vaccMinPrevDoses="2"/>
-        </continuous>
-        <timed>
-          <deploy coverage="0.95" time="1" vaccMaxCumDoses="3"/>
-          <deploy coverage="0.95" time="7" vaccMaxCumDoses="3"/>
-          <deploy coverage="0.95" time="13" vaccMaxCumDoses="3"/>
-          <deploy coverage="0.95" time="366" vaccMaxCumDoses="3"/>
-          <deploy coverage="0.95" time="731" vaccMaxCumDoses="3"/>
-          <deploy coverage="0.95" time="1096" vaccMaxCumDoses="3"/>
-        </timed>
-      </deployment>
-      ...
-    </human>
-  </interventions>
+```xml
+<interventions name="...">
+  <human>
+    ...
+    <component id="my_TBV_effect">
+      <TBV>
+        <decay L="10.0" function="exponential"/>
+        <efficacyB value="10"/>
+        <initialEfficacy value="0.512"/>
+        <initialEfficacy value="0.64"/>
+        <initialEfficacy value="0.8"/>
+      </TBV>
+    </component>
+    <component id="some_PEV">
+      <PEV>
+        <decay L="10.0" function="exponential" mu="0" sigma="0.2"/>
+        <efficacyB value="10"/>
+        <initialEfficacy value="0.512"/>
+        <initialEfficacy value="0.64"/>
+        <initialEfficacy value="0.8"/>
+      </PEV>
+    </component>
+    ...
+    <deployment>
+      <component id="my_TBV_effect"/>
+      <component id="some_PEV"/>
+      <continuous>
+        <deploy coverage="0.95" targetAgeYrs="0.0833" vaccMaxCumDoses="1" vaccMinPrevDoses="0"/>
+        <deploy coverage="0.95" targetAgeYrs="0.17" vaccMaxCumDoses="2" vaccMinPrevDoses="1"/>
+        <deploy coverage="0.95" targetAgeYrs="0.25" vaccMaxCumDoses="3" vaccMinPrevDoses="2"/>
+      </continuous>
+      <timed>
+        <deploy coverage="0.95" time="1" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="7" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="13" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="366" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="731" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="1096" vaccMaxCumDoses="3"/>
+      </timed>
+    </deployment>
+    ...
+  </human>
+</interventions>
 ```
 
 For schemas (?) up to 31, a `description` element is given for each enabled vaccine type within the `vaccine` element:
 
-```
-    <vaccine>
-      <description vaccineType="TBV">
-        <decay L="0.5" function="exponential"/>
-        <efficacyB value="10"/>
-        <initialEfficacy value="0.4"/>
-        <initialEfficacy value="0.46"/>
-        <initialEfficacy value="0.52"/>
-      </description>
-      <description vaccineType="BSV">
-        <decay L="0.5" function="exponential"/>
-        <efficacyB value="10"/>
-        <initialEfficacy value="0.4"/>
-        <initialEfficacy value="0.46"/>
-        <initialEfficacy value="0.52"/>
-      </description>
-      <description vaccineType="PEV">
-        <decay L="0.5" function="exponential"/>
-        <efficacyB value="10"/>
-        <initialEfficacy value="0.4"/>
-        <initialEfficacy value="0.46"/>
-        <initialEfficacy value="0.52"/>
-      </description>
-      <continuous coverage="0.95" targetAgeYrs="0.0833"/>
-      <continuous coverage="0.95" targetAgeYrs="0.17"/>
-      <continuous coverage="0.99" targetAgeYrs="0.25"/>
-      <continuous coverage="0.99" targetAgeYrs="1.25"/>
-      <continuous coverage="0.99" targetAgeYrs="2.25"/>
-      <continuous coverage="0.99" targetAgeYrs="3.25"/>
-      <continuous coverage="0.99" targetAgeYrs="4.25"/>
-    </vaccine>
+```xml
+<vaccine>
+  <description vaccineType="TBV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <description vaccineType="BSV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <description vaccineType="PEV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <continuous coverage="0.95" targetAgeYrs="0.0833"/>
+  <continuous coverage="0.95" targetAgeYrs="0.17"/>
+  <continuous coverage="0.99" targetAgeYrs="0.25"/>
+  <continuous coverage="0.99" targetAgeYrs="1.25"/>
+  <continuous coverage="0.99" targetAgeYrs="2.25"/>
+  <continuous coverage="0.99" targetAgeYrs="3.25"/>
+  <continuous coverage="0.99" targetAgeYrs="4.25"/>
+</vaccine>
 ```
 
 Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV, BSV, TBV`.
@@ -159,10 +159,10 @@ These are applicable starting from schema version 33. For rough equivalents in o
 #### treatSimple ####
 
 This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
-```
-      <component id="MDA">
-        <treatSimple durationBlood="1t" durationLiver="0"/>
-      </component>
+```xml
+<component id="MDA">
+  <treatSimple durationBlood="1t" durationLiver="0"/>
+</component>
 ```
 
 [Description of duration parameters](ScenarioHealthSystem#treatment_actions) (note that the syntax is slightly different).
@@ -170,28 +170,28 @@ This component uses a simple treatment model to clear infections from humans to 
 #### treatPKPD ####
 
 This component uses [PK & PD modeling of treatment](ScenarioHealthSystem#pkpd-models) (only available on a 1-day time step). Example:
-```
-      <component id="MDA">
-        <treatPKPD schedule="MQ1" dosage="MQ1"/>
-      </component>
+```xml
+<component id="MDA">
+  <treatPKPD schedule="MQ1" dosage="MQ1"/>
+</component>
 ```
 
 #### screen ####
 
 This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. Example:
-```
-      <component id="treat">
-        <!-- legacy effect -->
-        <treatSimple durationLiver="-1t" durationBlood="-1t"/>
-      </component>
-      <component id="MSAT">
-        <screen diagnostic="deterministic">
-          <positive id="treat"/>
-        </screen>
-      </component>
+```xml
+<component id="treat">
+  <!-- legacy effect -->
+  <treatSimple durationLiver="-1t" durationBlood="-1t"/>
+</component>
+<component id="MSAT">
+  <screen diagnostic="deterministic">
+    <positive id="treat"/>
+  </screen>
+</component>
 ```
 To deploy more than one component, or deploy on negative outcome:
-```
+```xml
 <screen ...>
   <positive id="componentA"/>
   <positive id="componentB"/>
@@ -203,19 +203,19 @@ To deploy more than one component, or deploy on negative outcome:
 #### decisionTree ####
 
 This is similar to the MDA1D component described below, but with different syntax and also available on a 5-day time step (so long as PK/PD treatment is not used). Example:
-```
-      <component id="MDA">
-        <decisionTree>
-          <diagnostic diagnostic="RDT">
-            <positive>
-              <treatPKPD schedule="AL_treat" dosage="AL_dosages"/>
-            </positive>
-            <negative>
-              <noTreatment/>
-            </negative>
-          </diagnostic>
-        </decisionTree>
-      </component>
+```xml
+<component id="MDA">
+  <decisionTree>
+    <diagnostic diagnostic="RDT">
+      <positive>
+        <treatPKPD schedule="AL_treat" dosage="AL_dosages"/>
+      </positive>
+      <negative>
+	<noTreatment/>
+      </negative>
+    </diagnostic>
+  </decisionTree>
+</component>
 ```
 
 Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
@@ -227,7 +227,7 @@ Applicable to 5-day and 1-day time step models, up to schema version 32.
 #### Diagnostic ####
 
 From schema version 29, a diagnostic can be used with the 5-day time-step model to simulate mass screen-and-treat. For example, the below uses a diagnostic simulating an RDT for Plasmodium falciparum in Africa [source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)](data):
-```
+```xml
 <component id="mda" name="example with screening">
   <MDA>
     <diagnostic>
@@ -238,7 +238,7 @@ From schema version 29, a diagnostic can be used with the 5-day time-step model 
 </component>
 ```
 Some parameters for simulating microscopy (source: expert opinion): `dens_50="20" specificity="0.75"`. Deterministic tests are also supported:
-```
+```xml
 <diagnostic>
   <deterministic minDensity="40"/>
 </diagnostic>
@@ -248,7 +248,7 @@ Here the test outcome is positive if the density is at least the minimum given (
 #### Treatment ####
 
 From schema 32, treatment is configurable. This allows the same actions as [health system treatment](ScenarioHealthSystem#treatment_actions), but adding stochastic selection from multiple options. A simple example:
-```
+```xml
 <component id="mda" name="example with screening">
   <MDA>
     <!-- optional diagnostic here (see above) -->
@@ -272,7 +272,7 @@ The `timesteps` attribute can be:
 Prior to schema 32 this configuration was not available, and treatment acted as if `timesteps="-1" stage="both"` was used.
 
 As the `pSelection` parameter hints, multiple options can be used with different probabilities, e.g. to have a chance of no action. A (silly) example (showing what's possible):
-```
+```xml
 <component id="mda" name="example with screening">
   <MDA>
     <!-- optional diagnostic here (see above) -->
@@ -292,13 +292,13 @@ As the `pSelection` parameter hints, multiple options can be used with different
 ```
 
 Since less configuration was available prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
-```
-    <MDA>
-      <!-- optionally a diagnostic here -->
-      <timed coverage="1" maxAge="999" minAge="0" time="0"/>
-      <timed coverage="1" maxAge="999" minAge="0" time="14"/>
-      <timed coverage="1" maxAge="999" minAge="0" time="28"/>
-    </MDA>
+```xml
+<MDA>
+  <!-- optionally a diagnostic here -->
+  <timed coverage="1" maxAge="999" minAge="0" time="0"/>
+  <timed coverage="1" maxAge="999" minAge="0" time="14"/>
+  <timed coverage="1" maxAge="999" minAge="0" time="28"/>
+</MDA>
 ```
 
 ### MDA1D ###
@@ -308,7 +308,7 @@ This is a [human-targeting intervention](ModelInterventions#human-targeting-inte
 With the 1-day time-step model MDA interventions are more flexible and can, for example, be configured as short-action anti-malarial deployment, deployment of SP-like drugs with a long prophylactic effect and mass screen and treat.
 
 Configuration: an MDADescription element must be included, as, for example, below:
-```
+```xml
 <component id="mda" name="example of MSAT with a 1-day health system model configuration">
   <MDA1D>
     <decisions>
@@ -338,19 +338,19 @@ Configuration: an MDADescription element must be included, as, for example, belo
 This has the same format as part of the [EventScheduler complicated/uncomplicated trees](ScenarioHealthSystem#1-day-timestep-eventscheduler). The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
 
 Note: prior to schema version 32, the `<MDA1D>` element was just `<MDA>`:
-```
-    <MDA>
-      <description>
-        <decisions>
-          ...
-        </decisions>
-        <treatments>
-          ...
-        </treatments>
-      </description>
-      <timed coverage="0.6" time="160"/>
-      <timed coverage="0.6" time="860"/>
-    </MDA>
+```xml
+<MDA>
+  <description>
+    <decisions>
+      ...
+    </decisions>
+    <treatments>
+      ...
+    </treatments>
+  </description>
+  <timed coverage="0.6" time="160"/>
+  <timed coverage="0.6" time="860"/>
+</MDA>
 ```
 
 ## Intermittent Preventive Treatment (IPT) ##
@@ -363,19 +363,19 @@ Antimalarial drugs are given at specified ages in infants according to the routi
 IPT is compatible with the 5-day timestep model. The drug action is similar to that of the mass drug administration but can have a longer lasting (prophylactic) effect and can affect individual infections with different levels of drug resistance differently.
 There is currently no equivalent for 1-day time-step models, since the PKPD model used for mass-drug administration already allows prophylactic effects and the 1-day within-host models allow more sophisticated effects of the drugs on parasite dynamics.
 
-```
-    <IPT>
-      <description iptiEffect="18">
-        <infGenotype ACR="1.0" atten="1" freq="0.8" name="wt" proph="10" tolPeriod="4"/>
-        <infGenotype ACR="1.0" atten="1" freq="0.1" name="double" proph="2" tolPeriod="4"/>
-        <infGenotype ACR="0.5" atten="1" freq="0.1" name="triple" proph="0" tolPeriod="4"/>
-      </description>
-      <continuous coverage="0.95" targetAgeYrs="0.25"/>
-      <continuous coverage="0.95" targetAgeYrs="0.33"/>
-      <continuous coverage="0.95" targetAgeYrs="0.75"/>
-      <timed time="7" coverage=".8"/>
-      <timed time="79" coverage=".8"/>
-    </IPT>
+```xml
+<IPT>
+  <description iptiEffect="18">
+    <infGenotype ACR="1.0" atten="1" freq="0.8" name="wt" proph="10" tolPeriod="4"/>
+    <infGenotype ACR="1.0" atten="1" freq="0.1" name="double" proph="2" tolPeriod="4"/>
+    <infGenotype ACR="0.5" atten="1" freq="0.1" name="triple" proph="0" tolPeriod="4"/>
+  </description>
+  <continuous coverage="0.95" targetAgeYrs="0.25"/>
+  <continuous coverage="0.95" targetAgeYrs="0.33"/>
+  <continuous coverage="0.95" targetAgeYrs="0.75"/>
+  <timed time="7" coverage=".8"/>
+  <timed time="79" coverage=".8"/>
+</IPT>
 ```
 
 In this example, IPTi is given at 2, 3 and 9 months of age with a coverage of 95% for each dose.  The drug in this example is sulphadoxine-pyrimethamine (SP) and new infections are randomly assigned one of three specified genotypes (`wt`,`108`,`triples`) which correspond to different degrees of SP resistance and have frequencies `freq`. Existing wildtype infections (`wt`) are cleared with a cure rate (`ACR`) of 100%, and incoming wildtype infections are cleared for a prophylactic period (`proph`) of 10\*5 days. The intervention can also be timed to simulate seasonal delivery. `iptieffect` refers to whether the IPT or placebo group should be simulated (>=10 are IPT groups) and the choice of treatment drug in those who present with malaria fevers. `atten` and `tolperiod` are not used except with alternative models for IPT described in Ross et al, 2008 PLoS ONE e2661.
