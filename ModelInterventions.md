@@ -12,7 +12,7 @@ Intervention models can be usefully divided into three groups:
   * [the rest](ModelInterventions#other-interventions).
 These are specified as follows.
 
-```
+```xml
 <interventions name="example of intervention descriptions">
   <human>
     ...
@@ -39,7 +39,7 @@ From schema 32, human-targeting interventions are described in terms of "compone
 
 These are described in the XML like this, where all `component` elements must come before `deployment` elements:
 
-```
+```xml
 <human>
   <component id="effect1">...</component>
   <component id="effect2">...</component>
@@ -61,7 +61,7 @@ These are described in the XML like this, where all `component` elements must co
 
 Each `component` element contains necessary parameters (since other components may use the same intervention model, e.g. GVI, but with different parameters). It also contains an `id` attribute (a textual identifier), and may contain a `name` (for documentation purposes).
 
-```
+```xml
 <component id="imm-suppress" name="Model complete loss of immunity">
   <clearImmunity/>
 </component>
@@ -77,7 +77,7 @@ The models available are described on these pages (along with interventions not 
 
 `deployment` elements describe the deployment of a set of intervention components. Deployment happens by selecting a set of humans on age criteria or at a certain time, then deploying components to all selected humans. The elements look something like:
 
-```
+```xml
 <deployment name="example intervention">
   <component id="effect1"/>
   <component id="effect3"/>
@@ -95,7 +95,7 @@ where:
 
 Deployment times and coverage details are described by the `continuous` and `timed` elements. Multiple `continuous` and `timed` elements may be used (useful if not all deployments should use the same sub-population or cumulative coverage rules), but all `continuous` elements must come first. These elements take the following form:
 
-```
+```xml
 <continuous>
   <restrictToSubPop id="subpop1"/> <!-- optional -->
   <deploy targetAgeYrs="0.833" coverage="0.8"/>
@@ -156,7 +156,7 @@ Note however that _expiry of sub-population membership_ does not imply _cessatio
 
 Of the above membership expiry rules, only the attrition rule is active by default. The others require configuration, attached to the `<component .../>` configuration in the XML:
 
-```
+```xml
 <component id="xyz">
   <PEV>...</PEV> <!-- or whatever -->
   <subPopRemoval afterYears="1" onFirstBout="true" onFirstTreatment="true" onFirstInfection="true"/>
@@ -177,7 +177,7 @@ None of these options prevent re-recruitment in the case that recruitment settin
 
 `restrictToSubPop` can be used to restrict deployment to a sub-population. Example:
 
-```
+```xml
 <continuous>
   <restrictToSubPop id="subpop1" complement="false"/>
   <deploy targetAgeYrs="0.833" coverage="0.8"/>
@@ -190,7 +190,7 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
 
 `cumulativeCoverage` can be used with timed deployment to bring the overall coverage of some intervention up to some target level; normally `coverage` specifies the portion of the target population selected randomly at _each_ deployment, but with this option `coverage` instead specifies a target coverage level. If coverage is already above the target level, nothing is done; if coverage is below, the necessary increase in coverage is calculated and this is used to randomly select unprotected humans. The element has one attribute: `component`, which should be the `id` of a sub-population (respectively an intervenvion component) for which membership is tested.
 
-```
+```xml
 <component id="LLIN">
   <ITN>...</ITN>
   <subPopRemoval afterYears="3"/><!-- membership expires 3 years after deployment -->
@@ -218,7 +218,7 @@ TODO
 
 Certain vector interventions not targeting individual human hosts can be described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
-```
+```xml
 <interventions>
   ...
   <vectorPop>
@@ -230,7 +230,7 @@ Certain vector interventions not targeting individual human hosts can be describ
 ```
 
 Each `intervention` element describes effects per species and deployment times, as follows:
-```
+```xml
 <intervention name="some name">
   <description>
     <anopheles mosquito="mosq id">
@@ -252,7 +252,7 @@ Effects are described per anopheles species; there must be exactly one `anophele
 
 [Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelIntervVector#vector-population-interventions) An example of their configuration is below:
 
-```
+```xml
 <anopheles mosquito="arabiensis">
   <!-- the following elements are all optional and can appear in any order -->
   <seekingDeathRateIncrease initial="0.2">
