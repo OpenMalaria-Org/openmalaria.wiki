@@ -16,7 +16,7 @@ This pseudo-intervention provides a way to model infections being imported into 
 
 The importation rate is actually specified with units of imported cases per 1000 people per year. In the following example, 5 cases per 1000 people per year are imported for the first 10 years, after which the importation rate doubles:
 
-```
+```xml
 <interventions>
   <importedInfections name="example">
     <timed>
@@ -28,14 +28,14 @@ The importation rate is actually specified with units of imported cases per 1000
 ```
 
 If you only need a constant case-importation rate, only include one `<rate>` element with time 0. Periodically varying importation rates can also be specified, for example using three different rates depending on the time of year (this example using the one day timestep):
-```
-    <importedInfections>
-      <timed name="annually varying rates" period="365">
-        <rate time="0" value="1"/>
-        <rate time="100" value="5"/>
-        <rate time="200" value="2"/>
-      </timed>
-    </importedInfections>
+```xml
+<importedInfections>
+  <timed name="annually varying rates" period="365">
+    <rate time="0" value="1"/>
+    <rate time="100" value="5"/>
+    <rate time="200" value="2"/>
+  </timed>
+</importedInfections>
 ```
 
 ## Insert R\_0 case ##
@@ -49,10 +49,10 @@ This intervention then picks one human, removes his transmission-blocking vaccin
 Its purpose is to allow estimates of R<sub>0</sub>, along the following lines: if only one person is infected and is able to transmit infections, then the total number of infections received after this (reported by "new infections" output) is the number of secondary cases one primary infection has caused (within the simulator).
 
 XML description accepts no configuration other than time:
-```
-    <insertR_0Case>
-      <timed time="146"/>
-    </insertR_0Case>
+```xml
+<insertR_0Case>
+  <timed time="146"/>
+</insertR_0Case>
 ```
 
 ## Immune suppression ##
@@ -60,17 +60,17 @@ XML description accepts no configuration other than time:
 The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.
 
 It is described with standard [timed deployment](ModelInterventions#timed-descriptions):
-```
-    <immuneSuppression>
-      <timed coverage="1" time="78"/>
-    </immuneSuppression>
+```xml
+<immuneSuppression>
+  <timed coverage="1" time="78"/>
+</immuneSuppression>
 ```
 
 ## Recruitment only ##
 
 To allow recruitment into a sub-population without an associated intervention deployment, the psuedo-intervention `recruitmentOnly` can be used:
 
-```
+```xml
 <interventions>
   <component id="my sub-pop">
     <recruitmentOnly/>
