@@ -5,30 +5,8 @@ The terminology we use for **OpenMalaria** project is very specific. A quick bro
 
 # Glossary #
 
-<a href='Hidden comment: 
-We define items within a <dl>...
-
-Unknown end tag for &lt;/dl&gt;
-
- list, in alphabetical order.
-<dt>...
-
-Unknown end tag for &lt;/dt&gt;
-
- tags introduce new items.
-<dd>...
-
-Unknown end tag for &lt;/dd&gt;
-
- tags hold a description of the last item.
-
-Syntax:
-Use *bold* to highlight the definition of a term.
-Make other terms (listed here) in a description _italic_.
-'></a>
-
 <dl>
-<blockquote><dt>Arm</dt>
+<dt>Arm</dt>
 <dd>Each sweep must have one or (usually) more values for each of its factors. An <b>arm</b> is one value for one sweep (one value for one parameter)</dd>
 <dt>Bout</dt>
 <dd>In our 1 day time-step clinical model, a <b>bout</b> of sickness is considered to be a fever or severe illness that usually lasts no more than 5 days. When an individual recovers (or dies), that bout is considered over. </dd>
