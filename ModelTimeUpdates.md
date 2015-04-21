@@ -92,14 +92,14 @@ From version 33, the unit of a time duration may be specified:
 
 Intervention deployment and survey times may instead be specified via dates. This is done by defining the date of the start of the intervention period:
 
-```
-  <monitoring name="..." startDate="2000-01-01">
+```xml
+<monitoring name="..." startDate="2000-01-01">
 ```
 
 and then the deployment date (again in the format `yyyy-m-d`). For example:
 
-```
-    <deploy time="2000-4-11"/>
+```xml
+<deploy time="2000-4-11"/>
 ```
 
 corresponds to a relative deployment time of 100 days or 20 steps (31 + 28 + 31 + 11 - 1 = 100). Note that February always has 28 days in OpenMalaria.
