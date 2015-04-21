@@ -73,7 +73,7 @@ All options not otherwise specified are point-time outputs. The 'versions' colum
 ## Survey measures ##
 
 The `SurveyOptions` element controls which survey measures are [output](OutputFiles#measures). Omitting an option has the same effect as listing it with value "false". The "measure" in the table should be input into the XML to enable an output, which will appear in the `output.txt` with a numeric "id" (also below). Configuration example:
-```
+```xml
 <SurveyOptions>
   <option name="nHost" value="true"/>
   <option name="nPatent" value="true"/>
