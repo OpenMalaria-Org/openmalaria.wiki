@@ -17,7 +17,7 @@ The entomological innoculation rate (EIR)  intervention is used to override the 
 
 This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. It is described like:
 
-```
+```xml
 <interventions>
   <changeEIR name="name of new transmission settings">
     <timedDeployment eipDuration="10" time="0">
@@ -55,7 +55,7 @@ This model can simulate the effects bed nets, IRS, deterrents, and maybe even iv
 
 GVI effects are described like this:
 
-```
+```xml
 <GVI name="DDT test" id="DDTtest">
   <decay L="0.5" function="exponential"/>
   <anophelesParams mosquito="gambiae_ss" propActive="1">
@@ -68,7 +68,7 @@ GVI effects are described like this:
 
 GVI is a new name introduced in schema 32; prior to this IRS (v1) did the same thing and `vectorDeterrent` a sub-set of this. Both are now replaced by GVI. Examples of the old configuration:
 
-```
+```xml
     <IRS name="DDT test">
       <description>
         <decay L="0.5" function="exponential"/>
@@ -116,7 +116,7 @@ From schema 29 onwards, the ITN physical state (measured through a hole index) a
 
 The XML description looks like:
 
-```
+```xml
 <component id="ITN" name="Extended ITNs">
   <ITN>
     <usage value="0.8"/>
@@ -158,7 +158,7 @@ Parameters described per anopheles species/subspecies:
 | propActive | Proportion between 0 and 1 | This indicates the proportion of bites, when the intervention is in use, for which the intervention has any action whatsoever on the mosquito. This is helpful for accounting for preferential biting times and location (indoors vs outdoors) and factoring in the πi value for different species (see under 'usage value' above and under deterrency described below). |
 |:-----------|:---------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-```
+```xml
           <deterrency holeFactor="0.5" holeScalingFactor="0.10" insecticideFactor="0.67" insecticideScalingFactor="0.10" interactionFactor="1.492537"/>
 ```
 `RelativeAttractiveness=exp(log(holeFactor)*exp(-HoleIndex*holeScalingFactor)+log(insecticideFactor)*(1-exp(-InsecticideConcentration*insecticideScalingFactor)))+log(interactionFactor)*exp(-HoleIndex*holeScalingFactor)*(1-exp(-InsecticideConcentration*insecticideScalingFactor))))`
@@ -173,7 +173,7 @@ If the experimental hut data had subjects under ITNs during the whole biting per
 
 `interactionFactor=(1-πi * (1-RelativeAttractiveness values for intact treated nets))/holeFactor * insecticideFactor`
 
-```
+```xml
           <preprandialKillingEffect baseFactor="0.09" holeFactor="0.57" holeScalingFactor="0.10" insecticideFactor="0.604" insecticideScalingFactor="0.10" interactionFactor="-0.424"/>
 ```
 `Relative pre-prandial survival=(1-(baseFactor+insecticideFactor * (1-exp(-InsecticideConcentration * insecticideScalingFactor))	  +holeFactor * exp(-HoleIndex.holeScalingFactor)+interactionFactor * exp(-HoleIndex * holeScalingFactor) * (1-exp(-InsecticideConcentration * insecticideScalingFactor))))/(1-baseFactor)`
@@ -199,18 +199,18 @@ If the experimental hut data had subjects under ITNs during the whole biting per
 `interactionFactor=πi * (proportion killed by intact treated nets)-baseFactor-holeFactor-insecticideFactor)`
 
 
-```
+```xml
           <postprandialKillingEffect baseFactor="0.10" holeFactor="0" holeScalingFactor="0.10" insecticideFactor="0.55" insecticideScalingFactor="0.10" interactionFactor="0"/>
 ```
 The relative post-prandial survival is calculated similarly to the pre-prandial survival.
-```
+```xml
         </anophelesParams>
       </description>
         <continuous coverage="0.95" targetAgeYrs="0.0833"/>
 ```
 Note that at a very young age (under 1 year), the current models may force unrealistically high outmigration (see also comment in demographics section). If the amount of nets allocated is relevant (e.g. for costing), this has to be taken into consideration, especially when nets are distributed continuously at a very young age.
 The minimum targetAgeYrs has to be > timestep/365 in order to correspond to timestep=1, because timestep=0 is not allowed for continuous interventions.
-```
+```xml
       <timed coverage="0.785258112" maxAge="5" minAge="0" time="364"/>
      </ITN>
 ```
@@ -223,7 +223,7 @@ IRS acts via the same [three factors described above](ModelIntervVector#net--ind
 IRS can be modelled via a simple model (see [GVI](ModelIntervVector#generic-vector-intervention-gvi)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
 
 The description is as follows:
-```
+```xml
       <component id="IRS" name="new param">
         <IRS>
           <!-- Initial insecticide: units are μg/cm²; no variance here -->
@@ -238,7 +238,7 @@ The description is as follows:
       </component>
 ```
 Prior to schema 32, the description looked like:
-```
+```xml
     <IRS name="DDT test v2">
       <description_v2>
         <!-- Initial insecticide: units are μg/cm²; no variance here -->
@@ -270,7 +270,7 @@ Deployment has the same options as with the other model.
 A special intervention which instantly uninfects all mosquitoes of malarial parasites (though doesn't prevent reinfection). If combining with mass drug administration to eliminate malaria from a scenario, note that humans can harbour gametocytes up to 20 days following "parasite clearance", hence vectors will need to be uninfected multiple times.
 
 Example, clearing vector infections multiple times in line with above note about eliminating malaria:
-```
+```xml
 <interventions name="uninfect population">
   <human>
     <component id="clearInfections">
@@ -309,7 +309,7 @@ The following interventions are all applied at the vector population level (not 
 
 The [vector model](ModelTransmission#vector-transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
 
-```
+```xml
 <anopheles mosquito="...">
   <seekingDeathRateIncrease initial="0.5">
     <decay function="exponential" L="0.1"/>
@@ -323,7 +323,7 @@ Initial must be greater than or equal to -1; a (post-decay) value of -1 implies 
 
 The [vector model](ModelTransmission#vector-transmission) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
-```
+```xml
 <anopheles mosquito="...">
   <probDeathOvipositing initial="0.6">
     <decay function="exponential" L="1"/>
@@ -337,7 +337,7 @@ Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional
 
 Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. This intervention acts on top of whichever emergence model is in use by specifying a killing factor; the emergence rate becomes `"old rate" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
-```
+```xml
 <anopheles mosquito="...">
   <emergenceReduction initial="-1">
     <decay function="constant"/>
