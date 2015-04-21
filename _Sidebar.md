@@ -20,11 +20,11 @@
 		- [Windows utilities](UtilsWindows)
 		- [Scripts for running and](UtilsRunScripts)
 		- [Updating schema version](XmlUpdateScenario)
-		- LiveGraph
+		- [LiveGraph](LiveGraph)
 	- Technical details
 		- [Scenario XML](XmlScenario)
 		- [Running scenarios](UtilsRunning)
-		- [Terminology]
+		- [Terminology](Terminology)
 		- [How to apply OpenMalaria to field sites](Instructions)
 - [XML syntax (generated doc)](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex)
 - *[Model descriptions](ModelsOverview)*
@@ -43,7 +43,7 @@
 		- [Special interventions](ModelIntervMisc)
 		- [Decay of intervention effects](ModelDecayFunctions)
 - *Code development*
-	- [Changelog]
+	- [Changelog](Changelog)
 	- [Source code](Code#Source_code)
 	- [Building and Testing](BuildSystem)
 		- [Building on Linux](UnixBuildOpenMalaria)
