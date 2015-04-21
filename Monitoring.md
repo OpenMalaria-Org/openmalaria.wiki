@@ -4,13 +4,13 @@ Part of the simulation design process is also deciding which results of the simu
 
 The monitoring method is described by an XML element of the form below. The `continuous` element is optional and describes continuous reporting, while the other three elements are required and describe surveys.
 
-```
-  <monitoring name="(some description or name)" cohortOnly="false">
-    <continuous ... />
-    <SurveyOptions ... />
-    <surveys ... />
-    <ageGroup ... />
-  </monitoring>
+```xml
+<monitoring name="(some description or name)" cohortOnly="false">
+  <continuous ... />
+  <SurveyOptions ... />
+  <surveys ... />
+  <ageGroup ... />
+</monitoring>
 ```
 
 `cohortOnly` may be `true` or `false` or, if not using cohorts, omitted entirely. See below.
@@ -23,12 +23,12 @@ Surveys are periodic summaries at predefined time-steps.  At those time-steps, i
 
 Exactly which measures will be output by a simulation depends on the `SurveyOptions` element. This contains a list of options, for example:
 
-```
-    <SurveyOptions>
-      <option name="nHost" value="true"/>
-      <option name="nPatent" value="true"/>
-      <option name="nMassVaccinations"/>
-    </SurveyOptions>
+```xml
+<SurveyOptions>
+  <option name="nHost" value="true"/>
+  <option name="nPatent" value="true"/>
+  <option name="nMassVaccinations"/>
+</SurveyOptions>
 ```
 
 (The `value` attribute is optional and can be omitted as in the last example. It can also be explicitly set to "false" which is the same as omitting the option entirely.)
@@ -49,7 +49,7 @@ Multiple cohort outputs possible
 
 By default, survey data comes from the whole simulated population. In order to restrict human measures of all surveys to only a cohort, set `cohortOnly="true"`:
 
-```
+```xml
 <monitoring name="..." cohortOnly="true">
   ...
 </monitoring>
@@ -72,7 +72,7 @@ Three options exist to allow measuring _time-to-first-event_:
 
 These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
 
-```
+```xml
 <monitoring name="..." cohortOnly="true" firstBoutOnly="true">
   ...
 </monitoring>
@@ -84,7 +84,7 @@ Surveys can take place at any time point, starting from the beginning of the int
 
 The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero.
 
-```
+```xml
 <surveys detectionLimit="40">
   <surveyTime>18</surveyTime>
   <surveyTime>37</surveyTime>
@@ -101,44 +101,44 @@ Timestep 0 will always correspond to the first of January (up to 5th Jan with a 
 
 The `ageGroup` element describes which age-groups human-specific data is segregated into. Examples:
 
-```
+```xml
 <ageGroup lowerbound="0.0">
-      <group upperbound="0.25"/>
-      <group upperbound="0.5"/>
-      <group upperbound="0.75"/>
-      <group upperbound="1"/>
-      <group upperbound="1.5"/>
-      <group upperbound="2"/>
-      <group upperbound="3"/>
-      <group upperbound="4"/>
-      <group upperbound="5"/>
-      <group upperbound="6"/>
-      <group upperbound="7"/>
-      <group upperbound="8"/>
-      <group upperbound="9"/>
-      <group upperbound="10"/>
-      <group upperbound="12"/>
-      <group upperbound="14"/>
-      <group upperbound="16"/>
-      <group upperbound="18"/>
-      <group upperbound="20"/>
-      <group upperbound="25"/>
-      <group upperbound="30"/>
-      <group upperbound="35"/>
-      <group upperbound="40"/>
-      <group upperbound="45"/>
-      <group upperbound="50"/>
-      <group upperbound="55"/>
-      <group upperbound="60"/>
-      <group upperbound="65"/>
-      <group upperbound="70"/>
-      <group upperbound="99"/>
-    </ageGroup>
+  <group upperbound="0.25"/>
+  <group upperbound="0.5"/>
+  <group upperbound="0.75"/>
+  <group upperbound="1"/>
+  <group upperbound="1.5"/>
+  <group upperbound="2"/>
+  <group upperbound="3"/>
+  <group upperbound="4"/>
+  <group upperbound="5"/>
+  <group upperbound="6"/>
+  <group upperbound="7"/>
+  <group upperbound="8"/>
+  <group upperbound="9"/>
+  <group upperbound="10"/>
+  <group upperbound="12"/>
+  <group upperbound="14"/>
+  <group upperbound="16"/>
+  <group upperbound="18"/>
+  <group upperbound="20"/>
+  <group upperbound="25"/>
+  <group upperbound="30"/>
+  <group upperbound="35"/>
+  <group upperbound="40"/>
+  <group upperbound="45"/>
+  <group upperbound="50"/>
+  <group upperbound="55"/>
+  <group upperbound="60"/>
+  <group upperbound="65"/>
+  <group upperbound="70"/>
+  <group upperbound="99"/>
+</ageGroup>
 ```
-```
-    <ageGroup lowerbound="0.0">
-      <group upperbound="99"/>
-    </ageGroup>
+```xml
+<ageGroup lowerbound="0.0">
+  <group upperbound="99"/>
+</ageGroup>
 ```
 Here the upper bound is inclusive, so exact age 1 is included under age group 4 (with upper bound 1), but exact age 0 is always included in the first age group. Note also that this is no implicit catch-all last age group, so if the upper bound on the last age group is less than the oldest age allowed, then humans who are older than the last upper bound will simply not be included in surveys.
 
@@ -147,7 +147,7 @@ Here the upper bound is inclusive, so exact age 1 is included under age group 4 
 Whereas survey reporting is designed to aggregate data into configurable-size lumps, the continuous reporting mechanism is designed to report some data at high frequencies (but generally without segregation by age group and with less configuration potential).
 
 To enable continuous reporting, add a `continuous` sub-element to the `monitoring` element, of the following form.
-```
+```xml
 <continuous duringInit="false" period="1">
   <option name="input EIR" value="true"/>
   <option name="simulated EIR" value="true"/>
