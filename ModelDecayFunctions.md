@@ -28,7 +28,7 @@ original efficacies at time L.
 
 For certain interventions, the decay of efficacy is described by an XML element of type `DecayFunction`.  A few examples follow:
 
-```
+```xml
 <eltName L="10.0" function="exponential"/>
 <eltName L="3" function="weibull" k="1.5"/>
 <eltName L="3" function="weibull" k="1.5" mu="1" sigma="0.1"/>
