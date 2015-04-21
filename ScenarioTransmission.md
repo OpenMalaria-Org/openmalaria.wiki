@@ -5,7 +5,7 @@ While the malaria parasite cycle within humans is modelled by using an agent-bas
 ## Common entomological data ##
 
 Entomological data are described by the `entomology` element, containing either a `vector` or a `nonVector` sub-element. For example:
-```
+```xml
 <entomology mode="4" name="a name">
   <nonVector eipDuration="10">
     <EIRDaily origin="monthly">0.0738</EIRDaily>
