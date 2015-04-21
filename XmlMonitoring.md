@@ -26,7 +26,7 @@ Since children are smaller than adults our model assumes they are less likely to
 This output format was introduced in schema version 19; some outputs were added later. There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table below.
 
 The following outputs are currently available, and can be enabled by adding a sub-element to `continuous` within the monitoring section of the XML, for example:
-```
+```xml
 <continuous period="1">
   <option name="input EIR" value="true"/>
 </continuous>
