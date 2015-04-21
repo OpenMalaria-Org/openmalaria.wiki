@@ -1,8 +1,8 @@
 # Clinical models and health systems #
 
-We have two different [clinical models](ModelClinical) implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the ["model" element](ScenarioDesign#model-of-natural-history) of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
+We have two different [[clinical models|ModelClinical]] implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [["model" element|ScenarioDesign#model-of-natural-history]] of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
 
-Parameters unaffected by the health system include the [incidence of malaria fevers](ModelPathogenesis) and the incidence and severity of non-malaria fevers (model to be documented).
+Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
 
 The "healthSystemMemory" parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
 
@@ -10,7 +10,7 @@ The "healthSystemMemory" parameter is the maximum age (units: time-steps) at whi
 
 Both models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
 
-```
+```xml
 <healthSystem>
   ...
   <CFR>
@@ -39,18 +39,15 @@ Since collecting fatality-rate data for cases outside of hospital, the "communit
 
 In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
 
-<a href='Hidden comment: 
-Graphs generated with the trunk/unittest/AgeGroupInterpolationSuite.py script.
-'></a>
-![img/graphs/CFR_age.png](img/graphs/CFR_age.png)
-![img/graphs/prob_sequelae_age.png](img/graphs/prob_sequelae_age.png)
+![[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
+![[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
 
 ## 5-day timestep: `ImmediateOutcomes` ##
 
 When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the clinical immediate outcome model.
 
 Example XML element:
-```
+```xml
 <ImmediateOutcomes name="example name">
   <drugRegimen firstLine="ACT" inpatient="QN" secondLine="ACT"/>
   <initialACR>
@@ -89,8 +86,8 @@ Additionally, the following (fairly self-explanetory) elements must be described
 
 ### Treatment actions ###
 
-From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as the [MDA treatment description](ModelIntervHuman#treatment) except without multiple options. From schema 32:
-```
+From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as the [[MDA treatment description|ModelIntervHuman#treatment]] except without multiple options. From schema 32:
+```xml
 <treatmentActions>
   <!-- for each drug used (e.g. ACT, CQ, QN): -->
   <QN name="short description">
@@ -104,10 +101,10 @@ The `clearInfections` element has two parameters: `stage` (must be one of `blood
 
 ## PK/PD Models ##
 
-From Schema v33 the 5-day timestep model can be used to simulate pharmacokinetics and pharmacodynamics. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [tracking of drug levels](ModelDrug) and consequences of treatment on parasite densities and hence clinical outcomes and transmission.
+From Schema v33 the 5-day timestep model can be used to simulate pharmacokinetics and pharmacodynamics. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission.
 
 Limitations:
-  * this functions only with the [Molineaux within-host model](ModelWithinHost).
+  * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
   * only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
 
 
@@ -115,7 +112,7 @@ Limitations:
 
 The event-scheduler model encapsulates a case-management model and schedules sickness events (fever start/end, recovery/death outcomes). An example XML element:
 
-```
+```xml
 <EventScheduler>
   <!-- Simple partially-realistic (poorly researched) health system description (DH). -->
   <uncomplicated>
@@ -240,7 +237,7 @@ A few built-in decisions exist, and a few particular decisions must be provided,
 
 | name | outcomes | | description |
 |:-----|:---------|:|:------------|
-| `case` | `UC1`, `UC2` | built-in, `uncomplicated` only | Case is second-line (`UC2`) if, within the [health-system memory](XmlScenario#clinical), a fever occurred where anti-malarials were prescribed, otherwise the case is `UC1`. |
+| `case` | `UC1`, `UC2` | built-in, `uncomplicated` only | Case is second-line (`UC2`) if, within the [[health-system memory|XmlScenario#clinical]], a fever occurred where anti-malarials were prescribed, otherwise the case is `UC1`. |
 | `result` | `none`, `negative`, `positive` | built-in | If the `test` decision has an outcome other than `none`, a parasite-density test is performed using the current density of the simulated case; otherwise the outcome is `none`. The number of RDT tests used is reported for costing purposes. |
 | `test` | `none`, `microscopy`, `RDT` | required | Determines whether and which type of malarial diagnostic is used |
 | `treatment` |  | required | Selects which treatment to medicate. Outcomes are not restricted, but must match exactly the treatments available (so probably a treatment called "none" will need to be added). |
@@ -295,11 +292,11 @@ Besides the special "age" and "p" cases (see table below), this allows us to det
 The `treatments` element consists of a list of `treatment` elements. Each `treatment` element has a `name` attribute (which must correspond to one of the outcomes of the `treatments` decision), a `schedule` element and a list of zero-or-more `modifier` elements.
 
 The `schedule` element describes the base schedule of medications taken: a list of `medicate` elements describing each drug dose given, with a `drug` code and the `hour` at which it is given (from 0, start of timestep on which case management occurs). If `duration` is zero or not specified, the dose is assumed to be taken orally, and the size of the dose is given in `mg` of active ingredient. If a non-zero `duration` is specified (units: hours), the dose is administered via IV (uses different equation and separate costing from oral drugs), and the dose is instead specified as mg active ingredient per kg weight of the patient (again using the "mg" attribute). Example of IV drug:
-```
+```xml
 medicate drug="XX" hour="0" mg="1" duration="8"/>
 ```
 
-Drug codes available are those specified in the [drug library](ScenarioDesign#drug-library).
+Drug codes available are those specified in the [[drug library|ScenarioDesign#drug-library]].
 
 Since one base schedule may be well or poorly adhered to in several variations, we have `modifier` elements. Each modifier corresponds to one `decision` and has one of three types (see table below). Each of these consists of a list of sub-elements, each of which have attributes `value` (the decision's outcome), `effect` (effect of the modifier per drug-code prescribed; of the form `DRUG1(x),DRUG2(y)` where x and y are effects as described below), and optionally the boolean attribute `affectsCost` (whether costs are modified in the same way as the doses administered; defaults to one if not present; can be used to simulate low-quality drugs at standard cost and vomited doses).
 
@@ -327,8 +324,8 @@ By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARI
 
 Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated.
 
-Incidence of NMF and the probability that the NMF requires treatment are described within the ["model" element](ScenarioDesign#model-of-natural-history):
-```
+Incidence of NMF and the probability that the NMF requires treatment are described within the [["model" element|ScenarioDesign#model-of-natural-history]]:
+```xml
 <model>
   <clinical healthSystemMemory="14">
     <NonMalariaFevers>
@@ -354,7 +351,7 @@ Incidence of NMF and the probability that the NMF requires treatment are describ
 Treatment and outcomes of NMFs are described as part of the health-system model. The uncomplicated decision tree is followed as for uncomplicated malaria, the only difference being that malaria diagnostics are likely to give a negative result unless the patient also carries malaria parasites.
 
 Two additional decisions are made for NMFs: whether antibiotics are administered and whether the fever is fatal. (Antibiotics are never administered for malaria fevers.) These decisions are described by the parameters below. (TODO: describe parameters — model.)
-```
+```xml
 <healthSystem>
   <EventScheduler>
     <uncomplicated ... />
