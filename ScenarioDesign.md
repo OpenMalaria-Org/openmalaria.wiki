@@ -29,7 +29,7 @@ A [library of XML snippets](snippets) has been started to collect templates and 
 
 (If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <om:scenario name="example" ...>
   <demography .../>
