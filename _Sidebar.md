@@ -1,56 +1,48 @@
-#summary Content of wiki
-
-===contents===
-
-  * *[Start Introduction]*
-  * *[References Selected Papers]*
-  * *[OMUsage Simulations]*
-    * [SetupOverview Getting started (local simulations)]
-      * [Binaries Compiled executables]
-      * [BuildSystem Building from source]
-    * [ScenarioDesign Scenario design]
-      * [ScenarioXML XML basics]
-      * [Monitoring Monitoring systems]
-      * [ScenarioHealthSystem Health systems]
-      * [ScenarioPharmacology Pharmacology data]
-      * [ScenarioTransmission Transmission model]
-        * [XmlEntoVector Vector-transmission]
-      * [ModelInterventions Interventions]
-    * [ExperimentDesign Experiments]
-    * [OutputFiles Output formats]
-    * [XmlMonitoring Monitoring measures]
-    * [snippets XML snippets]
-    * Tools
-      * [UtilsWindows Windows utilities]
-      * [UtilsRunScripts Scripts for running and analysing scenarios]
-      * [XmlUpdateScenario Updating schema version]
-      * LiveGraph
-    * Technical details
-      * [XmlScenario Scenario XML]
-      * [UtilsRunning Running scenarios]
-      * [Terminology]
-      * [Instructions How to apply OpenMalaria to field sites]
-  * [https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex XML syntax (generated doc)]
-  * *[ModelsOverview Model descriptions]*
-    * [ModelTimeUpdates Sequencing and time steps]
-    * [ModelDemography Human demography]
-    * [ModelHumanMisc Miscellaneous human models]
-    * [ModelTransmission Transmission models]
-    * [ModelWithinHost Within-host models]
-      * [ModelDrug Drug (PKPD) action & resistance models]
-    * [ModelClinical Clinical (illness) models]
-      * [ModelPathogenesis Morbidity (pathogenesis) models]
-      * [ModelNeonatal Neonatal mortality]
-    * [ModelInterventions Interventions]
-      * [ModelIntervHuman Human-stage]
-      * [ModelIntervVector Mosquito-stage]
-      * [ModelIntervMisc Special interventions]
-      * [ModelDecayFunctions Decay of intervention effects]
-  * *Code development*
-    * [Changelog]
-    * [Code#Source_code Source code]
-    * [BuildSystem Building and Testing]
-      * [UnixBuildOpenMalaria  Building on Linux]
-      * [MacBuildOpenMalaria Building on Mac]
-      * [WindowsBuildOpenMalaria Building on Windows]
-      * [TestSystem Testing your build]
+[Introduction*](Start)
+[Selected Papers*](References)
+[Simulations*](OMUsage)
+[Getting started (local simulations)](SetupOverview)
+[Compiled executables](Binaries)
+[Building from source](BuildSystem)
+[Scenario design](ScenarioDesign)
+[XML basics](ScenarioXML)
+[Monitoring systems](Monitoring)
+[Health systems](ScenarioHealthSystem)
+[Pharmacology data](ScenarioPharmacology)
+[Transmission model](ScenarioTransmission)
+[Vector-transmission](XmlEntoVector)
+[Interventions](ModelInterventions)
+[Experiments](ExperimentDesign)
+[Output formats](OutputFiles)
+[Monitoring measures](XmlMonitoring)
+[XML snippets](snippets)
+[Windows utilities](UtilsWindows)
+[Scripts for running and](UtilsRunScripts)
+[Updating schema version](XmlUpdateScenario)
+[Scenario XML](XmlScenario)
+[Running scenarios](UtilsRunning)
+[Terminology]
+[How to apply OpenMalaria](Instructions)
+[XML syntax (generated doc)](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex)
+[Model descriptions*](ModelsOverview)
+[Sequencing and time steps](ModelTimeUpdates)
+[Human demography](ModelDemography)
+[Miscellaneous human models](ModelHumanMisc)
+[Transmission models](ModelTransmission)
+[Within-host models](ModelWithinHost)
+[Drug (PKPD) action &](ModelDrug)
+[Clinical (illness) models](ModelClinical)
+[Morbidity (pathogenesis) models](ModelPathogenesis)
+[Neonatal mortality](ModelNeonatal)
+[Interventions](ModelInterventions)
+[Human-stage](ModelIntervHuman)
+[Mosquito-stage](ModelIntervVector)
+[Special interventions](ModelIntervMisc)
+[Decay of intervention effects](ModelDecayFunctions)
+[Changelog]
+[Source code](Code#Source_code)
+[Building and Testing](BuildSystem)
+[Building on Linux](UnixBuildOpenMalaria)
+[Building on Mac](MacBuildOpenMalaria)
+[Building on Windows](WindowsBuildOpenMalaria)
+[Testing your build](TestSystem)
