@@ -165,3 +165,17 @@ output is per cohort).
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |
 | 63 | nPQTreatments | age group | y | Number of treatments given with primaquine (P. vivax model only). |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
+
+#### Added in schema 33 ####
+
+| id | measure | second column | cohort | description |
+|:---|:--------|:--------------|:-------|:------------|
+| 65 | nMassRecruitOnly | age group | y | Number of "recruitment only" recruitments via timed deployment. |
+| 66 | nCtsRecruitOnly | age group | y | Number of "recruitment only" recruitments via age-based deployment. |
+| 67 | nTreatDeployments | age group | y | Number of deployments (of all intervention components) triggered by treatment (case management). |
+| 68 | sumAge | age group | y | Report the total age of all humans in this a group (sum across humans,in years). Divide by nHost to get the average age. |
+| 69 | nInfectByGenotype | age group | y | The number of human hosts with an infection (patent or not), for each  genotype, at the time the survey is taken. |
+| 70 | nPatentByGenotype | age group | y | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
+| 71 | logDensByGenotype | age group | y | For each infection genotype, sum across humans the natural log of parasite density (like sumlogDens but per genotype). |
+| 72 | nHostDrugConcNonZero | age group | y | For each drug type in the pharmacology section of the XML, report the number of humans with non-zero concentration of this drug in their blood. |
+| 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
