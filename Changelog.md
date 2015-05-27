@@ -1,6 +1,6 @@
 # OpenMalaria releases #
 
-Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available as tags in the subversion repository: [http://openmalaria.googlecode.com/svn/tags](http://code.google.com/p/openmalaria/source/browse/#svn%2Ftags)
+Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
 ## Current development ##
 
