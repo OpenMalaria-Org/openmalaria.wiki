@@ -23,7 +23,7 @@ scenario_XX.xsd Schema for the relevant version
 scenarios/      A directory with some test scenarios
 ```
 
-A [list of archives](http://code.google.com/p/openmalaria/source/browse?repo=wiki#git%2Fdownload%2Freleases) is available. These contain:
+A [list of archives](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) is available. These contain:
 
   * Schema 33 (Windows 64-bit)
   * Schema 32 (Linux 64-bit, Mac 32-bit and Windows 64-bit builds)
