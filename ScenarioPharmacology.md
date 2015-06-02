@@ -1,13 +1,21 @@
-# Antimalarial modeling #
+# Treatment schedules and PK/PD parameterisations #
 
-There are three different ways of modeling antimalarial pharmacokinetics and pharmacodynamics (PK/PD) in OpenMalaria:
+This page describes how treatment schedules are defined in OpenMalaria and the antimalarial drug pharmacokinetic and pharmacodynamic (PK/PD) parameters. This can be found in the `pharmacology` element
 
-  1. A simple success/failure model in which drug Treatment either clears all infections in the host (`treatSimple` option in health system / intervention component) or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
-  2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  3. Explicit pharmacokinetic and pharmacodynamic modeling of drugs (`treatPKPD` option in health system / intervention component), linked to a dynamic model of parasite densities in the course of an infection. 
+→ [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology)
 
-This page is about the last option.
+```xml
+<pharmacology>
+IN THIS ORDER:
+|   <treatments ... /> 
+|   <drugs ... /> 
+</pharmacology>
+```
+*   [treatments](#elt-treatments)
+*   [drugs](#elt-drugs)
 
+
+ 
 ## Drug administration (`treatPKPD`) ##
 
 Treatment via the PK/PD model involves using a `treatPKPD` element something like the following:
@@ -165,5 +173,4 @@ An example:
   </PK>
 </drug>
 ```
-
 
