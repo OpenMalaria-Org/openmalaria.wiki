@@ -1,33 +1,11 @@
-# Scenarios and Experiments #
+# Scenarios #
 
-OpenMalaria can simulate only a single scenario at once; each is defined by one XML document. Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
-
-## Scenarios in OpenMalaria ##
-
-Each scenario is defined by one input file [written in XML](ScenarioXML). This input file describes:
-
-  * Fixed model parameters, usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles Gambiae_)
-  * Local transmission data
-  * Local health system data
-  * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
-  * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
-
-### Time line ###
-
-OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. It is less good at simulating low levels of transmission and when historical transmission does not follow some consistent seasonal pattern.
-
-Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys. [More details on time...](ModelTimeUpdates)
-
-
-## Design of scenario files (XML) ##
-
-#### Snippets ####
-
-A [library of XML snippets](snippets) has been started to collect templates and parameters useful in creating scenarios.
+Each **OpenMalaria** simulation corresponds to a single scenario defined by defined by one input file [written in XML](ScenarioXML). Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
 
 #### XML overview ####
 
-(If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
+The Scenario files are written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML).
+If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -52,6 +30,36 @@ A [library of XML snippets](snippets) has been started to collect templates and 
 ```
 
 Most of the details are not shown. It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
+
+The XML input file describes:
+
+  * Fixed model parameters, usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles Gambiae_)
+  * Local transmission data
+  * Local health system data
+  * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
+  * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
+
+The [automatically generated schema documentation](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
+
+Key:
+```
+    abc             one and only one instance of this element/attribute is required
+  [ def ]           optional (zero or one element/attribut may be present)
+  ( ghi )*          any number (zero, one or more elements/attribute(s)) may be present
+  ( jkl )+          at least one element/attribute must be present
+  ( mno ){2,inf}    two or more occurrences are required
+```
+where the letters abcdefghijklmno represent the name of the XML element or attribute. 
+
+### Time line ###
+
+OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. It is less good at simulating low levels of transmission and when historical transmission does not follow some consistent seasonal pattern.
+
+Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys. [More details on time...](ModelTimeUpdates)
+
+#### Snippets ####
+
+A [library of XML snippets](snippets) has been started to collect templates and parameters useful in creating scenarios.
 
 ### Within-host models ###
 
