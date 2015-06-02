@@ -22,6 +22,6 @@ The methodology required to simulate a three-compartment PK model with first-ord
 Note a two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
 
-### Absorption conversion PK model (versions 34 and later) ###
+### Absorption-Conversion PK model (versions 34 and later) ###
 
 The methodology required to simulate a one-compartment absorption-conversion PK model was described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). It allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
