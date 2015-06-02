@@ -28,7 +28,7 @@
       * [Running scenarios](UtilsRunning)
       * [Terminology](Terminology)
       * [How to apply OpenMalaria to field sites](Instructions)
-  * [XML syntax (generated doc)](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex)
+  * [XML syntax (generated doc)](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
   * **[Model descriptions](ModelsOverview)**
     * [Sequencing and time steps](ModelTimeUpdates)
     * [Human demography](ModelDemography)

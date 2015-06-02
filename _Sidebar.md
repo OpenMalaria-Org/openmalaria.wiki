@@ -38,7 +38,7 @@
 		- [Updating schema version](XmlUpdateScenario)
 		- [LiveGraph](LiveGraph)
 	- Technical Details
-		- [XML syntax (generated document)](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchemaDocIndex)
+		- [XML syntax (generated document)](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
 		- [Scenario XML](XmlScenario)
 		- [Running scenarios](UtilsRunning)
 - *Code development*
