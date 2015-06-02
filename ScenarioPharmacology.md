@@ -1,36 +1,12 @@
 # Treatment schedules and PK/PD parameterisations #
 
-This page describes how treatment schedules are defined in OpenMalaria and the antimalarial drug pharmacokinetic and pharmacodynamic (PK/PD) parameters. This can be found in the `pharmacology` element
-
-→ [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology)
-
-```xml
-<pharmacology>
-IN THIS ORDER:
-|   <treatments ... /> 
-|   <drugs ... /> 
-</pharmacology>
-```
-
-
- 
-## Drug administration (`treatPKPD`) ##
-
-Treatment via the PK/PD model involves using a `treatPKPD` element something like the following:
-```xml
-<treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
-```
-
-This selects a schedule and dosage table for treatment. The schedule determines which drugs are administered and when; for example "CQ\_3\_dose" may specify three daily administrations of CQ. Poor drug quality and poor adherence may be modeled indirectly by using a dosage table with lower than expected quantities of active ingredient and using a schedule which misses certain doses.
-
-It is also possible to delay all doses (by some number of hours) without creating a new schedule:
-```xml
-<treatPKPD schedule="AL_treat" dosage="AL_dosages" delay_h="84"/>
-```
+This page describes how treatment schedules and antimalarial drug pharmacokinetic/pharmacodynamic (PK/PD) parameters are defined in OpenMalaria. The OpenMalaria code can be found in the `<pharmacology>` element
 
 ## Pharmacology ##
 
-The `<pharmacology>` element specifies drug schedules, dosage data, and pharmacokinetic parameters. It has the following structure:
+The `<pharmacology>` element specifies drug schedules, dosage data, and pharmacokinetic parameters. 
+
+It has the following structure:
 ```xml
 <pharmacology>
   <treatments>
@@ -49,9 +25,26 @@ The `<pharmacology>` element specifies drug schedules, dosage data, and pharmaco
 </pharmacology>
 ```
 
+## Drug treatment schedules and dosages ##
+
+Treatment via the PK/PD model involves using a **`treatPKPD`** element something like the following:
+ 
+```xml
+<treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
+```
+
+Patients treated via a `treatPKPD` element must have a schedule and a dosage table (`dosages`) specified by name. Drugs are administered according to the schedule, except when the dosage table modifies the quantity of drug given.
+
 ### Treatment schedules ###
 
-When a patient is treated (via a `treatPKPD` element), a schedule and a dosage table (`dosages`) must be specified by name. Drugs are administered according to the schedule, except that the dosage table modifies the quantity of drug given.
+The schedule determines which drugs are administered and when; for example "CQ\_3\_dose" may specify three daily administrations of CQ. Poor drug quality and poor adherence may be modelled indirectly by using a dosage table with lower than expected quantities of active ingredient and using a schedule which misses certain doses.
+
+It is also possible to delay all doses (by some number of hours) without creating a new schedule:
+```xml
+<treatPKPD schedule="AL_treat" dosage="AL_dosages" delay_h="84"/>
+```
+
+### Treatment dosages ###
 
 Doses can be calculated in one of three ways:
 
@@ -100,7 +93,9 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
 </dosages>
 ```
 
-### Drug descriptions ###
+## Drug descriptions (including drug PK/PD parameterisation) ##
+
+The specific drug description required depends on the structural PK model. The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
 
 Starting with the most pharmacology-related part, PK and PD data for one drug can be specified as below. [Also see the reference.](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-drug)
 ```xml
@@ -171,4 +166,3 @@ An example:
   </PK>
 </drug>
 ```
-
