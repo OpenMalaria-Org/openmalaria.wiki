@@ -12,7 +12,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
 ### One-compartment PK model ###
 
-The methodology required to simulate a one-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) is described in Winter & Hastings (2011). 
+The methodology required to simulate a one-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) is described in [Winter & Hastings (2011)](http://aac.asm.org/content/55/7/3380.full.pdf+html). 
 
 
 ### Three-compartment PK model (versions 34 and later) ###
