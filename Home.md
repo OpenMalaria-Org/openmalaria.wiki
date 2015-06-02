@@ -40,15 +40,7 @@ The outputs from predictive simulations can be linked to cost data from endemic 
 
 The value of a point estimate is greatly enhanced when the variability associated with that point estimate is also available. The project analyzes different components of uncertainty associated with sets of model predictions, considering stochastic uncertainty, parameter uncertainty, and model uncertainty.
 
-# Software #
-
-## Code ##
-
-The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html). To run this program a configuration file written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML) is also needed.
-
-The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the github [repository](https://github.com/SwissTPH/openmalaria/). Instructions for compiling the code from source can be found on [this wiki](BuildSystem).
-
-## Running **OpenMalaria** ##
+# Running **OpenMalaria** #
 
 There are several methods for running **OpenMalaria** simulations:
 
@@ -63,6 +55,12 @@ Users with login credentials can also run **OpenMalaria** via:
 These are GUI-driven experiment designer and job submission systems, ( capable of deploying simulation experiments on different computer resources (at varying stages of development).
 
   * via the [BOINC](http://boinc.berkeley.edu/) volunteer computing platform http://www.malariacontrol.net/ and a semi-automated experiment design and analysis platform, capable of handling entire experiments of 10000-100000 scenarios
+
+# Code #
+
+The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html). To run this program a configuration file written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML) is also needed.
+
+The status of **OpenMalaria** software development is summarized on [ohlo.net](https://www.ohloh.net/p/openmalaria).  The source code is stored as part of the github [repository](https://github.com/SwissTPH/openmalaria/). Instructions for compiling the code from source can be found on [this wiki](BuildSystem).
 
 # Team #
 
