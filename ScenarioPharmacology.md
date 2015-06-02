@@ -11,8 +11,6 @@ IN THIS ORDER:
 |   <drugs ... /> 
 </pharmacology>
 ```
-*   [treatments](#elt-treatments)
-*   [drugs](#elt-drugs)
 
 
  
