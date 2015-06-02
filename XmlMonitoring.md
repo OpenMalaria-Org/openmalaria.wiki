@@ -142,7 +142,7 @@ output is per cohort).
 | 44 | nMassITNs | age group |24| The number of ITNs delivered by mass distribution since last survey. |
 | 45 | nEPI\_ITNs | age group | 24 | The number of ITNs delivered through EPI since last survey. |
 | 46 | nMassIRS | age group | 24 | The number of people newly protected by IRS since last survey. |
-| 47 | nMassVA | age group | 24 | The number of people newly protected by a vector-availability intervention since the last survey. |
+| 47 | nMassVA | age group | 24 | The number of people newly protected by a vector-availability intervention since the last survey. (removed in version 32)|
 | 48 | Clinical\_Microscopy  | (unused) | 24-31 | Number of microscopy tests used |
 | 49 | Clinical\_DrugUsageIV | drug ID | 24-31 | Quantities of intravenous drugs used, per active ingredient abbreviation (mg) |
 | 50 | nAddedToCohort | age group | 32 | Number of individuals added to any cohort. Note that the reporting happens _after_ updating membership details (Removed in version 32). |
