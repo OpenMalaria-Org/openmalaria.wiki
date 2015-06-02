@@ -1,10 +1,10 @@
 # Antimalarial modeling #
 
-We consider three options for modeling antimalarials in OpenMalaria:
+There are three different ways of modeling antimalarial pharmacokinetics and pharmacodynamics (PK/PD) in OpenMalaria:
 
-  1. A simple success/failure model which clears all infections (`treatSimple` option in health system / intervention component) or does nothing. This has been extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
-  1. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  1. Pharmacokinetic and pharmacodynamic modeling of drugs (`treatPKPD` option in health system / intervention component)
+  1. A simple success/failure model in which drug Treatment either clears all infections in the host (`treatSimple` option in health system / intervention component) or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
+  2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
+  3. Explicit pharmacokinetic and pharmacodynamic modeling of drugs (`treatPKPD` option in health system / intervention component), linked to a dynamic model of parasite densities in the course of an infection. 
 
 This page is about the last option.
 
@@ -22,7 +22,7 @@ It is also possible to delay all doses (by some number of hours) without creatin
 <treatPKPD schedule="AL_treat" dosage="AL_dosages" delay_h="84"/>
 ```
 
-## Pharmacology data ##
+## Pharmacology ##
 
 The `<pharmacology>` element specifies drug parameters as well as schedules and dosage data. It has the following structure:
 ```xml
@@ -63,13 +63,13 @@ Starting with the most pharmacology-related part, PK and PD data for one drug ca
 </drug>
 ```
 
-#### Sampling parameters (v34+) ####
+#### Sampling the elimination rate `k` (v34+) ####
 
-In versions 34 and later of OpenMalaria it should be possible to specify `k` instead of a half-life, and to enable sampling per-human of this parameter (when sigma>0):
+In versions 34 and later of OpenMalaria it will be possible to specify the elimination rate `k` instead of a half-life, and to enable sampling per-human of this parameter (when sigma>0):
 ```xml
 <k mean="0.053" sigma="0"/>
 ```
-Here, `mean` is the real mean and `sigma` is the standard deviation passed to the log-normal sampler. To get an equivalent sample in R:
+Here, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. To get an equivalent sample in R:
 ```
 mean <- 0.053
 sigma <- 0.1
