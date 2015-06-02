@@ -1,7 +1,4 @@
-# Introduction #
-
-The terminology we use for **OpenMalaria** project is very specific. A quick browse through the glossary below is recommended.
-
+Some of the terminology used by **OpenMalaria** project is quite specific. A quick browse through the glossary below is recommended.
 
 # Glossary #
 
