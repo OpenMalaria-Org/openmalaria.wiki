@@ -4,9 +4,8 @@
 - *[Model descriptions](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
-	- [Miscellaneous human models](ModelHumanMisc)
-	- [Transmission models](ModelTransmission)
-	- [Within-host models](ModelWithinHost)
+	- [Human to Mosquito transmission](ModelTransmission)
+	- [Parasite Dynamics within humans](ModelWithinHost)
 	- [Clinical (illness) models](ModelClinical)
 		- [Morbidity (pathogenesis) models](ModelPathogenesis)
 		- [Neonatal mortality](ModelNeonatal)
@@ -16,6 +15,7 @@
 		- [Drug (PKPD) action & resistance models](ModelDrug)
 		- [Decay of intervention effects](ModelDecayFunctions)
 		- [Pseudo-interventions and related functionality](ModelIntervMisc)
+	- [Miscellaneous](ModelHumanMisc)
 - *[Running simulations](OMUsage)*
 	- [Getting started (local simulations)](SetupOverview)
 		- [Compiled executables](Binaries)
