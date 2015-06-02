@@ -54,7 +54,7 @@ Users with login credentials can also run **OpenMalaria** via:
 
 These are GUI-driven experiment designer and job submission systems, ( capable of deploying simulation experiments on different computer resources (at varying stages of development).
 
-  * via the [BOINC](http://boinc.berkeley.edu/) volunteer computing platform http://www.malariacontrol.net/ and a semi-automated experiment design and analysis platform, capable of handling entire experiments of 10000-100000 scenarios
+  * via the [BOINC](http://boinc.berkeley.edu/) volunteer computing platform http://www.malariacontrol.net/ and a semi-automated experiment design and analysis platform, capable of handling entire experiments of 10000-100000 scenarios.  If you would like to help the project by offering down-time on your computer to run simulations, join us at [malariacontrol.net](http://www.malariacontrol.net).
 
 # Code #
 
