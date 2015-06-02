@@ -43,79 +43,6 @@ The `<pharmacology>` element specifies drug parameters as well as schedules and 
 </pharmacology>
 ```
 
-### Drug descriptions ###
-
-Starting with the most pharmacology-related part, PK and PD data for one drug can be specified as below. [Also see the reference.](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-drug)
-```xml
-<drug abbrev="MQ">
-  <PD>
-    <phenotype>
-      <max_killing_rate>3.45</max_killing_rate>
-      <IC50>0.5</IC50>
-      <slope>5</slope>
-    </phenotype>
-  </PD>
-  <PK>
-    <negligible_concentration>0.005</negligible_concentration>
-    <half_life>13.078</half_life>
-    <vol_dist>20.8</vol_dist>
-  </PK>
-</drug>
-```
-
-#### Sampling the elimination rate `k` (v34+) ####
-
-In versions 34 and later of OpenMalaria it will be possible to specify the elimination rate `k` instead of a half-life, and to enable sampling per-human of this parameter (when sigma>0):
-```xml
-<k mean="0.053" sigma="0"/>
-```
-Here, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. To get an equivalent sample in R:
-```
-mean <- 0.053
-sigma <- 0.1
-mu <- log(mean) - sigma*sigma / 2
-hist(rlnorm(10000, mu, sigma), breaks=300)
-```
-
-#### Multiple genotypes ####
-
-PD parameters are mapped to infection genotypes. Genotypes are specified in the [parasiteGenetics element](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-parasiteGenetics).
-
-Each set of PD parameters is labelled a ["phenotype"](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-restriction) elements.
-
-An example:
-```xml
-<drug abbrev="CQ">
-  <PD>
-    <!-- three alleles match those described above -->
-    <phenotype name="sensitive">
-      <restriction onLocus="mdr" toAllele="sensitive"/>
-      <max_killing_rate>3.45</max_killing_rate>
-      <IC50>0.02</IC50>
-      <slope>1.6</slope>
-    </phenotype>
-    <phenotype name="resistant">
-      <restriction onLocus="mdr" toAllele="resistant"/>
-      <max_killing_rate>3.45</max_killing_rate>
-      <IC50>0.04</IC50>
-      <slope>1.6</slope>
-    </phenotype>
-    <phenotype name="highly resistant">
-      <restriction onLocus="mdr" toAllele="highly resistant"/>
-      <max_killing_rate>3.45</max_killing_rate>
-      <IC50>0.08</IC50>
-      <slope>1.6</slope>
-    </phenotype>
-  </PD>
-  <PK>
-    <negligible_concentration>0.00036</negligible_concentration>
-    <half_life>30.006</half_life>
-    <vol_dist>300</vol_dist>
-  </PK>
-</drug>
-```
-
-
 ### Treatment schedules ###
 
 Treatment schedules and dosage information is also stored in the `pharmacology` section. When a patient is treated (via a `treatPKPD` element), a schedule and a dosage table (`dosages`) must be specified by name. Drugs are prescribe according to the schedule, except that the dosage table modifies the quantity of drug given.
@@ -166,3 +93,82 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
   <multiply by="kg"/>
 </dosages>
 ```
+
+### Drug descriptions ###
+
+Starting with the most pharmacology-related part, PK and PD data for one drug can be specified as below. [Also see the reference.](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-drug)
+```xml
+<drug abbrev="MQ">
+  <PD>
+    <phenotype>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.5</IC50>
+      <slope>5</slope>
+    </phenotype>
+  </PD>
+  <PK>
+    <negligible_concentration>0.005</negligible_concentration>
+    <half_life>13.078</half_life>
+    <vol_dist>20.8</vol_dist>
+  </PK>
+</drug>
+```
+
+#### Sampling the elimination rate `k` (v34+) ####
+
+In versions 34 and later of OpenMalaria it will be possible to specify the elimination rate `k` instead of a half-life, and to enable sampling per-human of this parameter (when sigma>0):
+```xml
+<k mean="0.053" sigma="0"/>
+```
+Here, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. To get an equivalent sample in R:
+```
+mean <- 0.053
+sigma <- 0.1
+mu <- log(mean) - sigma*sigma / 2
+hist(rlnorm(10000, mu, sigma), breaks=300)
+```
+# Weight model #
+
+Simulation of PK and PD dynamics requires knowledge of an individual's body mass. For that, we use a simple model: a function mapping age to mass as in a piece-wise linear manner ([code](http://code.google.com/p/openmalaria/source/browse/trunk/model/AgeGroupData.cpp)). The model has no hetereogeneity (variation between hosts or between samples).
+
+Note that this model is used only for PK & PD modelling; drug doses are determined by the case management model based on age, not weight.
+
+#### Multiple genotypes ####
+
+PD parameters are mapped to infection genotypes. Genotypes are specified in the [parasiteGenetics element](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-parasiteGenetics).
+
+Each set of PD parameters is labelled a ["phenotype"](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-restriction) elements.
+
+An example:
+```xml
+<drug abbrev="CQ">
+  <PD>
+    <!-- three alleles match those described above -->
+    <phenotype name="sensitive">
+      <restriction onLocus="mdr" toAllele="sensitive"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.02</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+    <phenotype name="resistant">
+      <restriction onLocus="mdr" toAllele="resistant"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.04</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+    <phenotype name="highly resistant">
+      <restriction onLocus="mdr" toAllele="highly resistant"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.08</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+  </PD>
+  <PK>
+    <negligible_concentration>0.00036</negligible_concentration>
+    <half_life>30.006</half_life>
+    <vol_dist>300</vol_dist>
+  </PK>
+</drug>
+```
+
+
