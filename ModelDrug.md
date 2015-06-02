@@ -8,3 +8,11 @@ There are three different ways of modelling antimalarial drug action in OpenMala
  intervention component), linked to a dynamic model of parasite densities in the course of an infection. The [treatment schedules and PK/PD parameterisations](ScenarioPharmacology) can be found in the pharmacology library. The drugs structural PK profile can be chosen from one of three PK models (described below).
 
 
+## Structural PK model options ##
+
+### One-compartment PK model ###
+
+The methodology required to simulate a one-compartment PK model, assuming first-order absorption, linear elimination and multiple doses (without lag time) was described previously in the Winter & Hastings (2011). It requires estimates of the volume of distribution `Vd` (L/kg) and the drug `half-life`(days). The half-life is converted to the drug elimination rate `λ` (/day) using ln(2) / `half_life`. 
+
+
+### Three-compartment PK model ###
