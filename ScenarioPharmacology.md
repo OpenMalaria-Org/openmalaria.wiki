@@ -93,10 +93,14 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
 </dosages>
 ```
 
-## Drug descriptions (including drug PK/PD parameterisation) ##
+## Drug PK/PD parameterisations ##
 
-The specific drug description required depends on the structural PK model. The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
+The specific drug description required depends on the structural PK model. 
 
+The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
+
+
+#### Description of a one-compartment PK model ####
 The PK/PD of a drug with a one-compartment PK model can be specified as follows: 
 ```xml
 <drug abbrev="MQ">
