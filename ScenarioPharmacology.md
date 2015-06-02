@@ -97,7 +97,7 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
 
 The specific drug description required depends on the structural PK model. The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
 
-Starting with the most pharmacology-related part, PK and PD data for one drug can be specified as below. [Also see the reference.](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-drug)
+The PK/PD of a drug with a one-compartment PK model can be specified as below. [Also see the reference.](https://github.com/vecnet/om_schema_docs/wiki/GeneratedSchema33Doc#elt-drug)
 ```xml
 <drug abbrev="MQ">
   <PD>
