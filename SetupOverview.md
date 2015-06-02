@@ -1,7 +1,3 @@
-# Participate in the volunteer computing effort! #
-
-If you would like to help the project by offering down-time on your computer to run simulations, join us at [malariacontrol.net](http://www.malariacontrol.net)
-
 # Running your own simulations #
 
 If you would like to run your own simulations you have the following options:
