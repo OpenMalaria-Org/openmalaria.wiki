@@ -97,7 +97,7 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
 
 The specific drug description required depends on the structural PK model. The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
 
-The PK/PD of a drug with a one-compartment PK model can be specified as below. [Also see the reference.](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug)
+The PK/PD of a drug with a one-compartment PK model can be specified as follows: 
 ```xml
 <drug abbrev="MQ">
   <PD>
@@ -114,6 +114,8 @@ The PK/PD of a drug with a one-compartment PK model can be specified as below. [
   </PK>
 </drug>
 ```
+For more information on individual parameters see the following [reference](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
+
 
 #### Sampling the elimination rate `k` (v34+) ####
 
