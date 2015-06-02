@@ -24,7 +24,7 @@ It is also possible to delay all doses (by some number of hours) without creatin
 
 ## Pharmacology ##
 
-The `<pharmacology>` element specifies drug parameters as well as schedules and dosage data. It has the following structure:
+The `<pharmacology>` element specifies drug schedules, dosage data, and pharmacokinetic parameters. It has the following structure:
 ```xml
 <pharmacology>
   <treatments>
@@ -45,7 +45,7 @@ The `<pharmacology>` element specifies drug parameters as well as schedules and 
 
 ### Treatment schedules ###
 
-Treatment schedules and dosage information is also stored in the `pharmacology` section. When a patient is treated (via a `treatPKPD` element), a schedule and a dosage table (`dosages`) must be specified by name. Drugs are prescribe according to the schedule, except that the dosage table modifies the quantity of drug given.
+When a patient is treated (via a `treatPKPD` element), a schedule and a dosage table (`dosages`) must be specified by name. Drugs are administered according to the schedule, except that the dosage table modifies the quantity of drug given.
 
 Doses can be calculated in one of three ways:
 
