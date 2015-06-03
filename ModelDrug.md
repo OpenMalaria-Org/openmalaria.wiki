@@ -14,14 +14,13 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
 The methodology required to simulate a one-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) is described in [Winter & Hastings (2011)](http://aac.asm.org/content/55/7/3380.full.pdf+html). 
 
+### Absorption-Conversion of a one-compartment PK model (v34 and later) ###
 
-### Three-compartment PK model (versions 34 and later) ###
+The methodology required to simulate a one-compartment absorption-conversion PK model was described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). It allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
+
+### Two or three-compartment PK model (v34 and later) ###
 
 The methodology required to simulate a three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](http://github.com/SwissTPH/openmalaria/wiki/docs/pkpd3compeq.pdf) ).
 
 Note a two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
-
-### Absorption-Conversion PK model (versions 34 and later) ###
-
-The methodology required to simulate a one-compartment absorption-conversion PK model was described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). It allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
