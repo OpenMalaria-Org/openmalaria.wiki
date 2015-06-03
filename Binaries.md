@@ -11,8 +11,7 @@ We can, upon request, create packages with binaries of the **OpenMalaria** simul
 
 ## Releases ##
 
-Here are links to pre-compiled binaries. For each release, the
-following may be added (contact us if something you need is missing):
+Pre-compiled binaries are found in the [binary-archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive). There are separate Downloads listed for each **OpenMalaria** release. Each of these downloads should contain the following files: (contact us if something you need is missing):
 
 ```
 source.zip      A copy of source code for this version (including test scenarios)
@@ -31,7 +30,6 @@ A [list of archives](https://github.com/SwissTPH/openmalaria/releases/tag/binary
   * Schema 30.4 (Linux 64-bit)
   * Schema 30.3 (Linux 64-bit and Windows 32-bit)
   * Schema 29 (Linux 32-bit)
-
 
 ## Troubleshooting ##
 
