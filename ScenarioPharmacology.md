@@ -120,6 +120,52 @@ The PK/PD of a drug with a one-compartment PK model can be specified as follows:
 ```
 For more information on individual parameters see the following [reference](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
 
+The OpenMalaria [snippets library for one-compartment drugs](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes parameters for artemether, artesunate, DHA, chloroquine, lumefrantrine, mefloquine and piperaquine. If using version 34 or later, artemether and artesunate should be simulated using the absorption-conversion PK model while piperaquine PK should be described using either a two or three-compartment PK model (details below). 
+
+#### Description of a two- or three-compartment PK model ####
+
+To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the elimination rate parameter _k_ (see below), the _m_exponent_ and elements describing `<compartment2>` and `<compartment3>` specific parameters. 
+
+The rate (/day) antimalarial drugs move between the central and peripheral compartments are described using the _a12_ and _a21_ parameters (exchange rate between the central and first peripheral compartment) or the _a13_ and _a31_ parameters (exchange rate between the central and second peripheral compartment). 
+
+For example, a two-compartment PK model requires:
+
+```xml
+<drug abbrev="PPQ"> 
+  <PD> ... </PD>
+  <PK>
+    <negligible_concentration>0.005</negligible_concentration>
+    <k mean="0.6242774566473989" sigma="0"/>
+    <m_exponent>0.25</m_exponent>
+    <vol_dist>173</vol_dist>
+    <compartment2>
+      <a12 mean="8.46242774566474" sigma="0"/>
+      <a21 mean="3.3058064516129035" sigma="0"/>
+    </compartment2>
+  </PK>
+</drug>
+```
+
+while a three-compartment PK model also requires:
+
+```xml
+<PK>
+  <compartment3>
+    <a13 mean="43.36156351791531" sigma="0"/>
+    <a31 mean="3.8155414012738853" sigma="0"/>
+  </compartment3>
+</PK>
+```
+
+Note if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
+
+The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes PK parameters for piperaquine when describe using a two or three-compartment PK model.
+
+#### Sampling parameters with an associated `sigma` parameter (v34+) ####
+In versions 34 and later of OpenMalaria parameter variability per-human can be added to certain PK parameters using the `sigma` (_σ_) parameter. 
+
+If `sigma` is present and greater than 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
+
 
 #### Sampling the elimination rate `k` (v34+) ####
 
