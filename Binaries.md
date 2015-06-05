@@ -1,7 +1,7 @@
 
 ## Releases ##
 
-Pre-compiled binaries are found in the [binary-archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive). There are separate downloads (.zip files) listed for each **OpenMalaria** release and operating system. Downloads for 64-bit Windows should contain the following folders and files: (contact us if something you need is missing):
+Pre-compiled binaries are found in the [binary-archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive). There are separate downloads (.zip files) listed for each **OpenMalaria** release and operating system. Usually you will want to use the most recent release (i.e. the one with the highest number (xx)). Downloads for 64-bit Windows should contain the following folders and files: (contact us if something you need is missing):
 
 ```
 densities.csv
@@ -12,7 +12,7 @@ scenario_xx.xsd
                    openMalaria.exe 
                    xerces-c_3_1.dll
 ```
-Downloads for other operating systems should corresponding directories:
+Downloads for other operating systems should contain corresponding directories:
 
 ```
 win32           Binaries plus a test scenario and batch file to run OM on 32-bit Windows (compatible with XP and probably newer versions)
@@ -20,5 +20,5 @@ linux64         Binaries for reasonably modern 64-bit linux versions
 mac os x        Mac OS X binaries
 ```
 
-Once you have downloaded the compiled binary for your operating system for the version (xx) you are using, the densities.csv file (except when using experimental one-day-time-step models), scenario_xx.xsd and a scenario XML file, you can proceed to [Setup and running of the program](SetupOverview).
+Once you have downloaded the compiled binary corresponding to your operating system and the **OpenMalaria** release (xx) you are using, the densities.csv file (except when using experimental one-day-time-step models), scenario_xx.xsd and a scenario XML file, you can proceed to [Setup and running of the program](UtilsRunning).
 
