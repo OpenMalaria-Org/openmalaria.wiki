@@ -119,6 +119,15 @@ The above commands are relevant for the command-lines too (the script files are,
 
 (If you don't know how to do the above, a [bash](http://www.google.com/search?q=bash+tutorial) or [shell](http://www.google.com/search?q=shell+tutorial) tutorial may be a good starting point.)
 
+# Tools #
+
+The configuration files for **OpenMalaria** are in XML format, which allows them to be edited by a text editor.  We recommend the following:
+
+  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
+  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
+  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
+
 ### Test scenarios ###
 
 OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
