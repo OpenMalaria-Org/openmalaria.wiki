@@ -10,20 +10,28 @@ xerces-c_3_1.dll
 
 ```
 
-Before running **OpenMalaria** one or more scenario .XML files must also be available  describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
+Before running **OpenMalaria** one or more scenario .XML files must also be present describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
 
-  * By running OpenMalaria directly from a command-line or shell script, as below
-  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
-  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
-
-In theory, one could also just (double) click on `openMalaria[.exe]` to run it. This, however, has some problems:
+#### (double) click on `openMalaria[.exe]` ####  
+This is not recommended since:
   * If errors occur, you can't see the error messages can't do any more than guess at the problem
   * The input scenario description file must always be named `scenario.xml` 
   * Output always goes to the same file (output.txt or output.txt.gz) and if this file already exists OpenMalaria won't run.
 
+#### Command line ####
+
+The above commands are relevant for the command-lines too (). On Windows this is usually not a convenient option, but on Unix is often the easiest way of doing things. To run OpenMalaria from a terminal on Linux or Mac,
+
+  * Open a terminal (xterm, konsole, iterm, etc.)
+  * `cd` to a directory containing the scenario file, `.xsd` file, and auxiliary files (`densities.csv`, etc)
+  * Check there is no existing `output.txt`/`output.txt.gz` or `ctsout.txt` file
+  * Run `./openMalaria --scenario MyScenario.xml` (or with another path)
+
+(If you don't know how to do the above, a [bash](http://www.google.com/search?q=bash+tutorial) or [shell](http://www.google.com/search?q=shell+tutorial) tutorial may be a good starting point.)
+
 #### Script files ####
 
-OpenMalaria can be launched using a simple script file.
+**OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt.  This makes it easier to run multiple simulations.
 
 On Windows, create a text file called `runOpenMalaria.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`), and add the following contents (using Notepad or a [better text editor](UtilsWindows)):
 ```
@@ -40,7 +48,7 @@ rm -f output.txt
 read
 ```
 
-I should also explain what those scripts do, and how you can edit them. The first line in the .sh file (`#!/bin/sh`) is required to say its a shell script (run by /bin/sh). The next line deletes the old output file using `del`/`rm` (we use the `-f` flag with `rm` to _force_ it to remove the old file, and not prompt "do you really want to delete ..."). Then we run OpenMalaria: note the name is different, and with unix .sh files we need to prepend it with `./`. We give it one option: `--scenario` which takes one argument, the file name of the input scenario document (you can change the name here; see below for more options). Finally, we use `pause`/`read` to make the terminal window running the script stay open until you press _return_ so that you can read any output. A summary of commands:
+The first line in the .sh file (`#!/bin/sh`) is required to say its a shell script (run by /bin/sh). The next line deletes the old output file using `del`/`rm` (we use the `-f` flag with `rm` to _force_ it to remove the old file, and not prompt "do you really want to delete ..."). Then we run OpenMalaria: note the name is different, and with unix .sh files we need to prepend it with `./`. We give it one option: `--scenario` which takes one argument, the file name of the input scenario document (you can change the name here; see below for more options). Finally, we use `pause`/`read` to make the terminal window running the script stay open until you press _return_ so that you can read any output. A summary of commands:
 
 | .sh | .bat | Description |
 |:----|:-----|:------------|
@@ -49,7 +57,31 @@ I should also explain what those scripts do, and how you can edit them. The firs
 | rm | del | Delete a file |
 | read | pause | Something to wait for user input |
 
-You may also want to know what options you can use with OpenMalaria. The following is what it prints with the --help option (actually, more options have been added recently; run with --help yourself to see):
+#### Methods of running **OpenMalaria** for advanced users ####
+
+  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
+  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
+
+## Editing XML files and scripts ##
+
+Scripts and XML Format configuration files can be edited by a text editor.  We recommend the following approaches:
+
+  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
+  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
+  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
+
+### Test scenarios ###
+
+OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
+[examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
+
+If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
+
+### Command line options of **OpenMalaria** ###
+
+In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option), other options are available.  The current set of such options can be viewed by running the --help option.  The following lists the options available with version 33.
+
 ```
 ./openMalaria -h
 OpenMalaria simulator of malaria epidemiology and control, schema version 33
@@ -106,31 +138,4 @@ Debugging options:
 
 Printed help; exiting...
 ```
-(Probably the --scenario option is the only one you'll want to use.)
 
-#### Command line ####
-
-The above commands are relevant for the command-lines too (the script files are, in fact, just a list of commands used by the shell/command prompt). On Windows this is usually not a convenient option, but on Unix is often the easiest way of doing things. To run OpenMalaria from a terminal on Linux or Mac,
-
-  * Open a terminal (xterm, konsole, iterm, etc.)
-  * `cd` to a directory containing the scenario file, `.xsd` file, and auxiliary files (`densities.csv`, etc)
-  * Check there is no existing `output.txt`/`output.txt.gz` or `ctsout.txt` file
-  * Run `./openMalaria --scenario MyScenario.xml` (or with another path)
-
-(If you don't know how to do the above, a [bash](http://www.google.com/search?q=bash+tutorial) or [shell](http://www.google.com/search?q=shell+tutorial) tutorial may be a good starting point.)
-
-## Editing XML files and scripts ##
-
-The XML Format configuration files can be edited by a text editor.  We recommend the following approaches for editing XML files and scripts :
-
-  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
-  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
-  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
-  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
-
-### Test scenarios ###
-
-OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
-[examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
-
-If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
