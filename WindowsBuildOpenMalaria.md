@@ -2,7 +2,12 @@
 
 ## Set up ##
 
-Create a working directory. Checkout **OpenMalaria** into a sub-folder (see the [Source](http://code.google.com/p/openmalaria/source/checkout) tab). Perhaps use TortoiseSvn for this...
+1. Create a working directory. 
+2. Checkout **OpenMalaria** into a sub-folder from this URL https://github.com/SwissTPH/openmalaria.git.
+
+You will need a git client program to do the checkout.
+
+If you don't know what git is or how to set up a git client, please read on here: https://help.github.com/articles/set-up-git/#platform-windows
 
 ## Tools ##
 Building **OpenMalaria** requires the following tools:
