@@ -10,7 +10,7 @@ xerces-c_3_1.dll
 
 ```
 
-Before running **OpenMalaria** one or more scenario .XML files must be available  describing the required simulations. (New installations can be tested using pre-defined test simulations).  There are several ways of running individual and batches of scenarios:
+Before running **OpenMalaria** one or more scenario .XML files must also be available  describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
 
   * By running OpenMalaria directly from a command-line or shell script, as below
   * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
