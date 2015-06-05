@@ -31,3 +31,27 @@ Schema (XSD) files are also available. Files with names like `scenario_32.xsd` a
   * [Schema v30](https://github.com/SwissTPH/openmalaria/tree/schema-30.4/schema)
   * [Schema v32](https://github.com/SwissTPH/openmalaria/tree/schema-32/schema)
   * [Schema latest code (development version)](https://github.com/SwissTPH/openmalaria/tree/develop/schema)
+# OpenMalaria simulator #
+
+The simulator can be:
+
+  * run via the command line download the appropriate, usually the most recent file from the binary archive [below](Binaries#releases) then see [UtilsRunning](UtilsRunning)
+  * used with a graphical user interface (outdated; see [OpenMalariaTools](openmalariaTools) )
+  * complied from source and run via command line, see [BuildSystem](BuildSystem)
+  * run over the BOINC volunteer computing network, see [malariacontrol.net ](http://malariacontrol.net/)
+
+We can, upon request, create packages with binaries of the **OpenMalaria** simulator and a few examples for win32/OS X/linux 32/64-bit platforms. Mac users are invited to follow the build instructions for their operating system. Please ask us for more information if none of the links above provide what you need.
+
+## Troubleshooting ##
+
+Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues). However you contact us, please include a copy of the error message that is generated.
+
+REVIEW {
+# Experiment creator #
+
+The experiment creator tool is designed to produce a full set of XML files for an experiment from a set of sweeps (factors) each with one or more arms (values). [more ... ](ExperimentDesign)}
+
+REVIEW {
+# Schema translator # 
+
+A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)}
