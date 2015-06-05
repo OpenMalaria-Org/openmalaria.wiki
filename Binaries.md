@@ -1,13 +1,3 @@
-# OpenMalaria simulator #
-
-The simulator can be:
-
-  * run via the command line download the appropriate, usually the most recent file from the binary archive [below](Binaries#releases) then see [UtilsRunning](UtilsRunning)
-  * used with a graphical user interface (outdated; see [OpenMalariaTools](openmalariaTools) )
-  * complied from source and run via command line, see [BuildSystem](BuildSystem)
-  * run over the BOINC volunteer computing network, see [malariacontrol.net ](http://malariacontrol.net/)
-
-We can, upon request, create packages with binaries of the **OpenMalaria** simulator and a few examples for win32/OS X/linux 32/64-bit platforms. Mac users are invited to follow the build instructions for their operating system. Please ask us for more information if none of the links above provide what you need.
 
 ## Releases ##
 
@@ -31,21 +21,3 @@ A [list of archives](https://github.com/SwissTPH/openmalaria/releases/tag/binary
   * Schema 30.3 (Linux 64-bit and Windows 32-bit)
   * Schema 29 (Linux 32-bit)
 
-## Troubleshooting ##
-
-Note that, for Windows, in addition to the other [Dependencies](Dependencies), the Microsoft .net framework is a prerequisite. If you don't have .net, it can be downloaded from [Microsoft](http://www.microsoft.com/net/).
-
-If you get an error message like "The Program can't start because MSVCR110.dll is missing from your computer.", install it for your system x64 or x86 (for 32 bit) from http://www.microsoft.com/en-us/download/confirmation.aspx?id=30679.
-
-
-Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues). However you contact us, please include a copy of the error message that is generated.
-
-
-# Experiment creator #
-
-The experiment creator tool is designed to produce a full set of XML files for an experiment from a set of sweeps (factors) each with one or more arms (values). [more ... ](ExperimentDesign)
-
-
-# Schema translator #
-
-The scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)
