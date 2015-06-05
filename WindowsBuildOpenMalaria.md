@@ -16,7 +16,7 @@ Building **OpenMalaria** requires the following tools:
 
 ## Dependencies ##
 
-  * the Default build requires the Microsoft .net framework Git - download and install it for your system x64 or x86 (for 32 bit) from  [Microsoft](http://www.microsoft.com/net).
+  * the Default build requires the Microsoft .net framework - download and install it for your system x64 or x86 (for 32 bit) from  [Microsoft](http://www.microsoft.com/net).
 
   * the Boinc build has an [openssl](https://www.openssl.org/) dependency. Checkout http://boinc.berkeley.edu/svn/trunk/boinc_depends_win_vs2005 into the same directory as boinc is in.
 
