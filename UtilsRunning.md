@@ -1,6 +1,6 @@
 ## Running scenarios ##
 
-If you have downloaded a valid **OpenMalaria** binary for release xx from the [binary archive](binary-archive) and want to run simulations then you should copy the following files to a folder on your computer: 
+If you have downloaded a valid **OpenMalaria** binary for release xx from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) and want to run simulations then you should copy the following files to a folder on your computer: 
 
 ```
 densities.csv
@@ -121,7 +121,7 @@ The above commands are relevant for the command-lines too (the script files are,
 
 ### Test scenarios ###
 
-OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](binary-archive) then you have also downloaded a folder of these tests. This page describes how one can run these tests and run other scenarios.  **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
+OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
 [examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
 
 If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
