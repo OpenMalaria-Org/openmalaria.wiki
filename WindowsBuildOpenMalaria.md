@@ -1,10 +1,11 @@
-# Set up #
+# Windows Build of **OpenMalaria** #
 
-Create a working directory. Checkout OpenMalaria into a sub-folder (see the [Source](http://code.google.com/p/openmalaria/source/checkout) tab). Perhaps use TortoiseSvn for this...
+## Set up ##
 
-# Dependencies #
+Create a working directory. Checkout **OpenMalaria** into a sub-folder (see the [Source](http://code.google.com/p/openmalaria/source/checkout) tab). Perhaps use TortoiseSvn for this...
+
 ## Tools ##
-Building OpenMalaria requires the following tools:
+Building **OpenMalaria** requires the following tools:
   * A build system:
     * Visual Studio (at least version 8.0 (2005), 2012 Express under testing, both 32-bit and 64-bit work)
     * Code::Blocks, along with some compiler (recommended:  [install the version with mingw](http://www.codeblocks.org/downloads/5#windows)) (not actually tested, but should work if you can build/get libraries)
@@ -13,7 +14,13 @@ Building OpenMalaria requires the following tools:
   * Python 2.x (not 3.x) - download from [here](http://www.python.org).
   * Git - download the basic version at [git-scm](http://git-scm.com/) or download a GUI (e.g. SourceTree)
 
-### Common steps ###
+## Dependencies ##
+
+  * the Default build requires the Microsoft .net framework Git - download and install it for your system x64 or x86 (for 32 bit) from  [Microsoft](http://www.microsoft.com/net).
+
+  * the Boinc build has an [openssl](https://www.openssl.org/) dependency. Checkout http://boinc.berkeley.edu/svn/trunk/boinc_depends_win_vs2005 into the same directory as boinc is in.
+
+## Common steps ##
 
 Create a directory for project sources, e.g. `om` in your Documents folder or `C:\develop`. This is where you should clone repositories to with Git.
 
@@ -74,7 +81,7 @@ Just download the source (you don't need to compile anything, just extract and s
 I don't know which is the oldest compatible version; I know 1.41.0 and most newer versions work. Newer versions may need to have their version number added in openmalaria/CMakeLists.txt (search for Boost\_ADDITIONAL\_VERSIONS).
 
 
-# Build #
+## Build ##
 
 Clone OpenMalaria with git, then follow the CMake instructions [above](WindowsBuildOpenMalaria#common-steps). You _will_ need to tweak the configuration to point out various libraries and headers.
 
@@ -94,9 +101,9 @@ You can select the Debug/Release/... build mode, but it seems you have to rebuil
 
 If on Visual Studio 2005 (and maybe others), when inside VS5, open the Properties of the project OpenMalaria, Check Configuration Properties/Linker/Input. If Ignore Specific Library has LIBCMT, replace with MSVCRT. If you don't do this change, OpenMalaria will compile but not run.
 
+## Compiling without a .net dependency and with Xerces statically linked ##
 
-# Compiling without a .net dependency and with Xerces statically linked #
-(Ignore this section unless you **know** you want to do this. It's mostly notes to make a BOINC release version with minimal dependencies.)
+(Ignore this section unless you **know** you want to do this. It's mostly notes to make a BOINC release version with minimal dependencies. If you get an error message like "The Program can't start because MSVCR110.dll is missing from your Computer", when you attempt to run OpenMalaria this is because of the default .net dependency.)
 
 Please remember that you have to use the xerces static library, which is not given precompiled in the xsd install.
 
@@ -109,7 +116,7 @@ In the cmake configuration for OpenMalaria:
   * edit `CMAKE_CXX_FLAGS_*` (whichever build mode you're interested in): change "/MD" to "/MT" (or "/MDd" to "/MTd")
   * edit `CMAKE_CXX_FLAGS`: add "/D XERCES\_STATIC\_LIBRARY"
 
-# Running Simulations #
+## Running Test Simulations ##
 
 If you want to run the tests,
   * Visual Studio: build the "RUN\_TESTS" target
@@ -118,13 +125,10 @@ If you want to run the tests,
 
 If you want to run individual simulations using your own scenario.xml file then use the command line from build directory or create a .bat file in the build directory.
 
+## Troubleshooting ##
 
-# Troubleshooting #
-
-## '_read_ : is not a member of 'std::basic\_istream<_Elem,_Traits>' ##
+### '_read_ : is not a member of 'std::basic\_istream<_Elem,_Traits>' ###
 
 Update BOINC (this is caused by a wierd macro in BOINC).
 
-## openssl dependency ##
 
-Checkout http://boinc.berkeley.edu/svn/trunk/boinc_depends_win_vs2005 into the same directory as boinc is in.
