@@ -119,9 +119,9 @@ The above commands are relevant for the command-lines too (the script files are,
 
 (If you don't know how to do the above, a [bash](http://www.google.com/search?q=bash+tutorial) or [shell](http://www.google.com/search?q=shell+tutorial) tutorial may be a good starting point.)
 
-# Tools #
+## Editing XML files and scripts ##
 
-The configuration files for **OpenMalaria** are in XML format, which allows them to be edited by a text editor.  We recommend the following:
+The XML Format configuration files can be edited by a text editor.  We recommend the following approaches for editing XML files and scripts :
 
   * [Windows](UtilsWindows) — a convenient text editor, and archive tool
   * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
