@@ -1,33 +1,24 @@
 ## Running scenarios ##
 
-< The following is a provisional version of the text for this section>
+If you have downloaded a valid **OpenMalaria** binary for release xx and want to run simulations then you should copy the following files to a folder on your computer: 
 
-(If you have downloaded a valid **OpenMalaria** binary and want to run simulations then you should copy the following files to a folder on your computer: 
-
-OpenMalaria.exe
-
+```
 densities.csv
+scenario_xx.xsd
+openMalaria.exe 
+xerces-c_3_1.dll
 
-scenario_33.xsd
+```
 
-Scenario.XML)
+Before running **OpenMalaria** one or more scenario .XML files must be available  describing the required simulations. New installations can be tested using pre-defined test simulations.  There are several ways of running individual and batches of scenarios:
 
-
-### Test scenarios ###
-
-If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
-
-### General scenarios ###
-
-Individual and batches of scenarios can be run using
-
-  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * By running OpenMalaria directly from a command-line or shell script, as below
-  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually)
+  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
+  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
 
 In theory, one could also just (double) click on `openMalaria[.exe]` to run it. This, however, has some problems:
   * If errors occur, you can't see the error messages can't do any more than guess at the problem
-  * It always uses the `scenario.xml` input file
+  * The input scenario description file must always be named `scenario.xml` 
   * Output always goes to the same file (output.txt or output.txt.gz) and if this file already exists OpenMalaria won't run.
 
 #### Script files ####
@@ -128,14 +119,9 @@ The above commands are relevant for the command-lines too (the script files are,
 
 (If you don't know how to do the above, a [bash](http://www.google.com/search?q=bash+tutorial) or [shell](http://www.google.com/search?q=shell+tutorial) tutorial may be a good starting point.)
 
-# Introduction #
+### Test scenarios ###
 
 OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual. This page describes how one can run these tests and run other scenarios.  **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. Some further
 [examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
 
-## Schema versions ##
-
-OpenMalaria's [scenarios](ScenarioDesign) are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the `--version` command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. `scenario_23.xsd`) must be present, usually in the working directory, when running a scenario.
-
-Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) is needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the [SchemaTranslator](XmlUpdateScenario) tool.
-
+If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
