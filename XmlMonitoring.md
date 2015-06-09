@@ -80,7 +80,7 @@ The `SurveyOptions` element controls which survey measures are [output](OutputFi
 </SurveyOptions>
 ```
 
-These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.hpp](https://github.com/SwissTPH/openmalaria/blob/develop/master/mon/OutputMeasures.hpp) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
+These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.hpp) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
 
 The "second column" column indicates the meaning of the contents
 of the second column of [output files](OutputFiles). The "cohort" column
