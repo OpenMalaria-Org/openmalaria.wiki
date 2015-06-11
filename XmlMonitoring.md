@@ -6,71 +6,11 @@
 
 The monitoring system is described [here](Monitoring) and within the [scenario configuration reference](XmlScenario#Monitoring_element:_monitoring).
 
-## Units ##
-
-### Special output values ###
-
-Some outputs are the result of averaging a measure over the number of simulated individuals for a specified duration. If the denominator number of individuals in this average is zero, the resulting value isn't valid, so an output value of **nan** (or "-nan" - short for Not A Number) is reported.
-To make detection of computation errors easier, we try to avoid outputting **nan** values in discrete survey outputs. The same is not true for continuous outputs: several of these may output **nan** values at the beginning of the simulation or other times.
-
-For the drug costing measures no value is listed at all for drugs never prescribed since the last survey.
-
-### EIR ###
-
-The units we generally use for EIR are _entomological inoculations per time period as measured in adults_ where the time period may be days, years, or the model's time step (currently 1 or 5 days).
-
-Since children are smaller than adults our model assumes they are less likely to be bitten by mosquitoes. However, most information we have on EIR tends to be measured in adults. We try to make our units equivalent, either by only considering bites in adults or by scaling the mean availability of all people in the population (children and adults) compared to a population composed only of adults (this mean relative availability is the "human availability" output available in continuous-reporting mode).
-
-## Continuous measures ##
-
-This output format was introduced in schema version 19; some outputs were added later. There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table below.
-
-The following outputs are currently available, and can be enabled by adding a sub-element to `continuous` within the monitoring section of the XML, for example:
-```xml
-<continuous period="1">
-  <option name="input EIR" value="true"/>
-</continuous>
-```
-
-All options not otherwise specified are point-time outputs. The 'versions' column lists the OpenMalaria versions for which this output is available, going back as far as version 30 (previous history was not checked; this was last updated for version 32rc2).
-
-| output | versions | description |
-|:-------|:---------|:------------|
-| N\_v0 | 30 - 32 | The number of mosquitoes that emerge and survive to first host seeking, per day (mosquito emergence rate) |
-| N\_v | 30 - 32 | The total number of host seeking mosquitoes |
-| O\_v | 30 - 32 | The number of infected host seeking mosquitoes |
-| S\_v | 30 - 32 | The number of infectious host seeking mosquitoes |
-| P\_A | 30 - 32 | The probability that a mosquito doesn't find a host and doesn't die on given night |
-| P\_df | 30 - 32 | The probablity that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
-| P\_dif | 30 - 32 | The probability that a mosquito finds a host on a given night, feeds, gets infected with _P. falciparum_ and survives to return to the host-seeking population |
-| alpha | 30.1 - 32 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
-| P\_B | 30.1 - 32 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
-| P\_C\*P\_D | 30.1 - 32 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
-| input EIR | 30 - 32 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
-| simulated EIR | 30 - 32 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
-| hosts | 30 - 32 | Total number of human hosts (fixed) |
-| host demography | 30 - 32 | Number of humans less than 1, 5, 10, 15, and 25 years of age respectively |
-| recent births | 30 - 32 | Number of new humans since last report |
-| patent hosts | 30 - 32 | Number of humans with detectible parasite density |
-| human infectiousness | 30 - 32 | Infectiousness of humans to mosquitoes, also known as kappa. This is the probability that a mosquito becomes infected at any single feed on a human. |
-| human age availability | 30 - 32 | Mean age-based availability of humans to mosquitoes relative to a human adult (doesn't include any other availability factors, such as vector-model rate or intervention protections). |
-| immunity h | 30 - 32 | Average of `_cumulativeh` parameter across humans, which is the cumulative number of infections received since birth |
-| immunity Y | 30 - 32 | Average (mean) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
-| median immunity Y | 30 - 32 | Average (median) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
-| new infections | 30 - 32 | Number of new infections since last report, including super infections as with survey measure 43. |
-| num transmitting humans | 30 - 32 | Number of humans who are infectious to mosquitoes |
-| nets owned | 30 - 31 | Number of people owning a bed net. Note that people cannot own more than one of a single type of net, so this is usually also the number of nets owned. For version 32, use ITN coverage instead. |
-| ITN coverage | 32 | The number of people owning any type of net divided by the population size. This does not count nets parameterised with the "GVI" model, only those using the "ITN" model. |
-| IRS coverage | 32 | The number of people currently protected by any type of IRS divided by the population size. It does not count IRS configured with the "GVI" model. |
-| GVI coverage | 32 | The number of people currently protected by any GVI (generic vector intervention) divided by the population size. Note that even if "GVI" is used to model two very different interventions (e.g. deterrents and nets), this is the coverage by "at least one of" these interventions, not separate coverage levels. This includes nets, IRS and other interventions modelled using the "GVI" intervention model but not those using the separate "ITN" or "IRS" models. |
-| mean hole index | 30 - 31 | Average hole-index of all nets (will be not-a-number when no nets are owned) |
-| mean insecticide content | 30 - 31 | Average insecticide content of all nets in mg/m² (will be not-a-number when no nets are owned) |
-| IRS insecticide content | 30.1 - 31 | Average insecticide content of hut walls over all houses ([new IRS model](ModelIntervVector#newer-model) version 2 only); added in schema 30 |
-| IRS effects | 30.1 - 31 | Average effect of IRS on the following three factors: availablity to mosquitoes, preprandial killing, postprandial killing; mean across all humans; both [IRS models](ModelIntervVector#indoor-residual-spraying) version 1 and 2; added in schema 30 |
-| resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
-| requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
-
 ## Survey measures ##
+
+Survey measures are output at specified time points in the simulation, with the timing of the Surveys as described in the `surveys` element of the xml, which is a sub-element of the [Monitoring element](XmlScenario#Monitoring_element:_monitoring). The effect of including a measure in the xml is that this output will appear in the main text file output: `output.txt`
+
+The following table lists the available measures that can be monitored at any given Survey.  ## Survey measures ##
 
 The `SurveyOptions` element controls which survey measures are [output](OutputFiles#measures). Omitting an option has the same effect as listing it with value "false". The "measure" in the table should be input into the XML to enable an output, which will appear in the `output.txt` with a numeric "id" (also below). Configuration example:
 ```xml
@@ -82,11 +22,7 @@ The `SurveyOptions` element controls which survey measures are [output](OutputFi
 
 These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.hpp) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
 
-The "second column" column indicates the meaning of the contents
-of the second column of [output files](OutputFiles). The "cohort" column
-indicates whether, when per-cohort outputs are enabled, this output measure is
-reported seperately for each cohort set output or only once (if a number, it
-lists either the first or the first and last OpenMalaria versions for which the
+The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last OpenMalaria versions for which the
 output is per cohort).
 
 
@@ -131,7 +67,7 @@ output is per cohort).
 | 33 | Vector\_Ov  | vector species | n |  Number of infected host seeking mosquitoes at this time step. |
 | 34 | Vector\_Sv  | vector species | n |  Number of infectious host seeking mosquitoes at this time step. |
 | 35 | inputEIR   | (unused)       | n | (Previously Vector\_EIR\_Input.) Input EIR (rate entered into scenario file for vector/non-vector model). Units (schema 24 and later): average inoculations per adult over the time period since the last survey measured in infectious bites per person per time step. |
-| 36 | simulatedEIR | (unused)     | n | (Previously Vector\_EIR\_Simulated.) EIR generated by transmission model as measured by inoculations recieved by adults. Units as above (output 35). |
+| 36 | simulatedEIR | (unused)     | n | (Previously Vector\_EIR\_Simulated.) EIR generated by transmission model as measured by inoculations recieved by adults. Units as for output 35. |
 | 37 |  |  |  | (removed) |
 | 38 |  |  |  | (removed) |
 | 39 | Clinical\_RDTs  | (unused) | 24-31 |  Number of Rapid Diagnostic Tests used |
@@ -179,3 +115,70 @@ output is per cohort).
 | 71 | logDensByGenotype | age group | y | For each infection genotype, sum across humans the natural log of parasite density (like sumlogDens but per genotype). |
 | 72 | nHostDrugConcNonZero | age group | y | For each drug type in the pharmacology section of the XML, report the number of humans with non-zero concentration of this drug in their blood. |
 | 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
+
+## Continuous measures ##
+
+Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continous output is enabled by adding a sub-element to `continuous`.
+
+For example:
+
+```xml
+<continuous period="1">
+  <option name="input EIR" value="true"/>
+</continuous>
+```
+The continuous output appears in the text file 'ctsout.txt'.
+
+The following table lists the measures that can be monitored in this way. The 'versions' column lists the #OpenMalaria# versions for which this output is available, going back as far as version 30 (previous history was not checked).
+
+| output | versions | description |
+|:-------|:---------|:------------|
+| N\_v0 | 30 - 32 | The number of mosquitoes that emerge and survive to first host seeking, per day (mosquito emergence rate) |
+| N\_v | 30 - 32 | The total number of host seeking mosquitoes |
+| O\_v | 30 - 32 | The number of infected host seeking mosquitoes |
+| S\_v | 30 - 32 | The number of infectious host seeking mosquitoes |
+| P\_A | 30 - 32 | The probability that a mosquito doesn't find a host and doesn't die on given night |
+| P\_df | 30 - 32 | The probablity that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
+| P\_dif | 30 - 32 | The probability that a mosquito finds a host on a given night, feeds, gets infected with _P. falciparum_ and survives to return to the host-seeking population |
+| alpha | 30.1 - 32 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
+| P\_B | 30.1 - 32 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
+| P\_C\*P\_D | 30.1 - 32 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
+| input EIR | 30 - 32 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
+| simulated EIR | 30 - 32 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
+| hosts | 30 - 32 | Total number of human hosts (fixed) |
+| host demography | 30 - 32 | Number of humans less than 1, 5, 10, 15, and 25 years of age respectively |
+| recent births | 30 - 32 | Number of new humans since last report |
+| patent hosts | 30 - 32 | Number of humans with detectible parasite density |
+| human infectiousness | 30 - 32 | Infectiousness of humans to mosquitoes, also known as kappa. This is the probability that a mosquito becomes infected at any single feed on a human. |
+| human age availability | 30 - 32 | Mean age-based availability of humans to mosquitoes relative to a human adult (doesn't include any other availability factors, such as vector-model rate or intervention protections). |
+| immunity h | 30 - 32 | Average of `_cumulativeh` parameter across humans, which is the cumulative number of infections received since birth |
+| immunity Y | 30 - 32 | Average (mean) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
+| median immunity Y | 30 - 32 | Average (median) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
+| new infections | 30 - 32 | Number of new infections since last report, including super infections as with survey measure 43. |
+| num transmitting humans | 30 - 32 | Number of humans who are infectious to mosquitoes |
+| nets owned | 30 - 31 | Number of people owning a bed net. Note that people cannot own more than one of a single type of net, so this is usually also the number of nets owned. For version 32, use ITN coverage instead. |
+| ITN coverage | 32 | The number of people owning any type of net divided by the population size. This does not count nets parameterised with the "GVI" model, only those using the "ITN" model. |
+| IRS coverage | 32 | The number of people currently protected by any type of IRS divided by the population size. It does not count IRS configured with the "GVI" model. |
+| GVI coverage | 32 | The number of people currently protected by any GVI (generic vector intervention) divided by the population size. Note that even if "GVI" is used to model two very different interventions (e.g. deterrents and nets), this is the coverage by "at least one of" these interventions, not separate coverage levels. This includes nets, IRS and other interventions modelled using the "GVI" intervention model but not those using the separate "ITN" or "IRS" models. |
+| mean hole index | 30 - 31 | Average hole-index of all nets (will be not-a-number when no nets are owned) |
+| mean insecticide content | 30 - 31 | Average insecticide content of all nets in mg/m² (will be not-a-number when no nets are owned) |
+| IRS insecticide content | 30.1 - 31 | Average insecticide content of hut walls over all houses ([new IRS model](ModelIntervVector#newer-model) version 2 only); added in schema 30 |
+| IRS effects | 30.1 - 31 | Average effect of IRS on the following three factors: availablity to mosquitoes, preprandial killing, postprandial killing; mean across all humans; both [IRS models](ModelIntervVector#indoor-residual-spraying) version 1 and 2; added in schema 30 |
+| resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
+| requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
+
+There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table above.
+
+### Missing values ###
+
+Some outputs are the result of averaging a measure over the number of simulated individuals for a specified duration. If the denominator number of individuals in this average is zero, the resulting value isn't valid, so an output value of **nan** (or "-nan" - short for Not A Number) is reported.
+To make detection of computation errors easier, we try to avoid outputting **nan** values in discrete survey outputs. The same is not true for continuous outputs: several of these may output **nan** values at the beginning of the simulation or other times.
+
+For the drug costing measures no value is listed at all for drugs never prescribed since the last survey.
+
+### EIR Units ###
+
+The units we generally use for EIR are _entomological inoculations per time period as measured in adults_ where the time period may be days, years, or the model's time step (currently 1 or 5 days).
+
+Since children are smaller than adults our model assumes they are less likely to be bitten by mosquitoes. However, most information we have on EIR tends to be measured in adults. We try to make our units equivalent, either by only considering bites in adults or by scaling the mean availability of all people in the population (children and adults) compared to a population composed only of adults (this mean relative availability is the "human availability" output available in continuous-reporting mode).
+
