@@ -26,6 +26,7 @@
 		- [Monitoring measures](XmlMonitoring)
 		- [Health systems](ScenarioHealthSystem)
 		- [Pharmacology data](ScenarioPharmacology)
+			- [Drug resistance](DrugResistanceGenotypes)
 		- [Transmission model](ScenarioTransmission)
 			- [Vector-transmission](XmlEntoVector)
 		- [Interventions](ModelInterventions)
