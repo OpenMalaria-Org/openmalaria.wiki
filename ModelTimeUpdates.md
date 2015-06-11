@@ -16,8 +16,8 @@ The simulation proceeds roughly as follows:
   * the XML document is read, model constants are set and some variables initialised
   * an initial human population is created
   * a warm-up period of one human life span is run
-  * some extra simulation to initialise the transmission model may happen
-  * the intervention phase starts
+  * there may be some extra simulations to adjust the mosquito population to the pre-specified Transmission situation.
+  * the intervention phase starts. 
 
 ## Warm-up ##
 
@@ -31,7 +31,7 @@ At this point, the transmission model's **`initIterate()`** method is called. Th
 
 In the [non-vector model](ModelTransmission#non-vector-transmission),  **`initIterate()`** prepares the model to switch to dynamic transmission mode (if enabled) and indicates the next phase should be started.
 
-In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks whether or not the simulated EIR could significantly better reproduce the EIR requested in the scenario file or not. If so, it makes some adjustments and indicates the simulation should continue for six years before calling **`initIterate()`** again.  Once it is confirmed that the simulated EIR sufficiently approximates the requested EIR, tje simulator indicates the simulation should be run for another year to let mosquito parameters stabilize before indicating that the next phase, dynamic transmission, may begin.
+In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks whether or not the simulated EIR could significantly better reproduce the EIR requested in the scenario file or not. If so, it makes some adjustments and indicates the simulation should continue for six years before calling **`initIterate()`** again.  Once it is confirmed that the simulated EIR sufficiently approximates the requested EIR, the simulator indicates the simulation should be run for another year to let mosquito parameters stabilize before indicating that the next phase, dynamic transmission, may begin.
 
 In the event that the the model has attempted to initiate itself 10 times without success, the simulation exits with an error.
 
@@ -41,6 +41,13 @@ Finally, the so called "intervention period" starts: the period during which int
 
 Only once the intervention periods starts are the constants **`tI₀`** and **`tEnd`** known for certain. At this point the **`tI`** time measure starts being useful.
 
+## Modes of calculating EIR during the different periods of the simulation ##
+
+The Entomological Infection Rate [EIR](EIR) can be calculated in three modes: `equilibriumMode`, where the daily EIR from the scenario file is used directly, `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. 
+
+The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. 
+
+The user has control of the mode used when the intervention phase of the simulation is initiated, (by modifying the `mode` parameter within the `entomology` element of the xml). If interventions act only on humans, then the `mode` is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this to be proportional to the Intervention modified infectiousness of the human population (i.e. by `kappa_d / initialKappa_d` where `d` is the day-of-year). TODO{If interventions act on mosquitoes as well .... }
 
 # Time steps #
 
