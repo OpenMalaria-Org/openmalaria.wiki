@@ -34,7 +34,7 @@
 	- [Experiments](ExperimentDesign)
 	- Tools
 		- [Windows utilities](UtilsWindows)
-		- [Scripts for running **OpenMalaria**](UtilsRunScripts)
+		- [Scripts for running and analysing output](UtilsRunScripts)
 		- [Updating schema version](XmlUpdateScenario)
 		- [LiveGraph](LiveGraph)
 	- Technical Details
