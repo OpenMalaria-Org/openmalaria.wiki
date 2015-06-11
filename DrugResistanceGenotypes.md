@@ -1,2 +1,39 @@
-** Drug Resistance Genotypes **
+#### Multiple genotypes ####
 
+Multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes).  This is possible only when modeling PK/PD dynamics.
+
+Genotypes are specified in the [parasiteGenetics element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-parasiteGenetics), which in turn is part of the [drug element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
+
+Each set of PD parameters is labelled a ["phenotype"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-restriction) elements, i.e. the "restriction".
+
+An example:
+```xml
+<drug abbrev="CQ">
+  <PD>
+    <!-- three alleles match those described above -->
+    <phenotype name="sensitive">
+      <restriction onLocus="mdr" toAllele="sensitive"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.02</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+    <phenotype name="resistant">
+      <restriction onLocus="mdr" toAllele="resistant"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.04</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+    <phenotype name="highly resistant">
+      <restriction onLocus="mdr" toAllele="highly resistant"/>
+      <max_killing_rate>3.45</max_killing_rate>
+      <IC50>0.08</IC50>
+      <slope>1.6</slope>
+    </phenotype>
+  </PD>
+  <PK>
+    <negligible_concentration>0.00036</negligible_concentration>
+    <half_life>30.006</half_life>
+    <vol_dist>300</vol_dist>
+  </PK>
+</drug>
+```
