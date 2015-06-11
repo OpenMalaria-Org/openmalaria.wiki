@@ -21,7 +21,7 @@ An example:
     </locus>
   </parasiteGenetics>
 ```
-The "initialFrequency" values should sum to one (what happens if they don't).
+The "initialFrequency" values must sum to one (if they don't, an error message is displayed requesting the sum of the initial probabilities of alleles equals 1).
 The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (can the fitness of sensitives be >1)?   
 
 #### Assignment of drug resistance phenotypes ####
