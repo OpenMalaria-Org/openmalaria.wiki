@@ -1,6 +1,4 @@
 - *[Introduction](Home)*
-	- [Terminology](Terminology)
-	- [How to apply OpenMalaria to field sites](Instructions)
 - *[Model descriptions](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
@@ -49,4 +47,6 @@
 		- [Building on Mac](MacBuildOpenMalaria)
 		- [Building on Windows](WindowsBuildOpenMalaria)
 		- [Testing your build](TestSystem)
+- *[Terminology](Terminology)*
+- *[How to apply OpenMalaria to field sites](Instructions)*
 - *[Publications on OpenMalaria](References)*
