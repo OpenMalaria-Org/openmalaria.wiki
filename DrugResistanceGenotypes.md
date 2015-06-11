@@ -1,10 +1,10 @@
 #### Multiple genotypes ####
 
-Multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes).  This is possible only when modeling PK/PD dynamics.
+Multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes).  This is possible only with the options for modeling [explicit pharmacokinetics and pharmacodynamics] (https://github.com/SwissTPH/openmalaria/wiki/ModelDrug).
 
 Genotypes are specified in the [parasiteGenetics element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-parasiteGenetics), which in turn is part of the [drug element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
 
-Each set of PD parameters is labelled a ["phenotype"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-restriction) elements, i.e. the "restriction".
+Each set of PD parameters is labelled a ["phenotype"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-restriction) elements, i.e. the "restriction" specifies to which allele of which locus the specified pharmacodynamics apply.
 
 An example:
 ```xml
@@ -37,3 +37,5 @@ An example:
   </PK>
 </drug>
 ```
+
+To monitor the effects on parasite gene frequencies and parasite load, the number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities can be recorded in simulated surveys.
