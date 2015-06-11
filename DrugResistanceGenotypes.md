@@ -4,7 +4,7 @@ With the simple success/failure models in which drug treatment either clears all
 
 ### Multiple genotypes ###
 
-With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (https://github.com/SwissTPH/openmalaria/wiki/ModelDrug), multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes). Application this functionality requires that multiple genotypes should be declared (with each assigned initial frequencies in the parasite population and relative fitness in the absence of drug pressure); the corresponding phenotypes (i.e. pharmacodynammics) specified, and the outcomes monitored (as below):  
+With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (https://github.com/SwissTPH/openmalaria/wiki/ModelDrug), multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes). Application this functionality requires that multiple genotypes should be declared (with each assigned initial frequencies in the parasite population and relative fitness in the absence of drug pressure); the corresponding phenotypes (i.e. pharmacodynamics) specified, and the outcomes monitored (as below):  
 
 #### Declaration of multiple parasite genotypes ####
 
