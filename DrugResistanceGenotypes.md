@@ -1,6 +1,10 @@
+#### Drug resistance in success/failure models ####
+
+With the simple success/failure models in which drug treatment either clears all infections in the host  or does nothing (the treatSimple  option in the health system / intervention component) drug resistance can be included by reducing the probability that treatment is effective.  This does not allow for the effects of drug pressure on the level of resistance.  
+
 #### Multiple genotypes ####
 
-Multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes).  This is possible only with the options for modeling [explicit pharmacokinetics and pharmacodynamics] (https://github.com/SwissTPH/openmalaria/wiki/ModelDrug).
+With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (https://github.com/SwissTPH/openmalaria/wiki/ModelDrug), multiple drug resistance genotypes can be simulated (though *OpenMalaria* does not currently simulate mutation or genetic exchange so it cannot be used to model the origins of new resistance genotypes/phenotypes).  
 
 Genotypes are specified in the [parasiteGenetics element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-parasiteGenetics), which in turn is part of the [drug element](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
 
