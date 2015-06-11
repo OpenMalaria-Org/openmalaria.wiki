@@ -1,6 +1,8 @@
 # Transmission models #
 
-While the malaria parasite cycle within humans is modelled by using a [model of individual malaria infections](ModelWithinHost), the entomological part of malaria transmission is modelled with a discrete-time population model that records only how many mosquitoes belong in each of several categories at each time. We currently have two different [variants of the entomological models](ModelTransmission).
+While the malaria parasite cycle within humans is modelled by using a [model of individual malaria infections](ModelWithinHost), the entomological part of malaria transmission is modelled with a discrete-time population model that records only how many mosquitoes belong in each of several categories at each time. The models assume that the infectious (sporozoite positive) mosquitoes act to distribute infections at random to the human population (with human exposure proportionate to availability).  There is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
+
+We currently have two different [variants of the entomological models](ModelTransmission).
 
 The "Non-vector" variant does not allow the user to modify the vectorial capacity and is appropriate for modeling situations where interventions (such as chemotherapy or vaccines that only act on humans).  
 
@@ -45,3 +47,28 @@ When mode=2 this same data is used as the transmission during the intervention p
 ### Vector parameters: `vector` ###
 
 [Vector-model parameter description.](XmlEntoVector)
+
+
+**OpenMalaria** currently supports two distinct sets of algorithms for transmission models:  vector transmission and non-vector transmission.
+
+## Vector transmission ##
+
+_An explicit population model of vectors, including sub-populations infected by and infectious with malaria parasites. Allows modelling of vector interventions._
+
+The vector transmission model used by **OpenMalaria** is required for modeling interventions that have effects on mosquitoes, and hence change the vectorial capacity.
+
+Simulations that include non-periodic changes in the vectorial capacity use a seasonally forced version of the difference equation model for vector dynamics of [Chitnis et al (2008)Journal of Biological Dynamics Vol. 2, No. 3, July 2008, 259–285](http://dx.doi.org/10.1080/17513750701769857), further described in [Chitnis et al (2010) American Journal of Tropical Medicine and Hygiene Vol. 83, No. 2, 230--240](http://www.ajtmh.org/cgi/content/full/83/2/230).
+
+XML parameters for specifying this sub-model are described [here](XmlEntoVector).
+
+### Mosquito Population Dynamics ###
+
+Extensions to the vector model, described [here](ModelMosqPopDynamics).
+
+## Non-vector transmission ##
+
+_A simple "non vector" model: this assumes a fixed seasonal vectorial capacity, and either forces infection rates (EIR) or makes EIR dependent on human infectiousness to vectors while forcing vectorial capacity. Does not allow interventions that modify vectorial capacity._
+
+When the non-vector model is used, there is no explicit modeling of the mosquito population. Initial exposure of humans to infectious mosquito bits is input and any intervention effects on transmission to the mosquito translate into proportionate effects on transmission back to the human.   The 'Non-vector transmission' sub-model can be used only when there are no interventions affecting the vectorial capacity and is described in:
+[Smith et al, 2006.](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
+
