@@ -1,6 +1,6 @@
 # Transmission models #
 
-While the malaria parasite cycle within humans is modelled by using an agent-based [model](ModelWithinHost), the entomological part of malaria transmission must be modelled in a less detailed manner. We currently have two [models available](ModelTransmission).
+While the malaria parasite cycle within humans is modelled by using a [model of individual malaria infections](ModelWithinHost), the entomological part of malaria transmission is modelled with a discrete-time population model that records only how many mosquitoes belong in each of several categories at each time. We currently have two different [variants of the entomological models](ModelTransmission).
 
 ## Common entomological data ##
 
@@ -18,8 +18,8 @@ Entomological data are described by the `entomology` element, containing either 
   </nonVector>
 </entomology>
 ```
-
 Attributes of the `entomology` element:
+
 | name | type | description |
 |:-----|:-----|:------------|
 | name | text | A user-friendly name for the transmission settings |
