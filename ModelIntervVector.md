@@ -1,18 +1,19 @@
 # Mosquito-stage interventions #
 
-The following table lists vector control interventions that can be implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this. 
+The following table lists vector control interventions that can be implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this.  In some cases there is more than one way of simulating the intervention: for details of each follow the links under 'Implementation'   
 
-Insecticide Treated Nets (ITNs)
-Long-Lasting Insecticide Treated Nets (LLINs)
-Indoor Residual Spraying (IRS)
+|Intervention                                   | Implementation | Deployment method | [Transmission model(s)](ModelTransmission) |
+|:----------------------------------------------|:---------------|:------------------|:----------------------------------------------|
+| Insecticide Treated Nets (ITNs)              | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| Long-Lasting Insecticide Treated Nets (LLINs)| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| Indoor Residual Spraying (IRS)               | [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) | 
+
 Larviciding
 Odour-baited traps
 Zoo-prophylaxis
 Insecticidal baits
 Repellents
 
-| Intervention | Deployment method | [Transmission model(s)](ModelTransmission) |
-|:-------------|:------------------|:----------------------------------------------|
 | [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
 | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
@@ -22,9 +23,7 @@ Repellents
 
 ## Change EIR ##
 
-The entomological innoculation rate (EIR)  intervention is used to override the default transmission settings. It can be used, for example, to switch to EIR settings recorded during a trial. It can only be used with the non-vector transmission model.
-
-This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. It is described like:
+The `changeEIR` intervention is used to override the default transmission settings. It can only be used with the `non-vector` transmission model. It is used to simulate the impact of an intervention package with known impact on EIR, either on public health outcomes, or on as a factor modifying the impacts of interventions that can be simulated with the `non-vector` transmission model. It can be used, for example, to switch to EIR settings recorded during a trial, while retaining the main transmission description for the warm-up and pre-trial periods of the simulation. This intervention updates the transmission model with an entirely new description. It is described like:
 
 ```xml
 <interventions>
@@ -44,7 +43,7 @@ The new EIR is always matched to the whole intervention period, thus must contai
 
 Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
 
-Deployming a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
+Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
 ## Net / indoor spraying interventions ##
 
