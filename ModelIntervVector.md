@@ -13,12 +13,15 @@ The following table lists vector control interventions that can be implemented i
 |Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Odour-baited traps                            | [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) |  
+|Zoo-prophylaxis| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+|Insecticidal baits| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+|Odour-baited traps| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+  
 
 
 Source reduction
 |Larviciding| [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
 
-Odour-baited traps
 Zoo-prophylaxis
 Insecticidal baits
 Repellents
@@ -368,5 +371,5 @@ Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 imp
 ### <a name="Animals/Traps"></a>Interventions using animals or mosquito traps ###
 
 **OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
-- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e.[Host seeking](ModelIntervVector#death-rate-increase-or-decrease-while-host-seeking), 
+- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e.[host-seeking](ModelIntervVector#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelIntervVector#probability-of-death-while-ovipositing).
 - including in the simulation a cohort of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
