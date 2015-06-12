@@ -21,7 +21,7 @@ Surveys are periodic summaries at predefined time-steps.  At those time-steps, i
 
 ### Survey measures ###
 
-Exactly which measures will be output by a simulation depends on the `SurveyOptions` element. This contains a list of options, for example:
+Standard outputs from **OpenMalaria** are intended to simulate the collection of data at a cross-sectional survey of the whole population. The measures output may include cross-sectional data from the time of the survey and/or values summed over the population since the previous survey. Exactly which measures will be output by a simulation depends on the `SurveyOptions` element. This contains a list of options, for example:
 
 ```xml
 <SurveyOptions>
