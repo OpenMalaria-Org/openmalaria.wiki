@@ -1,6 +1,15 @@
 # Mosquito-stage interventions #
 
-The following table lists interventions which have been implemented in **OpenMalaria**, and which deployment method(s) are available for them:
+The following table lists vector control interventions that can be implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this. 
+
+Insecticide Treated Nets (ITNs)
+Long-Lasting Insecticide Treated Nets (LLINs)
+Indoor Residual Spraying (IRS)
+Larviciding
+Odour-baited traps
+Zoo-prophylaxis
+Insecticidal baits
+Repellents
 
 | Intervention | Deployment method | [Transmission model(s)](ModelTransmission) |
 |:-------------|:------------------|:----------------------------------------------|
@@ -305,7 +314,7 @@ Example, clearing vector infections multiple times in line with above note about
 
 The following interventions are all applied at the vector population level (not to specific human or non-human hosts). [Their description in the XML and deployment is described here.](ModelInterventions#host-independent-vector-interventions)
 
-### Seeking death rate increase (or decrease) ###
+### Death rate increase (or decrease) while host seeking ###
 
 The [vector model](ModelTransmission#vector-transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
 
@@ -346,3 +355,7 @@ Each day, some population of new vectors emerge from water bodies to join the po
 ```
 
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
+
+## Zooprophylaxis and Odour-baited Traps ##
+
+**OpenMalaria** has only limited functionality for explicit Simulation of interventions that are targeted against non-human hosts.  Such interventions e.g. zoo-prophylaxis or odour-baited traps can be simulated by applying the intervention to a cohort of hosts that have zero susceptibility to infection.
