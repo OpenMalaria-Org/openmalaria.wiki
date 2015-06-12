@@ -12,7 +12,8 @@ The following table lists vector control interventions that can be implemented i
 |                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Odour-baited traps                            | [Animal/trap](ModelIntervVector#Interventions-using-animals-or-mosquito-traps) |  
+|Odour-baited traps                            | [Animal/trap](ModelIntervVector#animals-traps) |  
+
 
 Source reduction
 |Larviciding| [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
@@ -364,7 +365,7 @@ This intervention acts on top of whichever emergence model is in use by specifyi
 
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
 
-### Interventions using animals or mosquito traps ###
+### <a name="Animals/Traps"></a>Interventions using animals or mosquito traps ###
 
 **OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
 - simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle.
