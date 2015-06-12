@@ -1,6 +1,6 @@
 # Transmission models #
 
-While the malaria parasite cycle within humans is modelled by using a [model of individual malaria infections](ModelWithinHost), we currently have two different [variants of the entomological models](ModelTransmission).
+The malaria parasite cycle within humans is modelled by using a [model of individual malaria infections](ModelWithinHost).  There are two different [variants of the entomological models](ModelTransmission).
 
 The "Non-vector" variant does not consider mosquito dynamics and hence does not allow the user to modify the vectorial capacity.  It is appropriate for modeling situations where interventions (such as chemotherapy or vaccines that only act on humans) and is described in:
 [Smith et al, 2006.](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
