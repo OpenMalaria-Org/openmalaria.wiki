@@ -362,6 +362,6 @@ Each day, some population of new vectors emerge from water bodies to join the po
 
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
 
-## Interventions using animals or mosquito traps ##
+### Interventions using animals or mosquito traps ###
 
 **OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by including in the Simulation  a cohort of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
