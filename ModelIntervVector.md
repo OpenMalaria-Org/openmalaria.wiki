@@ -14,12 +14,13 @@ The following table lists vector control interventions that can be implemented i
 |Ivermectin                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Odour-baited traps                            | [Animal/trap](ModelIntervVector#Interventions-using-animals-or-mosquito-traps) |  
 
-
+Source reduction
 Larviciding
 Odour-baited traps
 Zoo-prophylaxis
 Insecticidal baits
 Repellents
+Environmental change
 
 | [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
 | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
@@ -350,7 +351,9 @@ Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional
 
 ### Emergence reduction (or increase) ###
 
-Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. This intervention acts on top of whichever emergence model is in use by specifying a killing factor; the emergence rate becomes `"old rate" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
+Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. Modifications of the emergence rate with the `EmergenceReduction` intervention can be used to simulate either short-term (e.g. larviciding) or long-term (e.g. environmental modification) interventions that modify these emergence rates, including weather, climate or other environmental changes that may increase transmission potential. 
+
+This intervention acts on top of whichever emergence model is in use by specifying a killing factor; the emergence rate becomes `"old rate" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
 ```xml
 <anopheles mosquito="...">
@@ -364,4 +367,6 @@ Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 imp
 
 ### Interventions using animals or mosquito traps ###
 
-**OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by including in the Simulation  a cohort of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
+**OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
+- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle.
+- including in the simulation a cohort of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
