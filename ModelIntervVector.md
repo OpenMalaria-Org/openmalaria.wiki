@@ -5,8 +5,15 @@ The following table lists vector control interventions that can be implemented i
 |Intervention                                   | Implementation | Deployment method | [Transmission model(s)](ModelTransmission) |
 |:----------------------------------------------|:---------------|:------------------|:----------------------------------------------|
 | Insecticide Treated Nets (ITNs)              | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 | Long-Lasting Insecticide Treated Nets (LLINs)| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 | Indoor Residual Spraying (IRS)               | [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) | 
+|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|Ivermectin                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+ 
+
 
 Larviciding
 Odour-baited traps
@@ -59,7 +66,7 @@ They are deployed as [human-targeting interventions](ModelInterventions#human-ta
 
 ### Generic vector intervention (GVI) ###
 
-This model can simulate the effects bed nets, IRS, deterrents, and maybe even ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
+This model can simulate the effects bed nets, IRS, deterrents, and ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
 
 GVI effects are described like this:
 
