@@ -1,8 +1,8 @@
-
-
-# Vector parameters #
+# Vector transmission in mosquitoes #
 
 The vector model allows simulation of any number of different vectors, each of which can have different interactions with hosts, where hosts may be humans or one of a few specified non-human populations (e.g. sprayed & unsprayed animals).
+
+The vector element of the XML allows specification of both the parameters of the life-cycle of the mosquito vector, and of the level of transmission at the start of the simulation.
 
 The vector element consists of a list of one `anopheles` sub-element for each vector taxon, followed by a list of zero or more `nonHumanHosts` sub-elements. Each has a name, which serves as an identifier for the Anopheles species or non-human-host category (for example, to match per-species vector intervention parameters specified elsewhere with the correct species).
 
@@ -41,7 +41,7 @@ Other per-species mosquito parameters (except non-human-host interaction) are de
 
 ## Non-human host parameters ##
 
-Non-human parameters are contianed within two sets of elements (all called `nonHumanHosts`): for vector transmission as a whole, and per species.
+Non-human hosts should be specified to allow for zoophily.  Non-human parameters are contained within two sets of elements (all called `nonHumanHosts`): for vector transmission as a whole, and per species.
 
 The first is a list of sub-elements of the `vector` element (under `entomology`), each containing just the category `name` and the `number` of hosts of that type.
 
