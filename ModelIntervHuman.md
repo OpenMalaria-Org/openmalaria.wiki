@@ -3,19 +3,17 @@
 The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
 
 | Intervention | XML element | applicable | timed deployment | age-based deployment |
-|:-------------||:-------------|:-----------|:-----------------|:---------------------|
+|:-------------|:-------------|:-----------|:-----------------|:---------------------|
 | Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
+|  | [decisionTree](ModelIntervHuman#decisiontree) | from version 33 | yes | yes |
 | Change case management | [changeHS](ModelIntervHuman#change-heath-system) | all versions | yes | no |
-| [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
-| [IPT](ModelIntervHuman#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
-| [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
-| [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
-| [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
-| [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
-| [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
-| [decisionTree](ModelIntervHuman#decisiontree) | from version 33 | yes | yes |
-
-ScenarioHealthSystem
+| Vaccination | [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
+| Intermittent Preventive Treatment | [IPT](ModelIntervHuman#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
+| Mass drug administration | [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
+|  | [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
+|  | [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
+|  | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
+|  | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 
 ## Change heath system ##
 
