@@ -15,6 +15,10 @@ The following table lists interventions which have been implemented in OpenMalar
 |  | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 |  | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 
+##  Case Management ##
+
+All **OpenMalaria** simulations require specification of [case Management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [Change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
+
 ## Change heath system ##
 
 This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. It is described like:
