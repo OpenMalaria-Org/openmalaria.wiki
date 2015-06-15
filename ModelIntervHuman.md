@@ -33,7 +33,6 @@ This intervention updates the health-system by providing an entirely new descrip
 
 Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [[healthSystem|ScenarioHealthSystem]] element used to describe the initial health system.
 
-
 ## Vaccines ##
 
 These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
@@ -44,11 +43,28 @@ Three vaccine types are simulated. Prior to schema 32, all configured vaccine ty
   * Blood-stage vaccine (vaccineType `BSV`): acts as a killing factor on blood-stage parasites
   * Transmission-blocking vaccine (vaccineType `TBV`): one minus this scales the probability of transmission to mosquitoes
 
+### Efficacy ###
+
+Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
+
+The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
+
+Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "m × (1 - m)^2 / (1 - m + β)" (thus a large β=efficacyB can be used to minimise variance).
+
+### Doses and schedules ###
+
+Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
+
+Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
+
+From schema 32, both mass and continuous deployments act, by default, like any other intervention: select the target population randomly according to coverage, then deliver. This behaviour can be changed, though (to simulate the old behaviour or do something else) by specifying `vaccMaxCumDoses` and/or `vaccMinPrevDoses`. These attributes are specified per deployment. After selecting an individual, the vaccine is administered only if the total number of doses will not exceed `vaccMaxCumDoses` and the number of doses prior to this administration is at least `vaccMinPrevDoses`. If not specified, `vaccMinPrevDoses` defaults to 0 and `vaccMaxCumDoses` to a very large number (> 10^9), thus have no effect. Use of these attributes can cause true coverage to be less than the coverage requested.
+
 ### Description in XML ###
 
 For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]).
 
 Vaccines need to be configured per-scenario. From schema 32, each vaccine effect is described separately, then deployed within one or more interventions:
+
 ```xml
 <interventions name="...">
   <human>
@@ -131,26 +147,81 @@ For schemas (?) up to 31, a `description` element is given for each enabled vacc
 
 Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV, BSV, TBV`.
 
-### Efficacy ###
-
-Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
-
-The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
-
-Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "m × (1 - m)^2 / (1 - m + β)" (thus a large β=efficacyB can be used to minimise variance).
-
-### Doses and schedules ###
-
-Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
-
-Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
-
-From schema 32, both mass and continuous deployments act, by default, like any other intervention: select the target population randomly according to coverage, then deliver. This behaviour can be changed, though (to simulate the old behaviour or do something else) by specifying `vaccMaxCumDoses` and/or `vaccMinPrevDoses`. These attributes are specified per deployment. After selecting an individual, the vaccine is administered only if the total number of doses will not exceed `vaccMaxCumDoses` and the number of doses prior to this administration is at least `vaccMinPrevDoses`. If not specified, `vaccMinPrevDoses` defaults to 0 and `vaccMaxCumDoses` to a very large number (> 10^9), thus have no effect. Use of these attributes can cause true coverage to be less than the coverage requested.
-
-
 ## Mass Drug Administration ##
 
 This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+
+MDA using Coartem:
+
+```xml
+<human>
+<effect id="Coartem">
+<MDA>
+<diagnostic>
+<stochastic specificity="0.942" dens_50="50"/>
+</diagnostic>
+<drugEffect>
+<compliance pCompliance="0.75" nonCompliersMultiplier="0"/>
+<compliersEffective>
+<timestep pClearance="0.8"/>
+<timestep pClearance="0.3"/>
+</compliersEffective>
+</drugEffect>
+</MDA>
+</effect>
+```
+
+MDA using DHP (note effective coverage of 75%){TODO, check this}
+
+```xml
+<effect id="DHP_MDA">
+-<MDA>
+-<drugEffect>
+<compliance pCompliance="0.75" nonCompliersMultiplier="0"/>
+<compliersEffective>
+<timestep pClearance="0.8"/>
+<timestep pClearance="0.5"/>
+<timestep pClearance="0.3"/>
+<timestep pClearance="0.1"/>
+</compliersEffective>
+</drugEffect>
+</MDA>
+</effect>
+```
+
+Mass screen and treat can be simulated by adding a diagnostic test into the XML for MDA: e.g. for DHP 
+
+```xml
+<effect id="DHP_MSAT">
+<MDA>
+<diagnostic>
+<stochastic specificity="0.942" dens_50="50"/>
+</diagnostic>
+<drugEffect>
+<compliance pCompliance="0.75" nonCompliersMultiplier="0"/>
+<compliersEffective>
+<timestep pClearance="0.8"/>
+<timestep pClearance="0.5"/>
+<timestep pClearance="0.3"/>
+<timestep pClearance="0.1"/>
+</compliersEffective>
+</drugEffect>
+</MDA>
+</effect>
+```
+
+Primaquine acts by blocking transmission stages.  This effect is equivalent to that of a transmission blocking vaccine (TBV) (though the duration may be very different) and can thus be parameterised as such.
+
+```xml
+-<effect id="Primaquine">
+-<TBV>
+<!-- Actual half-life of Primaquine is 8 hours. Use 2 days in order to accurately simulate gametocyte clearance -->
+<decay function="exponential" L="0.005555556"/>
+<efficacyB value="0.001"/>
+<initialEfficacy value="1"/>
+</TBV>
+</effect>
+```
 
 ### Components for versions >= 33 ###
 
@@ -158,7 +229,8 @@ These are applicable starting from schema version 33. For rough equivalents in o
 
 #### treatSimple ####
 
-This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
+`treatSimple` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
+
 ```xml
 <component id="MDA">
   <treatSimple durationBlood="1t" durationLiver="0"/>
@@ -292,6 +364,7 @@ As the `pSelection` parameter hints, multiple options can be used with different
 ```
 
 Since less configuration was available prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
+
 ```xml
 <MDA>
   <!-- optionally a diagnostic here -->
