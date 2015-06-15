@@ -17,7 +17,7 @@ The following table lists interventions which have been implemented in OpenMalar
 
 ##  Case Management ##
 
-All **OpenMalaria** simulations require specification of [case Management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [Change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
+All **OpenMalaria** simulations require specification of [case management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [Change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
 
 ## Change heath system ##
 
