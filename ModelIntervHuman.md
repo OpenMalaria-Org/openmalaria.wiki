@@ -155,18 +155,18 @@ MDA using Coartem:
 
 ```xml
 <human>
-<effect id="Coartem">
-<MDA>
-<diagnostic>
-<stochastic specificity="0.942" dens_50="50"/>
-</diagnostic>
-<drugEffect>
-<compliance pCompliance="0.75" nonCompliersMultiplier="0"/>
-<compliersEffective>
-<timestep pClearance="0.8"/>
-<timestep pClearance="0.3"/>
-</compliersEffective>
-</drugEffect>
+  <effect id="Coartem">
+  <MDA>
+    <diagnostic>
+      <stochastic specificity="0.942" dens_50="50"/>
+    </diagnostic>
+  <drugEffect>
+    <compliance pCompliance="0.75" nonCompliersMultiplier="0"/>
+    <compliersEffective>
+    <timestep pClearance="0.8"/>
+    <timestep pClearance="0.3"/>
+    </compliersEffective>
+  </drugEffect>
 </MDA>
 </effect>
 ```
