@@ -1,4 +1,4 @@
-# Clinical models and health systems #
+# Case management #
 
 We have two different [[clinical models|ModelClinical]] implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [["model" element|ScenarioDesign#model-of-natural-history]] of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
 
