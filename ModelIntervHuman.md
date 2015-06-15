@@ -2,9 +2,10 @@
 
 The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
 
-| intervention | applicable | timed deployment | age-based deployment |
-|:-------------|:-----------|:-----------------|:---------------------|
-| [changeHS](ModelIntervHuman#change-heath-system) | all versions | yes | no |
+| Intervention | XML element | applicable | timed deployment | age-based deployment |
+|:-------------||:-------------|:-----------|:-----------------|:---------------------|
+| Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
+| Change case management | [changeHS](ModelIntervHuman#change-heath-system) | all versions | yes | no |
 | [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
 | [IPT](ModelIntervHuman#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
 | [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
@@ -13,6 +14,8 @@ The following table lists interventions which have been implemented in OpenMalar
 | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 | [decisionTree](ModelIntervHuman#decisiontree) | from version 33 | yes | yes |
+
+ScenarioHealthSystem
 
 ## Change heath system ##
 
