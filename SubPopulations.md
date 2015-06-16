@@ -1,7 +1,5 @@
 ## Subpopulations ##
 
-This is a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
-
 ### Motivations ###
 
 **Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals.  **Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, one should consider whether the same subset of the population or a different, randomly chosen subset receive the intervention.
@@ -15,7 +13,7 @@ To address these issues, OpenMalaria (from version 32) features the following co
 
 ### Sub-populations, recruitment and expiry ###
 
-Every [human-targeting intervention component](ModelInterventions#human-targeting-interventions) defines a sub-population: the sub-population is identified by the same `id` (identifier) as the intervention component.
+Sub-populations and cohorts are implemented as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).  Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component.
 
 The members of a sub-population are determined by recruitment and expiry rules; each sub-population initially has no members. _Recruitment_ is tied to intervention deployment: each human receiving this intervention automatically becomes a member of the associated sub-population. A human's membership to the sub-population _expires_ when any of the following happens:
   * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelIntervVector#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
