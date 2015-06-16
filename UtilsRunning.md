@@ -64,9 +64,10 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 
 ## Scenario files ##
 
-Each **OpenMalaria** simulation is described by a file in Extended Markup Language (XML) specifying the parameters and models to be used. This consists of the following main subsections:
+Each **OpenMalaria** simulation is described by a file in Extended Markup Language (XML) specifying the parameters and models to be used. These files have a modular structure with the following main subsections:
+[Human demography](ModelDemography), [Transmission model](ScenarioTransmission), [Parasite Dynamics within humans](ModelWithinHost), [Clinical (illness) models](ModelClinical), [Interventions](ModelInterventions), [Monitoring systems](Monitoring).
 
-  
+Constructing scenario files from scratch can be challenging: pre-existing [test scenarios](UtilsRunning#test-scenarios) and [XML snippets](snippets) should be used as templates for any specific application. 
 
 ### Test scenarios ###
 
