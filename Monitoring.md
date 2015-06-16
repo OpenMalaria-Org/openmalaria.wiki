@@ -35,48 +35,15 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
-### Cohort-modes ###
-
-#### From version 32 ####
-
-Multiple cohort outputs possible 
-
-&lt;TODO&gt;
-
-
-
-#### Prior to version 32 ####
-
-By default, survey data comes from the whole simulated population. In order to restrict human measures of all surveys to only a cohort, set `cohortOnly="true"`:
+By default, survey data comes from the whole simulated population. It is also possible to specify monitoring only for a [defined cohort](SubPopulations).  Prior to version 32 only a single cohort could be specified.  In order to restrict human measures of all surveys only to the cohort, set `cohortOnly="true"`:
 
 ```xml
 <monitoring name="..." cohortOnly="true">
   ...
 </monitoring>
 ```
-
-If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population. It is currently not possible to get outputs for both the cohort and the entire population except by running the simulation twice; this will be addressed in the future.
-
-A cohort must also be selected. To do this, (pseudo-)interventions have been added to select individuals either from a proportion of the population at some time point, and to continuously select some proportion of individuals as they reach a set age. See [cohort-selecting pseudo interventions](ModelIntervMisc#cohort-selection).
-
-Note: as of schema 32, multiple cohorts may be used, but the output format has not been updated to handle per-cohort outputs. In this version, `cohortOnly="true"` means output comes from humans enrolled in _any cohort_.
-
-#### Time to first event ####
-
-Three options exist to allow measuring _time-to-first-event_:
-
-| firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
-|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
-| firstTreatmentOnly | Remove individuals from the cohort when they first seek treatment | Intended for measuring time to first episode with passive case detection |
-| firstInfectionOnly | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection | Intended for measuring time to first infection, using active case detection |
-
-These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
-
-```xml
-<monitoring name="..." cohortOnly="true" firstBoutOnly="true">
-  ...
-</monitoring>
-```
+To make use of this option, the [membership of the cohort](ModelItervMisc#recruitment-only) must be specified.
+From version 32 onwards multiple cohorts are possible.
 
 ### Survey time points ###
 
