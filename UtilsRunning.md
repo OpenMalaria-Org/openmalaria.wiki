@@ -10,7 +10,7 @@ xerces-c_3_1.dll
 
 ```
 
-Before running **OpenMalaria** one or more scenario .XML files must also be present describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
+Before running **OpenMalaria** one or more [scenario .XML](UtilsRunning#scenario-files) files must also be present describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
 
 #### (double) click on `openMalaria[.exe]` ####  
 This is not recommended since:
@@ -62,14 +62,11 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
   * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
 
-## Editing XML files and scripts ##
+## Scenario files ##
 
-Scripts and XML Format configuration files can be edited by a text editor.  We recommend the following approaches:
+Each **OpenMalaria** simulation is described by a file in Extended Markup Language (XML) specifying the parameters and models to be used. This consists of the following main subsections:
 
-  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
-  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
-  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
-  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
+  
 
 ### Test scenarios ###
 
@@ -77,6 +74,15 @@ OpenMalaria comes with several [test scenarios](https://github.com/SwissTPH/open
 [examples](http://openmalaria.googlecode.com/svn/application_deployment/examples/) can be used. The [centre scenario](http://openmalaria.googlecode.com/svn/application_deployment/examples/centre_scenario.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point.
 
 If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
+
+### Editing Scenario XML files and scripts ###
+
+Scripts and XML Format configuration files can be edited by a text editor.  We recommend the following approaches:
+
+  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
+  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
+  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
 
 ### Command line options of **OpenMalaria** ###
 
