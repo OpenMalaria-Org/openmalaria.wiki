@@ -3,7 +3,8 @@ Generated schema _ documentation
 This page is automatically generated from the following schema file: `scenario_current.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-34 at 2015-06-16 generated from @tph-thuering
+This state represents a prerelease for schema-34 at June 16th 2015 generated from __@tph-thuering__
+of commit [6ffd822620c48ae315ca3afb9a5b86ea9d6df720](https://github.com/SwissTPH/openmalaria/commit/6ffd822620c48ae315ca3afb9a5b86ea9d6df720) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
 
 Key:
 ```
