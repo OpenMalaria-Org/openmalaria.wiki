@@ -10,7 +10,7 @@
 
 **OpenMalaria** aims to use populations with realistic age distributions for malaria endemic populations, which remain the same throughout the simulation. The simulations also run with constant population sizes, while each simulated human is born, grows older, and may die during the course of the simulation. The requirement to approximate both demographically [stable and stationary populations](http://en.wikipedia.org/wiki/Demography) is met by simulating migrations. After individuals who die from malaria (direct or indirect) are removed from the population, the demography model uses out-migrations to enforce the specified age-structure and births to keep population size constant.
 
-The user of **OpenMalaria** need only specify the age distribution required for the simulations.  However we recommend use of a previously tested distribution and provide no guarantee that the algorithm will function for any specific age distribution (the outputs are not very sensitive to small differences in age distribution).
+The user of **OpenMalaria** need only specify the age distribution required for the simulations.  However we recommend use of a previously tested distribution and provide no guarantee that the algorithm will function for any specific age distribution (the outputs are not very sensitive to small differences in age distribution so you may well want to use the standard age distribution below).
 
 ![img/graphs/human-demography.png](img/graphs/human-demography.png)
 
@@ -45,3 +45,5 @@ Our standard set of demography data comes from Ifakara, Tanzania:
 ```
 
 The only aspect of this we commonly change is the population size. Population sizes below around 1000 humans tend to have large amounts of stochastic noise (although this is still clearly noticeable with 1000 humans, particularly in low-frequency outputs such as deaths resulting from malaria). Large numbers increase computation time and RAM usage; as a rough guide 100,000 individuals when using a 5-day time-step or 10,000 individuals when using a 1-day time-step should require somewhere (very roughly, depending on machine performance) in the region of two hours computation.
+
+
