@@ -68,7 +68,7 @@ It is described with standard [timed deployment](ModelInterventions#timed-descri
 
 ## Recruitment only ##
 
-To allow recruitment into a sub-population without an associated intervention deployment, the psuedo-intervention `recruitmentOnly` can be used:
+To allow recruitment into a sub-population without an associated intervention deployment, the pseudo-intervention `recruitmentOnly` can be used:
 
 ```xml
 <interventions>
