@@ -2,7 +2,7 @@
 
 The vector model allows simulation of any number of different vectors, each of which can have different interactions with hosts, where hosts may be humans or one of a few specified non-human populations (e.g. sprayed & unsprayed animals).
 
-The vector element of the XML allows specification of both the parameters of the life-cycle of the mosquito vector, and of the level of transmission at the start of the simulation.
+The vector element of the XML allows specification of both the parameters of the life-cycle of the mosquito vector, and of the level of transmission at the start of the simulation. 
 
 The vector element consists of a list of one `anopheles` sub-element for each vector taxon, followed by a list of zero or more `nonHumanHosts` sub-elements. Each has a name, which serves as an identifier for the Anopheles species or non-human-host category (for example, to match per-species vector intervention parameters specified elsewhere with the correct species).
 
@@ -38,6 +38,8 @@ Other per-species mosquito parameters (except non-human-host interaction) are de
 | mosqProbResting | double | probability | Probability of mosquito successfully resting after finding a resting site |
 | mosqProbOvipositing | double | probability | Probability of a mosquito successfully laying eggs given that it has rested |
 | mosqHumanBloodIndex | double | proportion | Human blood index: the proportion of resting mosquitoes which fed on human blood during the last feed  |
+
+The default use (with the parameters described above) follows the original Ross-Macdonald model in assuming that intervention-induced reductions in adult mosquitoes do not affect the numbers of emerging females. The extension to incorporate a full-life cycle model that can capture effects of adulticiding on emergence is described [here](ModelMosqPopDynamics).
 
 ## Non-human host parameters ##
 
