@@ -2,6 +2,7 @@
 - *[Model descriptions](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
+		- [Sub Populations and cohorts](SubPopulations)
 	- [Transmission model](ScenarioTransmission)
 		- [Vector bionomics and transmission to humans](XmlEntoVector)
 		- [Human infectiousness to mosquitoes](ModelTransmission)
