@@ -1,10 +1,10 @@
 # Human demography and population definitions #
 
-**OpenMalaria** is a program for simulating malaria dynamics in endemic populations.  Each simulation is intended to represent a single site (corresponding e.g. to a village or district).  For most applications it is important to include simulate humans with the different age groups of humans represented in approximately the correct proportions. [This section] explains how this is achieved.  
+**OpenMalaria** is a program for simulating malaria dynamics in endemic populations.  Each simulation is intended to represent a single site (corresponding e.g. to a village or district).  For most applications it is important to include simulate humans with the different age groups of humans represented in approximately the correct proportions. [This section](ModelDemography#age-distributions-birth-and-death-rates) explains how this is achieved.  
 
 **OpenMalaria** does not explicitly simulate the sex or gender of the simulated humans. 
 
-**OpenMalaria** simulations may also need to divide the human population into sub-populations that are treated differently in the simulations. This is especially useful for simulating a field trials of interventions, where the intervention is applied only to a cohort of individuals, who are treated differently from the rest of the population or monitored differently.  The definition of sub-populations and cohorts is explained [here] 
+**OpenMalaria** simulations may also need to divide the human population into sub-populations that are treated differently in the simulations. This is especially useful for simulating a field trials of interventions, where the intervention is applied only to a cohort of individuals, who are treated differently from the rest of the population or monitored differently.  The definition of sub-populations and cohorts is explained [here](SubPopulations). 
 
 ## Age distributions, birth and death rates ##
 
