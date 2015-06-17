@@ -46,6 +46,6 @@ Our standard set of demography data comes from Ifakara, Tanzania:
 
 The only aspect of this we commonly change is the population size. Population sizes below around 1000 humans tend to have large amounts of stochastic noise (although this is still clearly noticeable with 1000 humans, particularly in low-frequency outputs such as deaths resulting from malaria). Large numbers increase computation time and RAM usage; as a rough guide 100,000 individuals when using a 5-day time-step or 10,000 individuals when using a 1-day time-step should require somewhere (very roughly, depending on machine performance) in the region of two hours computation.
 
-If you need to change the age distribution, you can find other tested demography XML elements in the [snippet library](snippets). 
+If you need to change the age distribution, you can find other tested `demography` XML elements in the [snippet library](snippets). 
 
 
