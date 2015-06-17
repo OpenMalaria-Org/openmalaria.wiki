@@ -6,7 +6,7 @@ The effect on transmission of interventions on the human population is simulated
 ```
 kappa = sum_{i in pop}( alpha_i * kappa_i ) / sum_i( alpha_i )
 ```
-where `pop` is the human population, `alpha_i` is the availability of human `i` relative to the population's mean availability, and `kappa_i` is the infectiousness of human `i` (units?).
+where `pop` is the human population, `alpha_i` is the availability of human `i` relative to the population's mean availability, and `kappa_i` is the infectiousness of human `i`, expressed as the proportion of mosquitoes that acquire infections when they feed on that human.
 
 ## Simulation Mode ##
 
