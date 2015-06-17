@@ -1,1 +1,0 @@
-This page is now a stub and is not needed
