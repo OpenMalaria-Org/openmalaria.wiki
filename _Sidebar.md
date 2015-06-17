@@ -4,7 +4,8 @@
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
 		- [Sub Populations and cohorts](SubPopulations)
-	- [Transmission model](ScenarioTransmission)
+	- Transmission and Entomology
+		- [Levels of Transmission](ScenarioTransmission)
 		- [Human infectiousness to mosquitoes](ModelTransmission)
 		- [Vector bionomics and transmission to humans](XmlEntoVector)
 		- [Mosquito population dynamics](ModelMosqPopDynamics)
