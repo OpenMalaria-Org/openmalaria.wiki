@@ -1,4 +1,5 @@
 - *[Introduction](Home)*
+- ***[Current schema documentation (33)](GeneratedSchema33Doc)***
 - *[Model descriptions](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
