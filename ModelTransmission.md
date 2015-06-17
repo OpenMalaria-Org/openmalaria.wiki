@@ -10,7 +10,7 @@ where `pop` is the human population, `alpha_i` is the availability of human `i` 
 
 ## Simulation Mode ##
 
-The feedback from human infectiousness, `kappa` to subsequent EIR is handled differently during the simulation warm-up from the Intervention phase of the simulation.  The user can configure the way in which this is handled during the Intervention phase by using the `mode` Parameter, which is specified in the `entomology` element of the XML.  The different simulationn `mode`s are:
+The feedback from human infectiousness, `kappa` to subsequent EIR is handled differently during the simulation warm-up from the Intervention phase of the simulation.  The user can configure the way in which this is handled during the Intervention phase by using the `mode` Parameter, which is specified in the `entomology` element of the XML.  The different modes are:
 
 | simulation phase | versions | specification | description |
 |:---------|:---------|:-----|:-----|:------------|
@@ -22,7 +22,6 @@ The feedback from human infectiousness, `kappa` to subsequent EIR is handled dif
 | Static | 30+ | mode = "transientEIRknown" | EIR data from a `changeEIR` intervention |
 
 
-| | annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
 
 In both variants there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
 
