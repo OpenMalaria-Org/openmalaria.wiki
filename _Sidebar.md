@@ -1,5 +1,4 @@
 - *[Introduction](Home)*
-- ***[Current schema documentation (33)](GeneratedSchema33Doc)***
 - *[Model descriptions](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
@@ -40,7 +39,9 @@
 		- [Updating schema version](XmlUpdateScenario)
 		- [LiveGraph](LiveGraph)
 	- Technical Details
-		- [XML syntax (generated document)](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
+		- ***[Current schema documentation (33)](GeneratedSchema33Doc)***
+		- [XML syntax (generated document)]
+(https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
 		- [Scenario XML](XmlScenario)
 		- [Running scenarios](UtilsRunning)
 - *Code development*
