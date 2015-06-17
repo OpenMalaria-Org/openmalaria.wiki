@@ -1,18 +1,3 @@
-# Introduction #
-
-Individuals interested in simulating malaria in a particular field site may find this guide to the process setting up OpenMalaria, creating scenario files, and analyzing results a useful starting point.
-
-# Details #
-
-A glossary of useful terms related to the OpenMalaria wiki can be found: [here](Terminology)
-
-**1.	Download OpenMalaria**
-
-The model is written in C++ with Fortran roots. In order to run the model you need to download the simulator that contains all the necessary code. As of April 2011 the current version of the OpenMalaria schema is version 26.  Check back periodically to ensure you have the most up to date version. If you are in doubt contact the OpenMalaria administrator. To run the OpenMalaria simulator you need to create an XML file that contains all the data on malaria in your study area (described in later steps).
-
-A description of how to download OpenMalaria for a PC can be found
-[here](openmalariaTools). Note: OpenMalaria is not available yet as an executable for Mac users –contact the administrator if you would like to run OpenMalaria on a Mac.
-
 **2.	Decide on what you will be simulating**
 
 Before doing anything else, collaborate with the research team and/or control program managers in the study area (if possible) to ensure field data is available for what you want to simulate. For example, if the field study is a cohort where people are tested for malaria using RDTs, you will be simulating patent infections. If the field study is an entomological study where mosquitoes are trapped, dissected and analyzed for sporozoites, you will be simulating number of infectious mosquitoes. Try to keep the number of outputs limited to 3 or 4 max for ease of analysis. EIR is considered the main measure of transmission so this should ideally be one of the outputs.
@@ -83,13 +68,4 @@ To explore the effects of different interventions, take your “best fit” mode
 **10.	Send to BOINC**
 
 Once you are satisfied that the syntax in your scenario file is working and you are ready to run the simulations with all seed values and parameterizations in the chosen population, send the scenario files in .xml format to the Dynamical Modelling Group at Swiss TPH. They will ensure the scenario file is in order and then send the scenarios to the volunteer computer network. Because you have gone through the setup and analysis exercises on a smaller population this part should run more smoothly.
-
-**References
-Chitnis, N., A. Schapira, et al. (2010). "Comparing the effectiveness of malaria vector-control interventions through a mathematical model." The American journal of tropical medicine and hygiene 83(2): 230-240.
-Chitnis, N., T. Smith, et al. (2008). "A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population." Journal of Biological Dynamics 2(3): 259 - 285.
-Kelly-Hope, L. A. and F. E. McKenzie (2009). "The multiplicity of malaria transmission: a review of entomological inoculation rate measurements and methods across sub-Saharan Africa." Malaria journal 8: 19.
-Maire, N., T. Smith, et al. (2006). "A model for natural immunity to asexual blood stages of Plasmodium falciparum malaria in endemic areas." Am J Trop Med Hyg 75(2 Suppl): 19-31.
-Penny, M. A., N. Maire, et al. (2008). "What should vaccine developers ask? Simulation of the effectiveness of malaria vaccines." PLoS One 3(9): e3193.
-Ross, A., M. Penny, et al. (2008). "Modelling the epidemiological impact of intermittent preventive treatment against malaria in infants." PLoS One 3(7): e2661.
-Smith, T., N. Maire, et al. (2006). "Relationship between the entomologic inoculation rate and the force of infection for Plasmodium falciparum malaria." Am J Trop Med Hyg 75(2 Suppl): 11-18.**
 
