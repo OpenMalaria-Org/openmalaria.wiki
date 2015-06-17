@@ -10,27 +10,27 @@ where `pop` is the human population, `alpha_i` is the availability of human `i` 
 
 ## Simulation Mode ##
 
-The feedback from human infectiousness, `kappa` to subsequent EIR is handled differently during different stages of the simulation via the `mode` parameter specified in the `entomology` element of the XML.  
+The feedback from human infectiousness, `kappa` to subsequent EIR is handled differently during the simulation warm-up from the Intervention phase of the simulation.  The user can configure the way in which this is handled during the Intervention phase by using the `mode` Parameter, which is specified in the `entomology` element of the XML.  The different simulationn `mode`s are:
+
+| simulation phase | versions | specification | description |
+|:---------|:---------|:-----|:-----|:------------|
+| Equilibrium | all | n.a. |  the same data is used as the transmission during the intervention period |
+| Static | 1-29 | mode = 2 |  the same EIR profile is used as the transmission during the intervention period |
+| Dynamic | 1-29 | mode = 4 | EIR is scaled by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+| Static | 30+ | mode = "forced" | for static transmission (previously "2")  |
+| Dynamic | 30+ | mode = "dynamic" | for dynamic transmission (previously "4") |
+| Static | 30+ | mode = "transientEIRknown" | EIR data from a `changeEIR` intervention |
 
 
-Available values of 
-`mode` are:
-
-| versions | type | value | description |
-|:---------|:-----|:-----|:------------|
-| 1-29 | integer | 2 |  the same data is used as the transmission during the intervention period |
-| 1-29 | integer | 2 |  
-| 30+ | text | "forced" for static transmission (previously "2")  |
-and "dynamic" for dynamic transmission (previously "4") |
-| annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
+| | annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
 
 In both variants there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
 
-The Entomological Infection Rate [EIR](EIR) can be calculated in three modes:  `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. 
+The Entomological Infection Rate [EIR](EIR) can be calculated in three modes:  , and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. 
 
 The user can control the mode used when commencing the intervention phase of the simulation, 
 
-The mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+The mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but 
 
 ## Seasonality in the static transmission mode (mode="2") ##
 
