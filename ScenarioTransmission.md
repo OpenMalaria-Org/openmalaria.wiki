@@ -51,6 +51,9 @@ Attributes of the `entomology` element:
 | name | versions | type | description |
 | name | all | text | A user-friendly name for the transmission settings |
 
+
+| | annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
+
 Note that prior to schema 24, the vector model used EIR in units of infectious bites per person per time-period, averaged across the population, while the non-vector model used units of infectious bites per adult per time-period. From schema version 24 both use units of infectious bites per adult per day/timestep/month/year. (The difference being that children receive fewer bites than adults.)
 
 ### Entomological Inoculation Rate (EIR) ###
