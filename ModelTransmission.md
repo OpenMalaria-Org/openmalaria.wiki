@@ -8,7 +8,43 @@ kappa = sum_{i in pop}( alpha_i * kappa_i ) / sum_i( alpha_i )
 ```
 where `pop` is the human population, `alpha_i` is the availability of human `i` relative to the population's mean availability, and `kappa_i` is the infectiousness of human `i` (units?).
 
-The Entomological Infection Rate [EIR](EIR) can be calculated in three modes: `equilibriumMode`, where the daily EIR from the scenario file is used directly, `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. When commencing the intervention phase of the simulation, the mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+## Simulation Mode ##
+
+The feedback from human infectiousness, `kappa` to subsequent EIR is handled differently during different stages of the simulation via the `mode` parameter specified in the `entomology` element of the XML.  
+
+
+Available values of 
+`mode` are:
+
+| versions | type | value | description |
+|:---------|:-----|:-----|:------------|
+| 1-29 | integer | 2 |  the same data is used as the transmission during the intervention period |
+| 1-29 | integer | 2 |  
+| 30+ | text | "forced" for static transmission (previously "2")  |
+and "dynamic" for dynamic transmission (previously "4") |
+| annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
+
+In both variants there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
+
+The Entomological Infection Rate [EIR](EIR) can be calculated in three modes:  `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. 
+
+The user can control the mode used when commencing the intervention phase of the simulation, 
+
+The mode is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+
+## Seasonality in the static transmission mode (mode="2") ##
+
+With static transmission the seasonality pattern during the intervention phase of the simulation, reproduces the input pattern of seasonality.
+
+## Seasonality in the dynamic transmission mode (mode="4") ##
+
+If the simulation is run using the dynamic transmission mode (mode="4") then the simulated EIR is not constrained to repeat the same seasonal pattern as the input EIR after the warm-up period.
+
+The simulated EIR will vary because of the effects of interventions.  In addition, there may be stochastic variations or fluctuations even in the absence of interventions.  This is particularly the case with small simulated populations or when the simulation is close to the limit of sustainable transmission (e.g. with high case-management coverage) the simulated EIR will usually be somewhat below the level input.
+
+During the warm-up period, the entomological parameters are adjusted to try to ensure that the output EIR corresponds as closely as possible to that input.  An exact match, consistent with the emergence rate (N\_v0) being positive, is in general impossible. The seasonality of the simulated EIR (which is close to that of S\_v plus the delay due to the lag) may differ from the seasonality of the input EIR substantially
+
+In versions before 30 of OpenMalaria the change from the static to dynamic generation of the EIR is at the end of the warm-up period.  In these simulations, even if the annualEIR is equal before and after the end of the warm-up period, the switch in seasonality may alter the annual number of new infections. Running scenarios without interventions shows the dynamics of EIR and human infectiousness (the continuous output mode with duringInit="true" is convenient for viewing this).
 
 #### Notes ####
 
