@@ -76,3 +76,5 @@ The project publishes descriptions of the models and their use in the scientific
 In case you wish to have access to the documentation on this wiki without an internet connection, you can clone this repository:
 
 `git clone https://github.com/SwissTPH/openmalaria.wiki.git`
+
+If you want to be able to change wiki pages with git you need to clone the wiki via `git clone git@github.com:SwissTPH/openmalaria.wiki.git` and provide an SSH-key in your user options.
