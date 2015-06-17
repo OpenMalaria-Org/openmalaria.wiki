@@ -1,9 +1,10 @@
 # Levels of Transmission #
 
+**OpenMalaria** simulations of malaria transmission require specification of:
 
-
-
-**OpenMalaria** requires specification both of the model for malaria transmission from [humans to mosquitoes](ModelTransmission), the [malaria parasite cycle within humans](ModelWithinHost) and also the model for transmission from mosquitoes to humans (the entomological model). There are three different variants of the entomological model:
+- The [level and seasonality of exposure](ScenarioTransmission#initial-level-and-seasonality-of-eir) (measured by the Entomological Inoculation Rate, EIR) to malaria at the start of the simulation
+- The model for malaria transmission from [humans to mosquitoes](ModelTransmission)
+- The dynamics of [malaria parasite cycle within humans](ModelWithinHost) and also the model for transmission from mosquitoes to humans (the entomological model). There are three different variants of the entomological model:
 
 - The "Non-vector" variant does not consider mosquito dynamics and hence does not allow the user to modify the vectorial capacity.  It is appropriate for modeling situations where interventions (such as chemotherapy or vaccines that only act on humans) and is described in:
 [Smith et al, 2006.](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).  Specification of this variant is described [below](ScenarioTransmission#common-entomological-data) 
@@ -14,7 +15,7 @@ The vector transmission model is required for modeling interventions that have e
 
 The default use of both the "non-Vector" and "Vector" model variants follows the original Ross-Macdonald model in assuming that intervention-induced reductions in adult mosquitoes do not affect the numbers of emerging females, (which depend on local carrying-capacity of the breeding sites).  **OpenMalaria** also supports an extension of the "Vector" model variant that incorporates a full-life cycle model that can capture effects of adulticiding on emergence, described [here](ModelMosqPopDynamics).
 
-## Common entomological data ##
+## Initial level and seasonality of EIR ##
 
 Entomological data are described by the `entomology` element, containing either a `vector` or a `nonVector` sub-element. For example:
 ```xml
