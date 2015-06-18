@@ -13,7 +13,7 @@ The monitoring method is described by an XML element of the form below. The `con
 </monitoring>
 ```
 
-`cohortOnly` is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
+`cohortOnly` works only for versions Prior to 32 It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
 
 ## Surveys ##
 
