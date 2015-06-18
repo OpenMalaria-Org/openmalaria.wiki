@@ -75,21 +75,15 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
   </timed>
 </deployment>
 ```
+### Monitoring of sub-populations and cohorts ###
 
+Getting output from sub-populations independently is now possible.
 
-### Cohort-modes ###
+&lt;TODO&gt; 
 
-#### From version 32 ####
+## Monitoring of cohorts (prior to version 32 ##
 
-Multiple cohort outputs possible 
-
-&lt;TODO&gt;
-
-
-
-#### Prior to version 32 ####
-
-By default, survey data comes from the whole simulated population. In order to restrict human measures of all surveys to only a cohort, set `cohortOnly="true"`:
+By default, survey data comes from the whole simulated population. Prior to Version 32, there was a Monitoring option to restrict human measures of all surveys only to a cohort, by setting `cohortOnly="true"`:
 
 ```xml
 <monitoring name="..." cohortOnly="true">
@@ -119,5 +113,7 @@ These are enabled by adding an attribute to the `monitoring` element, for exampl
   ...
 </monitoring>
 ```
+
+
 
 
