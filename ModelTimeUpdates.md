@@ -19,6 +19,8 @@ The simulation proceeds roughly as follows:
   * there may be some extra simulations to adjust the mosquito population to the pre-specified Transmission situation.
   * the intervention phase starts. 
 
+During these different phases the feedback from infections in humans to those in mosquitoes is handled in different ways, as explained [here](ModelTransmission#simulation-mode).
+
 ## Warm-up ##
 
 The simulation is run with enforced transmission up to time **`t = tWL`**, where `tWL` is at least as long as the human life span and a whole number of years.
@@ -40,14 +42,6 @@ In the event that the the model has attempted to initiate itself 10 times withou
 Finally, the so called "intervention period" starts: the period during which interventions may be deployed and measurements of the simulation may be taken. All times seen in the XML document and monitoring outputs are relative to the start of this period.
 
 Only once the intervention periods starts are the constants **`tI₀`** and **`tEnd`** known for certain. At this point the **`tI`** time measure starts being useful.
-
-## Modes of calculating EIR during the different periods of the simulation ##
-
-The Entomological Infection Rate [EIR](EIR) can be calculated in three modes: `equilibriumMode`, where the daily EIR from the scenario file is used directly, `transientEIRknown`, where, similarly, EIR data from a `changeEIR` intervention in scenario file is used directly, and `dynamicEIR`. 
-
-The `equilibriumMode` is always used for the initialisation phase, during which `kappa` data per day of year is collected and stored in `initialKappa`. 
-
-The user has control of the mode used when the intervention phase of the simulation is initiated, (by modifying the `mode` parameter within the `entomology` element of the xml). If interventions act only on humans, then the `mode` is usually switched to `dynamicEIR`, which uses the same EIR data as in `equilibriumMode` but scales this to be proportional to the Intervention modified infectiousness of the human population (i.e. by `kappa_d / initialKappa_d` where `d` is the day-of-year). TODO{If interventions act on mosquitoes as well .... }
 
 # Time steps #
 
