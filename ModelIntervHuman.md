@@ -156,7 +156,8 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
 
-From Version 32 the `MDA` element is a sub-element of the `human` element and specifies a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+From Version 32 the MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element. 
+Each component has a corresponding 'deployment' element. e.g.
 
 ```xml
 <human>
@@ -188,6 +189,8 @@ From Version 32 the `MDA` element is a sub-element of the `human` element and sp
        </deployment> 
 </human>
 ```
+
+Note that the diagnostic used for screening is declared as part of the diagnostics element.
 
 ### MDA (versions <= 32) ###
 
