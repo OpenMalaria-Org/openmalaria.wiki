@@ -96,11 +96,14 @@ If `cohortOnly` is set to `true`, then the output of most measures are restricte
 A cohort must also be selected. To do this, (pseudo-)interventions have been added to select individuals either from a proportion of the population at some time point, and to continuously select some proportion of individuals as they reach a set age. See [cohort-selecting pseudo interventions](ModelIntervMisc#cohort-selection).
 
 Note: as of schema 32, multiple cohorts may be used, but the output format has not been updated to handle per-cohort outputs. In this version, `cohortOnly="true"` is not allowed. Instead, the element "cohorts" can be used in version 32     
-```<cohorts>
+```xml
+    <cohorts>
       <subPop id="Studycohort" number="1"/>
     </cohorts>
 _.
 ```
+TODO: Explain further how this works in Version 32
+
 #### Time to first event ####
 
 Three options exist to allow measuring _time-to-first-event_:
