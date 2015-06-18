@@ -156,8 +156,41 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
 
-The `MDA` element is a sub-element of the `human` element and specifies a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+From Version 33 the `MDA` element is a sub-element of the `human` element and specifies a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
 
+```xml
+<human>
+  <component id="AS MSAT">
+         <decisionTree> 
+           <diagnostic diagnostic="RDT"> 
+           <positive> 
+               <treatPKPD schedule="AS" dosage="AS"/> 
+            </positive> 
+             <negative> 
+               <noTreatment/> 
+             </negative> 
+           </diagnostic> 
+         </decisionTree> 
+       </component> 
+       <deployment> 
+         <component id="AS MSAT"/> 
+         <timed> 
+           <deploy coverage="0.85" time="1484"/> 
+           <deploy coverage="0.85" time="1849"/> 
+           <!-- enable if extending the time span: 
+           <deploy coverage="0.85" time="2214"/> 
+           <deploy coverage="0.85" time="2579"/> 
+           <deploy coverage="0.85" time="2944"/> 
+           <deploy coverage="0.85" time="3309"/> 
+           <deploy coverage="0.85" time="3674"/> 
+           <deploy coverage="0.85" time="4039"/> --> 
+         </timed> 
+       </deployment> 
+</human>
+```
+
+
+Earlier versions
 MDA using Coartem:
 
 ```xml
