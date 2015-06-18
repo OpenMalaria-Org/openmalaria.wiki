@@ -12,7 +12,6 @@ The following table lists vector control interventions that can be implemented i
 |                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
 |Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Odour-baited traps                            | [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) |  
 |Zoo-prophylaxis| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
 |Insecticidal baits| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
 |Odour-baited traps| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |

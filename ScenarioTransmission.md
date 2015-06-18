@@ -51,7 +51,34 @@ Attributes of the `entomology` element:
 | name | versions | type | description |
 | name | all | text | A user-friendly name for the transmission settings |
 
+
+| | annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
+
 Note that prior to schema 24, the vector model used EIR in units of infectious bites per person per time-period, averaged across the population, while the non-vector model used units of infectious bites per adult per time-period. From schema version 24 both use units of infectious bites per adult per day/timestep/month/year. (The difference being that children receive fewer bites than adults.)
+
+## Change EIR ##
+
+The `changeEIR` intervention is used to override the default transmission settings. It can only be used with the `non-vector` transmission model. It is used to simulate the impact of an intervention package with known impact on EIR, either on public health outcomes, or on as a factor modifying the impacts of interventions that can be simulated with the `non-vector` transmission model. It can be used, for example, to switch to EIR settings recorded during a trial, while retaining the main transmission description for the warm-up and pre-trial periods of the simulation. This intervention updates the transmission model with an entirely new description. It is described like:
+
+```xml
+<interventions>
+  <changeEIR name="name of new transmission settings">
+    <timedDeployment eipDuration="10" time="0">
+        <EIRDaily origin="interpolate">0.00219</EIRDaily>
+        <EIRDaily origin="interpolate">0.00210</EIRDaily>
+        <EIRDaily origin="interpolate">0.00202</EIRDaily>
+        ...
+      </timedDeployment>
+  </changeEIR>
+  ...
+</interventions>
+```
+
+The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
+
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
+
+Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
 ### Entomological Inoculation Rate (EIR) ###
 
@@ -155,17 +182,4 @@ The `monthlyEIR` element requires one attribute: `annualEIR`, specifying the tot
         </seasonality>
 ```
 
-## Seasonality in the static transmission mode (mode="2") ##
-
-With static transmission the seasonality pattern during the intervention phase of the simulation, reproduces the input pattern of seasonality.
-
-## Seasonality in the dynamic transmission mode (mode="4") ##
-
-If the simulation is run using the dynamic transmission mode (mode="4") then the simulated EIR is not constrained to repeat the same seasonal pattern as the input EIR after the warm-up period.
-
-The simulated EIR will vary because of the effects of interventions.  In addition, there may be stochastic variations or fluctuations even in the absence of interventions.  This is particularly the case with small simulated populations or when the simulation is close to the limit of sustainable transmission (e.g. with high case-management coverage) the simulated EIR will usually be somewhat below the level input.
-
-During the warm-up period, the entomological parameters are adjusted to try to ensure that the output EIR corresponds as closely as possible to that input.  An exact match, consistent with the emergence rate (N\_v0) being positive, is in general impossible. The seasonality of the simulated EIR (which is close to that of S\_v plus the delay due to the lag) may differ from the seasonality of the input EIR substantially
-
-In versions before 30 of OpenMalaria the change from the static to dynamic generation of the EIR is at the end of the warm-up period.  In these simulations, even if the annualEIR is equal before and after the end of the warm-up period, the switch in seasonality may alter the annual number of new infections. Running scenarios without interventions shows the dynamics of EIR and human infectiousness (the continuous output mode with duringInit="true" is convenient for viewing this).
 

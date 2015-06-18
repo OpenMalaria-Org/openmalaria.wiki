@@ -154,7 +154,68 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 ## Mass Drug Administration ##
 
-This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
+
+From Version 32 the MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element. 
+Each component has a corresponding 'deployment' element. e.g.
+
+```xml
+<human>
+  <component id="AS MSAT">
+         <decisionTree> 
+           <diagnostic diagnostic="RDT"> 
+           <positive> 
+               <treatPKPD schedule="AS" dosage="AS"/> 
+            </positive> 
+             <negative> 
+               <noTreatment/> 
+             </negative> 
+           </diagnostic> 
+         </decisionTree> 
+       </component> 
+       <deployment> 
+         <component id="AS MSAT"/> 
+         <timed> 
+           <deploy coverage="0.85" time="1484"/> 
+           <deploy coverage="0.85" time="1849"/> 
+           <!-- enable if extending the time span: 
+           <deploy coverage="0.85" time="2214"/> 
+           <deploy coverage="0.85" time="2579"/> 
+           <deploy coverage="0.85" time="2944"/> 
+           <deploy coverage="0.85" time="3309"/> 
+           <deploy coverage="0.85" time="3674"/> 
+           <deploy coverage="0.85" time="4039"/> --> 
+         </timed> 
+       </deployment> 
+</human>
+```
+
+Note that the diagnostic used for screening is declared as part of the diagnostics element.
+
+### MDA (versions <= 32) ###
+
+Applicable to 5-day and 1-day time step models, up to schema version 32.
+
+#### Diagnostic ####
+
+From schema version 29, a diagnostic can be used with the 5-day time-step model to simulate mass screen-and-treat. For example, the below uses a diagnostic simulating an RDT for Plasmodium falciparum in Africa [source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)](data):
+```xml
+<component id="mda" name="example with screening">
+  <MDA>
+    <diagnostic>
+      <stochastic dens_50="50" specificity="0.942"/>
+    </diagnostic>
+    <effects .../>
+  </MDA>
+</component>
+```
+Some parameters for simulating microscopy (source: expert opinion): `dens_50="20" specificity="0.75"`. Deterministic tests are also supported:
+```xml
+<diagnostic>
+  <deterministic minDensity="40"/>
+</diagnostic>
+```
+Here the test outcome is positive if the density is at least the minimum given (in parasites/µL, relative to malaria theropy data rather than densities estimated from Garki/non-Garki slides). If a minimum density of 0 is given, the test outcome is always positive.
 
 MDA using Coartem:
 
@@ -193,7 +254,6 @@ MDA using DHP (note effective coverage of 75%){TODO, check this}
 </MDA>
 </effect>
 ```
-
 Mass screen and treat can be simulated by adding a diagnostic test into the XML for MDA: e.g. for DHP 
 
 ```xml
@@ -296,31 +356,6 @@ This is similar to the MDA1D component described below, but with different synta
 ```
 
 Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
-
-### MDA (versions <= 32) ###
-
-Applicable to 5-day and 1-day time step models, up to schema version 32.
-
-#### Diagnostic ####
-
-From schema version 29, a diagnostic can be used with the 5-day time-step model to simulate mass screen-and-treat. For example, the below uses a diagnostic simulating an RDT for Plasmodium falciparum in Africa [source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)](data):
-```xml
-<component id="mda" name="example with screening">
-  <MDA>
-    <diagnostic>
-      <stochastic dens_50="50" specificity="0.942"/>
-    </diagnostic>
-    <effects .../>
-  </MDA>
-</component>
-```
-Some parameters for simulating microscopy (source: expert opinion): `dens_50="20" specificity="0.75"`. Deterministic tests are also supported:
-```xml
-<diagnostic>
-  <deterministic minDensity="40"/>
-</diagnostic>
-```
-Here the test outcome is positive if the density is at least the minimum given (in parasites/µL, relative to malaria theropy data rather than densities estimated from Garki/non-Garki slides). If a minimum density of 0 is given, the test outcome is always positive.
 
 #### Treatment ####
 
