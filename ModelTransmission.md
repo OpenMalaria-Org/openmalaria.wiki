@@ -11,7 +11,7 @@ where `pop` is the human population, `alpha_i` is the availability(ModelTransmis
 
 ## Simulation Mode ##
 
-**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate [(EIR)](EIR), via three different modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
+**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate (EIR), via three different modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
 
 The simulation comprises different phases as described [here](ModelTimeUpdates#simulation-phases). During the warm-up period, the entomological parameters are adjusted to try to ensure that the output EIR corresponds as closely as possible to that input.  An exact match, consistent with the emergence rate (N\_v0) being positive, may not be possible. This is particularly the case with small simulated populations or when the simulation is close to the limit of sustainable transmission (e.g. with high case-management coverage)The seasonality of the simulated EIR (which is close to that of S\_v plus the delay due to the lag) may differ from the seasonality of the input EIR substantially.
 
@@ -27,23 +27,16 @@ The mode is usually switched to `dynamicEIR`, for the intervention phase of the 
 
 Configuration of the different modes depends on the entomology model variant and on the XML Version as follows:
 
-| simulation phase | versions | specification | description |
+| Model variant | simulation phase | versions | specification | description |
 |:---------|:---------|:-----|:-----|:------------|
-| Equilibrium | all | n.a. |  the same data is used as the transmission during the intervention period |
-| Static | 1-29 | mode = 2 |  the same EIR profile is used as the transmission during the intervention period |
-| Dynamic | 1-29 | mode = 4 | EIR is scaled by `kappa_d / initialKappa_d` where `d` is the day-of-year.
-| Static | 30+ | mode = "forced" | for static transmission (previously "2")  |
-| Dynamic | 30+ | mode = "dynamic" | for dynamic transmission (previously "4") |
-| Static | 30+ | mode = "transientEIRknown" | EIR data from a `changeEIR` intervention |
+| both | Equilibrium | all | n.a. |  the same data is used as the transmission during the intervention period |
+| nonVector | Static | 1-29 | mode = 2 |  the same EIR profile is used as the transmission during the intervention period |
+| both | Dynamic | 1-29 | mode = 4 | EIR is scaled by `kappa_d / initialKappa_d` where `d` is the day-of-year.
+| nonVector | Static | 30+ | mode = "forced" | for static transmission (previously "2")  |
+| both | Dynamic | 30+ | mode = "dynamic" | for dynamic transmission (previously "4") |
+| nonVector | Static | 30+ | mode = "transientEIRknown" | EIR data from a `changeEIR` intervention |
 
-
-
-
-In versions before 30 of OpenMalaria the change from the static to dynamic generation of the EIR is at the end of the warm-up period.  In these simulations, even if the annualEIR is equal before and after the end of the warm-up period, the switch in seasonality may alter the annual number of new infections. Running scenarios without interventions shows the dynamics of EIR and human infectiousness (the continuous output mode with duringInit="true" is convenient for viewing this).
-
-
-The user can control the mode used when commencing the intervention phase of the simulation, 
-
+The user can control the mode used when commencing the intervention phase of the simulation. In versions before 30 of OpenMalaria the change from the static to dynamic generation of the EIR is at the end of the warm-up period.  In these simulations, even if the annualEIR is equal before and after the end of the warm-up period, the switch in seasonality may alter the annual number of new infections. Running scenarios without interventions shows the dynamics of EIR and human infectiousness (the continuous output mode with duringInit="true" is convenient for viewing this).
 
 #### Notes ####
 
