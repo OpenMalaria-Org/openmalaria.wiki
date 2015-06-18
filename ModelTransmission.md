@@ -11,13 +11,11 @@ where `pop` is the human population, `alpha_i` is the availability(ModelTransmis
 
 ## Simulation Mode ##
 
-**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate [(EIR)](EIR) can be calculated in three modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
-
-The simulated EIR will vary because of the effects of interventions.  In addition, there may be stochastic variations or fluctuations even in the absence of interventions.   
+**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate [(EIR)](EIR), via three different modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
 
 During the warm-up period, the entomological parameters are adjusted to try to ensure that the output EIR corresponds as closely as possible to that input.  An exact match, consistent with the emergence rate (N\_v0) being positive, may not be possible. This is particularly the case with small simulated populations or when the simulation is close to the limit of sustainable transmission (e.g. with high case-management coverage)The seasonality of the simulated EIR (which is close to that of S\_v plus the delay due to the lag) may differ from the seasonality of the input EIR substantially.
 
-The user can configure the way in which this is handled during the Intervention phase by using the `mode` Parameter, which is specified in the `entomology` element of the XML.  
+The EIR simulated during the intervention phase will vary because of the effects of interventions.  In addition, there may be stochastic variations or fluctuations even in the absence of interventions.  The user can configure the way in which the simulated EIR responds to changes in `kappa`, by using the `mode` parameter, which is specified in the `entomology` element of the XML.  
 
 The **Equilibrium** mode is used for the initialisation phase. In this mode the pre-specified seasonal pattern of the EIR is used to introduce infections to the human population over repeated transmission cycles.  At each time point,`kappa` is used to determine the EIR, which in turn changes human infection and immunity status.  The mosquito populations are adjusted iteratively in the course of the initialisation via an iterative fitting algorithm that achieves an approximate steady state by the end of the initialisation. The steady state values of `kappa` achieved at the initialisation are collected and stored in `initialKappa`. There is no user configuration of the equilibrium mode.
 
@@ -27,7 +25,7 @@ With static transmission the seasonality pattern during the intervention phase o
 In the **dynamic** mode, `kappa` is adjusted depending on simulated levels of human infection at each time step, 
 The mode is usually switched to `dynamicEIR`, for the intervention phase of the simulation as this is compatible with the full set of interventions. If the simulation is run using the dynamic transmission mode then the simulated EIR is not constrained to repeat the same seasonal pattern as the input EIR after the warm-up period.
 
-Configuration of the different modes is are:
+Configuration of the different modes depends on the entomology model variant and on the XML Version as follows:
 
 | simulation phase | versions | specification | description |
 |:---------|:---------|:-----|:-----|:------------|
