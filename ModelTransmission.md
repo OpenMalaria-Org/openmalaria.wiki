@@ -11,7 +11,7 @@ where `pop` is the human population, `alpha_i` is the availability(ModelTransmis
 
 ## Simulation Mode ##
 
-**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate [EIR](EIR) can be calculated in three modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
+**OpenMalaria** implements feedback from human infectiousness, `kappa`, to subsequent Entomological Infection Rate [(EIR)](EIR) can be calculated in three modes. In each case there is a fixed time lag between infection of the mosquito and transmission to humans, corresponding to the duration of the sporogonic cycle in the mosquito. 
 
 The simulated EIR will vary because of the effects of interventions.  In addition, there may be stochastic variations or fluctuations even in the absence of interventions.   
 
