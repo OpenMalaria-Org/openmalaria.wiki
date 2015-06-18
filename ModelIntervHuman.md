@@ -154,7 +154,9 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 ## Mass Drug Administration ##
 
-This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
+There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
+
+The `MDA` element is a sub-element of the `human` element and specifies a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It models some type of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat).
 
 MDA using Coartem:
 
