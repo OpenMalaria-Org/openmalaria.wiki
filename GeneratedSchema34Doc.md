@@ -1,10 +1,11 @@
-Generated schema _ documentation
-================================
-This page is automatically generated from the following schema file: `scenario_current.xsd`.
+Generated schema 34 documentation
+=================================
+This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-34 at June 16th 2015 generated from __@tph-thuering__
-of commit [6ffd822620c48ae315ca3afb9a5b86ea9d6df720](https://github.com/SwissTPH/openmalaria/commit/6ffd822620c48ae315ca3afb9a5b86ea9d6df720) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
+This state represents a prerelease for schema-34 at June 18th 2015 generated from __@tph-thuering__
+-of commit [aee399ccf7b4ed1b02468c86dddefc8949d5e44c](https://github.com/SwissTPH/openmalaria/commit/aee399ccf7b4ed1b02468c86dddefc8949d5e44c) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
+
 
 Key:
 ```
@@ -27,8 +28,8 @@ Key:
     name=string
   [ wuID=int ]
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:om="http://openmalaria.org/schema/scenario__"
-    xsi:schemaLocation="http://openmalaria.org/schema/scenario__ scenario_current.xsd"
+    xmlns:om="http://openmalaria.org/schema/scenario_34"
+    xsi:schemaLocation="http://openmalaria.org/schema/scenario_34 scenario_34.xsd"
   >
 IN ANY ORDER:
 |   <demography ... /> 
@@ -6346,11 +6347,13 @@ baseFactor=double
 ```xml
 <IRS>
 IN THIS ORDER:
+|   <usage ... /> 
 |   <initialInsecticide ... /> 
 |   <insecticideDecay ... /> 
 | ( <anophelesParams ... /> )+
 </IRS>
 ```
+*   [usage](#elt-usage-2)
 *   [initialInsecticide](#elt-initialInsecticide-2)
 *   [insecticideDecay](#elt-insecticideDecay-2)
 *   [anophelesParams](#elt-anophelesParams-2)
@@ -6366,6 +6369,31 @@ Description of effect for the more complex and probably more realistic
 Briet model: IRS has three effects, whos strength is calculated as a
 function of surviving insecticide content.
 
+
+
+<a name="elt-usage-2"></a> Proportion of Indoor residual spraying (IRS) interventions
+=====================================================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [usage](#elt-usage-2)
+
+```xml
+<usage
+    value=double
+  />
+```
+
+#### Documentation (element)
+
+Usage of Indoor residual spraying (IRS) interventions, from 0 to 1.
+
+
+### Attributes
+
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 
 
 <a name="elt-initialInsecticide-2"></a> Initial insecticide
@@ -6718,10 +6746,12 @@ baseFactor=double
 ```xml
 <GVI>
 IN THIS ORDER:
+|   <usage ... /> 
 |   <decay ... /> 
 | ( <anophelesParams ... /> )+
 </GVI>
 ```
+*   [usage](#elt-usage-3)
 *   [decay](#elt-decay-5)
 *   [anophelesParams](#elt-anophelesParams-3)
 
@@ -6737,6 +6767,31 @@ Note that all actions of this intervention component will decay
 according to a single decay function. If independant decay is
 wanted, a separate component can be used for each action.
 
+
+
+<a name="elt-usage-3"></a> Proportion of generic vector interventions
+=====================================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [usage](#elt-usage-3)
+
+```xml
+<usage
+    value=double
+  />
+```
+
+#### Documentation (element)
+
+Usage of Generic vector interventions, from 0 to 1.
+
+
+### Attributes
+
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 
 
 <a name="elt-decay-5"></a> Decay
