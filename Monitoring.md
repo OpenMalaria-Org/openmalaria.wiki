@@ -132,9 +132,9 @@ To make use of this option, the [membership of the cohort](ModelIntervMisc#recru
 
 If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
-### Monitoring of cohorts (version 32 on) ###
+### Monitoring of sub-populations (version 32 on) ###
 
-Note: as of schema 32, multiple cohorts may be used.  Each of these cohorts needs to be , the element "cohorts" is used as follows from version 32 on:     
+As of schema 32, multiple subpopulations may be monitored in surveys (but not in continuous output).  Each of the subpopulations needs to be specified in the "cohorts" element, which links a subpopulation `number` to the `id` assigned when the subpopulation was declared in the "component" element: 
 
 ```xml
     <cohorts>
@@ -144,83 +144,16 @@ Note: as of schema 32, multiple cohorts may be used.  Each of these cohorts need
       ....
     </cohorts>
 ```
+The `number` must be a power of 2 (i.e. 1, 2, 4, 8, ...).  These numbers are used to label the output in the output.txt file. 
 
-TODO: Explain further how this works in Version 32 based on the Schema documentation pasted below:
-```xml
-      <xs:element minOccurs="0" name="cohorts" type="om:Cohorts">
-        <xs:annotation>
-          <xs:documentation>
-            Allows the configuration of multiple cohorts (output segregated
-            according to membership within specific sub-populations).
-            
-            If this element is omitted, monitoring surveys cover the entire
-            simulated human population.
-            
-            It does not affect the &quot;continuous&quot; outputs (these never take
-            cohorts into account).
-          </xs:documentation>
-          <xs:appinfo>name:Cohorts;</xs:appinfo>
-        </xs:annotation>
-      </xs:element>
-```
+If only a single subpopulation is listed, Output the corresponding output set in the output.txt file is identified by multiplying this number by 1000 then adding it to the value in the age group column.
 
-and
-
-```xml
-  <xs:complexType name="Cohorts">
-    <xs:sequence>
-      <xs:element maxOccurs="unbounded" name="subPop" type="om:CohortSubPop">
-        <xs:annotation>
-          <xs:documentation>
-            Consider a certain sup-population a cohort, and segregate outputs
-            according to membership. Where multiple sub-populations are listed,
-            segregate output according to all combinations of membership: e.g.
-            if sub-populations A and B are listed, there will be outputs for
-            &quot;member of A and B&quot;, &quot;member of A but not B&quot;, &quot;B but not A&quot; and
-            &quot;not a member of A or B&quot;. Listing n sub-populations implies 2^n
-            sets of outputs (each is further segregated by age groups, survey
-            times and enabled output measures, which could lead to excessive
-            program memory usage and output file size).
+Where multiple sub-populations are listed, output is segregated according to all combinations of membership: e.g.
+if sub-populations A and B are listed, there will be outputs for &quot;member of A and B&quot;, &quot;member of A but not B&quot;, &quot;B but not A&quot; and &quot;not a member of A or B&quot;. Listing n sub-populations implies 2^n sets of outputs (each is further segregated by age groups, Survey times and enabled output measures, which could lead to excessive program memory usage and output file size if many subpopulations are listed).
             
-            To identify outputs, each sub-population has a power of two number
-            as identifier (see &quot;number&quot; attribute). Each of the 2^n output sets
-            is identified by a number: the output set is the output from humans
-            who are members in some set of sub-populations (S1, S2, ...) and
-            not members in some others (T1, T2, ...); the number identifying
-            the set is the sum of the numbers identifying the sets S1, S2, etc.
+Each of the 2^n output sets is identified by a number: the output set is the output from humans who are members in some set of sub-populations (S1, S2, ...) and not members in some others (T1, T2, ...); the number identifying
+the set is the sum of the numbers identifying the sets S1, S2, etc.
             
-            In the output file, the output set is identified by multiplying
-            this number by 1000 then adding it to the age group column.
-          </xs:documentation>
-          <xs:appinfo>name:Sub-population;</xs:appinfo>
-        </xs:annotation>
-      </xs:element>
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="CohortSubPop">
-    <xs:attribute name="id" type="xs:string" use="required">
-      <xs:annotation>
-        <xs:documentation>
-          Textual identifier for the sub-population (i.e. for an intervention
-          component, since sub-populations are defined as the hosts an
-          intervention component is deployed to).
-        </xs:documentation>
-        <xs:appinfo>name:Sub-population identifier;</xs:appinfo>
-      </xs:annotation>
-    </xs:attribute>
-    <xs:attribute name="number" type="xs:integer" use="required">
-      <xs:annotation>
-        <xs:documentation>
-          Number identifying a sub-population; used to define identifiers of
-          output sets. This number must be a power of 2 (i.e. 1, 2, 4, 8, ...).
-          See documentation of subPop element.
-        </xs:documentation>
-        <xs:appinfo>name:Sub-population number;units:dimensionless;min:1;max:2097152;</xs:appinfo>
-      </xs:annotation>
-    </xs:attribute>
-  </xs:complexType>
-```
-
 #### Time to first event ####
 
 Three options exist to allow measuring _time-to-first-event_:
