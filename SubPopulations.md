@@ -2,7 +2,7 @@
 
 ### Applications ###
 
-**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.  A special case of such cohort studies are time-to-first event studies, which can be simulated as described [here](Subpopulations#time-to-first-event) 
+**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.  A special case of such cohort studies are time-to-first event studies, which can be simulated as described [here](Subpopulations#time-to-first-event)  
 
 **Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, it is possible that either the same subset of the population or a different, randomly chosen subset receive the intervention.  This can be achieved by defining different sub-populations with different intervention patterns.
 
@@ -78,3 +78,21 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
   </timed>
 </deployment>
 ```
+
+## Time to first event ##
+
+Prior to Version 32 three options exist to allow measuring _time-to-first-event_:
+
+| firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
+|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
+| firstTreatmentOnly | Remove individuals from the cohort when they first seek treatment | Intended for measuring time to first episode with passive case detection |
+| firstInfectionOnly | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection | Intended for measuring time to first infection, using active case detection |
+
+These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
+
+```xml
+<monitoring name="..." cohortOnly="true" firstBoutOnly="true">
+  ...
+</monitoring>
+```
+From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of `subPopRemoval`.
