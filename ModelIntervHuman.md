@@ -16,8 +16,7 @@ The following table lists interventions which have been implemented in OpenMalar
 | Population Screening | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 
 
-Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all These different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Within this
-mass treatment, test and treat, and intermittent preventive therapy are simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
+Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all These different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
 
 ##  Case Management ##
 
@@ -25,7 +24,7 @@ All **OpenMalaria** simulations require specification of [case management parame
 
 ## Change heath system ##
 
-This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
+This intervention updates the case Management system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
 
 ```xml
 <interventions>
