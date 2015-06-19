@@ -4,20 +4,6 @@ An intervention is a method used to bring about a _change_ in the state of the s
 
 The initial case-management system functions during the warm-up period of the simulation and therefore does not bring about a _change_ in this sense, however, a change to the health system is considered to be an intervention.
 
-<interventions
-    name=string
-  >
-| [ <human ... /> ]
-
-IN ANY ORDER:
-| [ <changeHS ... /> ]
-| [ <vectorPop ... /> ]
-</interventions>
-| [ <changeEIR ... /> ]
-| [ <importedInfections ... /> ]
-| [ <insertR_0Case ... /> ]
-| [ <uninfectVectors ... /> ]
-
 Some models can be used to simulate established strategies (e.g. mass drug administration), while some have effects that do not correspond to any currently known intervention (e.g. "uninfect vectors"). Some do not directly affect malaria dynamics, but instead change the status of the simulated hosts in some other way (e.g. sub-population recruitment).
 
 Intervention models can be usefully divided into three groups:
