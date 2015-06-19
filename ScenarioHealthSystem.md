@@ -1,5 +1,6 @@
 # Case management #
 
+All **OpenMalaria** simulations require specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics. 
 We have two different [[clinical models|ModelClinical]] implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [["model" element|ScenarioDesign#model-of-natural-history]] of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
 
 Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
@@ -371,3 +372,21 @@ Two additional decisions are made for NMFs: whether antibiotics are administered
   </EventScheduler>
 </healthSystem>
 ```
+## Change heath system ##
+
+This intervention updates the case management system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
+
+```xml
+<interventions>
+  <changeHS name="name of new health system">
+    <timedDeployment time="0">
+      <ImmediateOutcomes .../> <!-- or EventScheduler -->
+      <CFR .../>
+      <pSequelaeInpatient .../>
+    </timedDeployment>
+  </changeHS>
+  ...
+</interventions>
+```
+
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [[healthSystem|ScenarioHealthSystem]] element used to describe the initial health system.
