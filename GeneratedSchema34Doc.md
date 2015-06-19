@@ -3,9 +3,8 @@ Generated schema 34 documentation
 This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-34 at June 19th 2015 generated from __@tph-thuering__
-of commit [4ddba287b2f1d079b9bae7514a828ce8381421fe](https://github.com/SwissTPH/openmalaria/commit/4ddba287b2f1d079b9bae7514a828ce8381421fe) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
-
+This state represents a prerelease for schema-scenario_34.xsd generated at 2015-6-19
+of commit [35d99a1a9b3d8db8a5351835cc609a4af8e39733](https://github.com/SwissTPH/openmalaria/commit/35d99a1a9b3d8db8a5351835cc609a4af8e39733) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
 
 Key:
 ```
