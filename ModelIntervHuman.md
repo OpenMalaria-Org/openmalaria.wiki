@@ -19,7 +19,7 @@ Up to and including version 32, **OpenMalaria** each intervention was separately
 
 ##  Case Management ##
 
-All **OpenMalaria** simulations require specification of [case management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [Change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
+All **OpenMalaria** simulations require specification of [case management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
 
 ## Change heath system ##
 
@@ -158,7 +158,7 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
 
-From Version 32 the MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element. 
+From Version 32, MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element. 
 Each component has a corresponding 'deployment' element. e.g.
 
 ```xml
@@ -191,8 +191,8 @@ Each component has a corresponding 'deployment' element. e.g.
        </deployment> 
 </human>
 ```
-
-Note that the diagnostic used for screening is declared as part of the diagnostics element.  The Treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model and is compatible only with specific within-host models.
+The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models.
+The diagnostic used for screening is declared as part of the diagnostics element.
 
 ### MDA (versions <= 32) ###
 
