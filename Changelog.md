@@ -22,10 +22,14 @@ Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
 * New PK models:
 ** Drug Three compartment model
 *** uses absorption rates for compartments 2 and 3:
-*** [compartment2](GeneratedSchema34Doc#-second-compartment-parameters), a12, a21 and [compartment3](GeneratedSchema34Doc#-third-compartment-parameters), a13, a31
+*** [compartment2](GeneratedSchema34Doc#-second-compartment-parameters), a12, a21
+*** [compartment3](GeneratedSchema34Doc#-third-compartment-parameters), a13, a31
 *** Absorption rate constant ([k_a](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
 ** Drug conversion model (TODO, not yet finished see #53)
 *** [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
+**** metabolite: Metabolite drug (abbreviation)
+**** rate: Rate of conversion
+**** molRatio: Molecular weight ratio
 
 
 ### Backwards-compatible schema changes ###
