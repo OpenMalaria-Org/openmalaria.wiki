@@ -3,8 +3,8 @@ Generated schema 34 documentation
 This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-34 at June 18th 2015 generated from __@tph-thuering__
--of commit [aee399ccf7b4ed1b02468c86dddefc8949d5e44c](https://github.com/SwissTPH/openmalaria/commit/aee399ccf7b4ed1b02468c86dddefc8949d5e44c) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
+This state represents a prerelease for schema-34 at June 19th 2015 generated from __@tph-thuering__
+of commit [4ddba287b2f1d079b9bae7514a828ce8381421fe](https://github.com/SwissTPH/openmalaria/commit/4ddba287b2f1d079b9bae7514a828ce8381421fe) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
 
 
 Key:
@@ -5535,7 +5535,7 @@ Description of a vaccine's effect
 ```xml
 <ITN>
 IN THIS ORDER:
-|   <usage ... /> 
+| [ <usage ... /> ]
 |   <holeRate ... /> 
 |   <ripRate ... /> 
 |   <ripFactor ... /> 
@@ -6347,7 +6347,7 @@ baseFactor=double
 ```xml
 <IRS>
 IN THIS ORDER:
-|   <usage ... /> 
+| [ <usage ... /> ]
 |   <initialInsecticide ... /> 
 |   <insecticideDecay ... /> 
 | ( <anophelesParams ... /> )+
@@ -6746,7 +6746,7 @@ baseFactor=double
 ```xml
 <GVI>
 IN THIS ORDER:
-|   <usage ... /> 
+| [ <usage ... /> ]
 |   <decay ... /> 
 | ( <anophelesParams ... /> )+
 </GVI>
