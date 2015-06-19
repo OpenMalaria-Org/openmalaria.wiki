@@ -39,7 +39,14 @@ New PK models:
 		* `<rate>`: Rate of conversion
 		* `<molRatio>`: Molecular weight ratio
 
+PKPD:
+----
 
+[Dosages](GeneratedSchema34Doc#-dosages):
+
+New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
+which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
+such as patient weight.
 
 Intervention usage:
 ----
@@ -50,15 +57,6 @@ Intervention usage:
 It is assumed that when no `<usage>` element is given
 the usage modifier is 1 (100%)
 (proportion of use for a given intervention which modifies the protectional effect).
-
-PKPD:
-----
-
-[Dosages](GeneratedSchema34Doc#-dosages):
-
-New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
-which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
-such as patient weight.
 
 
 
