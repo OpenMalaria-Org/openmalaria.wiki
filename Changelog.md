@@ -11,39 +11,43 @@ Below is a list of the most significant changes in each release, together with t
 ### Schema changes requiring updates to scenario XMLs ###
 
 Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
+----
 
 [medicate](GeneratedSchema34Doc#-medicate):
 
 * Removed [duration (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
 * New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-** elimination rate ([k](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [m_exponent](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+	* elimination rate ([k](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [m_exponent](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
 
-* New PK models:
-** Drug Three compartment model
-*** uses absorption rates for compartments 2 and 3:
-*** [compartment2](GeneratedSchema34Doc#-second-compartment-parameters), a12, a21
-*** [compartment3](GeneratedSchema34Doc#-third-compartment-parameters), a13, a31
-*** Absorption rate constant ([k_a](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
-** Drug conversion model (TODO, not yet finished see #53)
-*** [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
-**** metabolite: Metabolite drug (abbreviation)
-**** rate: Rate of conversion
-**** molRatio: Molecular weight ratio
+New PK models:
+-----
+* Drug Three compartment model
+	* uses absorption rates for compartments 2 and 3:
+		* [compartment2](GeneratedSchema34Doc#-second-compartment-parameters), a12, a21
+		* [compartment3](GeneratedSchema34Doc#-third-compartment-parameters), a13, a31
+		* Absorption rate constant ([k_a](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
+* Drug conversion model (TODO, not yet finished see #53)
+	* [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
+		* metabolite: Metabolite drug (abbreviation)
+		* rate: Rate of conversion
+		* molRatio: Molecular weight ratio
 
 
 ### Backwards-compatible schema changes ###
 
 Intervention usage:
+----
 
-* [<GVI>](GeneratedSchema34Doc#-generic-vector-intervention) and [<IRS>](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional <usage> element.
-* [ITN's <usage>](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
+* __[GVI](GeneratedSchema34Doc#-generic-vector-intervention)__ and __[IRS](GeneratedSchema34Doc#-indoor-residual-spraying)__ now have an optional <usage> element.
+* [__ITN__'s <usage>](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
 
 It is assumed that when no <usage> element is given
 the usage modifier is 100%
 (proportion of use for a given intervention which modifies the protectional effect).
 
-PkPa:
+PKPD:
+----
 
 [Dosages](GeneratedSchema34Doc#-dosages):
 
