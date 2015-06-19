@@ -21,7 +21,7 @@ Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
 * Removed [`<duration>` (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
 * New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [m_exponent](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
 
 New PK models:
 -----
