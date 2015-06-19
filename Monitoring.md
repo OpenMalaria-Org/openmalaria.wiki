@@ -35,7 +35,7 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
-By default, survey data comes from the whole simulated population. It is also possible to specify monitoring only for a [defined cohort](SubPopulations).  Prior to version 32 only a single cohort could be specified.  In order to restrict human measures of all surveys only to the cohort, set `cohortOnly="true"`:
+By default, survey data comes from the whole simulated population. It is also possible to specify monitoring only for a [defined cohort](SubPopulations).  Prior to version 32 only a single cohort could be specified.  In order to restrict human measures of all surveys only to the cohort in versions up to 31, set `cohortOnly="true"`:
 
 ```xml
 <monitoring name="..." cohortOnly="true">
