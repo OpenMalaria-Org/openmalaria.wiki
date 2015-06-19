@@ -134,14 +134,11 @@ Each of the subpopulations needs to be specified in the "cohorts" element, which
 ```
 The `number` must be a power of 2 (i.e. 1, 2, 4, 8, ...).  These numbers are used to label the output in the output.txt file. 
 
-If only a single subpopulation is listed, Output the corresponding output set in the output.txt file is identified by multiplying this number by 1000.  This `increment` is then added to the values in the column usually reserved for age Group, corresponding to this subpopulation. The values for the complementary sub-poulation (those not included) retain the standard values in the age-group column.
+If only a single subpopulation is listed, the corresponding output set in the output.txt file is identified by multiplying the `number` by 1000.  This `increment` is then added to the values in the column usually reserved for age Group, corresponding to this subpopulation. The values for the complementary sub-population (those not included) retain the standard values in the age-group column.
 
 Where multiple sub-populations are listed, output is segregated according to all combinations of membership: e.g.
 if sub-populations A (number=`1`) and B (number=`2`) are listed, there will be outputs for "member of A and B"(`increment`=3000); "member of A but not B"(`increment`=1000);, "B but not A"(`increment`=2000); and "not a member of A or B"(`increment`=0). A corresponding rule is used to assign `increment` values to all 8 combinations if three sub-populations are listed (each is further segregated by age groups, survey times and enabled output measures, which could lead to excessive program memory usage and output file size if many subpopulations are listed).
             
-Each of the 2^n output sets is identified by a number: the output set is the output from humans who are members in some set of sub-populations (S1, S2, ...) and not members in some others (T1, T2, ...); the number identifying
-the set is the sum of the numbers identifying the sets S1, S2, etc.
-
 ### Monitoring of cohorts (Versions before 32) ###
 
 To monitor a defined cohort only, in Versions before 32, `cohortOnly` is set to "true" as follows:
@@ -158,21 +155,4 @@ To monitor a defined cohort only, in Versions before 32, `cohortOnly` is set to 
 
 If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
-         
-#### Time to first event ####
-
-Three options exist to allow measuring _time-to-first-event_ in versions prior to 32:
-
-| firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
-|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
-| firstTreatmentOnly | Remove individuals from the cohort when they first seek treatment | Intended for measuring time to first episode with passive case detection |
-| firstInfectionOnly | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection | Intended for measuring time to first infection, using active case detection |
-
-These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
-
-```xml
-<monitoring name="..." cohortOnly="true" firstBoutOnly="true">
-  ...
-</monitoring>
-```
 
