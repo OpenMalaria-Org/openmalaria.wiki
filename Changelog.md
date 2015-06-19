@@ -33,7 +33,7 @@ New PK models:
 		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
 		* [`<compartment3>`](GeneratedSchema34Doc#-third-compartment-parameters), `<a13>`, `<a31>`
 		* Absorption rate constant ([`<k_a>`](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
-* Drug conversion model (TODO, not yet finished see #53)
+* Drug conversion model (TODO, not yet finished see [#53](https://github.com/SwissTPH/openmalaria/issues/53))
 	* [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
 		* `<metabolite>`: Metabolite drug (abbreviation)
 		* `<rate>`: Rate of conversion
@@ -52,7 +52,7 @@ Intervention usage:
 ----
 
 * [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
-* [`<ITN>`'s usage](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
+* `<ITN>`'s [`<usage>`](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
 
 It is assumed that when no `<usage>` element is given
 the usage modifier is 1 (100%)
