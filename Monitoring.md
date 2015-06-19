@@ -13,7 +13,7 @@ The monitoring method is described by an XML element of the form below. The `con
 </monitoring>
 ```
 
-`cohortOnly` __works for versions up to 31__. It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
+`cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
 
 ## Surveys ##
 
