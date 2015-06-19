@@ -42,7 +42,7 @@ By default, survey data comes from the whole simulated population. It is also po
   ...
 </monitoring>
 ```
-To make use of this option, the [membership of the cohort](ModelItervMisc#recruitment-only) must be specified.
+To make use of this option, the [membership of the cohort](ModelIntervMisc#recruitment-only) must be specified.
 From version 32 onwards multiple cohorts are possible, via the element `cohorts`.
 
 ### Survey time points ###
