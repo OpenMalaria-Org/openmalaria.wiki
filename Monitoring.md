@@ -1,8 +1,8 @@
 # Monitoring #
 
-Part of the simulation design process is also deciding which results of the simulation should be captured with a monitoring statement. Not all the data produced by the simulation is needed to interpret the results: mosquito-to-human transmission intensity, parasite density per infection per human together with human infectiousness to mosquitoes, bouts of sickness and treatments affecting each human, etc.  A summary of those events over all the simulated population may be more important than the detailed experience of each simulated individual.
+Part of the simulation design process is to decide which results should be captured with a monitoring statement. Not all the data produced by the simulation are needed to interpret the results: mosquito-to-human transmission intensity, parasite density per infection per human together with human infectiousness to mosquitoes, bouts of sickness and treatments affecting each human, etc.  A summary of those events over all the simulated population may be more important than the detailed experience of each simulated individual.
 
-The monitoring method is described by an XML element of the form below. The `continuous` element is optional and describes continuous reporting, while the other three elements are required and describe surveys.
+The monitoring method is described by an XML element of the form below. The `continuous` element is optional and describes continuous reporting, similarly the `cohorts` element is required only if output is required by sub-population.  The other three elements are required and describe surveys.
 
 ```xml
 <monitoring name="(some description or name)">
@@ -10,8 +10,12 @@ The monitoring method is described by an XML element of the form below. The `con
   <SurveyOptions ... />
   <surveys ... />
   <ageGroup ... />
+  <cohorts ... />
 </monitoring>
 ```
+## Surveys ##
+
+Surveys are periodic summaries at predefined time-steps.  At those time-steps, information is saved about the quantity of interest,  this could be a measurable quantity such as the EIR, or number of events since the last survey time point.  Where this data concerns humans, it can be segregated into age groups, and can be sampled either across all simulated individuals or from selected subpopulations.
 
 ### Survey measures ###
 
@@ -140,7 +144,7 @@ the set is the sum of the numbers identifying the sets S1, S2, etc.
 
 ### Monitoring of cohorts (Versions before 32) ###
 
-To monitor a defined cohort only, in Versions before 32, the `cohortOnly` is set to "true" as follows:
+To monitor a defined cohort only, in Versions before 32, `cohortOnly` is set to "true" as follows:
 
 ```xml
 <monitoring name="(some description or name)" cohortOnly="true">
@@ -150,18 +154,14 @@ To monitor a defined cohort only, in Versions before 32, the `cohortOnly` is set
   <ageGroup ... />
 </monitoring>
 ```
-`cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
+`cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It may be assigned values `true` or `false` or, if not using cohorts (with Versions 32 or above), omitted entirely.
 
 If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
-## Surveys ##
-
-Surveys are periodic summaries at predefined time-steps.  At those time-steps, information is saved about the quantity of interest,  this could be a measurable quantity such as the EIR, or number of events since the last survey time point.  Where this data concerns humans, it can be segregated into age groups, and can be sampled either across all simulated individuals or from a selected cohort.
-
-            
+         
 #### Time to first event ####
 
-Three options exist to allow measuring _time-to-first-event_:
+Three options exist to allow measuring _time-to-first-event_ in versions prior to 32:
 
 | firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
 |:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
