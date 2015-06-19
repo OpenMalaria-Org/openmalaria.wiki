@@ -15,7 +15,7 @@ The following table lists interventions which have been implemented in OpenMalar
 |  | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 |  | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 
-Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, defined using `<component/>` elements (so that specific packages of interventions can be associated), and each `<component/>` element is assigned a specific `<deployment/>` 
+Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` 
 
 ##  Case Management ##
 
@@ -23,7 +23,7 @@ All **OpenMalaria** simulations require specification of [case management parame
 
 ## Change heath system ##
 
-This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. It is described like:
+This intervention updates the health-system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
 
 ```xml
 <interventions>
@@ -64,9 +64,9 @@ Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mas
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
-From schema 32, both mass and continuous deployments act, by default, like any other intervention: select the target population randomly according to coverage, then deliver. This behaviour can be changed, though (to simulate the old behaviour or do something else) by specifying `vaccMaxCumDoses` and/or `vaccMinPrevDoses`. These attributes are specified per deployment. After selecting an individual, the vaccine is administered only if the total number of doses will not exceed `vaccMaxCumDoses` and the number of doses prior to this administration is at least `vaccMinPrevDoses`. If not specified, `vaccMinPrevDoses` defaults to 0 and `vaccMaxCumDoses` to a very large number (> 10^9), thus have no effect. Use of these attributes can cause true coverage to be less than the coverage requested.
+From schema 32, both mass and continuous deployments act, by default, like any other intervention: select the target population randomly according to coverage, then deliver. This behaviour can be changed via options within the <deploy/> element (e.g. to simulate the old behaviour) by specifying `vaccMaxCumDoses` and/or `vaccMinPrevDoses`. These attributes are specified per deployment. After selecting an individual, the vaccine is administered only if the total number of doses will not exceed `vaccMaxCumDoses` and the number of doses prior to this administration is at least `vaccMinPrevDoses`. If not specified, `vaccMinPrevDoses` defaults to 0 and `vaccMaxCumDoses` to a very large number (> 10^9), and thus have no effect. Use of these attributes can cause fewer doses to be deployed than the number implied by the specified coverage.
 
-### Description in XML ###
+### Description in XML (from version 32) ###
 
 For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]).
 
@@ -192,7 +192,7 @@ Each component has a corresponding 'deployment' element. e.g.
 </human>
 ```
 
-Note that the diagnostic used for screening is declared as part of the diagnostics element.
+Note that the diagnostic used for screening is declared as part of the diagnostics element.  The Treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model and is compatible only with specific within-host models.
 
 ### MDA (versions <= 32) ###
 
