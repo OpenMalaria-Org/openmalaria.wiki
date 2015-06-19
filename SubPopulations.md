@@ -1,37 +1,31 @@
 ## Subpopulations ##
 
-### Motivations ###
+### Applications ###
 
-**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though Events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.
+**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.  A special case of such cohort studies are time-to-first event studies, which can be simulated as described [here](Subpopulations#time-to-first-event) 
 
 **Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, it is possible that either the same subset of the population or a different, randomly chosen subset receive the intervention.  This can be achieved by defining different sub-populations with different intervention patterns.
 
 **Interventions targetting animals or physical objects**: many interventions targetting humans (such as repellent or insecticide treatment) can be applied to animal mosquito hosts or to physical objects (e.g. synthetic baits). **OpenMalaria** does not currently support explicit modeling of interventions applied to non-human hostsn but this functionality can be achieved by assigning the required characteristics and interventions to a sub-population of simulated `humans` (while adjusting the characteristics of the rest of the population accordingly). 
 
-To address these issues, OpenMalaria (from version 32) supports definition of multiple subpopulations, features the following concepts:
+To address these issues, OpenMalaria (from version 32) supports definition of multiple **sub-populations**.  This section describes the corresponding specification of sub-population recruitment, [expiry](Subpopulations#restriction-of-intervention-deployment), [restriction of intervention deployment](Subpopulations#expiry-of-subpopulation-membership) to existing sub-populations, and links to information on [Monitoring of outputs](Monitoring#monitoring-of-sub-populations-and-cohorts) by sub-population.
 
-  * **sub-population**: sub-populations of humans which has received some intervention recently, as well as the inverse. Sub-populations
-  * **cohort**: survey outputs can be divided between cohort sets (and combinations and inverses)
+### Recruitment of subpopulations (Version 32 on) ###
 
-Implementation of this functionality thus requires XML specification of:
-
-Sub-population recruitment and expiry 
-[Monitoring of outputs](Monitoring#monitoring-of-sub-populations-and-cohorts) if required.
-
-### Sub-populations, recruitment and expiry ###
-
-Sub-populations are declared within the `human` element of the XML in the same way as [human-targeting intervention](ModelInterventions#human-targeting-interventions).  The `<human>` element of the XML
+Sub-populations are declared within the `human` element of the XML as part of the specification of [human-targeting intervention](ModelInterventions#human-targeting-interventions).  
  
-Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component.
+Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component. Corresponding to each of these sub-populations is its complement (i.e. the sub-population of individuals who did not receive the intervention). 
 
-The members of a sub-population are determined by recruitment and expiry rules; each sub-population initially has no members. _Recruitment_ is tied to intervention deployment: each human receiving this intervention automatically becomes a member of the associated sub-population. A human's membership to the sub-population _expires_ when any of the following happens:
+Each sub-population initially has no members. _Recruitment_ is usually tied to intervention deployment: each human receiving an intervention within the `human` element automatically becomes a member of the associated sub-population. In addition, sub-population membership can be assigned with a specific pseudo-Intervention     
+
+### Expiry of subpopulation membership ###
+
+A human's membership in the sub-population _expires_ when any of the following happens:
   * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelIntervVector#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
   * Intervention age: if the time since the last deployment of the associated intervention component exceeds a given number of years, membership expires. This only applies if configured for the intervention component.
   * On first bout/treatment/infection: an intervention component can also be configured to expire membership the first time some event happens to the target human since intervention deployment.
 
-Note however that _expiry of sub-population membership_ does not imply _cessation of intervention effect_ (excepting the attrition rule above).
-
-#### Configuration of expiry ####
+_expiry of sub-population membership_ does not imply _cessation of intervention effect_ (excepting the attrition rule above).
 
 Of the above membership expiry rules, only the attrition rule is active by default. The others require configuration, attached to the `<component .../>` configuration in the XML:
 
@@ -84,9 +78,9 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
   </timed>
 </deployment>
 ```
-#### Time to first event ####
+## Time to first event ##
 
-Three options exist to allow measuring _time-to-first-event_:
+Prior to Version 32 three options exist to allow measuring _time-to-first-event_:
 
 | firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
 |:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
@@ -100,6 +94,7 @@ These are enabled by adding an attribute to the `monitoring` element, for exampl
   ...
 </monitoring>
 ```
+From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of `subPopRemoval`.
 
 
 
