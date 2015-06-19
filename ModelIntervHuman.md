@@ -18,29 +18,6 @@ The following table lists interventions which have been implemented in OpenMalar
 
 Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all these different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
 
-##  Case Management ##
-
-All **OpenMalaria** simulations require specification of [case management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
-
-## Change heath system ##
-
-This intervention updates the case Management system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
-
-```xml
-<interventions>
-  <changeHS name="name of new health system">
-    <timedDeployment time="0">
-      <ImmediateOutcomes .../> <!-- or EventScheduler -->
-      <CFR .../>
-      <pSequelaeInpatient .../>
-    </timedDeployment>
-  </changeHS>
-  ...
-</interventions>
-```
-
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [[healthSystem|ScenarioHealthSystem]] element used to describe the initial health system.
-
 ## Vaccines ##
 
 These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
