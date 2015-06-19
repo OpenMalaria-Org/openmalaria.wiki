@@ -2,18 +2,24 @@
 
 ### Motivations ###
 
-**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals.  **Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, one should consider whether the same subset of the population or a different, randomly chosen subset receive the intervention.
+**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though Events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.
+
+**Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, it is possible that either the same subset of the population or a different, randomly chosen subset receive the intervention.  This can be achieved by defining different sub-populations with different intervention patterns.
+
+**Interventions targetting animals or physical objects**: many interventions targetting humans (such as repellent or insecticide treatment) can be applied to animal mosquito hosts or to physical objects (e.g. synthetic baits). **OpenMalaria** does not currently support explicit modeling of interventions applied to non-human hostsn but this functionality can be achieved by assigning the required characteristics and interventions to a sub-population of simulated `humans` (while adjusting the characteristics of the rest of the population accordingly). 
 
 ### Concepts ###
 
-To address these issues, OpenMalaria (from version 32) features the following concepts:
+To address these issues, OpenMalaria (from version 32) supports definition of multiple subpopulations, features the following concepts:
 
-  * **sub-population**: one can target the sub-population of humans which has received some intervention recently, as well as the inverse
+  * **sub-population**: sub-populations of humans which has received some intervention recently, as well as the inverse. Sub-populations
   * **cohort**: survey outputs can be divided between cohort sets (and combinations and inverses)
 
 ### Sub-populations, recruitment and expiry ###
 
-Sub-populations and cohorts are implemented as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).  Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component.
+Sub-populations are declared within the `human` element of the XML in the same way as [human-targeting intervention](ModelInterventions#human-targeting-interventions).  The `<human>` element of the XML
+ 
+Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component.
 
 The members of a sub-population are determined by recruitment and expiry rules; each sub-population initially has no members. _Recruitment_ is tied to intervention deployment: each human receiving this intervention automatically becomes a member of the associated sub-population. A human's membership to the sub-population _expires_ when any of the following happens:
   * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelIntervVector#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
@@ -77,9 +83,23 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
 ```
 ### Monitoring of sub-populations and cohorts ###
 
-Getting output from sub-populations independently is now possible.
+When a survey measure is specified as specific for a particular sub-population, the `measure` value in the `output.txt` file is incremented by a value of 1000* Getting output from sub-populations independently is now possible.
 
-&lt;TODO&gt; 
+
+deployments are sub-population recruitments while cohorts are a derived
+concept only used in monitoring. Deployments can be restricted to
+sub-populations (and their complements) instead of cohorts and cumulative
+deployment mode uses sub-populations.
+
+Getting output from multiple cohorts and/or cohort complements independently is
+now possible.
+
+Sub-population removal of membership on age of intervention (time since
+deployment), first bout/infection/treatment event and ITN attrition.
+
+Health system memory resets (reporting events which could have a relapse) on
+remove-on-first-event sub-population removals (same as before), but not on
+recruitment (which did used to happen). 
 
 ## Monitoring of cohorts (prior to version 32 ##
 
