@@ -5,19 +5,13 @@ Part of the simulation design process is also deciding which results of the simu
 The monitoring method is described by an XML element of the form below. The `continuous` element is optional and describes continuous reporting, while the other three elements are required and describe surveys.
 
 ```xml
-<monitoring name="(some description or name)" cohortOnly="false">
+<monitoring name="(some description or name)">
   <continuous ... />
   <SurveyOptions ... />
   <surveys ... />
   <ageGroup ... />
 </monitoring>
 ```
-
-`cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
-
-## Surveys ##
-
-Surveys are periodic summaries at predefined time-steps.  At those time-steps, information is saved about the quantity of interest,  this could be a measurable quantity such as the EIR, or number of events since the last survey time point.  Where this data concerns humans, it can be segregated into age groups, and can be sampled either across all simulated individuals or from a selected cohort.
 
 ### Survey measures ###
 
@@ -121,20 +115,13 @@ A list of available continuous outputs is [here](XmlMonitoring#continuous_measur
 
 ### Monitoring of cohorts (prior to version 32) ###
 
-For version <32, there is a monitoring option to restrict human measures of all surveys only to a cohort, by setting `cohortOnly="true"` (by default, survey data comes from the whole simulated population). :
-
-```xml
-<monitoring name="..." cohortOnly="true">
-  ...
-</monitoring>
-```
-To make use of this option, the [membership of the cohort](ModelIntervMisc#recruitment-only) must be specified. To select the cohort, (pseudo-)interventions must be added to select individuals either from a proportion of the population at some time point, and to continuously select some proportion of individuals as they reach a set age. See [cohort-selecting pseudo interventions](ModelIntervMisc#cohort-selection).
-
-If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
 ### Monitoring of sub-populations (version 32 on) ###
 
-As of schema 32, multiple subpopulations may be monitored in surveys (but not in continuous output).  Each of the subpopulations needs to be specified in the "cohorts" element, which links a subpopulation `number` to the `id` assigned when the subpopulation was declared in the "component" element: 
+As of schema 32, multiple subpopulations may be monitored in surveys (but not in continuous output).  
+Each of the monitored subpopulations must first be defined, either implicitly, by an intervention within the <human/> element, or explicitly by the [recruitment only](ModelIntervMisc#recruitment-only) pseudo-intervention.
+
+Each of the subpopulations needs to be specified in the "cohorts" element, which links a subpopulation `number` to the `id` assigned when the subpopulation was declared in the "component" element: 
 
 ```xml
     <cohorts>
@@ -153,6 +140,27 @@ if sub-populations A (number=`1`) and B (number=`2`) are listed, there will be o
             
 Each of the 2^n output sets is identified by a number: the output set is the output from humans who are members in some set of sub-populations (S1, S2, ...) and not members in some others (T1, T2, ...); the number identifying
 the set is the sum of the numbers identifying the sets S1, S2, etc.
+
+### Monitoring of sub-populations (Versions before 32) ###
+
+To monitor a defined cohort only, in Versions before 32, the `cohortOnly` is set to "true" as follows:
+
+```xml
+<monitoring name="(some description or name)" cohortOnly="true">
+  <continuous ... />
+  <SurveyOptions ... />
+  <surveys ... />
+  <ageGroup ... />
+</monitoring>
+```
+`cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It is used where output is required only for a specific sub-population.  This may be assigned values `true` or `false` or, if not using cohorts, omitted entirely.
+
+If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
+
+## Surveys ##
+
+Surveys are periodic summaries at predefined time-steps.  At those time-steps, information is saved about the quantity of interest,  this could be a measurable quantity such as the EIR, or number of events since the last survey time point.  Where this data concerns humans, it can be segregated into age groups, and can be sampled either across all simulated individuals or from a selected cohort.
+
             
 #### Time to first event ####
 
