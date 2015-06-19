@@ -113,9 +113,6 @@ A list of available continuous outputs is [here](XmlMonitoring#continuous_measur
 
 ## Monitoring of sub-populations and cohorts ##
 
-### Monitoring of cohorts (prior to version 32) ###
-
-
 ### Monitoring of sub-populations (version 32 on) ###
 
 As of schema 32, multiple subpopulations may be monitored in surveys (but not in continuous output).  
@@ -141,7 +138,7 @@ if sub-populations A (number=`1`) and B (number=`2`) are listed, there will be o
 Each of the 2^n output sets is identified by a number: the output set is the output from humans who are members in some set of sub-populations (S1, S2, ...) and not members in some others (T1, T2, ...); the number identifying
 the set is the sum of the numbers identifying the sets S1, S2, etc.
 
-### Monitoring of sub-populations (Versions before 32) ###
+### Monitoring of cohorts (Versions before 32) ###
 
 To monitor a defined cohort only, in Versions before 32, the `cohortOnly` is set to "true" as follows:
 
