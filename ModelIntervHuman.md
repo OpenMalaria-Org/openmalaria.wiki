@@ -10,12 +10,14 @@ The following table lists interventions which have been implemented in OpenMalar
 | Vaccination | [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
 | Intermittent Preventive Treatment | [IPT](ModelIntervHuman#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
 | Mass drug administration | [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
-|  | [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
-|  | [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
-|  | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
-|  | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
+| Mass drug administration | [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
+| Population Treatment | [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
+| Population Treatment | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
+| Population Screening | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 
-Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` 
+
+Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all These different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Within this
+mass treatment, test and treat, and intermittent preventive therapy are simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
 
 ##  Case Management ##
 
