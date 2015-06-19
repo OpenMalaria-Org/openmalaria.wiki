@@ -78,24 +78,3 @@ Here, only members of `subpop1` will receive the intervention, with coverage spe
   </timed>
 </deployment>
 ```
-## Time to first event ##
-
-Prior to Version 32 three options exist to allow measuring _time-to-first-event_:
-
-| firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
-|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
-| firstTreatmentOnly | Remove individuals from the cohort when they first seek treatment | Intended for measuring time to first episode with passive case detection |
-| firstInfectionOnly | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection | Intended for measuring time to first infection, using active case detection |
-
-These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
-
-```xml
-<monitoring name="..." cohortOnly="true" firstBoutOnly="true">
-  ...
-</monitoring>
-```
-From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of `subPopRemoval`.
-
-
-
-
