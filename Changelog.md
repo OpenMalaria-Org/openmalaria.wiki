@@ -2,48 +2,52 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
-## Current development ##
+Current development
+====
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
-## Schema version 34 (pre-release) ##
+Schema version 34 (pre-release)
+====
 
-### Schema changes requiring updates to scenario XMLs ###
+__Schema changes requiring updates to scenario XMLs__
+----
 
 Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
 ----
 
-[medicate](GeneratedSchema34Doc#-medicate):
+[`<medicate>`](GeneratedSchema34Doc#-medicate):
 
-* Removed [duration (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
+* Removed [`<duration>` (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
 * New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-	* elimination rate ([k](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [m_exponent](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [m_exponent](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
 
 New PK models:
 -----
 * Drug Three compartment model
 	* uses absorption rates for compartments 2 and 3:
-		* [compartment2](GeneratedSchema34Doc#-second-compartment-parameters), a12, a21
-		* [compartment3](GeneratedSchema34Doc#-third-compartment-parameters), a13, a31
-		* Absorption rate constant ([k_a](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
+		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
+		* [`<compartment3>`](GeneratedSchema34Doc#-third-compartment-parameters), `<a13>`, `<a31>`
+		* Absorption rate constant ([`<k_a>`](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
 * Drug conversion model (TODO, not yet finished see #53)
 	* [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
-		* metabolite: Metabolite drug (abbreviation)
-		* rate: Rate of conversion
-		* molRatio: Molecular weight ratio
+		* `<metabolite>`: Metabolite drug (abbreviation)
+		* `<rate>`: Rate of conversion
+		* `<molRatio>`: Molecular weight ratio
 
 
-### Backwards-compatible schema changes ###
+__Backwards-compatible schema changes__
+----
 
 Intervention usage:
 ----
 
-* __[GVI](GeneratedSchema34Doc#-generic-vector-intervention)__ and __[IRS](GeneratedSchema34Doc#-indoor-residual-spraying)__ now have an optional <usage> element.
-* [__ITN__'s <usage>](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
+* [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
+* [`<ITN>`'s usage](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
 
-It is assumed that when no <usage> element is given
-the usage modifier is 100%
+It is assumed that when no `<usage>` element is given
+the usage modifier is 1 (100%)
 (proportion of use for a given intervention which modifies the protectional effect).
 
 PKPD:
@@ -51,19 +55,21 @@ PKPD:
 
 [Dosages](GeneratedSchema34Doc#-dosages):
 
-New [multiply](GeneratedSchema34Doc#-multiply) child element for `dosages`
-which multiplies the dose [by](GeneratedSchema34Doc#by-what) some quantity -
+New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
+which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
 such as patient weight.
 
 
 
-## Schema version 33 ##
+Schema version 33
+====
 
 [Schema 33 code — released December 2014](https://github.com/SwissTPH/openmalaria/tree/schema-33)
 
 [supplementary changelog](https://github.com/SwissTPH/openmalaria/blob/develop/doc/changelog.txt)
 
-### Schema changes requiring updates to scenario XMLs ###
+__Schema changes requiring updates to scenario XMLs__
+----
 
 #### Mass drug deployment interventions (MDA/MSAT/T&T) ####
 
