@@ -95,4 +95,4 @@ These are enabled by adding an attribute to the `monitoring` element, for exampl
   ...
 </monitoring>
 ```
-From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of `subPopRemoval`.
+From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership).
