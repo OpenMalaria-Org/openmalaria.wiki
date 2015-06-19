@@ -15,6 +15,8 @@ The following table lists interventions which have been implemented in OpenMalar
 |  | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
 |  | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
 
+Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, defined using `<component/>` elements (so that specific packages of interventions can be associated), and each `<component/>` element is assigned a specific `<deployment/>` 
+
 ##  Case Management ##
 
 All **OpenMalaria** simulations require specification of [case management parameters](ScenarioHealthSystem) that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [Change in case management](ModelIntervHuman#change-heath-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  
