@@ -134,12 +134,14 @@ If `cohortOnly` is set to `true`, then the output of most measures are restricte
 
 ### Monitoring of cohorts (version 32 on) ###
 
-Note: as of schema 32, multiple cohorts may be used, the element "cohorts" is used as follows from version 32 on:     
+Note: as of schema 32, multiple cohorts may be used.  Each of these cohorts needs to be , the element "cohorts" is used as follows from version 32 on:     
 
 ```xml
     <cohorts>
       <subPop id="StudycohortA" number="1"/>
       <subPop id="StudycohortB" number="2"/>
+      <subPop id="StudycohortB" number="4"/>
+      ....
     </cohorts>
 ```
 
