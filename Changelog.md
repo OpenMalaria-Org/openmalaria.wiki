@@ -48,7 +48,7 @@ New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
 which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
 such as patient weight.
 
-Intervention usage:
+Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56):
 ----
 
 * [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
