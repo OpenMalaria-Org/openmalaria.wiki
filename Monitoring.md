@@ -146,10 +146,10 @@ As of schema 32, multiple subpopulations may be monitored in surveys (but not in
 ```
 The `number` must be a power of 2 (i.e. 1, 2, 4, 8, ...).  These numbers are used to label the output in the output.txt file. 
 
-If only a single subpopulation is listed, Output the corresponding output set in the output.txt file is identified by multiplying this number by 1000 then adding it to the value in the age group column.
+If only a single subpopulation is listed, Output the corresponding output set in the output.txt file is identified by multiplying this number by 1000.  This `increment` is then added to the values in the column usually reserved for age Group, corresponding to this subpopulation. The values for the complementary sub-poulation (those not included) retain the standard values in the age-group column.
 
 Where multiple sub-populations are listed, output is segregated according to all combinations of membership: e.g.
-if sub-populations A and B are listed, there will be outputs for &quot;member of A and B&quot;, &quot;member of A but not B&quot;, &quot;B but not A&quot; and &quot;not a member of A or B&quot;. Listing n sub-populations implies 2^n sets of outputs (each is further segregated by age groups, Survey times and enabled output measures, which could lead to excessive program memory usage and output file size if many subpopulations are listed).
+if sub-populations A (number=`1`) and B (number=`2`) are listed, there will be outputs for &quot;member of A and B&quot (`increment`=3000); &quot;member of A but not B&quot(`increment`=1000);, &quot;B but not A&quot(`increment`=2000); and &quot;not a member of A or B&quot(`increment`=0);. A corresponding rule is used to assign `increment` values to all 8 combinations if three sub-populations are listed (each is further segregated by age groups, Survey times and enabled output measures, which could lead to excessive program memory usage and output file size if many subpopulations are listed).
             
 Each of the 2^n output sets is identified by a number: the output set is the output from humans who are members in some set of sub-populations (S1, S2, ...) and not members in some others (T1, T2, ...); the number identifying
 the set is the sum of the numbers identifying the sets S1, S2, etc.
