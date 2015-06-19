@@ -117,33 +117,11 @@ The `period` attribute specifies the number of time-steps between reports. `duri
 
 A list of available continuous outputs is [here](XmlMonitoring#continuous_measures).
 
-### Monitoring of sub-populations and cohorts ###
+## Monitoring of sub-populations and cohorts ##
 
-From version 32 onwards multiple cohorts are possible, via the element `cohorts`. 
+### Monitoring of cohorts (prior to version 32) ###
 
-
-
-When a survey measure is specified as specific for a particular sub-population, the `measure` value in the `output.txt` file is incremented by a value of 1000* Getting output from sub-populations independently is now possible.
-
-
-deployments are sub-population recruitments while cohorts are a derived
-concept only used in monitoring. Deployments can be restricted to
-sub-populations (and their complements) instead of cohorts and cumulative
-deployment mode uses sub-populations.
-
-Getting output from multiple cohorts and/or cohort complements independently is
-now possible.
-
-Sub-population removal of membership on age of intervention (time since
-deployment), first bout/infection/treatment event and ITN attrition.
-
-Health system memory resets (reporting events which could have a relapse) on
-remove-on-first-event sub-population removals (same as before), but not on
-recruitment (which did used to happen). 
-
-## Monitoring of cohorts (prior to version 32 ##
-
-By default, survey data comes from the whole simulated population. Prior to Version 32, there was a Monitoring option to restrict human measures of all surveys only to a cohort, by setting `cohortOnly="true"`:
+For version <32, there is a monitoring option to restrict human measures of all surveys only to a cohort, by setting `cohortOnly="true"` (by default, survey data comes from the whole simulated population). :
 
 ```xml
 <monitoring name="..." cohortOnly="true">
@@ -154,9 +132,9 @@ To make use of this option, the [membership of the cohort](ModelIntervMisc#recru
 
 If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
+### Monitoring of cohorts (version 32 on) ###
 
-
-Note: as of schema 32, multiple cohorts may be used, but the output format has not been updated to handle per-cohort outputs. In this version, `cohortOnly="true"` is not allowed. Instead, the element "cohorts" is used as follows from version 32 on:     
+Note: as of schema 32, multiple cohorts may be used, the element "cohorts" is used as follows from version 32 on:     
 
 ```xml
     <cohorts>
