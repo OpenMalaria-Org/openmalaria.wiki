@@ -9752,7 +9752,7 @@ to *both* the elimination and the conversion rates.
 
 
 
-<a name="elt-k_a"></a> Absorbtion rate constant (k_a)
+<a name="elt-k_a"></a> Absorption rate constant (k_a)
 =====================================================
 → [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology) → [drugs](#elt-drugs) → [drug](#elt-drug) → [PK](#elt-PK) → [k_a](#elt-k_a)
 
@@ -9766,7 +9766,7 @@ to *both* the elimination and the conversion rates.
 
 #### Documentation (element)
 
-Absorbtion rate parameter. Not allowed for one compartment
+Absorption rate parameter. Not allowed for one compartment
 models, but required for two and three compartment models and
 one compartment with conversion model (for the parent drug
 only).
@@ -10009,7 +10009,7 @@ from- a second compartment.
 
 
 
-<a name="elt-a12"></a> Absorbtion rate to compartment 2 (a12)
+<a name="elt-a12"></a> Absorption rate to compartment 2 (a12)
 =============================================================
 → [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology) → [drugs](#elt-drugs) → [drug](#elt-drug) → [PK](#elt-PK) → [compartment2](#elt-compartment2) → [a12](#elt-a12)
 
@@ -10023,7 +10023,7 @@ from- a second compartment.
 
 #### Documentation (element)
 
-Absorbtion rate from the central compartment to the
+Absorption rate from the central compartment to the
 first periphery compartment (2). The parameter
 k12 = a12 / m where m is the body mass (kg).
 
@@ -10080,7 +10080,7 @@ lnorm: log-normal distribution
 
 
 
-<a name="elt-a21"></a> Absorbtion rate from compartment 2 (a21)
+<a name="elt-a21"></a> Absorption rate from compartment 2 (a21)
 ===============================================================
 → [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology) → [drugs](#elt-drugs) → [drug](#elt-drug) → [PK](#elt-PK) → [compartment2](#elt-compartment2) → [a21](#elt-a21)
 
@@ -10094,7 +10094,7 @@ lnorm: log-normal distribution
 
 #### Documentation (element)
 
-Absorbtion rate from the first periphery compartment
+Absorption rate from the first periphery compartment
 (2) to the central compartment. The parameter
 k21 = a21 / m where m is the body mass (kg).
 
@@ -10172,7 +10172,7 @@ from- a third compartment.
 
 
 
-<a name="elt-a13"></a> Absorbtion rate to compartment 3 (a13)
+<a name="elt-a13"></a> Absorption rate to compartment 3 (a13)
 =============================================================
 → [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology) → [drugs](#elt-drugs) → [drug](#elt-drug) → [PK](#elt-PK) → [compartment3](#elt-compartment3) → [a13](#elt-a13)
 
@@ -10186,7 +10186,7 @@ from- a third compartment.
 
 #### Documentation (element)
 
-Absorbtion rate from the central compartment to the
+Absorption rate from the central compartment to the
 second periphery compartment (3). The parameter
 k13 = a13 / m where m is the body mass (kg).
 
@@ -10243,7 +10243,7 @@ lnorm: log-normal distribution
 
 
 
-<a name="elt-a31"></a> Absorbtion rate from compartment 3 (a31)
+<a name="elt-a31"></a> Absorption rate from compartment 3 (a31)
 ===============================================================
 → [scenario](#elt-scenario) → [pharmacology](#elt-pharmacology) → [drugs](#elt-drugs) → [drug](#elt-drug) → [PK](#elt-PK) → [compartment3](#elt-compartment3) → [a31](#elt-a31)
 
@@ -10257,7 +10257,7 @@ lnorm: log-normal distribution
 
 #### Documentation (element)
 
-Absorbtion rate from the second periphery compartment
+Absorption rate from the second periphery compartment
 (3) to the central compartment. The parameter
 k31 = a31 / m where m is the body mass (kg).
 
