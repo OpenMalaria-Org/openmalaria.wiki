@@ -1,29 +1,41 @@
 # Preventive Interventions #
 
-**OpenMalaria** aims to contain functionality for simulating a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have the preventive effect of reducing onward transmission).
+**OpenMalaria** aims to contain functionality for simulating a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have a preventive effect by reducing onward transmission).
 
-This page describes how preventive 
-Curative interventions (case Management) are described separately 
-Early versions of the program implemented distinct 
+This page describes how to implement simulations of preventive interventons. Curative interventions (case Management) are described separately.
 
-
-The models available are described on these pages (along with interventions not targeting individual humans). Multiple parameterisations of a single model (using a different `component` element and `id`) are allowed:
-
+Preventive interventions include:
   * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
-  * Vector control interventions (ITN/LLIN), indoor spraying (IRS), generic (GVI)
-  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
+  * Vector control interventions (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.
 
-An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
+All These interventions are simulated by including sub-elements in the `<interventions/>' element of the XML.
+Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all these different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  
 
-The initial case-management system functions during the warm-up period of the simulation and therefore does not bring about a _change_ in this sense, however, a change to the health system is considered to be an intervention.
-
-Some models can be used to simulate established strategies (e.g. mass drug administration), while some have effects that do not correspond to any currently known intervention (e.g. "uninfect vectors"). Some do not directly affect malaria dynamics, but instead change the status of the simulated hosts in some other way (e.g. sub-population recruitment).
-
-Intervention models can be usefully divided into three groups:
-  * [those targeting individual humans](ModelInterventions#human-targeting-interventions),
+From Version 33 onwards, the primary distinction in the description of interventions is between those that are allocated to individual humans
+  * [those allocated to individual humans](ModelInterventions#human-allocated-interventions),
   * [those that act at the human population level with effects specific to the vector type](ModelInterventions#host-independent-vector-interventions),
   * [the rest](ModelInterventions#other-interventions).
 These are specified as follows.
+
+
+  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
+
+The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
+
+| Intervention | XML element | applicable | timed deployment | age-based deployment |
+|:-------------|:-------------|:-----------|:-----------------|:---------------------|
+| Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
+|  | [decisionTree](ModelInterventions#decisiontree) | from version 33 | yes | yes |
+| Change case management | [changeHS](ScenarioHealthSystem#change-heath-system) | all versions | yes | no |
+| Vaccination | [vaccine](ModelInterventions#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
+| Intermittent Preventive Treatment | [IPT](ModelInterventions#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
+| Mass drug administration | [MDA](ModelInterventions#mass-drug-administration) | up to version 32 | yes | from version 32 |
+| Mass drug administration | [MDA1D](ModelInterventions#mda1d) | up to version 32, 1 day time step only | yes | yes |
+| Population Treatment | [treatSimple](ModelInterventions#treatsimple) | from version 33 | yes | yes |
+| Population Treatment | [treatPKPD](ModelInterventions#treatpkpd) | from version 33 | yes | yes |
+| Population Screening | [screen](ModelInterventions#screen) | from version 33 | yes | yes |
+ 
+
 
 ```xml
 <interventions name="example of intervention descriptions">
@@ -37,13 +49,28 @@ These are specified as follows.
 </interventions>
 ```
 
-#### Order of deployments ####
+The models available are described on these pages (along with interventions not targeting individual humans). 
 
-In most cases where multiple interventions are deployed at the same time, the exact order in which they are deployed does not matter, but in some cases it does, e.g. where intervention deployment is restricted to members of a sub-population who are recruited on the same timestep.
 
-Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
 
-## Human targeting interventions ##
+
+
+
+
+
+
+Multiple parameterisations of a single model (using a different `component` element and `id`) are allowed:
+
+An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
+
+The initial case-management system functions during the warm-up period of the simulation and therefore does not bring about a _change_ in this sense, however, a change to the health system is considered to be an intervention.
+
+Some models can be used to simulate established strategies (e.g. mass drug administration), while some have effects that do not correspond to any currently known intervention (e.g. "uninfect vectors"). Some do not directly affect malaria dynamics, but instead change the status of the simulated hosts in some other way (e.g. sub-population recruitment).
+
+The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
+
+
+## Human allocated interventions ##
 
 From schema 32, human-targeting interventions are described in terms of "components" and "deployment programmes". Terminology:
 
@@ -131,6 +158,11 @@ The target population is normally the entire simulated population, but attribute
 | vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 
 `restrictToSubPop` and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
+#### Order of deployments ####
+
+In most cases where multiple interventions are deployed at the same time, the exact order in which they are deployed does not matter, but in some cases it does, e.g. where intervention deployment is restricted to members of a sub-population who are recruited on the same timestep.
+
+Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
 
 
 ## Host-independent vector interventions ##
@@ -185,25 +217,6 @@ Effects are described per anopheles species; there must be exactly one `anophele
   </emergenceReduction>
 </anopheles>
 ```
-# Human-stage interventions #
-
-The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
-
-| Intervention | XML element | applicable | timed deployment | age-based deployment |
-|:-------------|:-------------|:-----------|:-----------------|:---------------------|
-| Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
-|  | [decisionTree](ModelIntervHuman#decisiontree) | from version 33 | yes | yes |
-| Change case management | [changeHS](ModelIntervHuman#change-heath-system) | all versions | yes | no |
-| Vaccination | [vaccine](ModelIntervHuman#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
-| Intermittent Preventive Treatment | [IPT](ModelIntervHuman#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
-| Mass drug administration | [MDA](ModelIntervHuman#mass-drug-administration) | up to version 32 | yes | from version 32 |
-| Mass drug administration | [MDA1D](ModelIntervHuman#mda1d) | up to version 32, 1 day time step only | yes | yes |
-| Population Treatment | [treatSimple](ModelIntervHuman#treatsimple) | from version 33 | yes | yes |
-| Population Treatment | [treatPKPD](ModelIntervHuman#treatpkpd) | from version 33 | yes | yes |
-| Population Screening | [screen](ModelIntervHuman#screen) | from version 33 | yes | yes |
-
-
-Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all these different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
 
 ## Vaccines ##
 
