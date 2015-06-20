@@ -2,23 +2,18 @@
 
 **OpenMalaria** aims to contain functionality for simulating a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have a preventive effect by reducing onward transmission).
 
-This page describes how to implement simulations of preventive interventons. Curative interventions (case Management) are described separately.
+This page describes how to implement simulations of preventive interventions. Curative interventions (case management) are described separately.
 
 Preventive interventions include:
   * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
   * Vector control interventions (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.
 
-All These interventions are simulated by including sub-elements in the `<interventions/>' element of the XML.
-Up to and including version 32, **OpenMalaria** each intervention was separately specified within the `<interventions/>` element of the XML. From version 33, all these different interventions applied to humans (and also other assignments to simulated humans, e.g. sub-populations) are specified within the `<human/>` sub-element of the `<interventions/>` element.  
+Preventive interventions are simulated by including sub-elements in the `<interventions/>` element of the XML.
+Up to and including version 32, each intervention was separately specified within the `<interventions/>` element. 
 
-From Version 33 onwards, the primary distinction in the description of interventions is between those that are allocated to individual humans
-  * [those allocated to individual humans](ModelInterventions#human-allocated-interventions),
-  * [those that act at the human population level with effects specific to the vector type](ModelInterventions#host-independent-vector-interventions),
-  * [the rest](ModelInterventions#other-interventions).
-These are specified as follows.
-
-
-  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
+From Version 33 onwards, the primary distinction in the description of interventions is between 
+  * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human/>` sub-element of the `<interventions/>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human/>` sub-element).  
+  * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions).
 
 The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
 
@@ -49,7 +44,11 @@ The following table lists interventions which have been implemented in OpenMalar
 </interventions>
 ```
 
-The models available are described on these pages (along with interventions not targeting individual humans). 
+In addition, the 
+  * [the rest](ModelInterventions#other-interventions).
+  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
+
+
 
 
 
