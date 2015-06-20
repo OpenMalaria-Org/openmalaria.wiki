@@ -8,12 +8,14 @@ Preventive interventions include:
   * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
   * Vector control interventions (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.
 
-Preventive interventions are simulated by including sub-elements in the `<interventions/>` element of the XML.
+Preventive interventions are simulated by including sub-elements in the `<interventions>` element of the XML.
 Up to and including version 32, each intervention was separately specified within the `<interventions/>` element. 
 
 From Version 33 onwards, the primary distinction in the description of interventions is between 
-  * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human/>` sub-element of the `<interventions/>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human/>` sub-element).  
-  * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions).
+  * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human/>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
+  * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
+
+In addition, there are some [other interventions](ModelInterventions#other-interventions) and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity) which retain their own sub-elements within `<interventions>`.
 
 The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
 
@@ -43,11 +45,6 @@ The following table lists interventions which have been implemented in OpenMalar
   ...
 </interventions>
 ```
-
-In addition, the 
-  * [the rest](ModelInterventions#other-interventions).
-  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
-
 
 
 
