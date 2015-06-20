@@ -1,4 +1,17 @@
-# Interventions #
+# Preventive Interventions #
+
+**OpenMalaria** aims to contain functionality for simulating a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have the preventive effect of reducing onward transmission).
+
+This page describes how preventive 
+Curative interventions (case Management) are described separately 
+Early versions of the program implemented distinct 
+
+
+The models available are described on these pages (along with interventions not targeting individual humans). Multiple parameterisations of a single model (using a different `component` element and `id`) are allowed:
+
+  * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
+  * Vector control interventions (ITN/LLIN), indoor spraying (IRS), generic (GVI)
+  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
 
 An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
 
@@ -66,12 +79,6 @@ Each `component` element contains necessary parameters (since other components m
   <clearImmunity/>
 </component>
 ```
-
-The models available are described on these pages (along with interventions not targeting individual humans). Multiple parameterisations of a single model (using a different `component` element and `id`) are allowed:
-
-  * [human-stage interventions](ModelIntervHuman): mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV)
-  * [mosquito-stage interventions](ModelIntervVector): bed nets (ITN/LLIN), indoor spraying (IRS), generic (GVI)
-  * [special/pseudo interventions](ModelIntervMisc): recruitment only, clear immunity
 
 ### Deployment programmes ###
 
@@ -162,7 +169,7 @@ Deployment times are given in time steps; unlike human targeting deployments the
 
 Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
 
-[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelIntervVector#vector-population-interventions) An example of their configuration is below:
+[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelInterventions#vector-population-interventions) An example of their configuration is below:
 
 ```xml
 <anopheles mosquito="arabiensis">
