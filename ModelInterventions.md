@@ -33,62 +33,12 @@ The following table lists interventions which have been implemented in OpenMalar
 |Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
 |Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
 |Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
-|Zoo-prophylaxis|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
-|Insecticidal baits|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
-|Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
-|Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) |yes|no|no|yes|
-|Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) |yes|no|no|yes|
+|Zoo-prophylaxis|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
+|Insecticidal baits|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
+|Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
+|Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
+|Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
 
-
- | Intermittent Preventive Treatment  | <human> | <treatment> |  [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) |  yes  |  yes  |  yes  | yes | 
- | Test and Treat | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  yes  |  yes  | yes | 
- | Insecticide Treated Nets (ITNs)  | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  yes  |  from version 32  |  yes  | no
- | Long-Lasting Insecticide Treated Nets (LLINs) | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns),  [GVI](InterventionsDeprecated#generic-vector-intervention-gvi)   |  yes  |  from version 32  |  yes  | no | 
- | Indoor Residual Spraying (IRS)   | <human> | [<IRS>](ModelInterventions#indoor-residual-spraying-irs),  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)  <IRS>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [<IRS>](deprecatedInterventions#irs-(deprecated)) |  yes  |  from version 32  |  yes  | no  | 
- | Deterrents      | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
- | Repellents | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
- | Ivermectin treatment of humans                 | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no |
- | Zoo-prophylaxis | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
- | Insecticidal baits | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
- | Odour-baited traps | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
- | Source reduction | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  | yes | no | no | yes
- | Larviciding | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  | yes | no | no | yes | 
-
-
-
-| Intervention | XML element | versions | timed deployment | age-based deployment |
-|:-------------|:-------------|:-----------|:-----------------|:---------------------|
-| Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
-|  | [decisionTree](ModelInterventions#decisiontree) | from version 33* | yes | yes |
-| Change case management | [changeHS](ScenarioHealthSystem#change-heath-system) | all versions | yes | no |
-| Vaccination | [vaccine](ModelInterventions#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
-| Intermittent Preventive Treatment | [IPT](ModelInterventions#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
-| Mass drug administration | [MDA](ModelInterventions#mass-drug-administration) | up to version 32 | yes | from version 32 |
-| Mass drug administration | [MDA1D](ModelInterventions#mda1d) | up to version 32, 1 day time step only | yes | yes |
-| Population Treatment | [treatSimple](ModelInterventions#treatsimple) | from version 33* | yes | yes |
-| Population Treatment | [treatPKPD](ModelInterventions#treatpkpd) | from version 33 | yes | yes |
-| Population Screening | [screen](ModelInterventions#screen) | from version 33 | yes | yes |
-| Insecticide Treated Nets (ITNs) | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| Long-Lasting Insecticide Treated Nets (LLINs)| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| Indoor Residual Spraying (IRS)               | [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) | 
-|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Zoo-prophylaxis| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-|Insecticidal baits| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-|Odour-baited traps| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-  
-
-
-Source reduction
-|Larviciding| [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
-
-Zoo-prophylaxis
-Insecticidal baits
-Repellents
-Environmental change
 
 Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
  
@@ -223,59 +173,6 @@ In most cases where multiple interventions are deployed at the same time, the ex
 
 Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
 
-
-## Host-independent vector interventions ##
-
-Certain vector interventions not targeting individual human hosts can be described as `vectorPop` interventions. This element takes one or more `intervention` elements:
-
-```xml
-<interventions>
-  ...
-  <vectorPop>
-    <intervention .../>
-    <intervention .../>
-  </vectorPop>
-  ...
-</interventions>
-```
-
-Each `intervention` element describes effects per species and deployment times, as follows:
-```xml
-<intervention name="some name">
-  <description>
-    <anopheles mosquito="mosq id">
-      ...
-    </anopheles>
-    ...
-  </description>
-  <timed>
-    <deploy time="0"/>
-    <deploy time="18"/>
-    ...
-  </timed>
-</intervention>
-```
-
-Deployment times are given in time steps; unlike human targeting deployments there are no additional details like coverage levels or age-based restrictions to include.
-
-Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
-
-[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelInterventions#vector-population-interventions) An example of their configuration is below:
-
-```xml
-<anopheles mosquito="arabiensis">
-  <!-- the following elements are all optional and can appear in any order -->
-  <seekingDeathRateIncrease initial="0.2">
-    <decay .../>
-  </seekingDeathRateIncrease>
-  <probDeathOvipositing initial="0.6">
-    <decay .../>
-  </probDeathOvipositing>
-  <emergenceReduction initial="0.1">
-    <decay .../>
-  </emergenceReduction>
-</anopheles>
-```
 
 ## Vaccines ##
 
@@ -545,32 +442,6 @@ As the `pSelection` parameter hints, multiple options can be used with different
 ```
 
 # Mosquito-stage interventions #
-
-
-## Change EIR ##
-
-The `changeEIR` intervention is used to override the default transmission settings. It can only be used with the `non-vector` transmission model. It is used to simulate the impact of an intervention package with known impact on EIR, either on public health outcomes, or on as a factor modifying the impacts of interventions that can be simulated with the `non-vector` transmission model. It can be used, for example, to switch to EIR settings recorded during a trial, while retaining the main transmission description for the warm-up and pre-trial periods of the simulation. This intervention updates the transmission model with an entirely new description. It is described like:
-
-```xml
-<interventions>
-  <changeEIR name="name of new transmission settings">
-    <timedDeployment eipDuration="10" time="0">
-        <EIRDaily origin="interpolate">0.00219</EIRDaily>
-        <EIRDaily origin="interpolate">0.00210</EIRDaily>
-        <EIRDaily origin="interpolate">0.00202</EIRDaily>
-        ...
-      </timedDeployment>
-  </changeEIR>
-  ...
-</interventions>
-```
-
-The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
-
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
-
-Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
-
 ## Net / indoor spraying interventions ##
 
 The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans:
@@ -833,6 +704,84 @@ Example, clearing vector infections multiple times in line with above note about
   </uninfectVectors>
 </interventions>
 ```
+
+## Host-independent vector interventions ##
+
+Certain vector interventions not targeting individual human hosts can be described as `vectorPop` interventions. This element takes one or more `intervention` elements:
+
+```xml
+<interventions>
+  ...
+  <vectorPop>
+    <intervention .../>
+    <intervention .../>
+  </vectorPop>
+  ...
+</interventions>
+```
+
+Each `intervention` element describes effects per species and deployment times, as follows:
+```xml
+<intervention name="some name">
+  <description>
+    <anopheles mosquito="mosq id">
+      ...
+    </anopheles>
+    ...
+  </description>
+  <timed>
+    <deploy time="0"/>
+    <deploy time="18"/>
+    ...
+  </timed>
+</intervention>
+```
+
+Deployment times are given in time steps; unlike human targeting deployments there are no additional details like coverage levels or age-based restrictions to include.
+
+Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
+
+[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelInterventions#vector-population-interventions) An example of their configuration is below:
+
+```xml
+<anopheles mosquito="arabiensis">
+  <!-- the following elements are all optional and can appear in any order -->
+  <seekingDeathRateIncrease initial="0.2">
+    <decay .../>
+  </seekingDeathRateIncrease>
+  <probDeathOvipositing initial="0.6">
+    <decay .../>
+  </probDeathOvipositing>
+  <emergenceReduction initial="0.1">
+    <decay .../>
+  </emergenceReduction>
+</anopheles>
+```
+
+
+## Change EIR ##
+
+The `changeEIR` intervention is used to override the default transmission settings. It can only be used with the `non-vector` transmission model. It is used to simulate the impact of an intervention package with known impact on EIR, either on public health outcomes, or on as a factor modifying the impacts of interventions that can be simulated with the `non-vector` transmission model. It can be used, for example, to switch to EIR settings recorded during a trial, while retaining the main transmission description for the warm-up and pre-trial periods of the simulation. This intervention updates the transmission model with an entirely new description. It is described like:
+
+```xml
+<interventions>
+  <changeEIR name="name of new transmission settings">
+    <timedDeployment eipDuration="10" time="0">
+        <EIRDaily origin="interpolate">0.00219</EIRDaily>
+        <EIRDaily origin="interpolate">0.00210</EIRDaily>
+        <EIRDaily origin="interpolate">0.00202</EIRDaily>
+        ...
+      </timedDeployment>
+  </changeEIR>
+  ...
+</interventions>
+```
+
+The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
+
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
+
+Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
 
 ## Vector population interventions ##
