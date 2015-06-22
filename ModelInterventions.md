@@ -19,6 +19,28 @@ In addition, there are some [other interventions](ModelInterventions#other-inter
 
 The following table lists interventions which have been implemented in OpenMalaria, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to Version-dependence, in some cases there is more than one way of simulating the Intervention. For further details of each follow the links under 'Implementation'
 
+| Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | timed deployment  |  age-based deployment  |  [vector](ModelTransmission#vector-transmission)  |  [non-vector](ModelTransmission#non-vector-transmission) |
+|:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
+| Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
+| Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
+| Vaccination  | <human> | <vaccine> |  [<vaccine>](InterventionsDeprecateds#vaccines-(deprecated))  |  |  yes  |  yes ([see notes](ModelIntervHuman#doses-and-schedules))  |  yes  | yes | 
+| Mass drug administration  | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  |  yes  |  from version 32  |  yes  | yes | 
+ | Intermittent Preventive Treatment  | <human> | <treatment> |  [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt)  |  |  yes  |  yes  |  yes  | yes | 
+ | Test and Treat | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d) |  |  yes  |  yes  |  yes  | yes | 
+ | Insecticide Treated Nets (ITNs)  | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  |  yes  |  from version 32  |  yes  | no
+ | Long-Lasting Insecticide Treated Nets (LLINs) | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns),  [GVI](InterventionsDeprecated#generic-vector-intervention-gvi)   |  yes  |  from version 32  |  yes  | no | 
+ | Indoor Residual Spraying (IRS)                | <human> | [<IRS>](ModelInterventions#indoor-residual-spraying-irs),  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)  <IRS>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [<IRS>](deprecatedInterventions#irs-(deprecated)) |   |  yes  |  from version 32  |  yes  | no  | 
+ | Deterrents                                     | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
+ | Repellents | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
+ | Ivermectin treatment of humans                 | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
+ | Zoo-prophylaxis | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
+ | Insecticidal baits | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
+ | Odour-baited traps | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
+ | Source reduction | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  |  | yes | no | no | yes
+ | Larviciding | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  |  | yes | no | no | yes | 
+
+
+
 | Intervention | XML element | versions | timed deployment | age-based deployment |
 |:-------------|:-------------|:-----------|:-----------------|:---------------------|
 | Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
@@ -507,69 +529,6 @@ As the `pSelection` parameter hints, multiple options can be used with different
 </component>
 ```
 
-Since less configuration was available prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
-
-```xml
-<MDA>
-  <!-- optionally a diagnostic here -->
-  <timed coverage="1" maxAge="999" minAge="0" time="0"/>
-  <timed coverage="1" maxAge="999" minAge="0" time="14"/>
-  <timed coverage="1" maxAge="999" minAge="0" time="28"/>
-</MDA>
-```
-
-
-### MDA1D ###
-
-This is a [[human-targeting intervention|ModelInterventions#human-targeting-interventions]]. It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
-
-With the 1-day time-step model MDA interventions are more flexible and can, for example, be configured as short-action anti-malarial deployment, deployment of SP-like drugs with a long prophylactic effect and mass screen and treat.
-
-Configuration: an MDADescription element must be included, as, for example, below:
-```xml
-<component id="mda" name="example of MSAT with a 1-day health system model configuration">
-  <MDA1D>
-    <decisions>
-      <decision depends="result" name="treatment" values="MQ,none">
-        result(negative): none
-        result(none): none
-        result(positive): MQ
-      </decision>
-      <decision depends="" name="test" values="none,microscopy,RDT">
-        RDT
-      </decision>
-    </decisions>
-    <treatments>
-      <treatment name="MQ">
-        <schedule>
-          <medicate drug="MQ" hour="0" mg="1200"/>
-        </schedule>
-      </treatment>
-      <treatment name="none">
-        <schedule/>
-      </treatment>
-    </treatments>
-  </MDA1D>
-</component>
-```
-
-This has the same format as part of the [[EventScheduler complicated/uncomplicated trees|ScenarioHealthSystem#1-day-timestep-eventscheduler]]. The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
-
-Note: prior to schema version 32, the `<MDA1D>` element was just `<MDA>`:
-```xml
-<MDA>
-  <description>
-    <decisions>
-      ...
-    </decisions>
-    <treatments>
-      ...
-    </treatments>
-  </description>
-  <timed coverage="0.6" time="160"/>
-  <timed coverage="0.6" time="860"/>
-</MDA>
-```
 # Mosquito-stage interventions #
 
 
