@@ -165,12 +165,12 @@ The target population is normally the entire simulated population, but attribute
 | vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 
 `restrictToSubPop` and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
+
 #### Order of deployments ####
 
 In most cases where multiple interventions are deployed at the same time, the exact order in which they are deployed does not matter, but in some cases it does, e.g. where intervention deployment is restricted to members of a sub-population who are recruited on the same timestep.
 
 Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
-
 
 ## Vaccines ##
 
@@ -290,8 +290,12 @@ Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of
 
 There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
 
-From Version 32, MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element. 
-Each component has a corresponding 'deployment' element. e.g.
+From Version 32, MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element.  
+
+The ["screen"](ModelIntervHuman#screen) element uses  a diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes while the ["treatSimple"](ModelIntervHuman#treatsimple) and ["treatPKPD"](ModelIntervHuman#treatpkpd) components offer two ways of treating infections. 
+
+Each component has a corresponding 'deployment' element, so that overall, the specification for MSAT might read:
+
 
 ```xml
 <human>
@@ -326,7 +330,7 @@ Each component has a corresponding 'deployment' element. e.g.
 The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models.
 The diagnostic used for screening is declared as part of the diagnostics element.
 
-Details of the components applicable starting from schema version 33 are as follows. For rough equivalents in older versions, see lower down.
+Details of the components applicable starting from schema version 33 are as follows. For rough equivalents in older versions, see elsewhere.
 
 #### treatSimple ####
 
