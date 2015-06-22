@@ -1,13 +1,5 @@
 This is a parking space for pre Version 32 Intervention documentation
 
-The following is from the changelog and Needs to be integrated here.
-
-
-.
-
-Schema version 33
-====
-
 #### Mass drug deployment interventions (MDA/MSAT/T&T) ####
 
 The ["MDA1D"](ModelIntervHuman#mda1d) component has been replaced with ["decisionTree"](ModelIntervHuman#decisiontree), a component
@@ -16,6 +8,85 @@ or similar campaigns. Similarly The ["MDA"](ModelIntervHuman#mda-versions--32) c
 ["treatPKPD"](ModelIntervHuman#treatpkpd) components. The first of these uses a diagnostic and optionally
 triggers deployment of one or more other components on positive and/or
 negative outcomes while the latter offer two ways of treating infections.
+
+
+
+Since less configuration was available prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
+
+```xml
+<MDA>
+  <!-- optionally a diagnostic here -->
+  <timed coverage="1" maxAge="999" minAge="0" time="0"/>
+  <timed coverage="1" maxAge="999" minAge="0" time="14"/>
+  <timed coverage="1" maxAge="999" minAge="0" time="28"/>
+</MDA>
+```
+
+
+### MDA1D ###
+
+Prior to schema version 32, MDA was simulated with the `<MDA>` element:
+
+```xml
+<MDA>
+  <description>
+    <decisions>
+      ...
+    </decisions>
+    <treatments>
+      ...
+    </treatments>
+  </description>
+  <timed coverage="0.6" time="160"/>
+  <timed coverage="0.6" time="860"/>
+</MDA>
+```
+
+The ["MDA1D"](ModelIntervHuman#mda1d) component has been replaced with ["decisionTree"](ModelIntervHuman#decisiontree)
+
+It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
+
+With the 1-day time-step model MDA interventions are more flexible and can, for example, be configured as short-action anti-malarial deployment, deployment of SP-like drugs with a long prophylactic effect and mass screen and treat.
+
+Configuration: an MDADescription element must be included, as, for example, below:
+```xml
+<component id="mda" name="example of MSAT with a 1-day health system model configuration">
+  <MDA1D>
+    <decisions>
+      <decision depends="result" name="treatment" values="MQ,none">
+        result(negative): none
+        result(none): none
+        result(positive): MQ
+      </decision>
+      <decision depends="" name="test" values="none,microscopy,RDT">
+        RDT
+      </decision>
+    </decisions>
+    <treatments>
+      <treatment name="MQ">
+        <schedule>
+          <medicate drug="MQ" hour="0" mg="1200"/>
+        </schedule>
+      </treatment>
+      <treatment name="none">
+        <schedule/>
+      </treatment>
+    </treatments>
+  </MDA1D>
+</component>
+```
+
+This has the same format as part of the [[EventScheduler complicated/uncomplicated trees|ScenarioHealthSystem#1-day-timestep-eventscheduler]]. The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
+
+In Version 33 the ["MDA1D"](ModelIntervHuman#mda1d) component was been replaced with ["decisionTree"](ModelInterventions#decisiontree).
+
+The following is from the changelog and Needs to be integrated here.
+
+
+.
+
+Schema version 33
+====
 
 #### Diagnostics (bug fixes, new capabilities): ####
 
