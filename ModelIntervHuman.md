@@ -1,5 +1,59 @@
 This is a parking space for pre Version 32 Intervention documentation
 
+The following is from the changelog and Needs to be integrated here.
+
+
+.
+
+Schema version 33
+====
+
+#### Mass drug deployment interventions (MDA/MSAT/T&T) ####
+
+The ["MDA1D"](ModelIntervHuman#mda1d) component has been replaced with ["decisionTree"](ModelIntervHuman#decisiontree), a component
+which runs a case management decision tree on deployment; this is now usable with 5-day timestep models and gives a flexible way to implement T&T
+or similar campaigns. Similarly The ["MDA"](ModelIntervHuman#mda-versions--32) component has been replaced with ["screen"](ModelIntervHuman#screen), ["treatSimple"](ModelIntervHuman#treatsimple) and
+["treatPKPD"](ModelIntervHuman#treatpkpd) components. The first of these uses a diagnostic and optionally
+triggers deployment of one or more other components on positive and/or
+negative outcomes while the latter offer two ways of treating infections.
+
+#### Diagnostics (bug fixes, new capabilities): ####
+
+all diagnostics can be specified with
+Garki, common or Malaria-therapy detection limits as deterministic or
+stochastic tests. Further, the diagnostic used by the neonatal mortality
+model may be independent of that used in monitoring.
+
+
+#### Health system (clarity, new capabilities): ####
+
+> A new health system model is available (essentially a merge of the old
+> ImmediateOutcomes and unused EventScheduler) models. This specifies
+> access and severe outcomes as the ImmediateOutcomes model but uses
+> decision trees to describe uncomplicated treatment. As with the
+> ImmediateOutcomes model, this is only functional on a 5-day timestep.
+
+
+## Schema version 32 ##
+
+[Schema-32 code - released 24th June 2014](https://github.com/SwissTPH/openmalaria/tree/schema-32)
+
+[supplementary changelog](https://github.com/SwissTPH/openmalaria/blob/schema-32/doc/changelog.txt)
+
+  * Many changes to human-targeting intervention descriptions as well as a few changes elsewhere in the XML
+  * [Human-targeting interventions can have multiple descriptions and be deployed simultaneously with other human-targeting interventions](ModelInterventions#human-targeting-interventions)
+  * Sub-populations replace "cohort" for intervention deployment purposes
+  * Sub-population removal replaces cohort on-first-event and cumulative intervention deployment's age; resetting of health-system memory works slightly differently
+  * [Monitoring of multiple cohorts](Monitoring#cohort-modes) (derived from sub-populations)
+  * More generic vector interventions targeting humans: the new [Generic Vector Intervention (GVI)](ModelIntervVector#generic-vector-intervention-gvi) model replaces the old vector deterrent and IRS v1, [what was IRS v2 is now just IRS](ModelIntervVector#indoor-residual-spraying-irs)
+  * New non-PK/PD treatment model for 5-day timestep health system and for MDA/MSAT. Allows delayed treatment, treating only liver and only blood stages, and prophylactic effects.
+  * Case management can use diagnostics before treating patients
+  * Case management can trigger deployment of any intervention
+  * New 'screen' intervention component which uses a diagnostic, then deploys interventions from a list depending on outcome (replaces MDA's diagnostic)
+  * Removed the [IPT model](ModelIntervHuman#intermittent-preventive-treatment-ipt) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
+  * [Vaccines: vaccine effects (PEV, BSV, TBV) are now described independently](ModelIntervHuman#vaccines)
+  * [Vaccine schedules: removed the implicit schedules used previously by all age-based deployments and added explicit schedules](ModelIntervHuman#doses-and-schedules)
+
 ### MDA (versions <= 32) ###
 
 The following is applicable to 5-day and 1-day time step models, up to schema version 32.
