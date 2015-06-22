@@ -2,14 +2,7 @@ This is a parking space for pre Version 32 Intervention documentation
 
 #### Mass drug deployment interventions (MDA/MSAT/T&T) ####
 
- a component
-which runs a case management decision tree on deployment; this is now usable with 5-day timestep models and gives a flexible way to implement T&T
-or similar campaigns. Similarly The ["MDA"](ModelIntervHuman#mda-versions--32) component has been replaced with ["screen"](ModelIntervHuman#screen), ["treatSimple"](ModelIntervHuman#treatsimple) and
-["treatPKPD"](ModelIntervHuman#treatpkpd) components. The first of these uses a diagnostic and optionally
-triggers deployment of one or more other components on positive and/or
-negative outcomes while the latter offer two ways of treating infections.
-
-Since less configuration was available prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
+Prior to schema 32, the `<MDA>` element would just contain deployment times and optionally a diagnostic:
 
 ```xml
 <MDA>
