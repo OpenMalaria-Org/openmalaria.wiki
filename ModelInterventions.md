@@ -17,20 +17,46 @@ From Version 33 onwards, the primary distinction in the description of intervent
 
 In addition, there are some [other interventions](ModelInterventions#other-interventions) and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity) which retain their own sub-elements within `<interventions>`.
 
-The following table lists interventions which have been implemented in OpenMalaria, and which deployment methods are available:
+The following table lists interventions which have been implemented in OpenMalaria, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to Version-dependence, in some cases there is more than one way of simulating the Intervention. For further details of each follow the links under 'Implementation'
 
-| Intervention | XML element | applicable | timed deployment | age-based deployment |
+| Intervention | XML element | versions | timed deployment | age-based deployment |
 |:-------------|:-------------|:-----------|:-----------------|:---------------------|
 | Case Management | [healthSystem](ScenarioHealthSystem) | all versions | yes | no |
-|  | [decisionTree](ModelInterventions#decisiontree) | from version 33 | yes | yes |
+|  | [decisionTree](ModelInterventions#decisiontree) | from version 33* | yes | yes |
 | Change case management | [changeHS](ScenarioHealthSystem#change-heath-system) | all versions | yes | no |
 | Vaccination | [vaccine](ModelInterventions#vaccines) | all versions | yes | yes ([see notes](ModelIntervHuman#doses-and-schedules)) |
 | Intermittent Preventive Treatment | [IPT](ModelInterventions#intermittent-preventive-treatment-ipt) | up to version 31 | yes | yes |
 | Mass drug administration | [MDA](ModelInterventions#mass-drug-administration) | up to version 32 | yes | from version 32 |
 | Mass drug administration | [MDA1D](ModelInterventions#mda1d) | up to version 32, 1 day time step only | yes | yes |
-| Population Treatment | [treatSimple](ModelInterventions#treatsimple) | from version 33 | yes | yes |
+| Population Treatment | [treatSimple](ModelInterventions#treatsimple) | from version 33* | yes | yes |
 | Population Treatment | [treatPKPD](ModelInterventions#treatpkpd) | from version 33 | yes | yes |
 | Population Screening | [screen](ModelInterventions#screen) | from version 33 | yes | yes |
+| Insecticide Treated Nets (ITNs) | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| Long-Lasting Insecticide Treated Nets (LLINs)| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+| Indoor Residual Spraying (IRS)               | [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) | 
+|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
+|Zoo-prophylaxis| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+|Insecticidal baits| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+|Odour-baited traps| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
+  
+
+
+Source reduction
+|Larviciding| [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
+
+Zoo-prophylaxis
+Insecticidal baits
+Repellents
+Environmental change
+
+Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
+ 
+| [uninfectVectors](ModelIntervVector#uninfect-vectors) | timed | both |
+| [vectorPop](ModelIntervVector#vector-population-interventions) | [vector population](ModelInterventions#host-independent-vector-interventions) | [vector](ModelTransmission#vector-transmission) |
  
 
 
@@ -668,36 +694,6 @@ In this example, IPTi is given at 2, 3 and 9 months of age with a coverage of 95
 
 # Mosquito-stage interventions #
 
-The following table lists vector control interventions that can be implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this.  In some cases there is more than one way of simulating the intervention: for details of each follow the links under 'Implementation'   
-
-|Intervention                                   | Implementation | Deployment method | [Transmission model(s)](ModelTransmission) |
-|:----------------------------------------------|:---------------|:------------------|:----------------------------------------------|
-| Insecticide Treated Nets (ITNs)              | [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| Long-Lasting Insecticide Treated Nets (LLINs)| [ITN](ModelIntervVector#insecticide-treated-nets-itns) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-| Indoor Residual Spraying (IRS)               | [IRS](ModelIntervVector#indoor-residual-spraying-irs) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) | 
-|                                              | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Deterrents                                    | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Ivermectin Treatment of humans                | [GVI](ModelIntervVector#generic-vector-intervention-gvi) | [human targeting](ModelInterventions#human-targeting-interventions) | [vector](ModelTransmission#vector-transmission) |
-|Zoo-prophylaxis| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-|Insecticidal baits| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-|Odour-baited traps| [Animal/trap](ModelIntervVector#interventions-using-animals-or-mosquito-traps) | [vector](ModelTransmission#vector-transmission) |
-  
-
-
-Source reduction
-|Larviciding| [changeEIR](ModelIntervVector#change-eir) | timed | [non-vector](ModelTransmission#non-vector-transmission) |
-
-Zoo-prophylaxis
-Insecticidal baits
-Repellents
-Environmental change
-
-Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
- 
-| [uninfectVectors](ModelIntervVector#uninfect-vectors) | timed | both |
-| [vectorPop](ModelIntervVector#vector-population-interventions) | [vector population](ModelInterventions#host-independent-vector-interventions) | [vector](ModelTransmission#vector-transmission) |
 
 ## Change EIR ##
 
