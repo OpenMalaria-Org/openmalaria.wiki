@@ -40,8 +40,6 @@ The following table lists interventions which have been implemented in OpenMalar
 |Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
 
 
-Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
- 
 | [uninfectVectors](ModelIntervVector#uninfect-vectors) | timed | both |
 | [vectorPop](ModelIntervVector#vector-population-interventions) | [vector population](ModelInterventions#host-independent-vector-interventions) | [vector](ModelTransmission#vector-transmission) |
  
@@ -441,10 +439,17 @@ As the `pSelection` parameter hints, multiple options can be used with different
 </component>
 ```
 
-# Mosquito-stage interventions #
-## Net / indoor spraying interventions ##
+# Mosquito-stage interventions allocated to individual humans #
+
+From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with 
+
+They are deployed as [human-targeting interventions](ModelInterventions#human-targeting-interventions).
 
 The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans:
+
+Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
+ 
+## Net / indoor spraying interventions ##
 
   * `deterrency` describes a parameter _x_ such that the availability of a protected host to mosquitoes becomes (1 - _x_) × _preInterventionAvailability_
   * `preprandialKillingEffect` describes a parameter _y_ such that the probability of a mosquito successfully biting a chosen protected host (instead of dying) becomes (1 - _y_) × _preInterventionProbability_
@@ -452,7 +457,6 @@ The following interventions all work by multiplying [vector model](XmlEntoVector
 
 The interventions use the generic [decay functions framework](ModelDecayFunctions) to describe decays — see [configuration](ModelDecayFunctions#configuration) (`DecayFunctionValue` elements).
 
-They are deployed as [human-targeting interventions](ModelInterventions#human-targeting-interventions).
 
 ### Generic vector intervention (GVI) ###
 
@@ -642,27 +646,7 @@ The description is as follows:
         </IRS>
       </component>
 ```
-Prior to schema 32, the description looked like:
-```xml
-    <IRS name="DDT test v2">
-      <description_v2>
-        <!-- Initial insecticide: units are μg/cm²; no variance here -->
-        <initialInsecticide mu="118" sigma="0"/>
-        <insecticideDecay L="0.15" function="exponential"/>
-        <anophelesParams mosquito="gambiae_ss">
-          <deterrency insecticideFactor="0.12" insecticideScalingFactor="0.05"/>
-          <preprandialKillingEffect baseFactor="0.01" insecticideFactor="0.25" insecticideScalingFactor="0.008"/>
-          <postprandialKillingEffect baseFactor="0.01" insecticideFactor="0.5" insecticideScalingFactor="0.006"/>
-        </anophelesParams>
-      </description_v2>
-      <timed>
-        <deploy coverage="0.05775" cumulativeWithMaxAge="0.5" time="18"/>
-        <deploy coverage="0.1155" cumulativeWithMaxAge="0.5" time="19"/>
-        <deploy coverage="0.17325" cumulativeWithMaxAge="0.5" time="20"/>
-        ...
-      </timed>
-    </IRS>
-```
+
 Insecticide content decays according to the decay function given. Effects are a function of the remaining insecticide content:
   * relative availability = exp( log(insecticideFactor) × [1-exp(-insecticideContent × insecticideScalingFactor)] )
   * killing effect = baseFactor + insecticideFactor × [1-exp(-insecticideContent × insecticideScalingFactor)]
