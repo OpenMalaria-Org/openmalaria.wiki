@@ -254,3 +254,26 @@ There is currently no equivalent for 1-day time-step models, since the PKPD mode
 
 In this example, IPTi is given at 2, 3 and 9 months of age with a coverage of 95% for each dose.  The drug in this example is sulphadoxine-pyrimethamine (SP) and new infections are randomly assigned one of three specified genotypes (`wt`,`108`,`triples`) which correspond to different degrees of SP resistance and have frequencies `freq`. Existing wildtype infections (`wt`) are cleared with a cure rate (`ACR`) of 100%, and incoming wildtype infections are cleared for a prophylactic period (`proph`) of 10\*5 days. The intervention can also be timed to simulate seasonal delivery. `iptieffect` refers to whether the IPT or placebo group should be simulated (>=10 are IPT groups) and the choice of treatment drug in those who present with malaria fevers. `atten` and `tolperiod` are not used except with alternative models for IPT described in Ross et al, 2008 PLoS ONE e2661.
 
+## IRS Prior to Schema 32 ##
+
+Prior to schema 32, the description looked like:
+```xml
+    <IRS name="DDT test v2">
+      <description_v2>
+        <!-- Initial insecticide: units are μg/cm²; no variance here -->
+        <initialInsecticide mu="118" sigma="0"/>
+        <insecticideDecay L="0.15" function="exponential"/>
+        <anophelesParams mosquito="gambiae_ss">
+          <deterrency insecticideFactor="0.12" insecticideScalingFactor="0.05"/>
+          <preprandialKillingEffect baseFactor="0.01" insecticideFactor="0.25" insecticideScalingFactor="0.008"/>
+          <postprandialKillingEffect baseFactor="0.01" insecticideFactor="0.5" insecticideScalingFactor="0.006"/>
+        </anophelesParams>
+      </description_v2>
+      <timed>
+        <deploy coverage="0.05775" cumulativeWithMaxAge="0.5" time="18"/>
+        <deploy coverage="0.1155" cumulativeWithMaxAge="0.5" time="19"/>
+        <deploy coverage="0.17325" cumulativeWithMaxAge="0.5" time="20"/>
+        ...
+      </timed>
+    </IRS>
+```
