@@ -445,11 +445,13 @@ As the `pSelection` parameter hints, multiple options can be used with different
 
 # Mosquito-stage interventions allocated to individual humans #
 
-From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with 
-
-They are deployed as [human-targeting interventions](ModelInterventions#human-targeting-interventions).
+From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with chemotherapeutic interventions and vaccines.
 
 The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans:
+
+
+
+
 
 Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
  
@@ -656,7 +658,7 @@ Insecticide content decays according to the decay function given. Effects are a 
   * killing effect = baseFactor + insecticideFactor × [1-exp(-insecticideContent × insecticideScalingFactor)]
   * survival factor = (1 - killing effect) / (1 - baseFactor)
 
-Deployment has the same options as with the other model.
+Deployment has the same options as with the other human allocated interventions
 
 ## Uninfect vectors ##
 
@@ -745,31 +747,6 @@ Effects are described per anopheles species; there must be exactly one `anophele
   </emergenceReduction>
 </anopheles>
 ```
-
-
-## Change EIR ##
-
-The `changeEIR` intervention is used to override the default transmission settings. It can only be used with the `non-vector` transmission model. It is used to simulate the impact of an intervention package with known impact on EIR, either on public health outcomes, or on as a factor modifying the impacts of interventions that can be simulated with the `non-vector` transmission model. It can be used, for example, to switch to EIR settings recorded during a trial, while retaining the main transmission description for the warm-up and pre-trial periods of the simulation. This intervention updates the transmission model with an entirely new description. It is described like:
-
-```xml
-<interventions>
-  <changeEIR name="name of new transmission settings">
-    <timedDeployment eipDuration="10" time="0">
-        <EIRDaily origin="interpolate">0.00219</EIRDaily>
-        <EIRDaily origin="interpolate">0.00210</EIRDaily>
-        <EIRDaily origin="interpolate">0.00202</EIRDaily>
-        ...
-      </timedDeployment>
-  </changeEIR>
-  ...
-</interventions>
-```
-
-The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
-
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
-
-Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
 
 ## Vector population interventions ##
