@@ -23,21 +23,36 @@ The following table lists interventions which have been implemented in OpenMalar
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
-| Vaccination  | <human> | <vaccine> |  [<vaccine>](InterventionsDeprecateds#vaccines-(deprecated))  |  |  yes  |  yes ([see notes](ModelIntervHuman#doses-and-schedules))  |  yes  | yes | 
-| Mass drug administration  | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  |  yes  |  from version 32  |  yes  | yes | 
- | Intermittent Preventive Treatment  | <human> | <treatment> |  [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt)  |  |  yes  |  yes  |  yes  | yes | 
- | Test and Treat | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d) |  |  yes  |  yes  |  yes  | yes | 
- | Insecticide Treated Nets (ITNs)  | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  |  yes  |  from version 32  |  yes  | no
+| Mass drug administration  | `<human>` | `<treatment>` `<screen>` `<diagnostic>` |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  from version 32  |  yes  | yes | 
+| Vaccination | `<human>` | `<vaccine>` |[<vaccine>](InterventionsDeprecateds#vaccines-deprecated) | yes  | yes |  yes  | yes |
+|Intermittent Preventive Treatment |`<human>`|`<treatment>`| [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
+|Test and Treat|`<human>`|`<treatment>` `<screen>` `<diagnostic>`| [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d)| yes | yes | yes |yes|
+|Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
+|Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
+|Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](deprecatedInterventions#irs-(deprecated))| yes | from version 32 | yes |no|
+|Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
+|Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
+|Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
+|Zoo-prophylaxis|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
+|Insecticidal baits|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
+|Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) | yes |no| yes |no|
+|Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) |yes|no|no|yes|
+|Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) |yes|no|no|yes|
+
+
+ | Intermittent Preventive Treatment  | <human> | <treatment> |  [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) |  yes  |  yes  |  yes  | yes | 
+ | Test and Treat | <human> | <treatment> <screen> <diagnostic> |  [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  yes  |  yes  | yes | 
+ | Insecticide Treated Nets (ITNs)  | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  yes  |  from version 32  |  yes  | no
  | Long-Lasting Insecticide Treated Nets (LLINs) | <human> | <ITN>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns) |  [ITN](InterventionsDeprecated#insecticide-treated-nets-itns),  [GVI](InterventionsDeprecated#generic-vector-intervention-gvi)   |  yes  |  from version 32  |  yes  | no | 
- | Indoor Residual Spraying (IRS)                | <human> | [<IRS>](ModelInterventions#indoor-residual-spraying-irs),  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)  <IRS>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [<IRS>](deprecatedInterventions#irs-(deprecated)) |   |  yes  |  from version 32  |  yes  | no  | 
- | Deterrents                                     | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
+ | Indoor Residual Spraying (IRS)   | <human> | [<IRS>](ModelInterventions#indoor-residual-spraying-irs),  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)  <IRS>,  [<GVI>](ModelInterventions#generic-vector-intervention-gvi)   |  [<IRS>](deprecatedInterventions#irs-(deprecated)) |  yes  |  from version 32  |  yes  | no  | 
+ | Deterrents      | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
  | Repellents | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
- | Ivermectin treatment of humans                 | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no
- | Zoo-prophylaxis | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
- | Insecticidal baits | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
- | Odour-baited traps | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no
- | Source reduction | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  |  | yes | no | no | yes
- | Larviciding | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  |  | yes | no | no | yes | 
+ | Ivermectin treatment of humans                 | <human> |  [GVI](ModelInterventions#generic-vector-intervention-gvi)  |  |  |  yes  | no |  yes  | no |
+ | Zoo-prophylaxis | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
+ | Insecticidal baits | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
+ | Odour-baited traps | <vectorPop> |  [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps)  |  |  |  yes  | no |  yes  | no |
+ | Source reduction | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  | yes | no | no | yes
+ | Larviciding | <vectorPop> |  [changeEIR](ModelInterventions#change-eir)  |  | yes | no | no | yes | 
 
 
 
