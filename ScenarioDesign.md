@@ -39,7 +39,7 @@ The XML input file describes:
   * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
   * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
 
-The [automatically generated schema documentation](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
+The [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
 Key:
 ```
