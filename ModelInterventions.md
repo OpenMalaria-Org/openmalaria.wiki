@@ -55,11 +55,10 @@ The following table lists interventions which have been implemented in **OpenMal
 |Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
-|Zoo-prophylaxis|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
-|Insecticidal baits|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
-|Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
-|Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
-|Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
+|Zoo-prophylaxis|`<vectorPop>`| [see host independent vector control](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
+|Insecticidal baits|`<vectorPop>`| [`<seekingDeathRateIncrease>`](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
+|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
+|Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
 
 
 
@@ -616,8 +615,8 @@ Deployment has the same options as with the other human allocated interventions
 ## Host-independent vector interventions ##
 
 Several different approaches can be used in **OpenMalaria** for simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
-- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e. [host-seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelInterventions#probability-of-death-while-ovipositing), or as a [change in overall numbers of emerging mosquitoes]](ModelInterventions#Emergence-reduction-or-increase).
-- including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
+- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e. [host-seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelInterventions#probability-of-death-while-ovipositing), or as a [change in overall numbers of emerging mosquitoes](ModelInterventions#Emergence-reduction-or-increase).
+- including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied. This approach can be used for simulating zoo-prophylaxis.
 
 Vector interventions not targeting individual human hosts are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
