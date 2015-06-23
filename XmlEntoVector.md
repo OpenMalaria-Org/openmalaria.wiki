@@ -3,16 +3,10 @@
 The vector model allows simulation of any number of different vectors, each of which can have different interactions with hosts, where hosts may be humans or one of a few specified non-human populations (e.g. sprayed & unsprayed animals).
 
 The `vector` element of the XML is used to specify the parameters of the life-cycle of the mosquito vector.
-This consists of a list of one `anopheles` sub-element for each vector taxon, followed by a list of zero or more `nonHumanHosts` sub-elements.
+This consists of a list of one `anopheles` sub-element for each vector taxon, followed by a list of zero or more `nonHumanHosts` sub-elements. Each `anopheles` element has sub-elements `mosq`, and a list of zero or more `nonHumanHosts`.  It also includes specification of the level of transmission attributable to that vector at the start of the simulation. Since the seasonal patterns of abundance of different Anopheles species are different, a separate seasonal pattern of transmission for each species must be specified using either `EIR` or `monthlyEIR` sub-elements within the `anopheles` sub-elements.
 
-Each `anopheles` element has sub-elements to specify: 
-
-`mosq`, and a list of zero or more `nonHumanHosts`.
-
-, and of the level of transmission at the start of the simulation. Since the seasonal patterns of abundance of different Anopheles species are different, a separate seasonal pattern of transmission for each species must be specified using either `EIR` or `monthlyEIR` sub-elements within the `anopheles` sub-elements as described ## Entomological Inoculation Rate (EIR) in the vector model variant ##
-
-In the vector model variant the level and seasonality of transmission are input via a description of the approximate seasonal pattern of the EIR.  EIR can be specified either via 5 Fourier coefficients and a rotation factor (`EIR` element) or via 12 monthly values plus an annual level (`monthlyEIR` element). Exactly one of these elements must appear. 
-The models require as input, data on the overall average transmission level in the absence of interventions (measured by the entomological inoculation rate, EIR).
+EIR can be specified either via 5 Fourier coefficients and a rotation factor (`EIR` element) or via 12 monthly values plus an annual level (`monthlyEIR` element). Exactly one of these elements must appear. 
+The models also require as input, data on the overall average transmission level in the absence of interventions (measured by the entomological inoculation rate, EIR).
 
 Data on seasonality of malaria transmission for driving models might be available in the form of seasonality in any of a number of malariological indices (see Table below).  The models, however, expect the seasonality in the EIR as the input.  If the data are available in the form of a different measure of seasonality, they need to be transformed before being used to drive the models.  The easiest approximation is to introduce a fixed lag period, depending on which measure is used.  While this is a considerable simplification, because it assumes proportionality between different measures, this may be reasonable, especially if the data relate to mosquito densities or emergence rates.
 
