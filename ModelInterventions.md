@@ -44,7 +44,7 @@ The following table lists interventions which have been implemented in **OpenMal
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
 | Mass drug administration  | `<human>` | `<treatment>` `<screen>` `<diagnostic>` |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  from version 32  |  yes  | yes | 
-| Vaccination | `<human>` | `<vaccine>` |[<vaccine>](InterventionsDeprecateds#vaccines-deprecated) | yes  | yes |  yes  | yes |
+| Vaccination | `<human>` | [`<vaccine>`>`](ModelInterventions#vaccines)  |[<vaccine>](InterventionsDeprecateds#vaccines-deprecated) | yes  | yes |  yes  | yes |
 |Intermittent Preventive Treatment |`<human>`|`<treatment>`| [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
 |Test and Treat|`<human>`|`<treatment>` `<screen>` `<diagnostic>`| [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d)| yes | yes | yes |yes|
 |Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
