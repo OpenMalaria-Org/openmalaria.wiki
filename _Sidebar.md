@@ -1,5 +1,5 @@
 - *[Introduction](Home)*
-- *[Model descriptions](ModelsOverview)*
+- *[Model description and specification](ModelsOverview)*
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
 		- [Sub Populations and cohorts](SubPopulations)
@@ -12,7 +12,8 @@
 	- [Clinical (illness) models](ModelClinical)
 		- [Morbidity (pathogenesis) models](ModelPathogenesis)
 		- [Neonatal mortality](ModelNeonatal)
-	- [Interventions](ModelInterventions)
+	- Interventions
+		- [Preventive Interventions](ModelInterventions)
 		- [Case management](ScenarioHealthSystem)
 		- [Pharmacology data](ScenarioPharmacology)
 		- [Drug (PKPD) action](ModelDrug)
