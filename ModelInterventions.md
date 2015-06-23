@@ -14,7 +14,7 @@ Up to and including version 32, each intervention was separately specified withi
 From Version 33 onwards, the primary distinction in the description of interventions is between 
   * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
-  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [Change the health system](ModelIntervHuman#change-heath-system), [change EIR (non-vector model)](ModelIntervVector#change-eir), [Import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case), [uninfect vectors](ModelIntervVector#uninfect-vectors)
+  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [Change the health system](ModelIntervHuman#change-heath-system), [change EIR (non-vector model)](ModelIntervVector#change-eir), [Import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case), [uninfect vectors](ModelInterventions#uninfect-vectors)
 
 The overall structure of the `<interventions>` element is thus as follows:
 
@@ -333,9 +333,8 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
 </human>
 ```
 
-
-
-The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models.
+The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models. In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes.
+ 
 The diagnostic used for screening is declared as part of the diagnostics element.
 
 Details of the components applicable:
@@ -405,6 +404,41 @@ As the `pSelection` parameter hints, multiple options can be used with different
     </effects>
   </MDA>
 </component>
+```
+
+#### Uninfect vectors ####
+
+A special intervention which instantly uninfects all mosquitoes of malarial parasites (though doesn't prevent reinfection). If combining with mass drug administration to eliminate malaria from a scenario, note that humans can harbour gametocytes up to 20 days following "parasite clearance", hence vectors will need to be uninfected multiple times.
+
+Example, clearing vector infections multiple times in line with above note about eliminating malaria:
+```xml
+<interventions name="uninfect population">
+  <human>
+    <component id="clearInfections">
+      <MDA>
+        <effects>
+          <option pSelection="1">
+            <clearInfections timesteps="5" stage="both"/>
+          </option>
+        </effects>
+      </MDA>
+    </component>
+    <deployment name="clear human infections">
+      <component id="clearInfections"/>
+      <timed>
+        <deploy coverage="1" time="73"/>
+      </timed>
+    </deployment>
+  </human>
+  <uninfectVectors name="clear mosquito infections">
+    <timedDeployment time="73"/>
+    <timedDeployment time="74"/>
+    <timedDeployment time="75"/>
+    <timedDeployment time="76"/>
+    <timedDeployment time="77"/>
+    <timedDeployment time="78"/>
+  </uninfectVectors>
+</interventions>
 ```
 
 # Mosquito-stage interventions allocated to individual humans #
@@ -576,41 +610,6 @@ Insecticide content decays according to the decay function given. Effects are a 
   * survival factor = (1 - killing effect) / (1 - baseFactor)
 
 Deployment has the same options as with the other human allocated interventions
-
-## Uninfect vectors ##
-
-A special intervention which instantly uninfects all mosquitoes of malarial parasites (though doesn't prevent reinfection). If combining with mass drug administration to eliminate malaria from a scenario, note that humans can harbour gametocytes up to 20 days following "parasite clearance", hence vectors will need to be uninfected multiple times.
-
-Example, clearing vector infections multiple times in line with above note about eliminating malaria:
-```xml
-<interventions name="uninfect population">
-  <human>
-    <component id="clearInfections">
-      <MDA>
-        <effects>
-          <option pSelection="1">
-            <clearInfections timesteps="5" stage="both"/>
-          </option>
-        </effects>
-      </MDA>
-    </component>
-    <deployment name="clear human infections">
-      <component id="clearInfections"/>
-      <timed>
-        <deploy coverage="1" time="73"/>
-      </timed>
-    </deployment>
-  </human>
-  <uninfectVectors name="clear mosquito infections">
-    <timedDeployment time="73"/>
-    <timedDeployment time="74"/>
-    <timedDeployment time="75"/>
-    <timedDeployment time="76"/>
-    <timedDeployment time="77"/>
-    <timedDeployment time="78"/>
-  </uninfectVectors>
-</interventions>
-```
 
 ## Host-independent vector interventions ##
 
