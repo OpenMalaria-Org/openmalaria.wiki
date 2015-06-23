@@ -372,7 +372,7 @@ Two additional decisions are made for NMFs: whether antibiotics are administered
   </EventScheduler>
 </healthSystem>
 ```
-## Change heath system ##
+## Change health system ##
 
 This intervention updates the case management system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
 
