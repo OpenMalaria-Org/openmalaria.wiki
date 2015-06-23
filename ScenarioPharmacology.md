@@ -125,6 +125,39 @@ The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snipp
 
 Note, if using version 34 or later, artemether and artesunate should be simulated using the absorption-conversion PK model and piperaquine PK should be described using either a two or three-compartment PK model (details below).
 
+#### Description of a one-compartment PK model including drug absorption and conversion ####
+
+Drug absorption and conversion (to an active metabolite) can be incorporated into the one-compartment model by including PK/PD estimates for both the parent drug and active metabolite.
+
+To model artemether (AR) with the active metabolite DHA, the PK element would have the following structure:
+
+```xml
+  <drug abbrev="DHA_AR">
+    <PD> ... </PD>
+    <PK>
+      <k>44.15</k>
+      <m_exponent>0.0</m_exponent>
+      <vol_dist>15</vol_dist>
+    </PK>
+  </drug>
+  <drug abbrev="AR">
+    <PD> ... </PD>
+    <PK>
+      <k>0.0</k>
+      <m_exponent>0.0</m_exponent>
+      <k_a>23.98</k_a> <!-- absorption rate -->
+      <conversion>
+        <metabolite>DHA_AR</metabolite>
+        <rate>11.98</rate> <!-- conversion rate -->
+        <molRatio>0.9547587</molRatio> <!-- mol. weight ratio -->
+      </conversion>
+      <vol_dist>46.6</vol_dist>
+    </PK>
+  </drug>
+```
+
+
+
 #### Description of a two- or three-compartment PK model ####
 
 To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below) and the [_m_exponent_] (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-m_exponent).
@@ -183,4 +216,3 @@ sigma <- 0.1
 mu <- log(mean) - sigma*sigma / 2
 hist(rlnorm(10000, mu, sigma), breaks=300)
 ```
-
