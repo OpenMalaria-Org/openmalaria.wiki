@@ -2,7 +2,7 @@
 
 ## Mass drug deployment interventions (MDA/MSAT/T&T) ##
 
-### MDAD ###
+#### MDA ####
 Prior to schema 32, MDA was simulated with the `<MDA>` element which would just contain deployment times and optionally a diagnostic:
 
 ```xml
@@ -28,7 +28,7 @@ Prior to schema 32, MDA was simulated with the `<MDA>` element which would just 
   <timed coverage="1" maxAge="999" minAge="0" time="28"/>
 </MDA>
 ```
-### MDA1D ###
+#### MDA1D ####
 
 The "MDA1D" component was introduced in Version 32. It uses 1-day health system code to simulate MDA, thus allowing decision trees and PK/PD deployment. The description here is for version 32, but the intervention was available before this (see note below).
 
@@ -66,21 +66,18 @@ This has the same format as part of the [[EventScheduler complicated/uncomplicat
 
 In Version 33 the ["MDA1D"](ModelIntervHuman#mda1d) component was replaced with ["decisionTree"](ModelInterventions#decisiontree).
 
-
-
-
-
 ## Vaccines ##
 
-These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
-
-Three vaccine types are simulated. Prior to schema 32, all configured vaccine types are administered simultaneously; from version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
+Three vaccine types can be simulated. Prior to schema 32, all configured vaccine types are administered simultaneously; from version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
 
   * Pre-erythrocytic vaccine (vaccineType `PEV`): prevents a proportion of infections from commencing.
   * Blood-stage vaccine (vaccineType `BSV`): acts as a killing factor on blood-stage parasites
   * Transmission-blocking vaccine (vaccineType `TBV`): one minus this scales the probability of transmission to mosquitoes
 
-### Efficacy ###
+Prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV, BSV, TBV`.
+
+
+#### Efficacy ####
 
 Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
 
@@ -88,54 +85,11 @@ The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set 
 
 Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "m × (1 - m)^2 / (1 - m + β)" (thus a large β=efficacyB can be used to minimise variance).
 
-### Doses and schedules ###
-
-Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
+#### Doses and schedules ####
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
-From schema 32, both mass and continuous deployments act, by default, like any other intervention: select the target population randomly according to coverage, then deliver. This behaviour can be changed via options within the <deploy/> element (e.g. to simulate the old behaviour) by specifying `vaccMaxCumDoses` and/or `vaccMinPrevDoses`. These attributes are specified per deployment. After selecting an individual, the vaccine is administered only if the total number of doses will not exceed `vaccMaxCumDoses` and the number of doses prior to this administration is at least `vaccMinPrevDoses`. If not specified, `vaccMinPrevDoses` defaults to 0 and `vaccMaxCumDoses` to a very large number (> 10^9), and thus have no effect. Use of these attributes can cause fewer doses to be deployed than the number implied by the specified coverage.
 
-### Description in XML (from version 32) ###
-
-For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]).
-
-For schemas up to 31, a `description` element is given for each enabled vaccine type within the `vaccine` element:
-
-```xml
-<vaccine>
-  <description vaccineType="TBV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <description vaccineType="BSV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <description vaccineType="PEV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <continuous coverage="0.95" targetAgeYrs="0.0833"/>
-  <continuous coverage="0.95" targetAgeYrs="0.17"/>
-  <continuous coverage="0.99" targetAgeYrs="0.25"/>
-  <continuous coverage="0.99" targetAgeYrs="1.25"/>
-  <continuous coverage="0.99" targetAgeYrs="2.25"/>
-  <continuous coverage="0.99" targetAgeYrs="3.25"/>
-  <continuous coverage="0.99" targetAgeYrs="4.25"/>
-</vaccine>
-```
-
-Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV, BSV, TBV`.
 
 
 
