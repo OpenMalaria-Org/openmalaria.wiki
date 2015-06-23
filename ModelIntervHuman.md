@@ -112,7 +112,7 @@ e.g. for DHP
 </effect>
 ```
 
-MSAT using Coartem:
+MSAT using Coartem (version 32):
 
 ```xml
 <human>
