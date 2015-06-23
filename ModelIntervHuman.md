@@ -89,7 +89,40 @@ Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
+For schemas (?) up to 31, a `description` element is given for each enabled vaccine type within the `vaccine` element, so vaccines are specified as follows:
 
+```xml
+<vaccine>
+  <description vaccineType="TBV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <description vaccineType="BSV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <description vaccineType="PEV">
+    <decay L="0.5" function="exponential"/>
+    <efficacyB value="10"/>
+    <initialEfficacy value="0.4"/>
+    <initialEfficacy value="0.46"/>
+    <initialEfficacy value="0.52"/>
+  </description>
+  <continuous coverage="0.95" targetAgeYrs="0.0833"/>
+  <continuous coverage="0.95" targetAgeYrs="0.17"/>
+  <continuous coverage="0.99" targetAgeYrs="0.25"/>
+  <continuous coverage="0.99" targetAgeYrs="1.25"/>
+  <continuous coverage="0.99" targetAgeYrs="2.25"/>
+  <continuous coverage="0.99" targetAgeYrs="3.25"/>
+  <continuous coverage="0.99" targetAgeYrs="4.25"/>
+</vaccine>
+```
 
 
 
