@@ -14,8 +14,9 @@ Up to and including version 32, each intervention was separately specified withi
 From Version 33 onwards, the primary distinction in the description of interventions is between 
   * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
-  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#change-health-system), [change EIR (non-vector model)]([uninfect vectors](ModelInterventions#uninfect-vectors)
-#change-eir), [Import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case), [uninfect vectors](ModelInterventions#uninfect-vectors)
+  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#
+change-health-system), [change EIR (non-vector model)]([uninfect vectors](ModelInterventions#uninfect-vectors)
+#change-eir), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case), [uninfect vectors](ModelInterventions#uninfect-vectors)
 
 The overall structure of the `<interventions>` element is thus as follows:
 
