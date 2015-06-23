@@ -25,8 +25,9 @@ The `nonVector` element primarily consists of a list of daily EIR (_Entomologica
 
 Values in this list are averaged per timestep to calculate the EIR per timestep of the year for the pre-intervention equilibrium state. Where data for more than one year are provided, the data is assumed to wrap into the next year and all values for the same timestep of the year are averaged.
 
-`nonVector` also has an `eipDuration` attribute: the _extrinsic incubation period_ (sporozoite development time, in days), which determines the delay before changes in human infectiousness affect the EIR (in dynamic mode only).
-
+`nonVector` also has an `eipDuration` attribute: the _extrinsic incubation period_ (sporozoite development time, in days), which determines the delay before changes in human infectiousness affect the EIR (in dynamic mode only),
+and an `annualEIR` element, which is an optional number. If this is provided, the EIR description  is scaled such that the total number of infectious bites per adult is this number.
+ 
 An example of the `entomology` element, for the non-vector model variant is thus as follows:
 
 ```xml
@@ -42,15 +43,7 @@ An example of the `entomology` element, for the non-vector model variant is thus
   </nonVector>
 </entomology>
 ```
-Attributes of the `entomology` element:
-
-| name | versions | type | description |
-|:-----|:---------|:-----|:------------|
-| name | versions | type | description |
-| name | all | text | A user-friendly name for the transmission settings |
-
-
-| | annualEIR | 22+ | number, optional | If provided, the EIR description provided is scaled such that the total number of infectious bites per adult is this number |
+Attributes of the `entomology` element also include the `name` which is simply a text string giving a user-friendly name for the transmission Setting.
 
 Note that prior to schema 24, the vector model used EIR in units of infectious bites per person per time-period, averaged across the population, while the non-vector model used units of infectious bites per adult per time-period. From schema version 24 both use units of infectious bites per adult per day/timestep/month/year. (The difference being that children receive fewer bites than adults.)
 
