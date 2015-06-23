@@ -43,10 +43,10 @@ The following table lists interventions which have been implemented in **OpenMal
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
-| Mass drug administration  | `<human>` | `<treatment>` `<screen>` `<diagnostic>` |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  from version 32  |  yes  | yes | 
 | Vaccination | `<human>` | [`<vaccine>`>`](ModelInterventions#vaccines)  |[<vaccine>](InterventionsDeprecateds#vaccines-deprecated) | yes  | yes |  yes  | yes |
-|Intermittent Preventive Treatment |`<human>`|`<treatment>`| [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
-|Test and Treat|`<human>`|`<treatment>` `<screen>` `<diagnostic>`| [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d)| yes | yes | yes |yes|
+| Mass drug administration  | `<human>` | [`<treatment>`](ModelInterventions#test-and-treat) |  [MDA](InterventionsDeprecateds#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecateds#mda1d) |  yes  |  from version 32  |  yes  | yes | 
+|Intermittent Preventive Treatment |`<human>`|[`<treatment>`](ModelInterventions#test-and-treat)| [IPT](InterventionsDeprecateds#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
+|Test and Treat|`<human>`|[`<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecateds#mass-drug-administration), [MDA1D](InterventionsDeprecateds#mda1d)| yes | yes | yes |yes|
 |Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](deprecatedInterventions#irs-(deprecated))| yes | from version 32 | yes |no|
@@ -58,12 +58,6 @@ The following table lists interventions which have been implemented in **OpenMal
 |Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
 |Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
 |Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
-
-
-
-
-
-
 
 
 
@@ -250,53 +244,63 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 </interventions>
 ```
 
-For schemas (?) up to 31, a `description` element is given for each enabled vaccine type within the `vaccine` element:
+## Test-and-Treat ##
 
+From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment, Mass Screen and Treat and otehr Test-and-Treat strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, with or without screening via 'component' sub-elements of the human element.  
+
+Interventions involving diagnostic testing, and deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
+
+#### screen ####
+
+This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. Example:
 ```xml
-<vaccine>
-  <description vaccineType="TBV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <description vaccineType="BSV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <description vaccineType="PEV">
-    <decay L="0.5" function="exponential"/>
-    <efficacyB value="10"/>
-    <initialEfficacy value="0.4"/>
-    <initialEfficacy value="0.46"/>
-    <initialEfficacy value="0.52"/>
-  </description>
-  <continuous coverage="0.95" targetAgeYrs="0.0833"/>
-  <continuous coverage="0.95" targetAgeYrs="0.17"/>
-  <continuous coverage="0.99" targetAgeYrs="0.25"/>
-  <continuous coverage="0.99" targetAgeYrs="1.25"/>
-  <continuous coverage="0.99" targetAgeYrs="2.25"/>
-  <continuous coverage="0.99" targetAgeYrs="3.25"/>
-  <continuous coverage="0.99" targetAgeYrs="4.25"/>
-</vaccine>
+<component id="treat">
+  <!-- legacy effect -->
+  <treatSimple durationLiver="-1t" durationBlood="-1t"/>
+</component>
+<component id="MSAT">
+  <screen diagnostic="deterministic">
+    <positive id="treat"/>
+  </screen>
+</component>
+```
+To deploy more than one component, or deploy on negative outcome:
+```xml
+<screen ...>
+  <positive id="componentA"/>
+  <positive id="componentB"/>
+  <negative id="componentC"/>
+  <negative id="componentD"/>
+</screen>
 ```
 
-Note: prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV, BSV, TBV`.
+#### decisionTree ####
 
-## Mass Drug Administration ##
+Example:
 
-There are several ways of simulating Mass Drug Administration in **OpenMalaria**.
+```xml
+<component id="MSAT">
+  <decisionTree>
+    <diagnostic diagnostic="RDT">
+      <positive>
+        <treatPKPD schedule="AL_treat" dosage="AL_dosages"/>
+      </positive>
+      <negative>
+	<noTreatment/>
+      </negative>
+    </diagnostic>
+  </decisionTree>
+</component>
+```
 
-From Version 32, MDA and MSAT are simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of mass deployment of drugs, with or without screening; i.e. MDA, MSAT (Mass Screen And Treat), T&T (Test and Treat) via 'component' sub-elements of the human element.  
+Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
 
-The ["screen"](ModelIntervHuman#screen) element uses  a diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes while the ["treatSimple"](ModelIntervHuman#treatsimple) and ["treatPKPD"](ModelIntervHuman#treatpkpd) components offer two ways of treating infections. 
+The decision tree or screening require separate specification of the diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes.
+
+
+ while the ["treatSimple"](ModelIntervHuman#treatsimple) and ["treatPKPD"](ModelIntervHuman#treatpkpd) components offer two ways of treating infections. 
 
 Each component has a corresponding 'deployment' element, so that overall, the specification for MSAT might read:
-
 
 ```xml
 <human>
@@ -328,10 +332,15 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
        </deployment> 
 </human>
 ```
+
+
+
 The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models.
 The diagnostic used for screening is declared as part of the diagnostics element.
 
-Details of the components applicable starting from schema version 33 are as follows. For rough equivalents in older versions, see elsewhere.
+Details of the components applicable:
+
+
 
 #### treatSimple ####
 
@@ -353,50 +362,6 @@ This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-mo
   <treatPKPD schedule="MQ1" dosage="MQ1"/>
 </component>
 ```
-
-#### screen ####
-
-This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. Example:
-```xml
-<component id="treat">
-  <!-- legacy effect -->
-  <treatSimple durationLiver="-1t" durationBlood="-1t"/>
-</component>
-<component id="MSAT">
-  <screen diagnostic="deterministic">
-    <positive id="treat"/>
-  </screen>
-</component>
-```
-To deploy more than one component, or deploy on negative outcome:
-```xml
-<screen ...>
-  <positive id="componentA"/>
-  <positive id="componentB"/>
-  <negative id="componentC"/>
-  <negative id="componentD"/>
-</screen>
-```
-
-#### decisionTree ####
-
-This is similar to the MDA1D component described below, but with different syntax and also available on a 5-day time step (so long as PK/PD treatment is not used). Example:
-```xml
-<component id="MDA">
-  <decisionTree>
-    <diagnostic diagnostic="RDT">
-      <positive>
-        <treatPKPD schedule="AL_treat" dosage="AL_dosages"/>
-      </positive>
-      <negative>
-	<noTreatment/>
-      </negative>
-    </diagnostic>
-  </decisionTree>
-</component>
-```
-
-Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
 
 #### Treatment ####
 
@@ -448,21 +413,9 @@ As the `pSelection` parameter hints, multiple options can be used with different
 
 From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with chemotherapeutic interventions and vaccines.
 
-The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans:
-
-
-
-
-
-Note that simulation of interventions without inclusion of the life-cycle vector models or which use the `non-vector` model variant, cannot capture cumulative effects over time on vector populations.  Conversely, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. The outcome of the interventions will depend on the parameterisation of the mosquito life cycle.  In particular, inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
  
 ## Net / indoor spraying interventions ##
-
-  * `deterrency` describes a parameter _x_ such that the availability of a protected host to mosquitoes becomes (1 - _x_) × _preInterventionAvailability_
-  * `preprandialKillingEffect` describes a parameter _y_ such that the probability of a mosquito successfully biting a chosen protected host (instead of dying) becomes (1 - _y_) × _preInterventionProbability_
-  * `postprandialKillingEffect` describes a parameter _z_ such that the probability of a mosquito successfully escaping from a protected human after feeding (instead of dying) becomes (1 - _z_) × _preInterventionProbability_
-
-The interventions use the generic [decay functions framework](ModelDecayFunctions) to describe decays — see [configuration](ModelDecayFunctions#configuration) (`DecayFunctionValue` elements).
 
 
 ### Generic vector intervention (GVI) ###
@@ -482,43 +435,13 @@ GVI effects are described like this:
 </GVI>
 ```
 
-GVI is a new name introduced in schema 32; prior to this IRS (v1) did the same thing and `vectorDeterrent` a sub-set of this. Both are now replaced by GVI. Examples of the old configuration:
+where:
+  * `deterrency` describes a parameter _x_ such that the availability of a protected host to mosquitoes becomes (1 - _x_) × _preInterventionAvailability_
+  * `preprandialKillingEffect` describes a parameter _y_ such that the probability of a mosquito successfully biting a chosen protected host (instead of dying) becomes (1 - _y_) × _preInterventionProbability_
+  * `postprandialKillingEffect` describes a parameter _z_ such that the probability of a mosquito successfully escaping from a protected human after feeding (instead of dying) becomes (1 - _z_) × _preInterventionProbability_
 
-```xml
-    <IRS name="DDT test">
-      <description>
-        <decay L="0.5" function="exponential"/>
-        <anophelesParams mosquito="gambiae_ss" propActive="1">
-          <deterrency value="0.56"/>
-          <preprandialKillingEffect value="0"/>
-          <postprandialKillingEffect value="0.24"/>
-        </anophelesParams>
-        <anophelesParams mosquito="funestus" propActive="1">
-          <deterrency value="0.56"/>
-          <preprandialKillingEffect value="0"/>
-          <postprandialKillingEffect value="0.24"/>
-        </anophelesParams>
-        <anophelesParams mosquito="arabiensis" propActive="1">
-          <deterrency value="0.56"/>
-          <preprandialKillingEffect value="0"/>
-          <postprandialKillingEffect value="0.24"/>
-        </anophelesParams>
-      </description>
-      <timed>
-        <deploy coverage="0.95" time="7"/>
-      </timed>
-    </IRS>
+The interventions use the generic [decay functions framework](ModelDecayFunctions) to describe decays — see [configuration](ModelDecayFunctions#configuration) (`DecayFunctionValue` elements).
 
-    <vectorDeterrent name="hypothetical deterrency">
-      <decay L="4" function="exponential"/>
-      <anophelesParams mosquito="gambiae_ss">
-        <deterrency value="0.2"/>
-      </anophelesParams>
-      <timed coverage="0.7" time="7"/>
-    </vectorDeterrent>
-```
-
-The preprandialKillingEffect is only available as of schema 30, the other two previously (but the XML has a slightly different structure).
 
 All effects decay to zero as described by the [decay function](ModelDecayFunctions) described (in the first case, exponential decay with a half-life of 0.5 years).
 
