@@ -171,7 +171,7 @@ Timed intervention deployments always happen before continuous intervention depl
 
 These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
 
-Three vaccine types are simulated. Prior to schema 32, all configured vaccine types are administered simultaneously; from version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
+Three vaccine types are simulated. From version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
 
   * Pre-erythrocytic vaccine (vaccineType `PEV`): prevents a proportion of infections from commencing.
   * Blood-stage vaccine (vaccineType `BSV`): acts as a killing factor on blood-stage parasites
@@ -340,8 +340,6 @@ The diagnostic used for screening is declared as part of the diagnostics element
 
 Details of the components applicable:
 
-
-
 #### treatSimple ####
 
 `treatSimple` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
@@ -413,15 +411,11 @@ As the `pSelection` parameter hints, multiple options can be used with different
 
 From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with chemotherapeutic interventions and vaccines.
 
-The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. The outcome of the interventions will depend on the parameterisation of the mosquito life cycle.  In particular, inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
- 
-## Net / indoor spraying interventions ##
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. The outcome of the interventions will depend on the parameterisation of the mosquito life cycle.  In particular, inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. There are two ways of specifying  Net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects.
 
+## Generic vector intervention (GVI) ###
 
-### Generic vector intervention (GVI) ###
-
-This model can simulate the effects bed nets, IRS, deterrents, and ivermectin can have on mosquitoes. The dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models interact with the vector transmission model in the same places but include more detailed models of decay of effects.
-
+This model can simulate the effects bed nets, IRS, deterrents, and ivermectin can have on mosquitoes. 
 GVI effects are described like this:
 
 ```xml
@@ -441,7 +435,6 @@ where:
   * `postprandialKillingEffect` describes a parameter _z_ such that the probability of a mosquito successfully escaping from a protected human after feeding (instead of dying) becomes (1 - _z_) × _preInterventionProbability_
 
 The interventions use the generic [decay functions framework](ModelDecayFunctions) to describe decays — see [configuration](ModelDecayFunctions#configuration) (`DecayFunctionValue` elements).
-
 
 All effects decay to zero as described by the [decay function](ModelDecayFunctions) described (in the first case, exponential decay with a half-life of 0.5 years).
 
