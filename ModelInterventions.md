@@ -9,15 +9,14 @@ Preventive interventions include:
   * Vector control interventions (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.
 
 Preventive interventions are simulated by including sub-elements in the `<interventions>` element of the XML.
-Up to and including version 32, each intervention was separately specified within the `<interventions/>` element. 
+Up to and including version 32, each intervention was separately specified within the `<interventions>` element. 
 
 From Version 33 onwards, the primary distinction in the description of interventions is between 
-  * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human/>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
+  * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
+  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [Change the health system](ModelIntervHuman#change-heath-system), [change EIR (non-vector model)](ModelIntervVector#change-eir), [Import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case), [uninfect vectors](ModelIntervVector#uninfect-vectors)
 
-In addition, there are some [other interventions](ModelInterventions#other-interventions) and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity) which retain their own sub-elements within `<interventions>`.
-
-The overall structure of the `<interventions>` element is thus:
+The overall structure of the `<interventions>` element is thus as follows:
 
 ```xml
 <interventions name="example of intervention descriptions">
@@ -28,20 +27,19 @@ The overall structure of the `<interventions>` element is thus:
     ...
   </vectorPop>
   ...
-
-
+  <changeHS ... />
+  <changeEIR ... /> 
+  <importedInfections ... /> 
+  <insertR_0Case ... /> 
+  <uninfectVectors ... /> 
 </interventions>
 ```
 
-
-
-
-
-
+where each sub-element is optional and the sub-elements can be in any order.
 
 The following table lists interventions which have been implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to version-dependence, in some cases there is more than one way of simulating the intervention. For further details follow the links under software version you are using:
 
-| Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | timed deployment  |  age-based deployment  |  [vector](ModelTransmission#vector-transmission)  |  [non-vector](ModelTransmission#non-vector-transmission) |
+| Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | Timed deployment  |  Age-based deployment  |  Compatible with [vector](ModelTransmission#vector-transmission)  |  Compatible with [non-vector](ModelTransmission#non-vector-transmission) |
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
@@ -806,12 +804,3 @@ Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 imp
 - simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e.[host-seeking](ModelIntervVector#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelIntervVector#probability-of-death-while-ovipositing). TODO{Some of this appears [here](ModelInterventions#Host-independent-vector-interventions) too: this Information should just be in one place}
 - including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
 
-## Other interventions ##
-
-Besides `vectorPop` and `human`, the following interventions are available:
-
-  * [Change the health system](ModelIntervHuman#change-heath-system)
-  * [Change EIR (non-vector model)](ModelIntervVector#change-eir)
-  * [Import infections](ModelIntervMisc#import-infections)
-  * [Special R\_0 intervention](ModelIntervMisc#Insert_R_0_case)
-  * [Uninfect vectors](ModelIntervVector#uninfect-vectors)
