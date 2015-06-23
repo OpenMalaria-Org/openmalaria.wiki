@@ -127,7 +127,7 @@ Note, if using version 34 or later, artemether and artesunate should be simulate
 
 #### Description of a two- or three-compartment PK model ####
 
-To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below and the [_m_exponent_] (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-m_exponent).
+To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below) and the [_m_exponent_] (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-m_exponent).
 
 Two new elements, `<compartment2>` and `<compartment3>`, are also required to describe the rate (per day) antimalarial drugs move between the PK compartments. They requires estimates of the exchange rate between the central and first peripheral compartment (_a12_ and _a21_) and/or between the central and second peripheral compartment (_a13_ and _a31_).
 
