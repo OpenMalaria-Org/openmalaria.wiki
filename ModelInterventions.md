@@ -50,9 +50,9 @@ The following table lists interventions which have been implemented in **OpenMal
 |Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](deprecatedInterventions#irs-(deprecated))| yes | from version 32 | yes |no|
-|Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
-|Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
-|Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) | yes |no| yes |no|
+|Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
+|Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
+|Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Zoo-prophylaxis|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
 |Insecticidal baits|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
 |Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
