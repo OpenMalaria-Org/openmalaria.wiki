@@ -20,6 +20,7 @@
 		- [Drug resistance](DrugResistanceGenotypes)
 		- [Decay of intervention effects](ModelDecayFunctions)
 		- [Pseudo-interventions and related functionality](ModelIntervMisc)
+		- [Deprecated Intervention specifications](InterventionsDeprecated)
 	- [Monitoring systems](Monitoring)
 		- [Monitoring measures](XmlMonitoring)
 	- [Miscellaneous](ModelHumanMisc)
