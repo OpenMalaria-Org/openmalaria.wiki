@@ -5,7 +5,7 @@ Windows comes with relatively little software, compared to macs and linux, so in
 
 ## File types ##
 
-All (or nearly all) files on windows platforms have an extension (.txt, .doc, .zip, etc.) which identifies which type of file they are. By default, windows hides this for all files it recognizes, but I would recommend you show it so you can be sure what type of file you're using. You can do this by, in a file browser, clicking "Tools", "Folder options", and disabling "Hide extension for known file types".
+All (or nearly all) files on windows platforms have an extension (.txt, .doc, .zip, etc.) which identifies which type of file they are. By default, windows hides this for all files it recognizes, but I would recommend you show it so you can be sure what type of file you're using. You can do this by, in a file browser (Windows Explorer), clicking "Tools", "Folder options", and disabling "Hide extension for known file types".
 
 The file types you're likely to encounter with OpenMalaria are:
 
@@ -24,6 +24,12 @@ The file types you're likely to encounter with OpenMalaria are:
 Windows comes with 2: notepad and wordpad. However neither are very good for editing code (XML or other types) and notepad cannot understand unix line-endings.  A better text editor on windows is [Notepad++](http://notepad-plus.sourceforge.net) which can be installed from ([here](http://sourceforge.net/projects/notepad-plus/files/)) and run it.
 
 By default Notepad++ won't register itself with any files (meaning if you double-click on XML, txt, files, etc., they will open in some other program, not notepad++). Instead, you can right-click on a file and choose "open with Notepad++" (or "edit with ..."). (It may be necessary to close and re-open file browsers or restart to see this; don't remember exactly.) If you also want to make some types of file open in notepad++ when double-clicked on, you can do so by going to notepad++'s settings menu and adjusting the "associate/register with file types" item, for whichever file types you want (e.g. .txt and .xml).
+
+## Notepad++ as XML Editor for scenario files (XML schema validation) ##
+
+If you like to validate whether your scenario XML is valid (openMalaria will validate before simulation) then you can do this with Notepad++ too. You will have to specify which `scenario_VERSION.xsd` you are using:
+
+http://when-others-then-null.blogspot.co.uk/2012/12/Validate-XML-against-an-XSD-using-npp.html
 
 ## Archive programs ##
 
