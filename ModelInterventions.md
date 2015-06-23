@@ -615,7 +615,11 @@ Deployment has the same options as with the other human allocated interventions
 
 ## Host-independent vector interventions ##
 
-Certain vector interventions not targeting individual human hosts can be described as `vectorPop` interventions. This element takes one or more `intervention` elements:
+Several different approaches can be used in **OpenMalaria** for simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
+- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e. [host-seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelInterventions#probability-of-death-while-ovipositing), or as a [change in overall numbers of emerging mosquitoes]](ModelInterventions#Emergence-reduction-or-increase).
+- including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
+
+Vector interventions not targeting individual human hosts are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
 ```xml
 <interventions>
@@ -666,11 +670,6 @@ Effects are described per anopheles species; there must be exactly one `anophele
 </anopheles>
 ```
 
-
-## Vector population interventions ##
-
-The following interventions are all applied at the vector population level (not to specific human or non-human hosts). [Their description in the XML and deployment is described here.](ModelInterventions#host-independent-vector-interventions)
-
 ### Death rate increase (or decrease) while host seeking ###
 
 The [vector model](ModelTransmission#vector-transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
@@ -699,7 +698,7 @@ The [vector model](ModelTransmission#vector-transmission) describes a base proba
 
 Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional risk of death while a value of 1 implies no mosquitoes survive ovipositing.
 
-### Emergence reduction (or increase) ###
+### Emergence reduction or increase ###
 
 Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. Modifications of the emergence rate with the `EmergenceReduction` intervention can be used to simulate either short-term (e.g. larviciding) or long-term (e.g. environmental modification) interventions that modify these emergence rates, including weather, climate or other environmental changes that may increase transmission potential. 
 
@@ -715,9 +714,4 @@ This intervention acts on top of whichever emergence model is in use by specifyi
 
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
 
-### <a name="Animals/Traps"></a>Interventions using animals or mosquito traps ###
-
-**OpenMalaria** has only limited functionality for explicit simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
-- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e.[host-seeking](ModelIntervVector#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelIntervVector#probability-of-death-while-ovipositing). TODO{Some of this appears [here](ModelInterventions#Host-independent-vector-interventions) too: this Information should just be in one place}
-- including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied.
 
