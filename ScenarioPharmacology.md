@@ -95,13 +95,14 @@ Alternatively, it is possible (v34+) to multiply directly by body-mass (thus mak
 
 ## Drug PK/PD parameterisations ##
 
-The specific drug description required depends on the structural PK model. 
+The specific PK/PD drug description depends on the drugs structural PK model.
 
-The option to choose the best PK model required for a drug was added in version 34 (previous versions include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model (see [antimalarial drug modelling](ModelDrug) for more information)
+The option to choose which PK model to use for each drug was added in version 34 (previous versions include include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model.
 
+For more information on the PK model methodology see [antimalarial drug modelling](ModelDrug) or for definitions of the PK/PD parameters see the following [reference](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
 
 #### Description of a one-compartment PK model ####
-The PK/PD of a drug with a one-compartment PK model can be specified as follows: 
+A drug with a one-compartment PK model can be specified as follows:
 ```xml
 <drug abbrev="MQ">
   <PD>
@@ -118,15 +119,17 @@ The PK/PD of a drug with a one-compartment PK model can be specified as follows:
   </PK>
 </drug>
 ```
-For more information on individual parameters see the following [reference](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema33Doc#elt-drug).
+For more information on individual parameters see the following [reference](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#-pk).
 
-The OpenMalaria [snippets library for one-compartment drugs](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes parameters for artemether, artesunate, DHA, chloroquine, lumefrantrine, mefloquine and piperaquine. If using version 34 or later, artemether and artesunate should be simulated using the absorption-conversion PK model while piperaquine PK should be described using either a two or three-compartment PK model (details below). 
+The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) for one-compartment drugs includes parameters for artemether, artesunate, DHA, chloroquine, lumefrantrine, mefloquine and piperaquine.
+
+Note, if using version 34 or later, artemether and artesunate should be simulated using the absorption-conversion PK model and piperaquine PK should be described using either a two or three-compartment PK model (details below).
 
 #### Description of a two- or three-compartment PK model ####
 
-To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the elimination rate parameter _k_ (see below), the _m_exponent_ and elements describing `<compartment2>` and `<compartment3>` specific parameters. 
+To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below and the [_m_exponent_] (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-m_exponent).
 
-The rate (/day) antimalarial drugs move between the central and peripheral compartments are described using the _a12_ and _a21_ parameters (exchange rate between the central and first peripheral compartment) or the _a13_ and _a31_ parameters (exchange rate between the central and second peripheral compartment). 
+Two new elements, `<compartment2>` and `<compartment3>`, are also required to describe the rate (per day) antimalarial drugs move between the PK compartments. They requires estimates of the exchange rate between the central and first peripheral compartment (_a12_ and _a21_) and/or between the central and second peripheral compartment (_a13_ and _a31_).
 
 For example, a two-compartment PK model requires:
 
@@ -159,7 +162,7 @@ while a three-compartment PK model also requires:
 
 Note if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
 
-The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes PK parameters for piperaquine when describe using a two or three-compartment PK model.
+The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes PK parameters for piperaquine when described using a two or three-compartment PK model.
 
 #### Sampling parameters with an associated `sigma` parameter (v34+) ####
 In versions 34 and later of OpenMalaria parameter variability per-human can be added to certain PK parameters using the `sigma` (_σ_) parameter. 
