@@ -1,8 +1,8 @@
 # Preventive Interventions #
 
-**OpenMalaria** aims to contain functionality for simulating a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have a preventive effect by reducing onward transmission).
+**OpenMalaria** can simulate a comprehensive set of existing and hypothetical  interventions against malaria.  Interventions may be either preventive or curative (though curative interventions also have a preventive effect by reducing onward transmission).
 
-This page describes how to implement simulations of preventive interventions. Curative interventions (case management) are described separately.
+This page describes how to implement simulations of preventive interventions. Curative interventions (case management) are described [separately](ScenarioHealthSystem).
 
 Preventive interventions include:
   * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
@@ -17,7 +17,29 @@ From Version 33 onwards, the primary distinction in the description of intervent
 
 In addition, there are some [other interventions](ModelInterventions#other-interventions) and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity) which retain their own sub-elements within `<interventions>`.
 
-The following table lists interventions which have been implemented in OpenMalaria, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to Version-dependence, in some cases there is more than one way of simulating the Intervention. For further details of each follow the links under 'Implementation'
+The overall structure of the `<interventions>` element is thus:
+
+```xml
+<interventions name="example of intervention descriptions">
+  <human>
+    ...
+  </human>
+  <vectorPop>
+    ...
+  </vectorPop>
+  ...
+
+
+</interventions>
+```
+
+
+
+
+
+
+
+The following table lists interventions which have been implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to version-dependence, in some cases there is more than one way of simulating the intervention. For further details follow the links under software version you are using:
 
 | Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | timed deployment  |  age-based deployment  |  [vector](ModelTransmission#vector-transmission)  |  [non-vector](ModelTransmission#non-vector-transmission) |
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
@@ -38,25 +60,6 @@ The following table lists interventions which have been implemented in OpenMalar
 |Odour-baited traps|`<vectorPop>`| [Animal/trap](ModelInterventions#interventions-using-animals-or-mosquito-traps) || yes |no| yes |no|
 |Source reduction|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
 |Larviciding|`<vectorPop>`| [changeEIR](ModelInterventions#change-eir) ||yes|no|no|yes|
-
-
-| [uninfectVectors](ModelIntervVector#uninfect-vectors) | timed | both |
-| [vectorPop](ModelIntervVector#vector-population-interventions) | [vector population](ModelInterventions#host-independent-vector-interventions) | [vector](ModelTransmission#vector-transmission) |
- 
-
-
-```xml
-<interventions name="example of intervention descriptions">
-  <human>
-    ...
-  </human>
-  <vectorPop>
-    ...
-  </vectorPop>
-  ...
-</interventions>
-```
-
 
 
 
