@@ -3,7 +3,6 @@
 	- [Sequencing and time steps](ModelTimeUpdates)
 	- [Human demography](ModelDemography)
 		- [Sub Populations and cohorts](SubPopulations)
-	- Transmission and Entomology
 	- [Levels of Transmission](ScenarioTransmission)
 	- [Parasite Dynamics within humans](ModelWithinHost)
 	- [Human infectiousness to mosquitoes](ModelTransmission)
