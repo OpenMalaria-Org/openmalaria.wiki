@@ -3,9 +3,8 @@
 **OpenMalaria** simulations of malaria transmission require specification of:
 
 - The [level and seasonality of exposure](ScenarioTransmission#initial-level-and-seasonality-of-eir) (measured by the Entomological Inoculation Rate, EIR) to malaria at the start of the simulation
-
+- The model for transmission from mosquitoes to humans and the dynamics of [malaria parasite cycle within humans](ModelWithinHost). 
 - The model for malaria transmission from [humans to mosquitoes](ModelTransmission)
-- The dynamics of [malaria parasite cycle within humans](ModelWithinHost) and also the model for transmission from mosquitoes to humans (the entomological model). 
 - The entomological model. There are two different variants of the entomological model:
 
 	- The "Non-vector" variant does not consider mosquito dynamics and hence does not allow the user to modify the vectorial capacity.  It is appropriate for modeling situations where interventions (such as chemotherapy or vaccines that only act on humans) and is described in:
@@ -13,7 +12,7 @@
 
 	- The "Vector" variant comprises discrete-time population models that simulate how many mosquitoes belong in each of several categories at each time. The models assume that the infectious (sporozoite positive) mosquitoes act to distribute infections at random to the human population (with human exposure proportionate to availability). Entomological interventions modify the vectorial capacity and require the "vector" transmission model variant. The simulations that include non-periodic changes in the vectorial capacity use a seasonally forced version of the difference equation model for vector dynamics of [Chitnis et al (2008)Journal of Biological Dynamics Vol. 2, No. 3, July 2008, 259–285](http://dx.doi.org/10.1080/17513750701769857), further described in [Chitnis et al (2010) American Journal of Tropical Medicine and Hygiene Vol. 83, No. 2, 230--240](http://www.ajtmh.org/cgi/content/full/83/2/230).
 
-	The vector transmission model is required for modeling interventions that have effects on mosquitoes, and hence change the vectorial capacity. The XML parameters for specifying this sub-model are described [here](ScenarioTransmission#specifying-transmission-in-the-vector-model).
+	The vector transmission model is required for modeling interventions that have effects on mosquitoes, and hence change the vectorial capacity. The XML parameters for specifying this sub-model are described [below](ScenarioTransmission#specifying-transmission-in-the-vector-model) and the parameterisation of mosquito lifecycles and behaviour [here](EntoVector#mosquito-lifecycle-and-behaviour).
 
 The default use of both the "non-Vector" and "Vector" model variants follows the original Ross-Macdonald model in assuming that intervention-induced reductions in adult mosquitoes do not affect the numbers of emerging females, (which depend on local carrying-capacity of the breeding sites).  **OpenMalaria** also supports an extension of the "Vector" model variant that incorporates a full-life cycle model that can capture effects of adulticiding on emergence, described [here](ModelMosqPopDynamics).
 
@@ -186,3 +185,5 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 |:-----|:-----|:-----|:------------|
 | propInfected | int | proportion | Proportion of vectors infected (oocysts identified in midgut or would develop oocysts if kept alive - usually called the delayed oocyst rate in entomological literature) in the month the simulation starts|
 | propInfectious | int | proportion | Proportion of vectors infectious (sporozoites identified in salivary glands) in the month the simulation starts |
+
+Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](EntoVector#mosquito-lifecycle-and-behaviour).
