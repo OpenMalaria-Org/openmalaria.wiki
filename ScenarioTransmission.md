@@ -186,4 +186,4 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 | propInfected | int | proportion | Proportion of vectors infected (oocysts identified in midgut or would develop oocysts if kept alive - usually called the delayed oocyst rate in entomological literature) in the month the simulation starts|
 | propInfectious | int | proportion | Proportion of vectors infectious (sporozoites identified in salivary glands) in the month the simulation starts |
 
-Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](EntoVector#mosquito-lifecycle-and-behaviour).
+Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XMLEntoVector#mosquito-lifecycle-and-behaviour).
