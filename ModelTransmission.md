@@ -1,8 +1,24 @@
+# Relationship between the exposure and infection of humans #
+
+The [transmission model](ModelTransmission) is able to simulate each human's exposure (Entomological Infection Rate, or EIR, as bites per person per day), and the [within-host model](ModelWithinHost) simulates infection development, but between these we need a model to simulate the start of infections based on EIR.
+
+This model is what we call, in the code, the `InfectionIncidenceModel`. This component of the simulator has four implementations, differing primarily in the expected number of infections calculated. In all cases, the expected number of infections is reduced by any preerythrocytic vaccines' effectiveness, and the number of infections introduced is sampled from a poisson distribution with mean the (vaccine-affected) expected number of infections.
+
+Implementing models are:
+  * InfectionIncidenceModel (the default): [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
+  * HeterogeneityWorkaroundII: emulates some old behaviour
+  * NegBinomMAII: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution.
+  * LogNormalMAII: Infections introduced by mass action with log normal variation in human availability.
+
+Susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection) also has two models:
+  * Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).
+  * Fixed at 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
+
 # Human to mosquito transmission#
 
-**OpenMalaria** simulates inter-human transmission of malaria, taking modeled values of human infectiousness to mosquitoes as input and translating this into subsequent human exposure to infectious mosquitoes (as inoculations per person per year, denoted EIR: Entomological Infection Rate).  Humans vary in the extent to which they are bitten by mosquitoes and the consequent relative availability to mosquitoes is taken into account in both cases.  The simulator is designed to simulate seasonally forced transmission,_i.e._, we assume that in the absence of interventions the EIR recurs annually with the same seasonal pattern.
+**OpenMalaria** simulates inter-human transmission of malaria, taking modeled values of human infectiousness to mosquitoes as input and translating this into subsequent human exposure to infectious mosquitoes (as inoculations per person per year, denoted EIR: Entomological Infection Rate).  Humans vary in the extent to which they are bitten by mosquitoes and the consequent relative availability to mosquitoes must be taken into account both in determining how average exposure translates into infections in any specific human, and also the rate at which any specific human infection transmits to mosquitoes.  
 
-The effect on transmission of interventions on the human population is simulated by changing the infectiousness to mosquitoes.The average human infectiousness to mosquitoes, denoted `kappa`, is modelled as a function of simulated parasite densities following the model given by [Ross et al](http://www.ajtmh.org/content/75/2_suppl/32.full), with a correction based on the field measurements reviewed in [Killeen et al](http://www.ajtmh.org/content/75/2_suppl/38.full). At each timestep, the infectiousness of each human is computed (`kappa_i`) and the overall value of `kappa` for the population is calculated as a weighted averaged:
+The simulator is designed to simulate seasonally forced transmission,_i.e._, we assume that in the absence of interventions the EIR recurs annually with the same seasonal pattern. The effect on transmission of interventions on the human population is simulated by changing the infectiousness to mosquitoes.The average human infectiousness to mosquitoes, denoted `kappa`, is modelled as a function of simulated parasite densities following the model given by [Ross et al](http://www.ajtmh.org/content/75/2_suppl/32.full), with a correction based on the field measurements reviewed in [Killeen et al](http://www.ajtmh.org/content/75/2_suppl/38.full). At each timestep, the infectiousness of each human is computed (`kappa_i`) and the overall value of `kappa` for the population is calculated as a weighted averaged:
 
 ```
 kappa = sum_{i in pop}( alpha_i * kappa_i ) / sum_i( alpha_i )
