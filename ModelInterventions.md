@@ -382,7 +382,7 @@ Stage should be one of:
   * _both_: clear all infections
 **Note**: it remains to be determined how blood or liver stage clearance applies when the timestep is not 5 days.
 The `timesteps` attribute can be:
-  * -1: retrospectively clear infections (see [here](ScenarioHealthSystem#treatment_actions))
+  * -1: retrospectively clear infections (see [here](ScenarioHealthSystem#treatment-actions))
   * 1: clear infections on the next update (recommended over -1)
   * _n_: clear infections on the next _n_ updates (where _n_ ≥ 1)
 Prior to schema 32 this configuration was not available, and treatment acted as if `timesteps="-1" stage="both"` was used.
