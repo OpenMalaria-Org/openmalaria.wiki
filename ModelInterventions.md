@@ -675,10 +675,10 @@ Deployment has the same options as with the other human allocated interventions
 ## Host-independent vector interventions ##
 
 Several different approaches can be used in **OpenMalaria** for simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
-- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. i.e. [host-seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking), or [ovipositing](ModelInterventions#probability-of-death-while-ovipositing), or as a [change in overall numbers of emerging mosquitoes](ModelInterventions#Emergence-reduction-or-increase).
-- including in the simulation a [sub-Population](ModelInterventions#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelIntervVector#generic-vector-intervention-gvi) is applied. This approach can be used for simulating zoo-prophylaxis.
 
-Vector interventions not targeting individual human hosts are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
+- including in the simulation a [sub-Population](SubPopulations#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelInterventions#generic-vector-intervention-gvi) is applied. This approach can be used for simulating zoo-prophylaxis.
+
+- simulating the effect as in increase in mosquito mortality at a specific stage in the oviposition cycle. effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible framework for simulating the impact of environmental changes on vector ecology.  These interventions are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
 ```xml
 <interventions>
@@ -711,8 +711,6 @@ Each `intervention` element describes effects per species and deployment times, 
 Deployment times are given in time steps; unlike human targeting deployments there are no additional details like coverage levels or age-based restrictions to include.
 
 Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
-
-Effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible Framework for simulating the impact of environmental changes on vector ecology.  An example of their configuration is below:
 
 ```xml
 <anopheles mosquito="arabiensis">
