@@ -72,6 +72,7 @@ To allow recruitment into a sub-population without an associated intervention de
 
 ```xml
 <interventions>
+ </human>
   <component id="my sub-pop">
     <recruitmentOnly/>
   </component>
@@ -80,10 +81,11 @@ To allow recruitment into a sub-population without an associated intervention de
     <component id="my sub-pop"/>
     <!-- continuous and/or timed deployments here to recruit members -->
   </deployment>
+ </human>
 </interventions>
 ```
 
-Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#order-of-deployments).
+Note: if deploying an intervention to a sub-population on the same timestep as that sub-population was recruited, read [order of deployments](ModelInterventions#order-of-deployments). 
 
 ## Change EIR ##
 
@@ -107,5 +109,5 @@ The new EIR is always matched to the whole intervention period, thus must contai
 
 Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
 
-Deploying a changeEIR intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
+Deploying a `<changeEIR>` intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
