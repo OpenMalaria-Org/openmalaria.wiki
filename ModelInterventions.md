@@ -114,7 +114,7 @@ Each `<component>` element contains one of the following sub-elements (mostly re
 |Set acquired immunity to zero| `<clearImmunity ... />`|
 
 
-and specifies the consequences that will arise each time it is deployed. The same intervention model, e.g. GVI, can be used in different components with different parameters. It also contains an `id` attribute (a textual identifier), and may contain a `name` (for documentation purposes), e.g.:
+and specifies the consequences that will arise each time it is deployed. The same intervention model, e.g. GVI, can be used in different components with different parameters. Each `<component>` element contains an `id` attribute (a textual identifier), and may contain a `name` (for documentation purposes), e.g.:
 
 ```xml
 <component id="imm-suppress" name="Model complete loss of immunity">
