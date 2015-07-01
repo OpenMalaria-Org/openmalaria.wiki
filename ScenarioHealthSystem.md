@@ -87,7 +87,7 @@ Additionally, the following (fairly self-explanetory) elements must be described
 
 ### Treatment actions ###
 
-From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as the [[MDA treatment description|ModelIntervHuman#treatment]] except without multiple options. From schema 32:
+From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options. From schema 32:
 
 ```xml
 <treatmentActions>
