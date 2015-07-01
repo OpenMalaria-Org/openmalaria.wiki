@@ -674,13 +674,11 @@ Deployment has the same options as with the other human allocated interventions
 
 ## Host-independent vector interventions ##
 
-Several different approaches can be used in **OpenMalaria** for simulation of interventions that are targeted against non-human hosts or use static trapping methods.  Such interventions e.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers can be simulated by either:
+Several different approaches can be used in **OpenMalaria** for simulation of interventions that make use of non-human hosts or use static trapping method se.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers:  
 
-- When the objective is to estimate the public health impact of known changes in transmission rate, the [`changeEIR`](ModelIntervMisc#change-eir) specification can be used with the [non-Vector](ScenarioTransmission#specifying-the-nonvector-model-variant) entomological model variant. 
-
-- An approach that could be used for simulating e.g. zoo-prophylaxis or odour-baited traps is to include in the simulation a [sub-population](SubPopulations#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelInterventions#generic-vector-intervention-gvi) is applied. 
-
-- The effects can be simulated as in increase in mosquito mortality at a specific stage in the oviposition cycle. effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible framework for simulating the impact of environmental changes on vector ecology.  These interventions are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
+1. When the objective is to estimate the public health impact of known changes in transmission rate, the [`changeEIR`](ModelIntervMisc#change-eir) specification can be used with the [non-Vector](ScenarioTransmission#specifying-the-nonvector-model-variant) entomological model variant. 
+1. An approach that could be used for simulating e.g. zoo-prophylaxis or odour-baited traps is to include in the simulation a [sub-population](SubPopulations#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelInterventions#generic-vector-intervention-gvi) is applied. 
+1. The effects can be simulated as in increase in mosquito mortality at a specific stage in the oviposition cycle. effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible framework for simulating the impact of environmental changes on vector ecology.  These interventions are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
 ```xml
 <interventions>
