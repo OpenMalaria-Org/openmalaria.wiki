@@ -281,7 +281,7 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 
 ## Test-and-Treat ##
 
-From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment, Mass Screen and Treat and otehr Test-and-Treat strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, with or without screening via 'component' sub-elements of the human element.  
+From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment, Mass Screen and Treat and other Test-and-Treat strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, with or without screening via `<component>` sub-elements of the `<human>` element of the XML.  
 
 The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models. In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes.
  
@@ -291,7 +291,7 @@ Details of the components applicable:
 
 #### treatSimple ####
 
-`treatSimple` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
+`<treatSimple>` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
 
 ```xml
 <component id="MDA">
