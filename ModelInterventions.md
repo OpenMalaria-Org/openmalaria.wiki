@@ -268,6 +268,103 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 
 From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment, Mass Screen and Treat and otehr Test-and-Treat strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, with or without screening via 'component' sub-elements of the human element.  
 
+The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models. In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes.
+ 
+The diagnostic used for screening is declared as part of the diagnostics element.
+
+Details of the components applicable:
+
+#### treatSimple ####
+
+`treatSimple` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
+
+```xml
+<component id="MDA">
+  <treatSimple durationBlood="1t" durationLiver="0"/>
+</component>
+```
+
+[[Description of duration parameters|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different).
+
+#### treatPKPD ####
+
+This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step). Example:
+```xml
+<component id="MDA">
+  <treatPKPD schedule="MQ1" dosage="MQ1"/>
+</component>
+```
+
+#### Treatment ####
+
+From schema 32, treatment is configurable. This allows the same actions as [[health system treatment|ScenarioHealthSystem#treatment-actions]], but adding stochastic selection from multiple options. A simple example:
+```xml
+<component id="mda" name="example with screening">
+  <MDA>
+    <!-- optional diagnostic here (see above) -->
+    <effects>
+      <option pSelection="1">
+        <clearInfections timesteps="1" stage="blood"/>
+      </option>
+    </effects>
+  </MDA>
+</component>
+```
+Stage should be one of:
+  * _blood_: clear infections which are at least one 5-day timestep old (this may include pre-patent infections, since the latent period as set by `latentp` is usually 15 days)
+  * _liver_: clear infections during their first 5-day timestep
+  * _both_: clear all infections
+**Note**: it remains to be determined how blood or liver stage clearance applies when the timestep is not 5 days.
+The `timesteps` attribute can be:
+  * -1: retrospectively clear infections (see [here](ScenarioHealthSystem#treatment-actions))
+  * 1: clear infections on the next update (recommended over -1)
+  * _n_: clear infections on the next _n_ updates (where _n_ ≥ 1)
+Prior to schema 32 this configuration was not available, and treatment acted as if `timesteps="-1" stage="both"` was used.
+
+As the `pSelection` parameter hints, multiple options can be used with different probabilities, e.g. to have a chance of no action. A (silly) example (showing what's possible):
+```xml
+<component id="mda" name="example with screening">
+  <MDA>
+    <!-- optional diagnostic here (to convert this to an MSAT simulation) -->
+    <effects>
+      <option pSelection="0.2">
+        <clearInfections timesteps="1" stage="blood"/>
+        <clearInfections timesteps="3" stage="liver"/>
+      </option>
+      <option pSelection="0.3">
+      </option>
+      <option pSelection="0.5">
+        <clearInfections timesteps="10" stage="both"/>
+      </option>
+    </effects>
+  </MDA>
+</component>
+```
+
+An alternative parameterisation of MDA is to simulate short duration of drug action and use the pre-erythrocytic vaccine functionality to simulate the prophylactic period:
+
+```xml
+ <!--  MDA with AQ-SP combination assuming 7% resistance rate -->
+      <component id="AQ-SP">
+        <MDA>
+          <effects>
+            <option pSelection="0.93">
+              <clearInfections timesteps="1" stage="both"/> 
+            </option>
+            <option pSelection="0.07">
+            </option>
+          </effects>
+        </MDA>
+      </component>
+	   <component id="AQ-SP-PEV">
+		<PEV>
+          <decay L="0.175496011811728" function="weibull" k="3.30019114668797"/>
+           <efficacyB value="1"/>
+          <initialEfficacy value="1.0"/>
+        </PEV>
+      </component>
+```
+
 Interventions involving diagnostic testing, and deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
 
 #### screen ####
@@ -351,79 +448,6 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
          </timed> 
        </deployment> 
 </human>
-```
-
-The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models. In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes.
- 
-The diagnostic used for screening is declared as part of the diagnostics element.
-
-Details of the components applicable:
-
-#### treatSimple ####
-
-`treatSimple` This component uses a simple treatment model to clear infections from humans to whom it is deployed. Example:
-
-```xml
-<component id="MDA">
-  <treatSimple durationBlood="1t" durationLiver="0"/>
-</component>
-```
-
-[[Description of duration parameters|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different).
-
-#### treatPKPD ####
-
-This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step). Example:
-```xml
-<component id="MDA">
-  <treatPKPD schedule="MQ1" dosage="MQ1"/>
-</component>
-```
-
-#### Treatment ####
-
-From schema 32, treatment is configurable. This allows the same actions as [[health system treatment|ScenarioHealthSystem#treatment-actions]], but adding stochastic selection from multiple options. A simple example:
-```xml
-<component id="mda" name="example with screening">
-  <MDA>
-    <!-- optional diagnostic here (see above) -->
-    <effects>
-      <option pSelection="1">
-        <clearInfections timesteps="1" stage="blood"/>
-      </option>
-    </effects>
-  </MDA>
-</component>
-```
-Stage should be one of:
-  * _blood_: clear infections which are at least one 5-day timestep old (this may include pre-patent infections, since the latent period as set by `latentp` is usually 15 days)
-  * _liver_: clear infections during their first 5-day timestep
-  * _both_: clear all infections
-**Note**: it remains to be determined how blood or liver stage clearance applies when the timestep is not 5 days.
-The `timesteps` attribute can be:
-  * -1: retrospectively clear infections (see [here](ScenarioHealthSystem#treatment-actions))
-  * 1: clear infections on the next update (recommended over -1)
-  * _n_: clear infections on the next _n_ updates (where _n_ ≥ 1)
-Prior to schema 32 this configuration was not available, and treatment acted as if `timesteps="-1" stage="both"` was used.
-
-As the `pSelection` parameter hints, multiple options can be used with different probabilities, e.g. to have a chance of no action. A (silly) example (showing what's possible):
-```xml
-<component id="mda" name="example with screening">
-  <MDA>
-    <!-- optional diagnostic here (see above) -->
-    <effects>
-      <option pSelection="0.2">
-        <clearInfections timesteps="1" stage="blood"/>
-        <clearInfections timesteps="3" stage="liver"/>
-      </option>
-      <option pSelection="0.3">
-      </option>
-      <option pSelection="0.5">
-        <clearInfections timesteps="10" stage="both"/>
-      </option>
-    </effects>
-  </MDA>
-</component>
 ```
 
 #### Uninfect vectors ####
