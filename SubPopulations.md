@@ -12,11 +12,12 @@ To address these issues, OpenMalaria (from version 32) supports definition of mu
 
 ### Recruitment of subpopulations (Version 32 on) ###
 
-Sub-populations are declared within the `human` element of the XML as part of the specification of [human-targeting intervention](ModelInterventions#human-targeting-interventions).  
+Sub-populations are declared within the `<human>` element of the XML as part of the specification of [human-targeting intervention](ModelInterventions#human-targeting-interventions).  
  
-Every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component. Corresponding to each of these sub-populations is its complement (i.e. the sub-population of individuals who did not receive the intervention). 
+The [`restrictToSubPop` pseudo-intervention](ModelIntervMisc#recruitment-only) can be used to specify sub-populations without changing any of their other properties. In addition, every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component. Corresponding to each of these sub-populations is its complement (i.e. the sub-population of individuals who did not receive the intervention). 
 
-Each sub-population initially has no members. _Recruitment_ is usually tied to intervention deployment: each human receiving an intervention within the `human` element automatically becomes a member of the associated sub-population. In addition, sub-population membership can be assigned with a specific pseudo-Intervention     
+Members are assigned to sub-populations when the associated interventions are [deployed](
+ModelInterventions#deployment-programmes). Each human receiving an intervention (or explicitly assigned by deployment of `restrictToSubPop`) within the `human` element automatically becomes a member of the associated sub-population. 
 
 ### Expiry of subpopulation membership ###
 
