@@ -1,15 +1,15 @@
 # Case management #
 
 All **OpenMalaria** simulations require specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics. 
-We have two different [[clinical models|ModelClinical]] implemented in OpenMalaria, one for a 1-day timestep and one for a 5-day timestep. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [["model" element|ScenarioDesign#model-of-natural-history]] of the XML while all other clinical parameters are configured by the "healthSystem" element (and possibly reconfigured by "changeHS" intervention elements).
+The decision-tree model for [case Management]#(ModelClinical) currently in use is based on a 5-day timestep.  An additional, more detailed case managment decision tree with a 1-day timestep is under development. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [[`<model>` element|ScenarioDesign#model-of-natural-history]] of the XML while all other clinical parameters are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements).
 
 Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
 
-The "healthSystemMemory" parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
+The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
 
 ## Common data ##
 
-Both models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
+Both 5-day and 1-day timestep models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
 
 ```xml
 <healthSystem>
@@ -32,11 +32,11 @@ Both models require input of the probability of a case fatality and of sequelae 
   </pSequelaeInpatient>
 </healthSystem>
 ```
-The `...` should be replaced with either an `ImmediateOutcomes` or an `EventScheduler` element. (This is for schema version 24. For compatibility with older versions, remove the `interpolation="none"` attribute.)
+The `...` should be replaced with either an `<ImmediateOutcomes>` or an `<EventScheduler>` element. (This is for schema version 24 onwards. For compatibility with older versions, remove the `interpolation="none"` attribute.)
 
-The data here describes the case-fatality rates of hospitalised cases receiving successful treatment per age-group (or rather, a CFR-per-age function is constructed using step-wise linear interpolation of the (lowerbound, cfr) pairs).
+The data here describes the case-fatality rates of hospitalised cases receiving successful treatment per age-group (or more precisely, a CFR-per-age function is constructed using step-wise linear interpolation of the (lowerbound, cfr) pairs).
 
-Since collecting fatality-rate data for cases outside of hospital, the "community death rate" (used for cases not receiving hospital care, or, in the `ImmediateOutcomes` model, ineffective treatment) is constructed from the hospital CFR data by multiplying the odds by a parameter (exp of the LOG\_ODDS\_RATIO\_CF\_COMMUNITY parameter).
+Since collecting fatality-rate data for cases outside of hospital, the "community death rate" (used for cases not receiving hospital care, or, in the `<ImmediateOutcomes>` model, ineffective treatment) is constructed from the hospital CFR data by multiplying the odds by a parameter (exp of the LOG\_ODDS\_RATIO\_CF\_COMMUNITY parameter).
 
 In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
 
@@ -45,7 +45,7 @@ In practice, we always use the same data-set here. Some graphs, showing non-inte
 
 ## 5-day timestep: `ImmediateOutcomes` ##
 
-When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the clinical immediate outcome model.
+When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the immediate outcome clinical model.
 
 Example XML element:
 ```xml
@@ -88,6 +88,7 @@ Additionally, the following (fairly self-explanetory) elements must be described
 ### Treatment actions ###
 
 From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as the [[MDA treatment description|ModelIntervHuman#treatment]] except without multiple options. From schema 32:
+
 ```xml
 <treatmentActions>
   <!-- for each drug used (e.g. ACT, CQ, QN): -->
@@ -102,7 +103,7 @@ The `clearInfections` element has two parameters: `stage` (must be one of `blood
 
 ## PK/PD Models ##
 
-From Schema v33 the 5-day timestep model can be used to simulate pharmacokinetics and pharmacodynamics. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission.
+From schema v33 the 5-day timestep model can be used to simulate pharmacokinetics and pharmacodynamics. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission.
 
 Limitations:
   * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
