@@ -60,27 +60,23 @@ The following table lists interventions which have been implemented in **OpenMal
 |Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
 |Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
 
-
-
-Multiple parameterisations of a single model (using a different `component` element and `id`) are allowed:
-
 An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
 
 The initial case-management system functions during the warm-up period of the simulation and therefore does not bring about a _change_ in this sense, however, a change to the health system is considered to be an intervention.
 
 Some models can be used to simulate established strategies (e.g. mass drug administration), while some have effects that do not correspond to any currently known intervention (e.g. "uninfect vectors"). Some do not directly affect malaria dynamics, but instead change the status of the simulated hosts in some other way (e.g. sub-population recruitment).
 
-The interventions and assignments are grouped into components, with the detailed characteristics of each intervention specified using `<component/>` elements. Packages of interventions can be associated by grouping them into the same `<component/>` elements ). Each `<component/>` element is assigned a specific `<deployment/>` that specifies which simulated individuals receive the intervention package and when it is applied during the intervention phase of the simulation. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and screening (if necessary) interventions. 
-
-
 ## Human allocated interventions ##
 
-From schema 32, human-targeting interventions are described in terms of "components" and "deployment programmes". Terminology:
+From schema 32, human-targeting interventions are described in terms of "components" and "deployment programmes". 
 
-  * A "component" is one of an intervention (e.g. LLIN), a component of an intervention (e.g. the blood-stage effect of a vaccine), or a psuedo-intervention (e.g. recruitment); it encompasses an effect of the intervention, the decay of the intervention (component), and meta-data such as the sub-population name and coverage status
-  * A "deployment programme" describes how one or more components are deployed; these components are deployed simultaneously within the campaign; it is however possible for a separate programme to deploy any of the same components independently
+  * A "component" is defined either as an intervention (e.g. LLIN), an effect of Intervention (that might be achieved in any of several ways, e.g. the blood-stage effect of a vaccine), or a pseudo-intervention (e.g. recruitment into a cohort).  The `<component>` XML element specifies the effect of the intervention, the decay of the effect over time, and meta-data such as the sub-population name and coverage status, 
 
-These are described in the XML like this, where all `component` elements must come before `deployment` elements:
+  * A "deployment programme" describes how one or more components are deployed; each `<deployment>` element specifies one or more components that are deployed simultaneously, for instance as a package of interventions that might be given to children at a specific age, or to some proportion of the population at a timed household visit. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and if necessary screening interventions. 
+
+Multiple `<component>` elements corresponding to the same intervention (e.g. multiple vaccines of the same type) can be specified by using different `id` values, and the same `<component>` (e.g. a specific vaccine) can be deployed to different population groups (e.g. via continuous distribution with catch-up visits).
+
+The XML description is as follows, (where all `component` elements must come before `deployment` elements):
 
 ```xml
 <human>
@@ -506,9 +502,11 @@ Example, clearing vector infections multiple times in line with above note about
 
 # Mosquito-stage interventions allocated to individual humans #
 
-From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the '<human>' element of the XML using '</component>' and 'deployment' sub-elements as with chemotherapeutic interventions and vaccines.
+From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the `<human>` element of the XML using `<component>` and `<deployment>` sub-elements as with chemotherapeutic interventions and vaccines.
 
-The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. The outcome of the interventions will depend on the parameterisation of the mosquito life cycle.  In particular, inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. There are two ways of specifying  Net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects.
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. There are two ways of specifying net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects.
+
+The outcome of these interventions will depend on the parameterisation of the mosquito life cycle. Inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
 
 ## Generic vector intervention (GVI) ###
 
