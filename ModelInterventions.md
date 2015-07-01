@@ -102,7 +102,26 @@ These are described in the XML like this, where all `component` elements must co
 
 ### Parameterisation of components ###
 
-Each `component` element contains necessary parameters (since other components may use the same intervention model, e.g. GVI, but with different parameters). It also contains an `id` attribute (a textual identifier), and may contain a `name` (for documentation purposes).
+Each `<component>` element contains one of the following sub-elements (mostly representing specific interventions):
+
+|Intervention| XML element|
+|:-------------|:--------------| 
+|screening|`<screen ... />`|
+|treatment|`<treatSimple ... />`|
+|treatment|`<treatPKPD ... />`|
+|enrol in decision tree|`<decisionTree ... />`|
+|pre-erythrocytic vaccine|`<PEV ... />`|
+|blood stage vaccine|`<BSV ... />`|
+|Transmission-blocking vaccine|`<TBV ... />`|
+|Insecticide-treated net|`<ITN ... />`|
+|Indoor residual spraying|`<IRS ... />`|
+|Generalised vector intervention|`<GVI ... />`|
+|Recruitment to cohort|`<recruitmentOnly ... />`|
+|Removal from cohort|`<subPopRemoval ... />`|
+|Set acquired immunity to zero| `<clearImmunity ... />`|
+
+
+and specifies the consequences that will arise each time it is deployed. The same intervention model, e.g. GVI, can be used in different components with different parameters. It also contains an `id` attribute (a textual identifier), and may contain a `name` (for documentation purposes), e.g.:
 
 ```xml
 <component id="imm-suppress" name="Model complete loss of immunity">
