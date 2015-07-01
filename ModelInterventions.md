@@ -712,7 +712,7 @@ Deployment times are given in time steps; unlike human targeting deployments the
 
 Effects are described per anopheles species; there must be exactly one `anopheles` element for each `anopheles` described in the vector model. The effects may be described at most once per intervention, may be described for some anopheles sub-species but not others, and may be described within more than one intervention. Where not described, the effect is nil.
 
-[Several effects are available: adjust seeking death rate, the probability of death while ovipositing, and emergence reduction.](ModelInterventions#vector-population-interventions) An example of their configuration is below:
+Effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible Framework for simulating the impact of environmental changes on vector ecology.  An example of their configuration is below:
 
 ```xml
 <anopheles mosquito="arabiensis">
