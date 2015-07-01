@@ -44,7 +44,7 @@ The following table lists interventions which have been implemented in **OpenMal
 | Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | Timed deployment  |  Age-based deployment  |  Compatible with [vector](ModelTransmission#vector-transmission)  |  Compatible with [non-vector](ModelTransmission#non-vector-transmission) |
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
-| Change case management  |  [changeHS](ScenarioHealthSystem#change-heath-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-heath-system)  |  yes  |  no  |  yes  | yes | 
+| Change case management  |  [changeHS](ScenarioHealthSystem#change-health-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-health-system)  |  yes  |  no  |  yes  | yes | 
 | Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines-deprecated) | yes  | yes |  yes  | yes |
 | Mass drug administration  | `<human>` | [`<treatment>`](ModelInterventions#test-and-treat) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
 |Intermittent Preventive Treatment |`<human>`|[`<treatment>`](ModelInterventions#test-and-treat)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
