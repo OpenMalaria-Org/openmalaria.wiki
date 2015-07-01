@@ -149,7 +149,7 @@ Deployment times and coverage details are described by the `continuous` and `tim
 
 **Timed** (mass-deployment) campaigns: at each time given (units: time steps from start of intervention period), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
 
-The target population is normally the entire simulated population, but attributes of the `deploy` elements and the `restrictToSubPop` element (see below) can change this. Attributes allowed in `deploy` elements:
+The target population is normally the entire simulated population, but attributes of the `deploy` elements and the `restrictToSubPop` element can change this. [`restrictToSubPop`](ModelIntervMisc#recruitment-only) allows deployment to be restricted to a previously specified sub-Population. [`cumulativeDeployment`](ModelInterventions#target-coverage-level) is used to target individuals who do not already have the intervention. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list in which they appear, but that multiple `continuous` and `timed` lists may be used.  Further attributes allowed in `deploy` elements are:
 
 | attribute | unit (type) | description | applicability |
 |:----------|:------------|:------------|:--------------|
@@ -160,7 +160,26 @@ The target population is normally the entire simulated population, but attribute
 | vaccMinPrevDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 | vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 
-[`restrictToSubPop`](ModelIntervMisc#recruitment-only) and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
+#### Target coverage level ####
+
+`cumulativeCoverage` can be used with timed deployment to bring the overall coverage of some intervention up to some target level; normally `coverage` specifies the portion of the target population selected randomly at _each_ deployment, but with this option `coverage` instead specifies a target coverage level. If coverage is already above the target level, nothing is done; if coverage is below, the necessary increase in coverage is calculated and this is used to randomly select unprotected humans. The element has one attribute: `component`, which should be the `id` of a sub-population (respectively an intervenvion component) for which membership is tested.
+
+```xml
+<component id="LLIN">
+  <ITN>...</ITN>
+  <subPopRemoval afterYears="3"/><!-- membership expires 3 years after deployment -->
+</component>
+<deployment name="LLIN programme">
+  <component id="LLIN"/>
+  <timed>
+    <cumulativeCoverage component="LLIN"/><!-- calculate coverage by membership in the LLIN sub-pop -->
+    <deploy time="0" coverage="0.8"/>
+    <deploy time="73" coverage="0.8"/>
+    <deploy time="146" coverage="0.8"/>
+    <deploy time="219" coverage="0.8"/>
+  </timed>
+</deployment>
+```
 
 #### Order of deployments ####
 
