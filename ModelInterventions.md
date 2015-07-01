@@ -43,9 +43,9 @@ The following table lists interventions which have been implemented in **OpenMal
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-health-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-health-system)  |  yes  |  no  |  yes  | yes | 
 | Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines-deprecated) | yes  | yes |  yes  | yes |
-| Mass drug administration  | `<human>` | [`<treatment>`](ModelInterventions#test-and-treat) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
-|Intermittent Preventive Treatment |`<human>`|[`<treatment>`](ModelInterventions#test-and-treat)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
-|Test and Treat|`<human>`|[`<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-drug-administration), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
+| Mass drug administration  | `<human>` | [`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
+|Intermittent Preventive Treatment |`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
+|Test and Treat|`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-drug-administration), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
 |Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
 |Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](deprecatedInterventions#irs-(deprecated))| yes | from version 32 | yes |no|
@@ -276,15 +276,14 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 </interventions>
 ```
 
-## Test-and-Treat ##
+## Mass drug Administration ##
 
-From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment, Mass Screen and Treat and other Test-and-Treat strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, with or without screening via `<component>` sub-elements of the `<human>` element of the XML.  
+From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment and [Mass Screen and Treat and other Test-and-Treat(ModelInterventions#test-and-treat)  strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, (with or without Screening) via `<component>` sub-elements of the `<human>` element of the XML.  
 
-The treatment regimen can be specified via either [treatSimple](ModelIntervHuman#treatsimple) elements or [treatPKPD](ModelIntervHuman#treatPKPD) elements.  The latter requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements, and is compatible only with specific within-host models. In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes.
- 
-The diagnostic used for screening is declared as part of the diagnostics element.
-
-Details of the components applicable:
+There are several ways of simulating mass drug administration regimens;
+1. [treatSimple](ModelIntervHuman#treatsimple) elements: this is the most straightforward approach.
+1. [treatPKPD](ModelIntervHuman#treatPKPD) elements.  These should be used for analysis of pharmacodynamics and or selection of drug resistance.  This is compatible only with specific within-host models.
+1. (from schema 32) [configurable treatment](ModelInterventions#configurable-treatment), making use of either of the above.
 
 #### treatSimple ####
 
@@ -296,18 +295,43 @@ Details of the components applicable:
 </component>
 ```
 
-[[Description of duration parameters|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different).
+The duration parameters are described [[here|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different). In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes, and [PEV](ModelInterventions#pev) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
+
+```xml
+ <!--  MDA with AQ-SP combination assuming 7% resistance rate -->
+      <component id="AQ-SP">
+        <MDA>
+          <effects>
+            <option pSelection="0.93">
+              <clearInfections timesteps="1" stage="both"/> 
+            </option>
+            <option pSelection="0.07">
+            </option>
+          </effects>
+        </MDA>
+      </component>
+	   <component id="AQ-SP-PEV">
+		<PEV>
+          <decay L="0.175496011811728" function="weibull" k="3.30019114668797"/>
+           <efficacyB value="1"/>
+          <initialEfficacy value="1.0"/>
+        </PEV>
+      </component>
+```
 
 #### treatPKPD ####
 
-This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step). Example:
+This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step) and requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements.
+
+Example:
+
 ```xml
 <component id="MDA">
   <treatPKPD schedule="MQ1" dosage="MQ1"/>
 </component>
 ```
 
-#### Treatment ####
+#### Configurable Treatment ####
 
 From schema 32, treatment is configurable. This allows the same actions as [[health system treatment|ScenarioHealthSystem#treatment-actions]], but adding stochastic selection from multiple options. A simple example:
 ```xml
@@ -353,35 +377,16 @@ As the `pSelection` parameter hints, multiple options can be used with different
 </component>
 ```
 
-An alternative parameterisation of MDA is to simulate short duration of drug action and use the pre-erythrocytic vaccine functionality to simulate the prophylactic period:
+## Test-and-Treat ##
 
-```xml
- <!--  MDA with AQ-SP combination assuming 7% resistance rate -->
-      <component id="AQ-SP">
-        <MDA>
-          <effects>
-            <option pSelection="0.93">
-              <clearInfections timesteps="1" stage="both"/> 
-            </option>
-            <option pSelection="0.07">
-            </option>
-          </effects>
-        </MDA>
-      </component>
-	   <component id="AQ-SP-PEV">
-		<PEV>
-          <decay L="0.175496011811728" function="weibull" k="3.30019114668797"/>
-           <efficacyB value="1"/>
-          <initialEfficacy value="1.0"/>
-        </PEV>
-      </component>
-```
-
-Interventions involving diagnostic testing, and deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
+Mass screen and treat, requires deployment of diagnostics as well as treatments.  Interventions involving diagnostic testing, and deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
 
 #### screen ####
 
-This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. Example:
+This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. The diagnostic used for screening is declared as part of the diagnostics element.
+
+Example:
+
 ```xml
 <component id="treat">
   <!-- legacy effect -->
@@ -424,10 +429,7 @@ Example:
 
 Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
 
-The decision tree or screening require separate specification of the diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes.
-
-
- while the ["treatSimple"](ModelIntervHuman#treatsimple) and ["treatPKPD"](ModelIntervHuman#treatpkpd) components offer two ways of treating infections. 
+The decision tree or screening require separate specification of the diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes, in particular, the different specifications of Treatment, namely ["treatSimple"](ModelIntervHuman#treatsimple) or ["treatPKPD"](ModelIntervHuman#treatpkpd). 
 
 Each component has a corresponding 'deployment' element, so that overall, the specification for MSAT might read:
 
