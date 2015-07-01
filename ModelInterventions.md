@@ -504,7 +504,7 @@ Example, clearing vector infections multiple times in line with above note about
 
 From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the `<human>` element of the XML using `<component>` and `<deployment>` sub-elements as with chemotherapeutic interventions and vaccines.
 
-The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. There are two ways of specifying net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelIntervVector#insecticide-treated-nets-itns) and [ModelIntervVector#Indoor\_residual\_spraying\_(IRS)](ModelIntervVector#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects.
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. There are two ways of specifying net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelInterventions#insecticide-treated-nets-itns) and [IRS](ModelInterventions#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects.
 
 The outcome of these interventions will depend on the parameterisation of the mosquito life cycle. Inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
 
@@ -537,7 +537,7 @@ From schema 30 onwards, the propActive option indicates the proportion of bites 
 
 ### Insecticide treated nets (ITNs) ###
 
-ITNs act via the same [three factors described above](ModelIntervVector#net--indoor-spraying-interventions), and are also deployed as [human-targeting interventions](ModelInterventions#human-targeting-interventions).
+ITNs act via the [three factors described above](ModelInterventions#generic-vector-intervention-GVI), and can therefore be specified as a generic vector intervention (GVI).  Alternatively, there is a dedicated ITN specification available within the [`<human>`](ModelInterventions#human-targeting-interventions) element from schema v32 onwards.
 
 From schema 29 onwards, the ITN physical state (measured through a hole index) and chemical state (measured through insecticide concentration) decay with time. The hole index does this through formation of holes, the insecticide concentration through wear and aging. The effects of the net, depending on its state, are calculated using functions describing the relationship between effect and state.
 
