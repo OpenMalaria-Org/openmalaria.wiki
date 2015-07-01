@@ -160,7 +160,7 @@ The target population is normally the entire simulated population, but attribute
 | vaccMinPrevDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 | vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
 
-`restrictToSubPop` and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
+[`restrictToSubPop`](ModelIntervMisc#recruitment-only) and `cumulativeDeployment`: see below. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list they appear, but that multiple `continuous` and `timed` lists may be used.
 
 #### Order of deployments ####
 
