@@ -42,13 +42,11 @@ If you only need a constant case-importation rate, only include one `<rate>` ele
 
 _As of schema 32, this intervention has been removed._ If necessary it can be re-introduced.
 
-The `InsertR_0Case` pseudo-intervention is used in estimating R<sub>0</sub>. It is assumed before deployment that all infections have been removed from the population, and that all humans are completely protected with a transmission-blocking vaccine.
+The `InsertR_0Case` pseudo-intervention can be used in estimating reproduction numbers. It is assumed before deployment that all infections have been removed from the population, and that all humans are completely protected with a transmission-blocking vaccine. To estimate the [Basic Reproduction Number, R<sub>0</sub>](https://en.wikipedia.org/wiki/Basic_reproduction_number) the`immuneSuppression` intervention is also applied to remove all natural immunity.
 
-This intervention then picks one human, removes his transmission-blocking vaccine but gives him a pre-erythrocytic vaccine to prevent re-infection (bypassing the usual vaccine configuration to allow this person to have a PEV vaccine without the rest of the population), and finally infects this human.
+The `InsertR_0Case` pseudo-intervention randomly selects one human, removes his/her transmission-blocking vaccine but provides the equivalent of a pre-erythrocytic vaccine to prevent re-infection (bypassing the usual vaccine configuration to allow this person to have a PEV vaccine without the rest of the population), and finally infects this human. Since only one person is infected and is able to transmit infections, the total number of infections received after this (reported by "new infections" output) is the number of secondary cases caused by one primary infection.
 
-Its purpose is to allow estimates of R<sub>0</sub>, along the following lines: if only one person is infected and is able to transmit infections, then the total number of infections received after this (reported by "new infections" output) is the number of secondary cases one primary infection has caused (within the simulator).
-
-XML description accepts no configuration other than time:
+The XML description accepts no configuration other than time:
 ```xml
 <insertR_0Case>
   <timed time="146"/>
@@ -57,7 +55,7 @@ XML description accepts no configuration other than time:
 
 ## Immune suppression ##
 
-The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.  This functionality can be used in estimating the [Basic Reproduction Number](https://en.wikipedia.org/wiki/Basic_reproduction_number)
+The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.  This functionality can be used in estimating the [Basic Reproduction Number, R<sub>0</sub>.](https://en.wikipedia.org/wiki/Basic_reproduction_number)
 
 It is described with standard [timed deployment](ModelInterventions#timed-descriptions):
 ```xml
