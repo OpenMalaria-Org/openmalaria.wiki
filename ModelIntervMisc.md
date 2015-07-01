@@ -57,7 +57,7 @@ XML description accepts no configuration other than time:
 
 ## Immune suppression ##
 
-The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.
+The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.  This functionality can be used in estimating the [Basic Reproduction Number](https://en.wikipedia.org/wiki/Basic_reproduction_number)
 
 It is described with standard [timed deployment](ModelInterventions#timed-descriptions):
 ```xml
