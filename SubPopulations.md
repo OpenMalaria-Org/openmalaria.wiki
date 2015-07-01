@@ -58,27 +58,7 @@ None of these options prevent re-recruitment in the case that recruitment settin
   <deploy targetAgeYrs="0.25" coverage="0.7"/>
 </continuous>
 ```
-
 Here, only members of `subpop1` will receive the intervention, with coverage specified relative to the sub-population (i.e. only 80% or 70% of the members of the sub-population in this example). **Negation**: in this case `complement="false"` and deployment is to members of the `subpop1` sub-population (it is the same if `complement` is not specified); if instead `complement="true"` is specified, then deployment is to the complement of `subpop1` (i.e. all humans who are not members).
-
-`cumulativeCoverage` can be used with timed deployment to bring the overall coverage of some intervention up to some target level; normally `coverage` specifies the portion of the target population selected randomly at _each_ deployment, but with this option `coverage` instead specifies a target coverage level. If coverage is already above the target level, nothing is done; if coverage is below, the necessary increase in coverage is calculated and this is used to randomly select unprotected humans. The element has one attribute: `component`, which should be the `id` of a sub-population (respectively an intervenvion component) for which membership is tested.
-
-```xml
-<component id="LLIN">
-  <ITN>...</ITN>
-  <subPopRemoval afterYears="3"/><!-- membership expires 3 years after deployment -->
-</component>
-<deployment name="LLIN programme">
-  <component id="LLIN"/>
-  <timed>
-    <cumulativeCoverage component="LLIN"/><!-- calculate coverage by membership in the LLIN sub-pop -->
-    <deploy time="0" coverage="0.8"/>
-    <deploy time="73" coverage="0.8"/>
-    <deploy time="146" coverage="0.8"/>
-    <deploy time="219" coverage="0.8"/>
-  </timed>
-</deployment>
-```
 
 ## Time to first event ##
 
