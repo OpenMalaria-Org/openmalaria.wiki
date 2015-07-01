@@ -8,7 +8,7 @@
 
 **Interventions targetting animals or physical objects**: many interventions targetting humans (such as repellent or insecticide treatment) can be applied to animal mosquito hosts or to physical objects (e.g. synthetic baits). **OpenMalaria** currently supports explicit modeling of only a limited set of interventions applied to non-human hosts but this functionality can be achieved by assigning the required characteristics and interventions to a sub-population of simulated `humans` (while adjusting the characteristics of the rest of the population accordingly). 
 
-To address these issues, OpenMalaria (from version 32) supports definition of multiple **sub-populations**.  This section describes the corresponding specification of sub-population recruitment, [expiry](Subpopulations#expiry-of-subpopulation-membership),[restriction of intervention deployment to existing sub-populations])(Subpopulations#restriction-of-intervention-deployment), and links to information on [Monitoring of outputs](Monitoring#monitoring-of-sub-populations-and-cohorts) by sub-population.
+To address these issues, **OpenMalaria** (from version 32) supports definition of multiple **sub-populations**.  This section describes the corresponding specification of sub-population [recruitment](SubPopulations#recruitment-of-subpopulations-version-32-on), [expiry](Subpopulations#expiry-of-subpopulation-membership),[restriction of intervention deployment to existing sub-populations])(Subpopulations#restriction-of-intervention-deployment), and links to information on [Monitoring of outputs](Monitoring#monitoring-of-sub-populations-and-cohorts) by sub-population.
 
 ### Recruitment of subpopulations (Version 32 on) ###
 
