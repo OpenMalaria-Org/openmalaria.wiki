@@ -749,7 +749,7 @@ The [vector model](ModelTransmission#vector-transmission) describes a base proba
   <probDeathOvipositing initial="0.6">
     <decay function="exponential" L="1"/>
   </probDeathOvipositing>
-</anophelese>
+</anopheles>
 ```
 
 Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional risk of death while a value of 1 implies no mosquitoes survive ovipositing.
@@ -765,7 +765,7 @@ This intervention acts on top of whichever emergence model is in use by specifyi
   <emergenceReduction initial="-1">
     <decay function="constant"/>
   </emergenceReduction>
-</anophelese>
+</anopheles>
 ```
 
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
