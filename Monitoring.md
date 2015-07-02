@@ -52,6 +52,16 @@ This example describes four quarterly surveys (assuming a 5-day time-step); thes
 
 Timestep 0 will always correspond to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the maximumAgeYrs attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
 
+Where a large number of surveys are carried out at a regular interval, the following syntax is availability.
+
+```xml
+<surveys diagnostic="RDT">
+	<surveyTime repeatStep="30d" repeatEnd="40y">
+				8y
+	</surveyTime>
+</surveys>
+```
+
 ### Survey age groups ###
 
 The `ageGroup` element describes which age-groups human-specific data is segregated into. Examples:
