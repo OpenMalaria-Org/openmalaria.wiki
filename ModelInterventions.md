@@ -735,7 +735,7 @@ The [vector model](ModelTransmission#vector-transmission) specifies a rate of mo
   <seekingDeathRateIncrease initial="0.5">
     <decay function="exponential" L="0.1"/>
   </seekingDeathRateIncrease>
-</anophelese>
+</anopheles>
 ```
 
 Initial must be greater than or equal to -1; a (post-decay) value of -1 implies no death while host seeking, 0 implies no effect, 1 implies double the usual death rate, etc.
