@@ -68,7 +68,7 @@ Where a large number of surveys are carried out at a regular interval, the follo
 </surveys>
 ```
 
-The lower time (in this case 8y) refers to the time of the first Survey.
+The lower time (in this case 8y) refers to the time of the first survey.
 
 ### Survey age groups ###
 
