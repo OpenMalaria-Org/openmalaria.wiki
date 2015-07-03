@@ -40,7 +40,7 @@ Surveys can take place at any time point, starting from the beginning of the int
 The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero.
 
 ```xml
-<surveys detectionLimit="40">
+<surveys diagnostic="RDT">
   <surveyTime>18</surveyTime>
   <surveyTime>37</surveyTime>
   <surveyTime>55</surveyTime>
@@ -48,9 +48,15 @@ The timing of these is described as in the XML fragment below. The first valid t
 </surveys>
 ```
 
-This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `detectionLimit` attribute describes the minimum parasite density (parasites per µl/microlitre) at which a human is counted as having a patent infection.)
+This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element and which is used to determine the criteria  for deciding if a human is counted as having a patent infection.)
 
-Timestep 0 will always correspond to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the maximumAgeYrs attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
+Timestep 0 always corresponds to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
+
+A report is made for those measures enabled under `SurveyOptions`. Reported data is either from the moment the survey is done (immediate data) or is collected over the time since the previous survey, or in some cases over a fixed time span (usually one year).
+
+Times can be specified in time steps, starting from 0, or as a date (see `monitoring/startDate`), or in days (e.g. 15d) or years (e.g. 1y). Relative times mean the time since the start of the intervention period, and must be non-negative (zero is valid, but some measures, e.g. nUncomp, will be zero).
+
+The simulation ends immediately after the last survey is taken.
 
 Where a large number of surveys are carried out at a regular interval, the following syntax is availability.
 
@@ -61,6 +67,8 @@ Where a large number of surveys are carried out at a regular interval, the follo
 	</surveyTime>
 </surveys>
 ```
+
+The lower time (in this case 8y) refers to the time of the first Survey.
 
 ### Survey age groups ###
 
