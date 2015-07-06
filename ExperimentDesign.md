@@ -63,6 +63,8 @@ A simple example experiment description: [example-28-5-day.7z](https://github.co
 
 It happens that's for a sweep only one value of a xml parameter has to vary. In this case, it will me most appropriate to use TXT sweep instead of XML Sweep. This type of sweep avoids the need to copy/paste the xml file for each arm. The value which has to vary in the basel.xml file is replaced by a variable name and the sweep directory contains txt files. The variable name in the base.xml must be defined using the following naming convention @[variable\_name](variable_name)@ ( e.g. @IIR@), each variable is unique. Each TXT file in the sweep represents an arm and contains the variable name and value for the given arms. In the file, the syntax for the declaration is : @[variable\_name](variable_name)@:[variable\_value](variable_value) ( e.g. @IIR@:7.2 ).
 
+It is possible to include complex XML blocks in a TXT sweep, providing these do not contain carriage-returns.  Nested substitutions using the @ substitutions are possible, but you may need to experiment with the collation order of folders.
+
 #### Example ####
 
 In the xml, propInfected must take different values. A sweep named _infected_ is created with two different arms.
