@@ -30,10 +30,10 @@ Current branches include `master` (mirrors the latest release), `schema-30` etc.
 
 | **topic branch** | **purpose** | **status** | **last active** |
 |------------------|-------------|------------|-----------------|
-| `appveyor-build`   | ?           | ?          | June 2015       |
-| `CERN-computing-challenge` | ?   | ?          | June 2015       |
-| `travis-test` | ? | ? | May 2015 |
-| `parallel-run` | ? | ? | May 2015 |
+| `appveyor-build`   | Windows build system testing with Appveyor continuous integration | WIP        | June 2015       |
+| `CERN-computing-challenge` | Build for CERN's computing challenge 2015  | closed without merge      | June 2015       |
+| `travis-test` | Linux/OS X build system tests with Travis continuous integration | WIP | May 2015 |
+| `parallel-run` | run tests in parallel with run.py | WIP/Undecided might be obsolete | May 2015 |
 | `ross-stat-dump` | Special-use extra outputs | closed without merge | Sept 2014 |
 | `DecisionTree` | Development of new health system model | merged | Sept 2014 |
 | `s31-vivax` | Development of a simple Vivax model for OM | merged | Apr 2014 |
