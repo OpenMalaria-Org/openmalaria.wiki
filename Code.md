@@ -45,7 +45,7 @@ Current branches include `master` (mirrors the latest release), `schema-30` etc.
 
 You can find a little more information about organisation of the repository in 
 * the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md)
-* and here: https://github.com/SwissTPH/openmalaria/branches
+* and here the actual [branches](https://github.com/SwissTPH/openmalaria/branches)
 
 
 Doxygen documentation
