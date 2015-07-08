@@ -45,7 +45,7 @@ Only once the intervention periods starts are the constants **`tI₀`** and **`t
 
 # Time steps #
 
-The model runs in terms of _time steps:_ periods of fixed length over which updates happen. During a step update, the two main times of interest are the start and the end of this step. From schema version 33, these are available as `sim::ts0()` and `sim::ts1()` respectively (from `include/SimTime.h`); before this only the end time was directly available, as `TimeStep::simulation` (from `include/util/TimeStep.h`).
+The model runs in terms of _time steps:_ periods of fixed length over which updates happen. During a step update, the two main times of interest are the start and the end of this step. From schema version 33, these are available as `sim::ts0()` and `sim::ts1()` respectively (from `model/SimTime.h`); before this only the end time was directly available, as `TimeStep::simulation` (from `include/util/TimeStep.h`).
 
 In OpenMalaria, process updates (natural inception and progression of infections, sickness events, case management and resulting outcomes, etc.) happen during a time step update. Monitoring surveys and intervention deployment, however, are modelled as happening instantaneously, between these updates (e.g. a survey at time 365 days reports on the state after the update step ending at 365 days (e.g. patency) and events happening since the previous survey or time 0 (e.g. number of deaths due to malaria)).
 
@@ -118,7 +118,7 @@ Used on this page:
 | **`tI₀`** | (none) | **`t`** at the start of the intervention period (only known when **`t ≥ tI₀ `**) |
 | **`tEnd`** | totalSimDuration | Time at which the simulation ends (only known when **`t ≥ tI₀`**; Note, this value is determined as **`tI₀`** + largest surveyTime element value - [see description of surveyTime element](XmlScenario)) |
 
-In the code (`include/util/TimeStep.h` or `include/SimTime.h`, depending on version):
+In the code (`include/util/TimeStep.h` or `model/SimTime.h`, depending on version):
 
 | <= 32 | >= 33 | applicability | description |
 |:------|:------|:--------------|:------------|

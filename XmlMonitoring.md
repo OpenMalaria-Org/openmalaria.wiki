@@ -4,7 +4,7 @@
 
 # Monitoring options #
 
-The monitoring system is described [here](Monitoring) and within the [scenario configuration reference](XmlScenario#Monitoring_element:_monitoring).  
+The monitoring system is described [here](Monitoring) and within the [scenario configuration reference](XmlScenario#Monitoring_element:_monitoring).
 
 ## Survey measures ##
 
@@ -20,7 +20,7 @@ The `SurveyOptions` element controls which survey measures are [output](OutputFi
 </SurveyOptions>
 ```
 
-These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.hpp) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
+These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.h](https://github.com/SwissTPH/openmalaria/blob/develop/model/mon/OutputMeasures.h) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
 
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
