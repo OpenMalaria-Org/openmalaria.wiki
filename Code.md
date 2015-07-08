@@ -43,7 +43,9 @@ Current branches include `master` (mirrors the latest release), `schema-30` etc.
 | `vec-lc` | Vector life-cycle development | merged | Apr 2012 |
 | `vec-lifecycle` | Vector life-cycle development | closed/merged | Aug 2011 |
 
-You can find a little more information about organisation of the repository in the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md).
+You can find a little more information about organisation of the repository in 
+* the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md)
+* and here: https://github.com/SwissTPH/openmalaria/branches
 
 
 Doxygen documentation
