@@ -1,15 +1,21 @@
 # Source code #
 
-Code is stored with the 'git' version control system. Click on the 'source' tab to browse, then select one of the repositories:
+Code is stored with the 'git' version control system and is hosted on GitHub (since Google Code was shut down). Repositories:
 
-| **repository** | **description** |
-|:---------------|:----------------|
-| [default](https://github.com/SwissTPH/openmalaria) | OpenMalaria code |
-| [wiki](https://github.com/SwissTPH/openmalaria/wiki) | the data for this wiki |
-| [web-portal](https://github.com/SwissTPH/openmalaria.web-portal) | Web portal |
-| [omtools](https://github.com/SwissTPH/openmalaria.omtools) | [OpenMalaria-Tools (GUI frontend)](openmalariaTools) |
-| [experiment-creator](https://github.com/SwissTPH/openmalaria.experiment-creator) | [Tool for generating experiments](ExperimentDesign) |
-| [svn-archive](https://github.com/SwissTPH/openmalaria.svn-archive) | Git repository containing a complete checkout of the old subversion repository (for history, old tags) |
+*   [openmalaria](https://github.com/SwissTPH/openmalaria) (this one)
+*   [openmalaria.snippets](https://github.com/SwissTPH/openmalaria.snippets)
+    Short bits of XML as templates and examples of how to configure scenarios
+*   [openmalaria.tools](https://github.com/vecnet/openmalaria.tools)
+    Python tools for quickly plotting results, generating documentation from OpenMalaria's XSD,
+    and updating OpenMalaria XMLs.
+*   [vecnet.openmalaria](https://github.com/vecnet/vecnet.openmalaria)
+    Code for the VecNet OpenMalaria interface. Also contains the new experiment creator?
+*   [openmalaria.experiment-creator](https://github.com/SwissTPH/openmalaria.experiment-creator)
+    Old Java experiment creation tool
+*   [openmalaria.omtools](https://github.com/SwissTPH/openmalaria.omtools)
+    Guillaume's OpenMalaria frontend (unmaintained)
+*   [openmalaria.svn-archive](https://github.com/SwissTPH/openmalaria.svn-archive)
+    Pre-2013 history of OpenMalaria development
 
 To check out a complete copy of one of the repositories and to commit changes, you need to use git. The [Git Pro](http://git-scm.com/book) book should help get you started.
 
