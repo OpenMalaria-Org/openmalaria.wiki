@@ -3,8 +3,8 @@ Generated schema 34 documentation
 This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-scenario_34.xsd generated at 2015-6-19
-of commit [35d99a1a9b3d8db8a5351835cc609a4af8e39733](https://github.com/SwissTPH/openmalaria/commit/35d99a1a9b3d8db8a5351835cc609a4af8e39733) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
+This state represents a prerelease for schema-scenario_34.xsd generated at 2015-7-8
+of commit [00a20d82031b802d18e60bebf029c9924fae016f](https://github.com/SwissTPH/openmalaria/commit/00a20d82031b802d18e60bebf029c9924fae016f) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
 
 Key:
 ```
@@ -410,7 +410,7 @@ IN THIS ORDER:
 
 #### Documentation (element)
 
-List of all active survey options. See include/Survey.h for a list of
+List of all active survey options. See model/mon/OutputMeasures.hpp for a list of
 supported outputs. Should also be on the wiki.
 
 
