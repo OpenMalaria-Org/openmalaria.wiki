@@ -40,4 +40,4 @@ Regardless of operating system, building OpenMalaria requires some configuration
   * `CMAKE_VERBOSE_MAKEFILE`
 > To try to solve build/link errors it is sometimes useful to know the full options sent to the compiler/linker. This option enables this, at the cost of a very verbose build log.
   * `OM_STREAM_VALIDATOR`
-> Tool to aid analysis of why a black-box test is failing. See note in `include/util/StreamValidator.h` for usage.
+> Tool to aid analysis of why a black-box test is failing. See note in [`model/util/StreamValidator.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/util/StreamValidator.h) for usage.
