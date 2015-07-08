@@ -26,6 +26,23 @@ The main OpenMalaria repository (i.e. for the OpenMalaria model code) has severa
 
 New changes should be committed to the `develop` branch or a *topic* branch forked from `develop`. For an explanation of the branch system see [*A successful git branching model*](http://nvie.com/posts/a-successful-git-branching-model/).
 
+Current branches include `master` (mirrors the latest release), `schema-30` etc. (release branches which receive only minor fixes after creation), `develop` (the main branch for development, but does not contain work done in topic branches before completion, and *topic branches*:
+
+| **topic branch** | **purpose** | **status** | **last active** |
+|------------------|-------------|------------|-----------------|
+| `appveyor-build`   | ?           | ?          | June 2015       |
+| `CERN-computing-challenge` | ?   | ?          | June 2015       |
+| `travis-test` | ? | ? | May 2015 |
+| `parallel-run` | ? | ? | May 2015 |
+| `ross-stat-dump` | Special-use extra outputs | closed without merge | Sept 2014 |
+| `DecisionTree` | Development of new health system model | merged | Sept 2014 |
+| `s31-vivax` | Development of a simple Vivax model for OM | merged | Apr 2014 |
+| `DIReview` | Review of "DescriptiveInfection" code | merged | Oct 2012 |
+| `input_mode_host_seeking` | ? | closed/merged | Sept 2012 |
+| `mosquito-elimination` | Pseudo-interventions to kill mosquitos | merged | June 2012 |
+| `vec-lc` | Vector life-cycle development | merged | Apr 2012 |
+| `vec-lifecycle` | Vector life-cycle development | closed/merged | Aug 2011 |
+
 You can find a little more information about organisation of the repository in the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md).
 
 
