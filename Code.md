@@ -19,12 +19,18 @@ Code is stored with the 'git' version control system and is hosted on GitHub (si
 
 To check out a complete copy of one of the repositories and to commit changes, you need to use git. The [Git Pro](http://git-scm.com/book) book should help get you started.
 
-The `default` repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `master` branch, or for the very latest code, use the `develop` branch. When committing changes, work from the `develop` branch (or a new branch based on `develop`). For an explanation of the branch system [see here](http://nvie.com/posts/a-successful-git-branching-model/).
+OpenMalaria branches
+------------
+
+The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `master` branch, or for the very latest code, use the `develop` branch.
+
+New changes should be committed to the `develop` branch or a *topic* branch forked from `develop`. For an explanation of the branch system see [*A successful git branching model*](http://nvie.com/posts/a-successful-git-branching-model/).
 
 You can find a little more information about organisation of the repository in the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md).
 
 
-# Doxygen documentation #
+Doxygen documentation
+-------------
 
 The OpenMalaria code is, to a large extent, documented with [Doxygen](http://www.doxygen.org/)-style comments. At one point in time this was used to generate HTML documentation of the code, but due to lack of use and some minor issues we no longer do this. It is suggested to read the code instead.
 
