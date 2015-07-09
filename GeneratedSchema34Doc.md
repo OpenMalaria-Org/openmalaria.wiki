@@ -3,8 +3,8 @@ Generated schema 34 documentation
 This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-scenario_34.xsd generated at 2015-7-8
-of commit [00a20d82031b802d18e60bebf029c9924fae016f](https://github.com/SwissTPH/openmalaria/commit/00a20d82031b802d18e60bebf029c9924fae016f) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
+This state represents a prerelease for schema-scenario_34.xsd generated at 2015-7-9
+of commit [4b3907f7a281ce595ea219083e831b5dcfe69e3c](https://github.com/SwissTPH/openmalaria/commit/4b3907f7a281ce595ea219083e831b5dcfe69e3c) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
 
 Key:
 ```
@@ -10515,7 +10515,7 @@ IN THIS ORDER:
 
 All model options (bug fixes, choices between models, etc.).                    
 The list of recognised options can be found in the code at:
-include/util/ModelOptions.h and should also be in the wiki.
+model/util/ModelOptions.h and should also be in the wiki.
 
 
 
