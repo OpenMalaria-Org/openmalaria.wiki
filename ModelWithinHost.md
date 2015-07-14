@@ -68,7 +68,7 @@ The possible options including bug fixes as well as model variant switches, are 
 In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific parameters required for the chosen model variant, as follows:
 
 ```xml
-<clinical healthSystemMemory="6"/>
+    <clinical healthSystemMemory="6"/>
     <human>
       <availabilityToMosquitoes>
         <group lowerbound="0.0" value="0.225940909648"/>
@@ -79,9 +79,13 @@ In addition to the specification of the model variants, the `<model>` element co
       </availabilityToMosquitoes>
     </human>
     <parameters interval="5" iseed="2359" latentp="3">
+      .....
+      .....
+    </parameters> 
+  <model>
 ```      
 
-Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values for each parameter, so users are recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day).
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so users are strongly recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day). Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour.
 
 # Infection of humans #
 
