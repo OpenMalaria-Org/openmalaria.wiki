@@ -7,7 +7,7 @@
 
 The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
 
-Each model variant has a unique model structure.  It is challenging to parameterise this with appropriate values for each of the quantitities that needs to be specified, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library)   
+Each model variant has a unique model structure.  It is challenging to parameterise this with appropriate values for each of the quantitities that needs to be specified, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library) 
 [https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day].
 
 # Infection of humans #
