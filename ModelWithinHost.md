@@ -1,8 +1,6 @@
 # Infection of humans #
 
-Specification of **OpenMalaria** simulations requires definition of the population level of exposure at the start of the simulation (Entomological Infection Rate, or EIR, as bites per person per day) (described [here](ScenarioTransmission)). The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here. (subsequent dynamics of these infections within the host are described [below](ModelWithinHost#within-host-models).
-
-The simulator of infection of humans has four implementations, differing primarily in the expected number of infections calculated. In all cases, the expected number of infections is reduced by any preerythrocytic vaccines' effectiveness, and the number of infections introduced is sampled from a poisson distribution with mean the (vaccine-affected) expected number of infections.
+**OpenMalaria** is a platform supporting multiple ways of modeling infection of humans and the dynamics of malaria infections once they occur.  The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps differing primarily in how exposure (measured by the Entomological Inoculation Rate) is translated into simulated of infections of the human host. In all cases, the number of infections introduced is sampled from a Poisson Distribution.
 
 Implementing models are:
   * InfectionIncidenceModel (the default): [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
@@ -10,9 +8,23 @@ Implementing models are:
   * NegBinomMAII: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution.
   * LogNormalMAII: Infections introduced by mass action with log normal variation in human availability.
 
-Susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection) also has two models:
+There are also two model variants for the susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection):
   * Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).
   * Fixed at 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
+
+
+
+
+
+https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day
+
+
+
+
+
+The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here. (subsequent dynamics of these infections within the host are described [below](ModelWithinHost#within-host-models).
+
+Specification of transmission also requires definition of the population level of exposure at the start of the simulation (Entomological Infection Rate, or EIR, as bites per person per day) (described [here](ScenarioTransmission)).
 
 # Within-host models #
 
