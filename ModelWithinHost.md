@@ -20,7 +20,7 @@ The `<model>` element of the XML contains the specification of which of the diff
     ....
 ```
 where each option is assigned a value of "true" or "false".  Options that are not included are by default "false".
-The possible options including bug fixes as well as model variant Switches, are listed in the following table:
+The possible options including bug fixes as well as model variant switches, are listed in the following table:
 
 
 | ModelOption | Purpose |
