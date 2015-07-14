@@ -1,6 +1,6 @@
 # Infection of humans #
 
-Specification of **OpenMalaria** simulations requires Definition of the population level of exposure at the start of the simulation (Entomological Infection Rate, or EIR, as bites per person per day) (described [here](ScenarioTransmission)). The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here. (subsequent dynamics of these infections within the host are described [below](ModelWithinHost#within-host-models).
+Specification of **OpenMalaria** simulations requires definition of the population level of exposure at the start of the simulation (Entomological Infection Rate, or EIR, as bites per person per day) (described [here](ScenarioTransmission)). The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here. (subsequent dynamics of these infections within the host are described [below](ModelWithinHost#within-host-models).
 
 The simulator of infection of humans has four implementations, differing primarily in the expected number of infections calculated. In all cases, the expected number of infections is reduced by any preerythrocytic vaccines' effectiveness, and the number of infections introduced is sampled from a poisson distribution with mean the (vaccine-affected) expected number of infections.
 
