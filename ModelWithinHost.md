@@ -1,8 +1,20 @@
+# Models of natural history of malaria in humans #
+
+**OpenMalaria** is a platform supporting multiple ways of modeling the behaviour of malaria in humans the absence of interventions.  These model variants are specified in the `model` element of the XML and offer:  
+
+1. different algorithms for simulating how exposure (measured by the Entomological Inoculation Rate(EIR)) [is translated into infections of humans](ModelWithinHost#infection-of-humans).  The way in which the EIR is specified is described [here](ScenarioTransmission)).
+1. different ways of modeling parasite densities, and how they evolve over time in infected humans, described [here](ModelWithinHost#within-host-models).
+
+The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
+
+Each model variant has a unique model structure.  It is challenging to parameterise this with appropriate values for each of the quantitities that needs to be specified, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library)   
+[https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day].
+
 # Infection of humans #
 
-**OpenMalaria** is a platform supporting multiple ways of modeling infection of humans and the dynamics of malaria infections once they occur.  The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps differing primarily in how exposure (measured by the Entomological Inoculation Rate) is translated into simulated of infections of the human host. In all cases, the number of infections introduced is sampled from a Poisson Distribution.
-
-Implementing models are:
+In all cases, the number of infections introduced is sampled from a Poisson Distribution.
+Model variants may differ in how exposure (measured by the Entomological Inoculation Rate) is translated into simulated of infections of the human host. 
+Implemented variants are:
   * InfectionIncidenceModel (the default): [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
   * HeterogeneityWorkaroundII: emulates some old behaviour
   * NegBinomMAII: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution.
@@ -12,19 +24,8 @@ There are also two model variants for the susceptibility of humans (proportion o
   * Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).
   * Fixed at 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
 
+The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here.
 
-
-
-
-https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day
-
-
-
-
-
-The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here. (subsequent dynamics of these infections within the host are described [below](ModelWithinHost#within-host-models).
-
-Specification of transmission also requires definition of the population level of exposure at the start of the simulation (Entomological Infection Rate, or EIR, as bites per person per day) (described [here](ScenarioTransmission)).
 
 # Within-host models #
 
