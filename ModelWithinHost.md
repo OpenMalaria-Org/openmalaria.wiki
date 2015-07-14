@@ -81,7 +81,7 @@ In addition to the specification of the model variants, the `<model>` element co
     <parameters interval="5" iseed="2359" latentp="3">
 ```      
 
-Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values for each parameter, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library)[https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day].
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values for each parameter, so users are recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day).
 
 # Infection of humans #
 
