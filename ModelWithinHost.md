@@ -65,7 +65,7 @@ The possible options including bug fixes as well as model variant switches, are 
 |INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
 |CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.|
 
-In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific Parameters required for the chosen model variant, as follows:
+In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific parameters required for the chosen model variant, as follows:
 
 ```xml
 <clinical healthSystemMemory="6"/>
