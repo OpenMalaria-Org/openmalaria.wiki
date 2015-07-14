@@ -7,6 +7,48 @@
 
 The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
 
+| ModelOption | Purpose |
+|:--------------------|:-----------------------------------------------------------------------------------|
+|PENALISATION_EPISODES|Clinical episodes reduce the level of acquired immunity.Effective cumulative exposure to blood stage parasites is reduced by a clinical sickness event, so that clinical bouts have a negative effect on blood stage immunity.(ImmediateOutcomes model: per event; EventScheduler: once per bout.) Default: Clinical events have no effect on immune status except	secondarily via effects of treatment.|	
+|NEGATIVE_BINOMIAL_MASS_ACTION|Baseline availability of humans is sampled from a gamma distribution. Infections introduced by mass action with negative binomial variation in numbers of infection. Default: New infections are introduced via a Poisson process as described in AJTMH 75 (suppl 2) pp11-18. |
+|ATTENUATION_ASEXUAL_DENSITY|Deprecated IPT model no longer used. Does nothing if IPT is not present.|
+|LOGNORMAL_MASS_ACTION|Baseline availability of humans is sampled from a log normal distribution. Infections introduced by mass action with log normal variation in infection rate. Default: New infections are introduced via a Poisson process as described in AJTMH 75 (suppl 2) pp11-18. |
+|NO_PRE_ERYTHROCYTIC|Infections are introduced without using preerythrocytic immunity.|
+|MAX_DENS_CORRECTION|Bug fixes in Descriptive & DescriptiveIPT within-host models. For new parameterisations, both MAX_DENS_CORRECTION and INNATE_MAX_DENS should be used. When using parameter sets from an old fitting run which didn't originally use these options, turn them off for consistency.MAX_DENS_RESET is not used since it is unneeded when MAX_DENS_CORRECTION is present and wouldn't make sense when not. |
+|INNATE_MAX_DENS	||
+|MAX_DENS_RESET||
+|DUMMY_WITHIN_HOST_MODEL|Parasite densities are predicted from an autoregressive process. Default: Parasite densities are determined from the descriptive model given in AJTMH 75 (suppl 2) pp19-31.|
+|PREDETERMINED_EPISODES|Clinical episodes occur if parasitaemia exceeds the pyrogenic threshold. Default: Clinical episodes are a stochastic function as described in AJTMH 75 (suppl 2) pp56-62. |
+|NON_MALARIA_FEVERS|The presentation model includes simulation of non-malaria fevers. Default: Non-malaria fevers are not simulated.|
+|INCLUDES_PK_PD|Deprecated: PKPD code is enabled in all compatible within-host models. Use a PK & PD model for drug effects|This enables simulation of the pharmacokinetics and pharmacodynamics of drugs, allowing simulation of partial treatment. The alternate treatment model gives drugs all-or-nothing effects, and is available	regardless of whether this option is enabled. The available PKPD model, "LSTM", is that developed by Liverpool School of Tropical Medicine. Use of a 1-day within-host model is required.|
+|CLINICAL_EVENT_SCHEDULER|Use revised clinical and case management model, ClinicalEventScheduler.	Default: use the Tediosi et al case management model (Case management as described in AJTMH 75 (suppl 2) pp90-103), ClinicalImmediateOutcomes.	
+|MUELLER_PRESENTATION_MODEL|Clinical episodes occur in response to a simple parasite density trigger. Default: Use the Ross et al presentation model (Clinical episodes are a stochastic function as described in AJTMH 75 (suppl 2) pp56-62).|
+|TRANS_HET|Simple heterogeneity. Defaults: No heterogeneity. (Transmission) heterogeneity is incompatible with NEGATIVE_BINOMIAL_MASS_ACTION and LOGNORMAL_MASS_ACTION because both try to adjust _EIRFactor and it is not confirmed that the ways they do this is 	compatible.	Allow simple heterogeneity in transmission|
+|COMORB_HET|Allow simple heterogeneity in comorbidity|
+|TREAT_HET|Allow simple heterogeneity in treatment seeking|
+|COMORB_TRANS_HET|Allow correlated heterogeneities in transmission and comorbidity|
+|TRANS_TREAT_HET|Allow correlated heterogeneities in transmission and treatment seeking|
+|COMORB_TREAT_HET|Allow correlated heterogeneities comorbidity and treatment seeking|
+|TRIPLE_HET|Allow correlated heterogeneities in transmission, comorbidity and treatment seeking|
+|EMPIRICAL_WITHIN_HOST_MODEL|Selection of within host models. Parasite densities are predicted from an empirical model|
+|MOLINEAUX_WITHIN_HOST_MODEL| Use Molineaux within host model|
+|PENNY_WITHIN_HOST_MODEL|Use Penny infection model.|
+|MEAN_DURATION_GAMMA|Selection of gamma distribution for Molineaux or Penny within host models. Use Gamma distribution for mean duration (Molineaux model)|
+|FIRST_LOCAL_MAXIMUM_GAMMA|Use Gamma distribution for first local maximum (Molineaux model)|
+|PARASITE_REPLICATION_GAMMA|Use Gamma distribution for first local maximum (Molineaux model)|
+|IMMUNE_THRESHOLD_GAMMA|Use Gamma distribution for immune threshold (Penny model)|
+|UPDATE_DENSITY_GAMMA|Use Gamma distribution for update density (Penny model)|
+|GARKI_DENSITY_BIAS|Use the Garki density bias instead of the default one in the detection limit. The default bias corresponds to counting parasites and white blood cells(assuming a white blood cell density of 8000 per µl), the Garki bias to estimations from a probability function. |
+|IPTI_SP_MODEL|Use the IPT(i) drug model (DescriptiveIPTWithinHost and	DescriptiveIPTInfection classes) with its simple SP model. This has been removed; mass drug interventions can be used as a	replacement.|
+|REPORT_ONLY_AT_RISK|Turn off reporting of several outputs for humans suffering a recent	clinical episode and therefore not currently at risk of what would clinically be regarded as a separate episode. This is a compatibility option only. It only works with the 5-day model and the length of the not-at-risk period is hard-coded|not dependant on the healthSystemMemory value. This removes from several outputs all humans who received treatment during the previous 4 (5-day) time steps, who are therefore not currently at risk of an additional episode. Summaries affected include nHost, nInfect, nExpectd, nPatent, totalInfs, totalPatentInf, sumlogDens, nNewInfections, sumLogPyrogenThres, sumPyrogenThresh, and potentially other outputs added after writing this. |
+|VECTOR_LIFE_CYCLE_MODEL|Turn on vector life-cycle model. Allows better larviciding and vector population dynamics modelling. Requires vector model.|
+|VECTOR_SIMPLE_MPD_MODEL|Turn on the simple mosquito population dynamics model (simpler version of life-cycle model). Requires vector model.|
+|MOLINEAUX_PAIRWISE_SAMPLE|Sample case-specific densities P*c and P*m as a pair from one of the 35 patient records.|
+|VIVAX_SIMPLE_MODEL|Use a simple Vivax model instead of Falciparum.	See "Individual-Based Model for Plasmodium vivax", Ross, Briet|Hardy, Chitnis (unpublished?). |
+|PROPHYLACTIC_DRUG_ACTION_MODEL|Deprecated|
+|INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
+|CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model	behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.	|
+
 Each model variant has a unique model structure.  It is challenging to parameterise this with appropriate values for each of the quantitities that needs to be specified, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library) 
 [https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day].
 
