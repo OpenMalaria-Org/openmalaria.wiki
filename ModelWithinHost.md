@@ -7,6 +7,22 @@
 
 The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
 
+The `<model>` element of the XML contains the specification of which of the different model variants is required. These are determined by `<ModelOption>` subelements, as in the following example: 
+
+```xml
+  <model>
+    <ModelOptions>
+      <option name="LOGNORMAL_MASS_ACTION" value="true"/>
+      <option name="MAX_DENS_CORRECTION" value="true"/>
+      <option name="INNATE_MAX_DENS" value="false"/>
+      <option name="INDIRECT_MORTALITY_FIX" value="false"/>
+    </ModelOptions> 
+    ....
+```
+where each option is assigned a value of "true" or "false".  Options that are not included are by default "false".
+The possible options including bug fixes as well as model variant Switches, are listed in the following table:
+
+
 | ModelOption | Purpose |
 |:--------------------|:-----------------------------------------------------------------------------------|
 |PENALISATION_EPISODES|Clinical episodes reduce the level of acquired immunity.Effective cumulative exposure to blood stage parasites is reduced by a clinical sickness event, so that clinical bouts have a negative effect on blood stage immunity.(ImmediateOutcomes model: per event; EventScheduler: once per bout.) Default: Clinical events have no effect on immune status except	secondarily via effects of treatment.|	
@@ -47,9 +63,25 @@ The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day
 |VIVAX_SIMPLE_MODEL|Use a simple Vivax model instead of Falciparum.	See "Individual-Based Model for Plasmodium vivax", Ross, Briet|Hardy, Chitnis (unpublished?). |
 |PROPHYLACTIC_DRUG_ACTION_MODEL|Deprecated|
 |INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
-|CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model	behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.	|
+|CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.|
 
-Each model variant has a unique model structure.  It is challenging to parameterise this with appropriate values for each of the quantitities that needs to be specified, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library) 
+In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific Parameters required for the chosen model variant, as follows:
+
+```xml
+<clinical healthSystemMemory="6"/>
+    <human>
+      <availabilityToMosquitoes>
+        <group lowerbound="0.0" value="0.225940909648"/>
+        ....
+        .... 
+        <group lowerbound="15.0" value="0.839587932303"/>
+        <group lowerbound="20.0" value="1.0"/>
+      </availabilityToMosquitoes>
+    </human>
+    <parameters interval="5" iseed="2359" latentp="3">
+```      
+
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values for each parameter, so users are recommended to download pre-parameterised XML encoding predefined parameterisations of each variant, from the (snippet library) 
 [https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day].
 
 # Infection of humans #
