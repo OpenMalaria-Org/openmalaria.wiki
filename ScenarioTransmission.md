@@ -16,7 +16,7 @@
 
 The default use of both the "non-Vector" and "Vector" model variants follows the original Ross-Macdonald model in assuming that intervention-induced reductions in adult mosquitoes do not affect the numbers of emerging females, (which depend on local carrying-capacity of the breeding sites).  **OpenMalaria** also supports an extension of the "Vector" model variant that incorporates a full-life cycle model that can capture effects of adulticiding on emergence, described [here](ModelMosqPopDynamics).
 
-**With both the "non-Vector" and "Vector" model variants the initialisation will fail if a seasonal pattern of transmission is specified that is not compatible with endemic Malaria (for instance if the input EIR is too low, or if transmission is extremely seasonal).  Failure at the initialisation stage is more likely with the "Vector" model because there is no check of whether the specified patterns of seasonality in transmission are compatible with the specified survival rates of the mosquitoes.**   
+**With both the "non-Vector" and "Vector" model variants the initialisation will fail if a seasonal pattern of transmission is specified that is not compatible with endemic malaria (for instance if the input EIR is too low, or if transmission is extremely seasonal).  Failure at the initialisation stage is more likely with the "Vector" model because there is no check of whether the specified patterns of seasonality in transmission are compatible with the specified survival rates of the mosquitoes.**   
 
 
 
