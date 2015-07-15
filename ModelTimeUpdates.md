@@ -43,6 +43,8 @@ Finally, the so called "intervention period" starts: the period during which int
 
 Only once the intervention periods starts are the constants **`tI₀`** and **`tEnd`** known for certain. At this point the **`tI`** time measure starts being useful.
 
+**Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.  There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, this may be achievable by simulating an additional phase at the start of the intervention period during which no interventions are deployed.**
+
 # Time steps #
 
 The model runs in terms of _time steps:_ periods of fixed length over which updates happen. During a step update, the two main times of interest are the start and the end of this step. From schema version 33, these are available as `sim::ts0()` and `sim::ts1()` respectively (from `model/SimTime.h`); before this only the end time was directly available, as `TimeStep::simulation` (from `include/util/TimeStep.h`).
