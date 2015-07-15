@@ -37,5 +37,5 @@ The experiment creator tool is designed to produce a full set of XML files for a
 
 ## Troubleshooting ##
 
-Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues). However you contact us, please include a copy of the error message that is generated.
+Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation+issues+__INSERT_ERROR_HERE_IF_ANY__). However you contact us, please include a copy of the error message that is generated.
 
