@@ -85,7 +85,7 @@ In addition to the specification of the model variants, the `<model>` element co
   <model>
 ```      
 
-Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so users are strongly recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day). Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour.
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so **users are strongly recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day). Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour.**
 
 # Infection of humans #
 
