@@ -4,6 +4,7 @@
 
 1. different algorithms for simulating how exposure (measured by the Entomological Inoculation Rate(EIR)) [is translated into infections of humans](ModelWithinHost#infection-of-humans).  The way in which the EIR is specified is described [here](ScenarioTransmission)).
 1. different ways of modeling parasite densities, and how they evolve over time in infected humans, described [here](ModelWithinHost#within-host-models).
+1. different [models for pathogenesis](ModelClinical).
 
 The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
 
