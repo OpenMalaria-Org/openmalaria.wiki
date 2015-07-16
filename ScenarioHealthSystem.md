@@ -109,7 +109,7 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
 **Evaluation** For the <i>Plasmodium falciparum data</i>, plotting our predictions for the probability of a positive outcome by RDT against the source data shows that our model predictions are in good agreement with the source on which they are based.
 
-![img/graphs/RDT_model_correlation.png]
+![img/graphs/RDT_model_correlation.png](img/graphs/RDT_model_correlation.png)
 
 ## Treatment actions ##
 
