@@ -1,8 +1,15 @@
 # Case management #
 
-**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [[incidence of malaria disease|ModelClinical]], but affects this indirectly (by eliminating or reducing parasitaemia).  
+**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [[incidence of malaria disease|ModelClinical]], but affects this indirectly (by eliminating or reducing parasitaemia). 
 
-The case management models comprise decision trees on either five-day time step or one-day time steps. In the former, clinical and parasitological outcomes are predicted within the model. In the latter, the outcomes depend on the models for [drug action](ModelDrug), pathogenesis, and [within-host dynamics](ModelWithinHost).
+Model specifications are required for:
+1. The [Health System Memory](ScenarioHealthSystem#health-system-memory). 
+1. The [diagnostics](ScenarioHealthSystem#diagnostics) used.
+1. The [effect of treatment](ScenarioHealthSystem#treatment-actions). 
+1. [Case fatality rates and sequelae rates](ScenarioHealthSystem#case-fatality-rates-and-sequelae-rates)
+1. A decision tree on either a [five-day](ScenarioHealthSystem#five-day-timestep-decision-tree) (the usual/default) or [one-day](ScenarioHealthSystem#one-day-timestep-decision-tree) timestep. 
+
+Depending on the options used, clinical and parasitological outcomes may depend on the models for [drug action](ModelDrug), pathogenesis, and [within-host dynamics](ModelWithinHost).
 
 ### Notation ###
 
@@ -12,12 +19,39 @@ The following notation is used:
   * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
   * episode -- the health-system's reporting unit; each bout is either considered the start of a new episode, or, if occurring within the health system memory (usually set to 30 days, see below) of the start of the last episode, considered part of that episode. Thus, at least in low transmission settings, an episode should roughly correspond to one malaria infection (which can cause multiple bouts). An episode's severity (non-malarial, malarial or severe) is considered to be that of its worst bout.
 
-### Shared components ###
+## Health System Memory ##
 
-Some of the XML elements required for specifying the case Management models are shared between the  5-day time step and 1-day time step decision trees: 
-1. Both make use of diagnostics specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
-1. The "healthSystemMemory" parameter specifies the duration of the period for which a recurrent bout of illness counts as the same episode (see above).  This is part of the [`<model>` element](ScenarioDesign#model-of-natural-history) of the XML.
-1. Both 5-day and 1-day timestep models also require input of the case fatality rate for severe disease and the probability of sequelae developing for severe malaria in inpatients. (Projectioins for outpatients are made by specifying the relative risks for untreated severe disease.) A template health-system element, including standard data is:
+The "healthSystemMemory" parameter specifies the duration of the period for which a recurrent bout of illness counts as the same episode (see above).  This is part of the [`<model>` element](ScenarioDesign#model-of-natural-history) of the XML.
+
+## Diagnostics ##
+
+These are specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
+
+## Treatment actions ##
+
+From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options. From schema 32:
+
+```xml
+<treatmentActions>
+  <!-- for each drug used (e.g. ACT, CQ, QN): -->
+  <QN name="short description">
+    <clearInfections stage="..." timesteps="..."/>
+  </QN>
+</treatmentActions>
+```
+Different drug descriptions can be used for first-line, second-line and inpatient. Each description may have a descriptive `name`, as well as any number of `clearInfections` elements (zero elements implies the treatment does nothing, but since treatment rates can be set to zero and this is intended as a descriptor of effective treatment, doing this is discouraged; two elements may be useful to describe liver- and blood-stage effects separately).
+
+The `clearInfections` element has two parameters: `stage` (must be one of `blood`, `liver` or `both`) and `timesteps` (`-1`, `1` or a greater value). Infections are considered liver-stage on their first timestep (assumes 5-day timestep) and blood-stage thereafter. `-1` implies retroactive treatment: clear infections after having updated densities and simulated sickness events based on these densities, but before reporting patent hosts, sum-log-parasite density, etc; this action is a legacy of the model's history. `1` clears infections on the next update, before calculating the new densities, but after reporting patent hosts etc. for the previous timestep, and is recommended for short-action drugs. Larger values allow model of prophylactic step longer than the timestep and specify the number of future updates at which infections should be cleared: e.g. `2` clears for one extra timestep (thus ten days, for a 5-day timestep model, in which infections are cleared).
+
+### PK/PD Models ### 
+
+From schema v33 pharmacokinetics and pharmacodynamics can be simulated with either timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
+  * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
+  * only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
+
+## Case fatality rates and sequelae rates ##
+
+The case fatality rate for severe disease and the probability of sequelae developing for severe malaria in inpatients must be input. (Projections for outpatients are made by specifying the relative risks for untreated severe disease.) A template health-system element, including standard data is:
 
 ```xml
 <healthSystem>
@@ -53,24 +87,64 @@ In practice, we always use the same data-set here. Some graphs, showing non-inte
 
 ## Five-day timestep decision tree ##
 
-[Tediosi et al, 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931820) (implemented by the ClinicalImmediateOutcomes class) presented a clinical model for the case management of malaria. In this model there are three entry points to the decision trees: uncomplicated clinical malaria with no recent history of treatment, uncomplicated clinical malaria with recent history of treatment, and severe malaria. “Recent history” is defined as within the last 30 days.
+[Tediosi et al, 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931820) (implemented by the ClinicalImmediateOutcomes class) presented a clinical model for the case management of malaria. In this model there are three entry points to the decision trees: uncomplicated clinical malaria with no recent history of treatment, uncomplicated clinical malaria with recent history of treatment, and severe malaria. “Recent history” is defined as within the last 30 days. 
 
-This model uses a five-day time step, and bouts of sickness are assumed to have concluded within this time period (either the individual recovers or dies). Following recovery, the individual can experience another bout at the next time step, but bouts of illness occurring within 30 days of a previous bout are considered to be a recurrence of the same episode. The severity assigned to the episode (for reporting purposes) is that of the most severe bout within the 30-day period.
+When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the immediate outcome clinical model. Bouts of sickness are assumed to have concluded within this time period (either the individual recovers or dies). Following recovery, the individual can experience another bout at the next time step, but bouts of illness occurring within the health system memory of a previous bout are considered to be a recurrence of the same episode. The severity assigned to the episode (for reporting purposes) is that of the most severe bout within the health system memory (default 30-day) period.
 
-An initial bout of uncomplicated clinical malaria may either be treated at home or in peripheral health facilities, or go untreated, with the probability of a parasitological cure dependent on drug efficacy and patient compliance. In this model, treatment either completely clears parasites or has no effect. An uncomplicated malaria case that was treated in the last 30 days is assumed to either seek care or not. If care is sought, it is assumed to take place in the formal health system, with treatment being based on the second-line drug. Severe malaria cases can either be treated as an inpatient, or not be treated at all, each with a corresponding age-specific case fatality rate. Parasites are cleared in all hospitalized cases who survive. The epidemiologic effect depends stochastically on the values of the joint probabilities of the clinical and parasitologic outcomes, conditional on the clinical event.
+An initial bout of uncomplicated clinical malaria may either be treated at home or in peripheral health facilities, or go untreated, with the probability of a parasitological cure dependent on drug efficacy and patient compliance. In this model, treatment either completely clears parasites or has no effect. An uncomplicated malaria case that was treated during the health system memory is assumed to either seek care or not. If care is sought, it is assumed to take place in the formal health system, with treatment being based on the second-line drug. Severe malaria cases can either be treated as an inpatient, or not be treated at all, each with a corresponding age-specific case fatality rate. Parasites are cleared in all hospitalized cases who survive. The epidemiologic effect depends stochastically on the values of the joint probabilities of the clinical and parasitologic outcomes, conditional on the clinical event.
 
 Predictions are made across a range of different transmission intensities, by varying the entomological inoculation rate, and across case management scenarios with different coverage rates, by varying the decision tree probabilities.
 
 #### Parameterisation of the five-day timestep decision tree ####
 
-Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment (for uncomplicated disease and for severe disease) need to be specified.  Most of the parameters of the case management model can be assigned default values.
+Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
+1. for uncomplicated disease by setting `pSeekOfficialCareUncomplicated1`, and `pSeekOfficialCareUncomplicated2` to the coverage for uncomplicated disease (see below);
+1. for severe disease by setting `pSeekOfficialCareSevere`, 
+need to be specified. The other parameters of the case management model can be assigned default values.
 
-Key parameters that should be considered are:
+More generally, key parameters that should be considered are:
 
 1. The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
 1. Coverage of case management for uncomplicated disease which should be adjusted to allow for the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
 
-More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. 
+More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. An example XML element:
+
+```xml
+<ImmediateOutcomes name="example name">
+  <drugRegimen firstLine="ACT" inpatient="QN" secondLine="ACT"/>
+  <initialACR>
+    <ACT value="1.0"/>
+    <QN value="1.0"/>
+    <selfTreatment value="0.0"/>
+  </initialACR>
+  <compliance>
+    <ACT value="1.00"/>
+    <selfTreatment value="1.0"/>
+  </compliance>
+  <nonCompliersEffective>
+    <ACT value="0"/>
+    <selfTreatment value="0"/>
+  </nonCompliersEffective>
+  <treatmentActions> <!-- only from schema 32 -->
+    <ACT name="clear blood-stage infections">
+      <clearInfections stage="blood" timesteps="1"/>
+    </ACT>
+    <QN name="clear blood-stage infections">
+      <clearInfections stage="blood" timesteps="1"/>
+    </QN>
+  </treatmentActions>
+  <pSeekOfficialCareUncomplicated1 value="0.04"/>
+  <pSelfTreatUncomplicated value="0.0"/>
+  <pSeekOfficialCareUncomplicated2 value="0.04"/>
+  <pSeekOfficialCareSevere value="0.48"/>
+</ImmediateOutcomes>
+```
+
+First, the drugs used for `firstLine`, `secondLine` and `inpatient` treatment are defined in the `drugRegimen` element. Drug codes may be one of `CQ`, `SP`, `AQ`, `SPAQ`, `ACT`, `QN`, or `selfTreatment`.
+
+Then, `compliance` (adherence rate), `initialACR` (initial cure-rate for compliers) and `nonCompliersEffective` (effective cure-rate for non-compliers) are specified per drug (must be described for self-treatment but optional for other drugs; values default to 0). Setting 'compliance' does not affect 'inpatient' treatment.
+
+Additionally, the following (fairly self-explanetory) elements must be described: `pSeekOfficialCareUncomplicated1`, `pSelfTreatUncomplicated`, `pSeekOfficialCareUncomplicated2`, `pSeekOfficialCareSevere`, and `pSequelaeInpatient`.
 
 ## One-day timestep decision tree ##
 
@@ -171,73 +245,6 @@ The following costs are considered:<br>
 A rough diagram of the model processes is below (states and state choices in blue). The diagram ignores the time component (most notably: change in parasite density over a severe bout is what input the parasite density has on chance of death).<br>
 <br>
 ![EV-PKPD-model.png](img/graphs/EV-PKPD-model.png)
-
-## 5-day timestep: `ImmediateOutcomes` ##
-
-When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the immediate outcome clinical model.
-
-Example XML element:
-```xml
-<ImmediateOutcomes name="example name">
-  <drugRegimen firstLine="ACT" inpatient="QN" secondLine="ACT"/>
-  <initialACR>
-    <ACT value="1.0"/>
-    <QN value="1.0"/>
-    <selfTreatment value="0.0"/>
-  </initialACR>
-  <compliance>
-    <ACT value="1.00"/>
-    <selfTreatment value="1.0"/>
-  </compliance>
-  <nonCompliersEffective>
-    <ACT value="0"/>
-    <selfTreatment value="0"/>
-  </nonCompliersEffective>
-  <treatmentActions> <!-- only from schema 32 -->
-    <ACT name="clear blood-stage infections">
-      <clearInfections stage="blood" timesteps="1"/>
-    </ACT>
-    <QN name="clear blood-stage infections">
-      <clearInfections stage="blood" timesteps="1"/>
-    </QN>
-  </treatmentActions>
-  <pSeekOfficialCareUncomplicated1 value="0.04"/>
-  <pSelfTreatUncomplicated value="0.0"/>
-  <pSeekOfficialCareUncomplicated2 value="0.04"/>
-  <pSeekOfficialCareSevere value="0.48"/>
-</ImmediateOutcomes>
-```
-
-First, the drugs used for `firstLine`, `secondLine` and `inpatient` treatment are defined in the `drugRegimen` element. Drug codes may be one of `CQ`, `SP`, `AQ`, `SPAQ`, `ACT`, `QN`, or `selfTreatment`.
-
-Then, `compliance` (adherence rate), `initialACR` (initial cure-rate for compliers) and `nonCompliersEffective` (effective cure-rate for non-compliers) are specified per drug (must be described for self-treatment but optional for other drugs; values default to 0). Setting 'compliance' does not affect 'inpatient' treatment.
-
-Additionally, the following (fairly self-explanetory) elements must be described: `pSeekOfficialCareUncomplicated1`, `pSelfTreatUncomplicated`, `pSeekOfficialCareUncomplicated2`, `pSeekOfficialCareSevere`, and `pSequelaeInpatient`.
-
-### Treatment actions ###
-
-From schema 32, the action of treatments can be configured. Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options. From schema 32:
-
-```xml
-<treatmentActions>
-  <!-- for each drug used (e.g. ACT, CQ, QN): -->
-  <QN name="short description">
-    <clearInfections stage="..." timesteps="..."/>
-  </QN>
-</treatmentActions>
-```
-Different drug descriptions can be used for first-line, second-line and inpatient. Each description may have a descriptive `name`, as well as any number of `clearInfections` elements (zero elements implies the treatment does nothing, but since treatment rates can be set to zero and this is intended as a descriptor of effective treatment, doing this is discouraged; two elements may be useful to describe liver- and blood-stage effects separately).
-
-The `clearInfections` element has two parameters: `stage` (must be one of `blood`, `liver` or `both`) and `timesteps` (`-1`, `1` or a greater value). Infections are considered liver-stage on their first timestep (assumes 5-day timestep) and blood-stage thereafter. `-1` implies retroactive treatment: clear infections after having updated densities and simulated sickness events based on these densities, but before reporting patent hosts, sum-log-parasite density, etc; this action is a legacy of the model's history. `1` clears infections on the next update, before calculating the new densities, but after reporting patent hosts etc. for the previous timestep, and is recommended for short-action drugs. Larger values allow model of prophylactic step longer than the timestep and specify the number of future updates at which infections should be cleared: e.g. `2` clears for one extra timestep (thus ten days, for a 5-day timestep model, in which infections are cleared).
-
-## PK/PD Models ##
-
-From schema v33 the 5-day timestep model can be used to simulate pharmacokinetics and pharmacodynamics. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission.
-
-Limitations:
-  * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
-  * only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
-
 
 ## 1-day timestep: `EventScheduler` ##
 
