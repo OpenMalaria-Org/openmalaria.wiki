@@ -3,13 +3,13 @@
 In **OpenMalaria**, the [pathogenesis models](ModelPathogenesis) determine whether an individual becomes sick, and whether the sickness is uncomplicated or severe. The clinical models determine whether, when and how the sickness is treated and how long the sickness lasts. There are two implementations of the clinical models. The first model uses a five-day time step, the second a one-day time step. In the former, clinical and parasitological outcomes are predicted within the model, whereas the latter works together with the models for [drug Action](ModelDrug), severe outcomes, and [within-host dynamics](ModelWithinHost) to predict these outcomes.
 
 ### Notation ###
-We use the following notation:
+The following Notation is used:
 
   * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
   * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
   * episode -- the health-system's reporting unit; each bout is either considered the start of a new episode, or, if occurring within the health system memory (currently 30 days) of the start of the last episode, considered part of that episode. Thus, at least in low transmission settings, an episode should roughly correspond to one malaria infection (which can cause multiple bouts). An episode's severity (non-malarial, malarial or severe) is considered to be that of its worst bout.
 
-## Shared components ##
+### Shared components ###
 
 Decision trees for both 5-day time step and 1-day time step models make use of diagnostics specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
 
@@ -25,7 +25,9 @@ Predictions are made across a range of different transmission intensities, by va
 
 ## One-day timestep decision tree ##
 
-The Crowell _et al._ model (paper not yet published; implemented by the ClinicalEventScheduler class) is an adaptation of the above [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) to a one-day time step. We break the model down into two components: clinical scheduler and clinical decisions.
+The [Crowell _et al._ model](http://edoc.unibas.ch/diss/DissB_10321); implemented by the ClinicalEventScheduler class) is an adaptation of the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) to a one-day time step. The decision trees in the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) were revised to describe more realistically the patient and provider decisions affecting case management coverage and to be more generally applicable for case management in areas of any level of _P.falciparum risk_. The shorter time step allows simulation of complex patterns of treatment seeking, and when linked with models of pharmacokinetics and pharmacodynamics, of parasite response to treatment and thus partial drug failure due to parasite resistance or inadequate dosing.
+
+We break the model down into two components: clinical scheduler and clinical decisions.
 
 Moving to a one-day time step implied the need for a clinical scheduler to mediate between the [Pathogenesis](ModelPathogenesis), clinical decisions and severe outcomes models. The clinical scheduler decides and tracks the clinical state of the individual, based on the state as determined by the pathogenesis model and recent treatment history, allocates individuals to the clinical decisions and severe outcomes models as necessary, and determines final clinical outcomes.
 
@@ -44,8 +46,6 @@ Mortality is possible during severe malaria bouts, and considered as a stochasti
 ### Clinical decisions ###
 
 Case management in bouts of uncomplicated and severe sickness is determined using separate decision trees, with the following three entry points: uncomplicated fever with no recent history of treatment, uncomplicated fever with recent history of treatment, and severe malaria. In both cases, arbitrary decisions based on age, the outcome of a parasitological test, and decisions based on previous decisions and random sampling are allowed.
-
-The decision trees in the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) were revised to describe more realistically the patient and provider decisions affecting case management coverage and to be more generally applicable for case management in areas of any level of P.falciparum risk. Also, the finer-grained simulation, when linked with models of pharmacokinetics and pharmacodynamics, allows modelling of parasite response to treatment and thus partial drug failure due to parasite resistance or inadequate dosing.
 
 #### Uncomplicated fever ####
 
