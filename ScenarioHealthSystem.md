@@ -166,8 +166,8 @@ Since collecting fatality-rate data for cases outside of hospital, the "communit
 
 In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
 
-![[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
-![[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
+[[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
+[[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
 
 ## Five-day timestep decision tree ##
 
