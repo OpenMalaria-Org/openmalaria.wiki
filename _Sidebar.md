@@ -9,8 +9,6 @@
 	- [Vector bionomics and transmission to humans](XmlEntoVector)
 	- [Mosquito population dynamics](ModelMosqPopDynamics)
 	- [Clinical (illness) models](ModelClinical)
-		- [Morbidity (pathogenesis) models](ModelPathogenesis)
-		- [Neonatal mortality](ModelNeonatal)
 	- Interventions
 		- [Preventive Interventions](ModelInterventions)
 		- [Case management](ScenarioHealthSystem)
