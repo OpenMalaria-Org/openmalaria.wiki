@@ -3,7 +3,7 @@
 In **OpenMalaria**, the [pathogenesis models](ModelPathogenesis) determine whether an individual becomes sick, and whether the sickness is uncomplicated or severe. The clinical models determine whether, when and how the sickness is treated and how long the sickness lasts. There are two implementations of the clinical models. The first model uses a five-day time step, the second a one-day time step. In the former, clinical and parasitological outcomes are predicted within the model, whereas the latter works together with the models for [drug Action](ModelDrug), severe outcomes, and [within-host dynamics](ModelWithinHost) to predict these outcomes.
 
 ### Notation ###
-Due to confusion of terms while adapting the clinical model for a one-day timestep, we have developed the following notation:
+We use the following notation:
 
   * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
   * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
@@ -13,7 +13,7 @@ Due to confusion of terms while adapting the clinical model for a one-day timest
 
 Decision trees for both 5-day time step and 1-day time step models make use of diagnostics specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
 
-## Five-day timestep ##
+## Five-day timestep decision tree ##
 
 [Tediosi et al, 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931820) (implemented by the ClinicalImmediateOutcomes class) presented a clinical model for the case management of malaria. In this model there are three entry points to the decision trees: uncomplicated clinical malaria with no recent history of treatment, uncomplicated clinical malaria with recent history of treatment, and severe malaria. “Recent history” is defined as within the last 30 days.
 
@@ -23,7 +23,7 @@ An initial bout of uncomplicated clinical malaria may either be treated at home 
 
 Predictions are made across a range of different transmission intensities, by varying the entomological inoculation rate, and across case management scenarios with different coverage rates, by varying the decision tree probabilities.
 
-## One-day timestep ##
+## One-day timestep decision tree ##
 
 The Crowell _et al._ model (paper not yet published; implemented by the ClinicalEventScheduler class) is an adaptation of the above [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) to a one-day time step. We break the model down into two components: clinical scheduler and clinical decisions.
 
