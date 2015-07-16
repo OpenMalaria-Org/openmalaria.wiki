@@ -26,7 +26,7 @@ The "healthSystemMemory" parameter specifies the duration of the period for whic
 
 ## Diagnostics ##
 
-Diagnostics are specified in the `<diagnostics>` element of the XML.  This comprises a list of all the different diagnostic tests used in the simulation, including those used in case Management, in the monitoring of survey outputs and in test-and-treat interventions. It has the syntax: 
+Diagnostics are specified in the `<diagnostics>` element of the XML.  This comprises a list of all the different diagnostic tests used in the simulation, including those used in case management, in the monitoring of survey outputs and in test-and-treat interventions. It has the syntax: 
 
 ```xml
 <diagnostics>
