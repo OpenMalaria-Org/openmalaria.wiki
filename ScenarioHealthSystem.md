@@ -410,24 +410,9 @@ IN THIS ORDER:
 
 where the name of the diagnostic is a string that is used to refer to it elsewhere in the XML (i.e. in the clinical decision tree, the specification of monitoring options, and/or in test-and-treat interventions). 
 
-The parasite density units refers to the methodology used to determine densities (for comparison with the nominal cut-off density of the diagnostic).  This may take values: "Other","Garki", or "Malariatherapy". Parasite densities, as estimated according to standard microscopy methods (counting against 200 leucocytes),  the Garki method(counting the proportion of microscopy fields positive for parasites), and as derived from Malariatherapy data(counting the number of parasites seen in a large number of microscopy fields) are not equivalent. Internally, a "bias" factor is used to convert values estimated by one methods to values comparable with another (see AJTMHv75 supplement 2 pp20-21). If the is option not specified,
-Other is assumed, unless the GARKI_DENSITY_BIAS model option is used,
-in which case this option must be specified.
+The parasite density units refers to the methodology used to determine densities (for comparison with the nominal cut-off density of the diagnostic).  This may take values: "Other","Garki", or "Malariatherapy". Parasite densities, as estimated according to standard microscopy methods (counting against 200 leucocytes),  the Garki method(counting the proportion of microscopy fields positive for parasites), and as derived from Malariatherapy data(counting the number of parasites seen in a large number of microscopy fields) are not equivalent. Internally, a "bias" factor is used to convert values estimated by one methods to values comparable with another (see AJTMHv75 supplement 2 pp20-21). If the is option not specified, "Other" is assumed, unless the GARKI_DENSITY_BIAS model option is used, in which case "Garki" must be specified.
 
-
-
-Name of this diagnostic (parameterisation). May be used elsewhere in
-the XML document to refer to this set of diagnostic parameters.
-
-*   [deterministic](#elt-deterministic)
-*   [stochastic](#elt-stochastic)
-
-
-
-
-<a name="elt-deterministic"></a> Deterministic detection
-========================================================
-→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics) → [diagnostic](#elt-diagnostic-3) → [deterministic](#elt-deterministic)
+Each diagnostic must be specified as either deterministic or stochastic.  A deterministic test is associated with a minimum density: if the simulated density (with bias correction as appropriate):
 
 ```xml
 <deterministic
