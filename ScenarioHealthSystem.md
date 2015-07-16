@@ -381,6 +381,177 @@ Two additional decisions are made for NMFs: whether antibiotics are administered
   </EventScheduler>
 </healthSystem>
 ```
+## Diagnostics ##
+
+<a name="elt-diagnostics"></a> Diagnostic parameters
+====================================================
+→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics)
+
+```xml
+<diagnostics>
+IN THIS ORDER:
+| ( <diagnostic ... /> )*
+</diagnostics>
+```
+*   [diagnostic](#elt-diagnostic-3)
+
+#### Documentation (element)
+
+Diagnostic model parameters
+
+
+
+<a name="elt-diagnostic-3"></a> diagnostic
+==========================================
+→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics) → [diagnostic](#elt-diagnostic-3)
+
+```xml
+<diagnostic
+    name=string
+  [ units=("Other" or "Garki" or "Malariatherapy") ]
+  >
+IN THIS ORDER:
+| EXACTLY ONE OF:
+| |   <deterministic ... /> 
+| |   <stochastic ... /> 
+</diagnostic>
+```
+*   [deterministic](#elt-deterministic)
+*   [stochastic](#elt-stochastic)
+
+### Attributes
+
+#### Name of diagnostic
+```xml
+name=string
+```
+
+
+Name of this diagnostic (parameterisation). May be used elsewhere in
+the XML document to refer to this set of diagnostic parameters.
+
+
+#### Parasite density units / methodology
+```xml
+units=("Other" or "Garki" or "Malariatherapy")
+```
+
+
+Parasite densities, as estimated according to standard microscopy
+methods, the Garki method, and as derived from Malariatherapy data
+are not equivalent. Internally, a "bias" factor is used to convert
+values estimated by one methods to values comparable with another
+(see AJTMHv75 supplement 2 pp20-21).
+
+This option allows specification of which methodology the density
+given in the diagnostic specification is measured with. Values
+allowed are: Malariatherapy, Garki and Other. If not specified,
+Other is assumed, unless the GARKI_DENSITY_BIAS model option is used,
+in which case this option must be specified.
+
+
+
+<a name="elt-deterministic"></a> Deterministic detection
+========================================================
+→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics) → [diagnostic](#elt-diagnostic-3) → [deterministic](#elt-deterministic)
+
+```xml
+<deterministic
+    minDensity=double
+  />
+```
+
+#### Documentation (element)
+
+Specify that an artificial deterministic test is used: outcome is
+positive if parasite density is at least the minimum given.
+
+
+### Attributes
+
+#### Minimum detectible density
+```xml
+minDensity=double
+```
+**Units:** parasites/microlitre
+**Min:** 0
+
+
+The minimum density at which parasites can be detected. If 0,
+the test outcome is always positive.
+
+
+
+<a name="elt-stochastic"></a> Non-deterministic detection
+=========================================================
+→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics) → [diagnostic](#elt-diagnostic-3) → [stochastic](#elt-stochastic)
+
+```xml
+<stochastic
+    dens_50=double
+    specificity=double
+  />
+```
+
+#### Documentation (element)
+
+An improved model of detection which is non-deterministic, including
+false positive results as well as false negatives.
+
+The probability of a positive outcome is modelled as 1 + s×(x/(x+d) - 1)
+where x is the parasite density, d is the density at which the test outcome
+has a 50% chance of being positive, and s is the probability of a positive
+outcome given no parasites (the specificity).
+
+Some parameterisations:
+
+Microscopy sensitivity/specificity data in Africa;
+Source: expert opinion — Allan Schapira
+dens_50 = 20.0
+specificity = .75
+
+RDT sensitivity/specificity for Plasmodium falciparum in Africa
+Source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)
+dens_50 = 50.0;
+specificity = .942;
+
+
+### Attributes
+
+#### Density 50
+```xml
+dens_50=double
+```
+**Units:** parasites/microlitre
+**Min:** 0
+
+
+The density at which the test outcome has a 50% chance of being positive.
+
+
+#### Specificity
+```xml
+specificity=double
+```
+**Units:** Dimensionless
+**Min:** 0
+**Max:** 1
+
+
+The probability of a positive test outcome in the absense of parasites.
+
+
+Some parameters for simulating microscopy (source: expert opinion): `dens_50="20" specificity="0.75"`. Deterministic tests are also supported:
+
+```xml
+<diagnostic>
+  <deterministic minDensity="40"/>
+</diagnostic>
+```
+
+Here the test outcome is positive if the density is at least the minimum given (in parasites/µL, relative to malaria theropy data rather than densities estimated from Garki/non-Garki slides). If a minimum density of 0 is given, the test outcome is always positive.
+
+
 ## Change health system ##
 
 This intervention updates the case management system by providing an entirely new description; e.g. it can be used to simulate the effects of improved access to treatment. Prior to version 32 it is described like:
