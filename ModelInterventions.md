@@ -383,7 +383,7 @@ Mass screen and treat, requires deployment of diagnostics as well as treatments.
 
 #### screen ####
 
-This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. The diagnostic used for screening is declared as part of the diagnostics element.
+This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. The diagnostic used for screening is declared as part of the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics).
 
 Example:
 
