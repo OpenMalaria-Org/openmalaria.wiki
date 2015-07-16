@@ -412,38 +412,16 @@ where the name of the diagnostic is a string that is used to refer to it elsewhe
 
 The parasite density units refers to the methodology used to determine densities (for comparison with the nominal cut-off density of the diagnostic).  This may take values: "Other","Garki", or "Malariatherapy". Parasite densities, as estimated according to standard microscopy methods (counting against 200 leucocytes),  the Garki method(counting the proportion of microscopy fields positive for parasites), and as derived from Malariatherapy data(counting the number of parasites seen in a large number of microscopy fields) are not equivalent. Internally, a "bias" factor is used to convert values estimated by one methods to values comparable with another (see AJTMHv75 supplement 2 pp20-21). If the is option not specified, "Other" is assumed, unless the GARKI_DENSITY_BIAS model option is used, in which case "Garki" must be specified.
 
-Each diagnostic must be specified as either deterministic or stochastic.  A deterministic test is associated with a minimum density: if the simulated density (with bias correction as appropriate):
+Each diagnostic must be specified as either deterministic or stochastic.  A deterministic test is associated with a minimum density: if the simulated density (with bias correction as appropriate) is at least this density then the test counts as positive:
 
 ```xml
 <deterministic
     minDensity=double
   />
 ```
+The units are parasites/microlitre.  If a value of 0 is specified then the test outcome is always positive.
 
-#### Documentation (element)
-
-Specify that an artificial deterministic test is used: outcome is
-positive if parasite density is at least the minimum given.
-
-
-### Attributes
-
-#### Minimum detectible density
-```xml
-minDensity=double
-```
-**Units:** parasites/microlitre
-**Min:** 0
-
-
-The minimum density at which parasites can be detected. If 0,
-the test outcome is always positive.
-
-
-
-<a name="elt-stochastic"></a> Non-deterministic detection
-=========================================================
-→ [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics) → [diagnostic](#elt-diagnostic-3) → [stochastic](#elt-stochastic)
+Tests with stochastic outcomes are specified as follows:
 
 ```xml
 <stochastic
@@ -451,66 +429,9 @@ the test outcome is always positive.
     specificity=double
   />
 ```
+`dens_50` is again in parasites/microlitre, while the specificity is a proportion.
 
-#### Documentation (element)
-
-An improved model of detection which is non-deterministic, including
-false positive results as well as false negatives.
-
-The probability of a positive outcome is modelled as 1 + s×(x/(x+d) - 1)
-where x is the parasite density, d is the density at which the test outcome
-has a 50% chance of being positive, and s is the probability of a positive
-outcome given no parasites (the specificity).
-
-Some parameterisations:
-
-Microscopy sensitivity/specificity data in Africa;
-Source: expert opinion — Allan Schapira
-dens_50 = 20.0
-specificity = .75
-
-RDT sensitivity/specificity for Plasmodium falciparum in Africa
-Source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)
-dens_50 = 50.0;
-specificity = .942;
-
-
-### Attributes
-
-#### Density 50
-```xml
-dens_50=double
-```
-**Units:** parasites/microlitre
-**Min:** 0
-
-
-The density at which the test outcome has a 50% chance of being positive.
-
-
-#### Specificity
-```xml
-specificity=double
-```
-**Units:** Dimensionless
-**Min:** 0
-**Max:** 1
-
-
-The probability of a positive test outcome in the absense of parasites.
-
-
-Some parameters for simulating microscopy (source: expert opinion): `dens_50="20" specificity="0.75"`. Deterministic tests are also supported:
-
-```xml
-<diagnostic>
-  <deterministic minDensity="40"/>
-</diagnostic>
-```
-
-Here the test outcome is positive if the density is at least the minimum given (in parasites/µL, relative to malaria theropy data rather than densities estimated from Garki/non-Garki slides). If a minimum density of 0 is given, the test outcome is always positive.
-
-
+This formulation allows specification of both false positive and false negative rates. The probability of a positive outcome is modelled as 1 + s×(x/(x+d) - 1) where x is the parasite density, d is the density at which the test outcome has a 50% chance of being positive, and s is the probability of a positive outcome given no parasites (the specificity).
 
 ### Parameterisation of diagnostic tests ###
 
@@ -518,7 +439,7 @@ In general, the performance of diagnostic tests depends on the parasite density 
 
 **Source data**  We used the data in Table 4 in [Murray et al, 2008](http://www.ncbi.nlm.nih.gov/pubmed/18202438) to model the outcome of RDTs for <i>Plasmodium falciparum</i>. This table shows the percent sensitivity (and the 95% confidence interval) found for the RDT BinaxNOW Malaria in a rigorous field trial, at different levels of parasitaemia. This assay is based on detection of the antigens HRP-2 for <i>P. falciparum</i> and aldolase for generic <i>Plasmodium</i>.  We associate the sensitivities listed for <i>P. falciparum</i> with the mid-points of the parasite density ranges listed, and one minus the specificity for a density of 0 parasites.
 
-To model microscopy, we assume the data shown in Table 1. This is sourced from expert opinion (personal communication, A. Schapira), backed by the observation that microscopy diagnostic errors are noted more commonly for low-density parasitemias of 10 to 100 parasites/µL([Kilian et al, 2000](http://www.ncbi.nlm.nih.gov/pubmed/10672199)).
+A proposal for the operating characteristics of microscopy is shown in Table 1. This is sourced from expert opinion (personal communication, A. Schapira), backed by the observation that microscopy diagnostic errors are noted more commonly for low-density parasitemias of 10 to 100 parasites/µL([Kilian et al, 2000](http://www.ncbi.nlm.nih.gov/pubmed/10672199)).
 
 Table 1:
 
@@ -546,7 +467,6 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 **Evaluation** For the <i>Plasmodium falciparum data</i>, plotting our predictions for the probability of a positive outcome by RDT against the source data shows that our model predictions are in good agreement with the source on which they are based.
 
 ![img/graphs/RDT_model_correlation.png]
-
 
 ## Change health system ##
 
