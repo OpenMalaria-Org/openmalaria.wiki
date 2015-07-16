@@ -383,6 +383,49 @@ Two additional decisions are made for NMFs: whether antibiotics are administered
 ```
 ## Diagnostics ##
 
+This was designed for the 1-day time-step model, but should be equally applicable to other models and may in the future be used for monitoring outputs like the number of patent hosts (`nPatent`).
+
+As part of the case management model, we need to simulate outcomes of parasitological tests, both rapid diagnostic tests (RDTs) and microscopy. These outcomes are known to depend on parasite density of the individual being tested(http://www.wpro.who.int/sites/rdt/whatis/action.htm, [Kilian et al, 2000](http://www.ncbi.nlm.nih.gov/pubmed/10672199)). To model this, we looked for a function to relate parasite densities to the probability of a positive outcome.
+
+**Source data**  We used the data in Table 4 in [Murray et al, 2008](http://www.ncbi.nlm.nih.gov/pubmed/18202438) to model the outcome of RDTs for <i>Plasmodium falciparum</i>. This table shows the percent sensitivity (and the 95% confidence interval) found for the RDT BinaxNOW Malaria in a rigorous field trial, at different levels of parasitaemia. This assay is based on detection of the antigens HRP-2 for <i>P. falciparum</i> and aldolase for generic <i>Plasmodium</i>.  We associate the sensitivities listed for <i>P. falciparum</i> with the mid-points of the parasite density ranges listed, and one minus the specificity for a density of 0 parasites.
+
+To model microscopy, we assume the data shown in Table 1. This is sourced from expert opinion (personal communication, A. Schapira), backed by the observation that microscopy diagnostic errors are noted more commonly for low-density parasitemias of 10 to 100 parasites/µL([Kilian et al, 2000](http://www.ncbi.nlm.nih.gov/pubmed/10672199)).
+
+Table 1:
+
+| **parasites / µL**| **sensitivity (**<i>P. falciparum</i>)|
+|:-------------------|:--------------------------------------|
+| >100|90%|
+| 0-100|75%|
+| Specificity|75%|
+
+**Model** We found a sigmoidal function a good match for this data. Note that since the probability of obtaining a positive outcome when testing a sample with no parasites is non-zero, we need to scale the sigmoidal. With a parasite density of Y, probability of a positive outcome with zero parasites α, and parameter β, this gives us the probability of a positive test outcome as a function of parasite density:
+
+![img/eqns/P_of_positive_test.png](img/eqns/P_of_positive_test.png)
+
+and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
+
+
+**Parameters** We use the parameters in Table 2 to model RDT and microscopy diagnostics.
+
+Table 2:
+
+| **Parameter**| **Description**| **RDT**| **Microscopy**|
+|:-------------|:---------------|:-------|:--------------|
+
+| α|specificity|0.942| 0.75|
+|:--|:----------|:----|:----|
+| β|density at which sensitivity is half given α=1| 50|
+
+
+**Evaluation** For the <i>Plasmodium falciparum data</i>, plotting our predictions for the probability of a positive outcome by RDT against the source data shows that our model predictions are in good agreement with the source on which they are based (Figure 1).
+
+Figure 1:
+
+![img/graphs/RDT_model_correlation.png]
+
+
+
 <a name="elt-diagnostics"></a> Diagnostic parameters
 ====================================================
 → [scenario](#elt-scenario) → [diagnostics](#elt-diagnostics)
