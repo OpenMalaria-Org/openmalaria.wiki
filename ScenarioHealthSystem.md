@@ -1,4 +1,54 @@
-The clinical models determine whether, when and how the sickness is treated and how long the sickness lasts. There are two implementations of the clinical models. The first model uses a five-day time step, the second a one-day time step. In the former, clinical and parasitological outcomes are predicted within the model, whereas the latter works together with the models for [drug Action](ModelDrug), severe outcomes, and [within-host dynamics](ModelWithinHost) to predict these outcomes.
+# Case management #
+
+**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  In turn this affects outcomes and how long the sickness lasts. 
+
+The case management models comprise decision trees on either five-day time step or one-day time steps. In the former, clinical and parasitological outcomes are predicted within the model, whereas in the latter, the outcomes depend on the models for [drug Action](ModelDrug), pathogenesis, and [within-host dynamics](ModelWithinHost).
+
+The decision-tree model for case management currently in use is based on a 5-day timestep. Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment (for uncomplicated disease and for severe disease) need to be specified.  Most of the parameters of the case management model can be assigned default values.
+
+It is important to map available data on coverage of case management for uncomplicated disease onto the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
+
+More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. An additional, more detailed case managment decision tree with a 1-day timestep is under development. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [`<model>` element](ScenarioDesign#model-of-natural-history)of the XML while all other clinical parameters are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements).
+
+Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
+
+The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
+
+## Common data ##
+
+Both 5-day and 1-day timestep models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
+
+```xml
+<healthSystem>
+  ...
+  <CFR>
+    <group lowerbound="0" value="0.09189"/>
+    <group lowerbound="0.25" value="0.0810811"/>
+    <group lowerbound="0.75" value="0.0648649"/>
+    <group lowerbound="1.5" value="0.0689189"/>
+    <group lowerbound="2.5" value="0.0675676"/>
+    <group lowerbound="3.5" value="0.0297297"/>
+    <group lowerbound="4.5" value="0.0459459"/>
+    <group lowerbound="7.5" value="0.0945946"/>
+    <group lowerbound="12.5" value="0.1243243"/>
+    <group lowerbound="15" value="0.1378378"/>
+  </CFR>
+  <pSequelaeInpatient interpolation="none">
+    <group lowerbound="0.0" value="0.0132"/>
+    <group lowerbound="5.0" value="0.005"/>
+  </pSequelaeInpatient>
+</healthSystem>
+```
+The `...` should be replaced with either an `<ImmediateOutcomes>` or an `<EventScheduler>` element. (This is for schema version 24 onwards. For compatibility with older versions, remove the `interpolation="none"` attribute.)
+
+The data here describes the case-fatality rates of hospitalised cases receiving successful treatment per age-group (or more precisely, a CFR-per-age function is constructed using step-wise linear interpolation of the (lowerbound, cfr) pairs).
+
+Since collecting fatality-rate data for cases outside of hospital, the "community death rate" (used for cases not receiving hospital care, or, in the `<ImmediateOutcomes>` model, ineffective treatment) is constructed from the hospital CFR data by multiplying the odds by a parameter (exp of the LOG\_ODDS\_RATIO\_CF\_COMMUNITY parameter).
+
+In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
+
+![[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
+![[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
 
 ### Notation ###
 The following Notation is used:
@@ -120,56 +170,6 @@ The following costs are considered:<br>
 A rough diagram of the model processes is below (states and state choices in blue). The diagram ignores the time component (most notably: change in parasite density over a severe bout is what input the parasite density has on chance of death).<br>
 <br>
 ![EV-PKPD-model.png](img/graphs/EV-PKPD-model.png)
-
-# Case management #
-
-All **OpenMalaria** simulations require specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics. 
-
-The decision-tree model for case management currently in use is based on a 5-day timestep. Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment (for uncomplicated disease and for severe disease) need to be specified.  Most of the parameters of the case management model can be assigned default values.
-
-It is important to map available data on coverage of case management for uncomplicated disease onto the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
-
-More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. An additional, more detailed case managment decision tree with a 1-day timestep is under development. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [`<model>` element](ScenarioDesign#model-of-natural-history)of the XML while all other clinical parameters are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements).
-
-Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
-
-The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
-
-## Common data ##
-
-Both 5-day and 1-day timestep models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
-
-```xml
-<healthSystem>
-  ...
-  <CFR>
-    <group lowerbound="0" value="0.09189"/>
-    <group lowerbound="0.25" value="0.0810811"/>
-    <group lowerbound="0.75" value="0.0648649"/>
-    <group lowerbound="1.5" value="0.0689189"/>
-    <group lowerbound="2.5" value="0.0675676"/>
-    <group lowerbound="3.5" value="0.0297297"/>
-    <group lowerbound="4.5" value="0.0459459"/>
-    <group lowerbound="7.5" value="0.0945946"/>
-    <group lowerbound="12.5" value="0.1243243"/>
-    <group lowerbound="15" value="0.1378378"/>
-  </CFR>
-  <pSequelaeInpatient interpolation="none">
-    <group lowerbound="0.0" value="0.0132"/>
-    <group lowerbound="5.0" value="0.005"/>
-  </pSequelaeInpatient>
-</healthSystem>
-```
-The `...` should be replaced with either an `<ImmediateOutcomes>` or an `<EventScheduler>` element. (This is for schema version 24 onwards. For compatibility with older versions, remove the `interpolation="none"` attribute.)
-
-The data here describes the case-fatality rates of hospitalised cases receiving successful treatment per age-group (or more precisely, a CFR-per-age function is constructed using step-wise linear interpolation of the (lowerbound, cfr) pairs).
-
-Since collecting fatality-rate data for cases outside of hospital, the "community death rate" (used for cases not receiving hospital care, or, in the `<ImmediateOutcomes>` model, ineffective treatment) is constructed from the hospital CFR data by multiplying the odds by a parameter (exp of the LOG\_ODDS\_RATIO\_CF\_COMMUNITY parameter).
-
-In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
-
-![[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
-![[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
 
 ## 5-day timestep: `ImmediateOutcomes` ##
 
