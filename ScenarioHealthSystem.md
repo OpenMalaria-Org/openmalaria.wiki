@@ -3,6 +3,7 @@
 **OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [[incidence of malaria disease|ModelClinical]], but affects this indirectly (by eliminating or reducing parasitaemia). 
 
 Model specifications are required for:
+
 1. The [Health System Memory](ScenarioHealthSystem#health-system-memory). 
 1. The [diagnostics](ScenarioHealthSystem#diagnostics) used.
 1. The [effect of treatment](ScenarioHealthSystem#treatment-actions). 
