@@ -1,22 +1,23 @@
 # Case management #
 
-**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  In turn this affects outcomes and how long the sickness lasts. 
+**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure). Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [[incidence of malaria disease|ModelClinical]], but affects this indirectly (by eliminating or reducing parasitaemia).  
 
 The case management models comprise decision trees on either five-day time step or one-day time steps. In the former, clinical and parasitological outcomes are predicted within the model, whereas in the latter, the outcomes depend on the models for [drug Action](ModelDrug), pathogenesis, and [within-host dynamics](ModelWithinHost).
 
-The decision-tree model for case management currently in use is based on a 5-day timestep. Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment (for uncomplicated disease and for severe disease) need to be specified.  Most of the parameters of the case management model can be assigned default values.
+### Notation ###
 
-It is important to map available data on coverage of case management for uncomplicated disease onto the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
+The following notation is used:
 
-More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. An additional, more detailed case managment decision tree with a 1-day timestep is under development. The clinical models encapsulate clinical fever, diagnosis and treatment (excluding drug action) of fevers, and clinical outcomes. Parameters unaffected by the health system along with the "healthSystemMemory" parameter (which affects reporting) are part of the [`<model>` element](ScenarioDesign#model-of-natural-history)of the XML while all other clinical parameters are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements).
+  * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
+  * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
+  * episode -- the health-system's reporting unit; each bout is either considered the start of a new episode, or, if occurring within the health system memory (usually set to 30 days, see below) of the start of the last episode, considered part of that episode. Thus, at least in low transmission settings, an episode should roughly correspond to one malaria infection (which can cause multiple bouts). An episode's severity (non-malarial, malarial or severe) is considered to be that of its worst bout.
 
-Parameters unaffected by the health system include the [[incidence of malaria fevers|ModelPathogenesis]] and the incidence and severity of non-malaria fevers (model to be documented).
+### Shared components ###
 
-The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
-
-## Common data ##
-
-Both 5-day and 1-day timestep models require input of the probability of a case fatality and of sequelae developing for severe malaria in inpatients. (Data for outpatients is simply estimated from these figures.) A template health-system element, including our standard data:
+Some of the XML elements required for specifying the case Management models are shared between the  5-day time step and 1-day time step decision trees: 
+1. Both make use of diagnostics specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
+1. The "healthSystemMemory" parameter specifies the duration of the period for which a recurrent bout of illness counts as the same episode (see above).  This is part of the [`<model>` element](ScenarioDesign#model-of-natural-history) of the XML.
+1. Both 5-day and 1-day timestep models also require input of the case fatality rate for severe disease and the probability of sequelae developing for severe malaria in inpatients. (Projectioins for outpatients are made by specifying the relative risks for untreated severe disease.) A template health-system element, including standard data is:
 
 ```xml
 <healthSystem>
@@ -50,17 +51,6 @@ In practice, we always use the same data-set here. Some graphs, showing non-inte
 ![[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
 ![[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
 
-### Notation ###
-The following Notation is used:
-
-  * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
-  * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
-  * episode -- the health-system's reporting unit; each bout is either considered the start of a new episode, or, if occurring within the health system memory (currently 30 days) of the start of the last episode, considered part of that episode. Thus, at least in low transmission settings, an episode should roughly correspond to one malaria infection (which can cause multiple bouts). An episode's severity (non-malarial, malarial or severe) is considered to be that of its worst bout.
-
-### Shared components ###
-
-Decision trees for both 5-day time step and 1-day time step models make use of diagnostics specified in the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics) of the XML.  The same (or different) diagnostics can be specified as for use in the monitoring of survey outputs and test-and-treat interventions. 
-
 ## Five-day timestep decision tree ##
 
 [Tediosi et al, 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931820) (implemented by the ClinicalImmediateOutcomes class) presented a clinical model for the case management of malaria. In this model there are three entry points to the decision trees: uncomplicated clinical malaria with no recent history of treatment, uncomplicated clinical malaria with recent history of treatment, and severe malaria. “Recent history” is defined as within the last 30 days.
@@ -71,13 +61,24 @@ An initial bout of uncomplicated clinical malaria may either be treated at home 
 
 Predictions are made across a range of different transmission intensities, by varying the entomological inoculation rate, and across case management scenarios with different coverage rates, by varying the decision tree probabilities.
 
+#### Parameterisation of the five-day timestep decision tree ####
+
+Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment (for uncomplicated disease and for severe disease) need to be specified.  Most of the parameters of the case management model can be assigned default values.
+
+Key parameters that should be considered are:
+
+1. The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
+1. Coverage of case management for uncomplicated disease which should be adjusted to allow for the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
+
+More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. 
+
 ## One-day timestep decision tree ##
 
-The [Crowell _et al._ model](http://edoc.unibas.ch/diss/DissB_10321); implemented by the ClinicalEventScheduler class) is an adaptation of the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) to a one-day time step. The decision trees in the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) were revised to describe more realistically the patient and provider decisions affecting case management coverage and to be more generally applicable for case management in areas of any level of _P.falciparum risk_. The shorter time step allows simulation of complex patterns of treatment seeking, and when linked with models of pharmacokinetics and pharmacodynamics, of parasite response to treatment and thus partial drug failure due to parasite resistance or inadequate dosing.
+The 1-day timestep case managment decision tree [(Crowell _et al._)](http://edoc.unibas.ch/diss/DissB_10321) requires testing. It is an adaptation of the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) to a one-day time step. The decision trees in the [Tediosi et al model](http://www.ncbi.nlm.nih.gov/pubmed/16931820) were revised to describe more realistically the patient and provider decisions affecting case management coverage and to be more generally applicable for case management in areas of any level of _P.falciparum risk_. The shorter time step allows simulation of complex patterns of treatment seeking, and when linked with models of pharmacokinetics and pharmacodynamics, of parasite response to treatment and thus partial drug failure due to parasite resistance or inadequate dosing.
 
 We break the model down into two components: clinical scheduler and clinical decisions.
 
-Moving to a one-day time step implied the need for a clinical scheduler to mediate between the [Pathogenesis](ModelPathogenesis), clinical decisions and severe outcomes models. The clinical scheduler decides and tracks the clinical state of the individual, based on the state as determined by the pathogenesis model and recent treatment history, allocates individuals to the clinical decisions and severe outcomes models as necessary, and determines final clinical outcomes.
+Moving to a one-day time step implied the need for a clinical scheduler to mediate between the [Pathogenesis](ModelClinical), clinical decisions and severe outcomes models. The clinical scheduler decides and tracks the clinical state of the individual, based on the state as determined by the pathogenesis model and recent treatment history, allocates individuals to the clinical decisions and severe outcomes models as necessary, and determines final clinical outcomes.
 
 The clinical decisions component of the model (implemented in the ESCaseManagement class) consists of stochastic decision trees concerned with determining the treatments given (including the actual schedule followed and dose sizes taken), along with whether the patient was hospitalized and whether treatment or hospitalization delays occurred. The decision trees also provide information necessary for calculating costs, derived from treatment-seeking behaviour, drugs administered, and diagnostic tests used.
 
