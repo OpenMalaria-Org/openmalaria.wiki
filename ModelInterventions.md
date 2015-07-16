@@ -379,11 +379,12 @@ As the `pSelection` parameter hints, multiple options can be used with different
 
 ## Test-and-Treat ##
 
-Mass screen and treat, requires deployment of diagnostics as well as treatments.  Interventions involving diagnostic testing, and deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
+Mass screen and treat, requires deployment of diagnostics as well as treatments. The diagnostic used for screening is declared as part of the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics).
+Deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
 
 #### screen ####
 
-This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. The diagnostic used for screening is declared as part of the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics).
+This component does not directly affect humans, but simulates usage of a diagnostic then deploys one or more other components dependent on the outcome. 
 
 Example:
 
