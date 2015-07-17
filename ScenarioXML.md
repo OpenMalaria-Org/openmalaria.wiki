@@ -1,6 +1,6 @@
 # XML Basics #
 
-Scenarios are written in XML. There is a (long and confusing) standard describing XML [here](http://www.w3.org/TR/REC-xml/), and a (much more accessible) tutorial [here](http://www.w3schools.com/xml/default.asp). But all you really need to know about XML is that:
+Scenarios are written in XML. There is a (long and confusing) standard describing XML [here](http://www.w3.org/TR/REC-xml/), and a (much more accessible) tutorial [here](http://www.w3schools.com/xml/default.asp). The basic information is:
 
   1. The following things enclosed by angle brackets are called elements. Each one must be closed, either with the short form `<.../>` or the long form `<x>...</x>`.
 ```xml
