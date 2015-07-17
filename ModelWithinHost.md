@@ -47,7 +47,7 @@ Currently implemented models are:
 ## Specification of model variants ##
 
 The `<model>` element of the XML contains the specification of which of the different model variants is required.
-In addition the `<model>` element specifies the specific [parameter values](parameter-values) required for the the chosen variant.  The variant is specified by `<ModelOption>` sub-elements, as in the following example: 
+In addition the `<model>` element specifies the specific [parameter values](ModelWithinHost#parameter-values) required for the the chosen variant.  The variant is specified by `<ModelOption>` sub-elements, as in the following example: 
 
 ```xml
   <model>
