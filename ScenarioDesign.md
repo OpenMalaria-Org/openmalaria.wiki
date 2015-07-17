@@ -2,6 +2,14 @@
 
 Each **OpenMalaria** simulation corresponds to a single scenario defined by defined by one input file [written in XML](ScenarioXML). Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
 
+The XML input file describes:
+
+  * Fixed model parameters, usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles Gambiae_)
+  * Local transmission data
+  * Local health system data
+  * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
+  * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
+
 #### XML overview ####
 
 The Scenario files are written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML).
@@ -29,15 +37,17 @@ If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) C
 </om:scenario>
 ```
 
-Most of the details are not shown here. It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
+The following pages describe in Detail each of These components and the way to configure the XML:
 
-The XML input file describes:
+  * [Demography model](ModelDemography): configuration of population size and age distribution
+  * [Monitoring](Monitoring): configuration of the output.
+  * [Interventions](ModelInterventions): Enact some change in the simulation (e.g. administering vaccines, deploying bed nets or changing the health system). Also some "pseudo interventions" such recruit cohort members or uninfecting vectors.
+  * [Health system](ScenarioHealthSystem): configures treatment seeking behaviour, diagnosis and delivery, as well as some health outcomes. 
+  * [Transmission model](ModelTransmission): configures the model of the vector(s) carrying infections.
+  * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs.
+  * [Model](ScenarioDesign#within-host-models)
 
-  * Fixed model parameters, usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles Gambiae_)
-  * Local transmission data
-  * Local health system data
-  * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
-  * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
+It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
 
 The [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
@@ -51,29 +61,17 @@ Key:
 ```
 where the letters abcdefghijklmno represent the name of the XML element or attribute. 
 
-### Time line ###
-
-OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. It is less good at simulating low levels of transmission and when historical transmission does not follow some consistent seasonal pattern.
-
-Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys. [More details on time...](ModelTimeUpdates)
-
 #### Snippets ####
 
 A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios.
 
-The following pages describe the models used and the way to configure them via the XML:
-
-  * [Demography model](ModelDemography): configuration of population size and age distribution
-  * [Monitoring](Monitoring): configuration of the output.
-  * [Interventions](ModelInterventions): Enact some change in the simulation (e.g. administering vaccines, deploying bed nets or changing the health system). Also some "pseudo interventions" such recruit cohort members or uninfecting vectors.
-  * [Health system](ScenarioHealthSystem): configures treatment seeking behaviour, diagnosis and delivery, as well as some health outcomes. 
-  * [Transmission model](ModelTransmission): configures the model of the vector(s) carrying infections.
-  * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs.
-  * [Model](ScenarioDesign#within-host-models)
-
 # Overview #
 
 ## Simulation time and phases ##
+
+OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. It is less good at simulating low levels of transmission and when historical transmission does not follow some consistent seasonal pattern.
+
+Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys. [More details on time...](ModelTimeUpdates)
 
 The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year.
 
