@@ -1,5 +1,5 @@
 ### [Introduction](Home) 
-### Model structure and specification 
+### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
 	- [Sub Populations and cohorts](SubPopulations)
 - [Levels of Transmission](ScenarioTransmission)
@@ -37,7 +37,6 @@
 
 ### Technical Details ###
 - [Terminology](Terminology)
-- [Input files](ScenarioDesign)
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
 - [Current schema documentation (33)](GeneratedSchema33Doc)
