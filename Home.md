@@ -43,7 +43,7 @@ The value of a point estimate is greatly enhanced when the variability associate
 
 # Running **OpenMalaria** #
 
-There are several methods for running **OpenMalaria** simulations:
+Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML). There are several methods for running These simulations:
 
   * as a [stand-alone program](SetupOverview), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
 
@@ -53,9 +53,10 @@ Users with login credentials can also run **OpenMalaria** via:
 
   * the [OpenMalaria Portal](https://vecnet1.jcu.edu.au/)
 
-These are GUI-driven experiment designer and job submission systems, capable of deploying simulation experiments on different computer resources (They are at varying stages of development).
+These are GUI-driven experiment designer and job submission systems, capable of deploying simulations to different computer resources (They are at varying stages of development).  Usually, users will need to 
+run many distinct simulations to compare the effects of changes in model structure or Parameters, and hence to run [simulation experiments](ExperimentDesign) comprising many _scenarios_
 
-  * via the [BOINC](http://boinc.berkeley.edu/) volunteer computing platform http://www.malariacontrol.net/ and a semi-automated experiment design and analysis platform, capable of handling entire experiments of 10000-100000 scenarios.  If you would like to help the project by offering down-time on your computer to run simulations, join us at [malariacontrol.net](http://www.malariacontrol.net).
+  * Large numbers of simulations can be run on computer clusters or via the [BOINC](http://boinc.berkeley.edu/) volunteer computing platform http://www.malariacontrol.net/, using a semi-automated experiment design and analysis platform, capable of handling entire experiments of 10000-100000 scenarios.  If you would like to help the project by offering down-time on your computer to run simulations, join us at [malariacontrol.net](http://www.malariacontrol.net).
 
 # Code #
 
