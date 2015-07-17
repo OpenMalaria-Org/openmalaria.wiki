@@ -29,7 +29,7 @@ If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) C
 </om:scenario>
 ```
 
-Most of the details are not shown. It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
+Most of the details are not shown here. It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
 
 The XML input file describes:
 
@@ -59,21 +59,19 @@ Simulations have essentially two phases: a **warm-up phase** which is used to in
 
 #### Snippets ####
 
-A [library of XML snippets](snippets) has been started to collect templates and parameters useful in creating scenarios.
+A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios.
+
+The following pages describe the models used and the way to configure them via the XML:
+
+  * [Demography model](ModelDemography): configuration of population size and age distribution
+  * [Monitoring](Monitoring): configuration of the output.
+  * [Interventions](ModelInterventions): Enact some change in the simulation (e.g. administering vaccines, deploying bed nets or changing the health system). Also some "pseudo interventions" such recruit cohort members or uninfecting vectors.
+  * [Health system](ScenarioHealthSystem): configures treatment seeking behaviour, diagnosis and delivery, as well as some health outcomes. 
+  * [Transmission model](ModelTransmission): configures the model of the vector(s) carrying infections.
+  * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs.
+  * [Model](ScenarioDesign#within-host-models)
 
 ### Within-host models ###
-
-### Other models ###
-
-The following pages describe other models used:
-
-  * [Demography model](ModelDemography): configures population size and age distribution
-  * When designing a scenario, you will need to think about what kind of output is required. See [Monitoring](Monitoring) and the [list of available measures](XmlMonitoring).
-  * [Interventions](ModelInterventions): Enact some change in the simulation (e.g. administering vaccines, deploying bed nets or changing the health system). Also some "psuedo interventions" such recruit cohort members or uninfecting vectors.
-  * [Health system](ScenarioHealthSystem): configures treatment seeking behaviour, diagnosis and delivery, as well as some health outcomes. Two models are available, depending on the length of time-step used ([descriptions](ModelClinical)).
-  * [Transmission model](ModelTransmission): configures the model of the vector(s) carrying infections. [(Configuration.)](ScenarioTransmission)
-  * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs (1-day timestep only)
-
 
 ## Model of Natural History ##
 
@@ -97,3 +95,34 @@ Our standard set of 14 parameterisations for the 5-day timestep can be downloade
 https://github.com/SwissTPH/openmalaria.svn-archive/tree/master/download/experiments
 
 The `pharmacology` element is only required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source).
+
+# Overview #
+
+## Simulation time and phases ##
+
+The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year.
+
+Prior to simulating the outcomes of an intervention or steady-state scenario in what we term the **intervention phase**, the code runs through a **warm-up phase**.
+
+[More on time...](ModelTimeUpdates)
+
+## Model diagrams ##
+
+The diagram below gives a high-level view of the processes abstracted into a model. All model-specific behaviour is abstracted into one block, or model component. More detailed graphs restricted to
+the components of interest are available on some of the sub-model pages.
+
+Color key: green arrows increase a quantity, red arrows decrease a quantity. Shape key: oval
+nodes are processes affecting something, boxes surround models, and hexagonal nodes are
+quantities without a process in view of the diagram.
+
+### Population-oriented views ###
+
+Some perspectives for looking at model processes are those of [human population](ModelDemography) processes or of [mosquito population](ModelTransmission#vector-transmission) processes.
+
+### Infection cycle ###
+
+A common perspective is that of the malarial infection cycle. The following graph shows the cycle assumed by the model. Blood-stage parasite densities are
+one of the most important aspects here. The effects of interventions are not shown.
+
+![img/graphs/infection-cycle.png](img/graphs/infection-cycle.png)
+
