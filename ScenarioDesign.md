@@ -1,18 +1,18 @@
 # Scenarios #
 
-Each **OpenMalaria** simulation corresponds to a single scenario defined by defined by one input file [written in XML](ScenarioXML). Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
+Each **OpenMalaria** simulation corresponds to a single scenario defined by defined by one input file [written in [Extensible Markup Language (XML)](ScenarioXML). Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
 
-The XML input file describes:
+This wiki describes in detail each of the components of **OpenMalaria** and how they are configured in the XML in particular:
 
-  * Fixed model parameters, usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles Gambiae_)
-  * Local transmission data
-  * Local health system data
-  * Local interventions — e.g. changes to the health system, net deployment campaigns, larviciding interventions
-  * Monitoring configuration — what data is returned, how it is categorised and when surveys are collected
+  * [Fixed model parameters](ScenarioDesign#within-host-models), usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles gambiae_)
+  * The assumptions about [transmission](ModelTransmission) in the chosen setting.
+  * The assumptions about [case management](ScenarioHealthSystem): i.e.treatment seeking behaviour, diagnosis and delivery. 
+  * The assumptions about [Interventions](ModelInterventions) (e.g. administering vaccines, deploying bed nets or changing the health system). 
+  * Simulated human [population size and age distribution](ModelDemography)
+  * The required [outputs from the simulation](Monitoring) — what data is returned, how it is categorised.
 
 #### XML overview ####
 
-The Scenario files are written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML).
 If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) Copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
 ```xml
@@ -36,19 +36,6 @@ If you are not familiar with XML, consult the [XML basics](ScenarioXML) page.) C
   </model>
 </om:scenario>
 ```
-
-The following pages describe in Detail each of These components and the way to configure the XML:
-
-  * [Demography model](ModelDemography): configuration of population size and age distribution
-  * [Monitoring](Monitoring): configuration of the output.
-  * [Interventions](ModelInterventions): Enact some change in the simulation (e.g. administering vaccines, deploying bed nets or changing the health system). Also some "pseudo interventions" such recruit cohort members or uninfecting vectors.
-  * [Health system](ScenarioHealthSystem): configures treatment seeking behaviour, diagnosis and delivery, as well as some health outcomes. 
-  * [Transmission model](ModelTransmission): configures the model of the vector(s) carrying infections.
-  * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs.
-  * [Model](ScenarioDesign#within-host-models)
-
-It should be noted that `model/parameters/interval` is the time step (in days) to be used; only 1 and 5 are supported and each implies further restrictions on which models can be used. Further, `model/parameters/iseed` is the seed used to initialise the psuedo-random number generator; usually this should be different for each scenario in an experiment and a prime number.
-
 The [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
 Key:
