@@ -1,5 +1,5 @@
 - *[Introduction](Home)*
-- [Sequencing and time steps](ModelTimeUpdates)
+- *Model structure and specification*
 - [Human demography](ModelDemography)
 	- [Sub Populations and cohorts](SubPopulations)
 - [Levels of Transmission](ScenarioTransmission)
@@ -8,7 +8,8 @@
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
-- Interventions
+- [Sequencing and time steps](ModelTimeUpdates)
+- *Simulating Interventions*
 	- [Preventive Interventions](ModelInterventions)
 	- [Case management](ScenarioHealthSystem)
 	- [Pharmacology data](ScenarioPharmacology)
@@ -17,28 +18,28 @@
 	- [Decay of intervention effects](ModelDecayFunctions)
 	- [Pseudo-interventions and related functionality](ModelIntervMisc)
 	- [Deprecated Intervention specifications](InterventionsDeprecated)
-- [Monitoring systems](Monitoring)
+- *[Specifying output](Monitoring)*
 	- [Monitoring measures](XmlMonitoring)
+	- [Output formats](OutputFiles)
+	- [Experiments](ExperimentDesign)
 - *[Running simulations](OMUsage)*
 	- [Getting started (local simulations)](SetupOverview)
 		- [Compiled executables](Binaries)
 		- [Building from source](BuildSystem)
-	- [Input files](ScenarioDesign)
-		- [XML basics](ScenarioXML)
-	- [XML snippets](snippets)
-	- [Output formats](OutputFiles)
-	- [Experiments](ExperimentDesign)
-	- Tools
-		- [Windows utilities](UtilsWindows)
-		- [Scripts for running and analysing output](UtilsRunScripts)
-		- [Updating schema version](XmlUpdateScenario)
-		- [LiveGraph](LiveGraph)
-	- Technical Details
-		- ***[Current schema documentation (33)](GeneratedSchema33Doc)***
-		- [XML syntax (generated document)]
+- *Tools*
+	- [Windows utilities](UtilsWindows)
+	- [Scripts for running and analysing output](UtilsRunScripts)
+	- [Updating schema version](XmlUpdateScenario)
+	- [LiveGraph](LiveGraph)
+	- [Running scenarios](UtilsRunning)
+- *Technical Details*
+	- [Terminology](Terminology)
+	- [Current schema documentation (33)](GeneratedSchema33Doc)
+	- [XML syntax (generated document)]
 (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
-		- [Scenario XML](XmlScenario)
-		- [Running scenarios](UtilsRunning)
+	- [Input files](ScenarioDesign)
+	- [XML basics](ScenarioXML)
+	- [XML snippets](snippets)
 - *Code development*
 	- [Changelog](Changelog)
 	- [Source code](Code#Source_code)
@@ -47,6 +48,5 @@
 		- [Building on Mac](MacBuildOpenMalaria)
 		- [Building on Windows](WindowsBuildOpenMalaria)
 		- [Testing your build](TestSystem)
-- *[Terminology](Terminology)*
 - *[How to apply OpenMalaria to field sites](Instructions)*
 - *[Publications on OpenMalaria](References)*
