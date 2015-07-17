@@ -10,7 +10,7 @@ These different model variants are specified in the [`model` element of the XML]
 
 # Infection of humans #
 
-In all cases, the number of infections introduced is sampled from a Poisson Distribution.
+In all cases, the number of infections introduced at each time step is sampled from a Poisson Distribution.
 Model variants may differ in how exposure (measured by the Entomological Inoculation Rate) is translated into simulated of infections of the human host. 
 Implemented variants are:
   * InfectionIncidenceModel (the default): [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
@@ -116,6 +116,8 @@ For completeness the possible model options (which include bug fixes as well as 
 |INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
 |CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.|
 
+### Other components of the `model` element ###
+
 In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific parameters required for the chosen model variant, as follows:
 
 ```xml
@@ -136,7 +138,6 @@ In addition to the specification of the model variants, the `<model>` element co
   <model>
 ```      
 
-### `parameters` ###
 
 The `parameters` element This element also contains some attributes (placed _here_ for historical reasons):
 
