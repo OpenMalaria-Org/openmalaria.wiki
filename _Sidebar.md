@@ -19,7 +19,6 @@
 	- [Deprecated Intervention specifications](InterventionsDeprecated)
 - [Monitoring systems](Monitoring)
 	- [Monitoring measures](XmlMonitoring)
-- [Miscellaneous](ModelHumanMisc)
 - *[Running simulations](OMUsage)*
 	- [Getting started (local simulations)](SetupOverview)
 		- [Compiled executables](Binaries)
