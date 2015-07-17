@@ -30,15 +30,17 @@ To understand the structure of **OpenMalaria** scenarios, copy one of the `scena
 
 The XML file has several sections corresponding to specific model blocks.  This wiki describes in detail each of the components of **OpenMalaria** and how they are configured in the XML as follows:
 
-  * `<model.../>`: Models of [malaria dynamics in the absence of interventions](ModelWithinHost), parameterised with data from field studies. 
-  * `<demography .../>`: simulated human [population size and age distribution](ModelDemography)
-  * `<entomology .../>`: The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission) in the chosen setting.
-  * `<healthSystem .../>`: The assumptions about [case management](ScenarioHealthSystem): i.e.treatment seeking behaviour, diagnosis and delivery. 
-  * `<interventions .../>`: The assumptions about [Interventions](ModelInterventions) (e.g. administering vaccines, deploying bed nets or changing the health system). 
-  * `<parasiteGenetics .../>`:
-  * `<diagnostics .../>`:
-  * `<pharmacology .../>`:
-  * `<monitoring .../>` The required [outputs from the simulation](Monitoring) — what data is returned, how it is categorised.
+| XML element       | Content   | Description                                     |
+|:------------------|:----------|:------------------------------------------------|
+|`<model.../>`| Models of [malaria dynamics in the absence of interventions](ModelWithinHost)| Parameterised with data from field studies| 
+|`<demography .../>`| simulated human [population size and age distribution](ModelDemography)||
+|`<entomology .../>`| The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission)| Setting specific details including seasonality and vector characteristics|
+|`<healthSystem .../>`| The assumptions about [case management](ScenarioHealthSystem)| i.e.treatment seeking, coverage etc.|
+|`<interventions .../>`| The assumptions about [Interventions](ModelInterventions)| (e.g. administering vaccines, deploying bed nets or changing the health system)|
+|`<parasiteGenetics .../>`|||
+|`<diagnostics .../>`|||
+|`<pharmacology .../>`| Pharmacokinetics and Pharmacodynamics||
+|`<monitoring .../>`|The required [outputs from the simulation](Monitoring) |what data is returned, how it is categorised.|
 
 In addition, the [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
