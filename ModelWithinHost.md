@@ -46,8 +46,8 @@ Currently implemented models are:
 
 ## Specification of model variants ##
 
-The `<model>` element of the XML contains the specification of which of the different model variants is required. 
-These are determined by `<ModelOption>` subelements, as in the following example: 
+The `<model>` element of the XML contains the specification of which of the different model variants is required.
+In addition the `<model>` element specifies the specific [parameter values](parameter-values) required for the the chosen variant.  The variant is specified by `<ModelOption>` sub-elements, as in the following example: 
 
 ```xml
   <model>
@@ -116,7 +116,7 @@ For completeness the possible model options (which include bug fixes as well as 
 |INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
 |CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.|
 
-### Other components of the `model` element ###
+### Parameter values ###
 
 In addition to the specification of the model variants, the `<model>` element contains sub-elements specifying the health system memory, the age pattern of availability to mosquitoes, and the specific parameters required for the chosen model variant, as follows:
 
@@ -137,26 +137,10 @@ In addition to the specification of the model variants, the `<model>` element co
     </parameters> 
   <model>
 ```      
-
-
-The `parameters` element This element also contains some attributes (placed _here_ for historical reasons):
-
-  * `interval` — number of days in a time-step
-  * `iseed` — seed of random-number-generator
-  * `delta` — unused and removed in schema version 19
-  * `latentp` — number of timesteps by which blood-stage infection is delayed from biting
-
-1. A critical element here is which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
+1. The `interval` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
 1. The `iseed="2359"` attribute assigns the seed for the random number generator.
+1.`delta` — unused and removed in schema version 19
+1.`latentp` — number of timesteps by which blood-stage infection is delayed from receipt of a mosquito bite
+1. The '<parameter>' elements make up a list of the specific parameter values required by the chosen model variant.  The list of which parameters may be specified can be found here: [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (in some versions numbers, rather than names, are used to specify each parameter in the scenario file).The `parameters` element describes a list of parameters which are fitted. Usually, this section should be copied from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters.
 1. The `model` element also includes data for some [small human-related models](ModelHumanMisc).
 1. A `pharmacology` sub-element is required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source). 
-
-
-The `parameters` element describes a list of parameters which are fitted. Usually, one can just copy this section from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters. Ideally we should make a list of all fit parameter sets, together with the conditions under which they are valid, publically available somewhere.
-
-A list of which parameters may be specified can be found here: [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (the numbers, rather than names, are used to specify each parameter in scenario files).
-
-
-
-
-
