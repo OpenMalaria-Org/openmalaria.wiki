@@ -24,7 +24,7 @@
 - [Output formats](OutputFiles)
 - [Experiments](ExperimentDesign)
 
-### [Running simulations](OMUsage) ###
+### Running simulations ###
 - [Getting started (local simulations)](SetupOverview)
 - [Compiled executables](Binaries)
 - [Building from source](BuildSystem)
