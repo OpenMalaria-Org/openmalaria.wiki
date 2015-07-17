@@ -156,32 +156,10 @@ Finally, `scenario` contains a `model` element, grouping some of the data descri
 
 The `ModelOptions` sub-element is a list of binary options, in the same format as `SurveyOptions` (except here, bug-fix options default to true if not specified, while the rest still default to false). The available options are:
 
-
-
-&lt;placeholder&gt;
-
-
-
-(For now, see [ModelOptions.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/util/ModelOptions.h).)
-
 ### `clinical` ###
 
 The `clinical` element currently simply has a `healthSystemMemory` attribute: if, when a sickness bout occurs, the previous episode was less than or equal to this many time-steps ago, the new bout is considered a second case (second-line treatment may be used and the two bouts will likely be reported as a single episode). The `healthSystemMemory` is defined in time steps. In the 5 day model, a value of 6 corresponds to 35 days (_not the 30 days previously claimed_).
 
 (The main health-system description is [above](XmlScenario#health-system).)
-
-### `parameters` ###
-
-The `parameters` element describes a list of parameters which are fitted. Usually, one can just copy this section from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters. Ideally we should make a list of all fit parameter sets, together with the conditions under which they are valid, publically available somewhere.
-
-A list of which parameters may be specified can be found here: [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (the numbers, rather than names, are used to specify each parameter in scenario files).
-
-This element also contains some attributes (placed _here_ for historical reasons):
-
-  * `interval` — number of days in a time-step
-  * `iseed` — number to seed random-number-generator with
-  * `delta` — unused and removed in schema version 19
-  * `latentp` — number of timesteps by which blood-stage infection is delayed from biting
-
 
 
