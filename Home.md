@@ -17,7 +17,6 @@ The main applications of **OpenMalaria** are:
 
 ## Simulation of current malariological situations ##
 
-
 Simulations of _status quo_ malaria situations can be used to estimate parameters that have not been measured from field data.  For instance, models can be used to predict mortality rates from entomological data. Such simulations are also useful for validating the underlying models.
 
 ## Prediction of epidemiological impacts of interventions ##
@@ -71,6 +70,8 @@ The **OpenMalaria** development team includes staff of the [Swiss Tropical and P
 # References #
 
 The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References).
+
+Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [1](docs/1. Intro to OpenMalaria_1day_key attributes.pptx), [2](docs/2. Intro to OpenMalaria_1day_drug interventions.pptx), [3](docs/3. Intro to OpenMalaria_1day_vector interventions.pptx),
 
 # Offline Documentation #
 
