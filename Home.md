@@ -11,6 +11,13 @@ The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for
 
 For public discussion, please use the [OpenMalaria](http://groups.google.com/group/openmalaria) google group.   A glossary of useful terms related to OpenMalaria can be found [here](Terminology)
 
+
+# References and further information #
+
+The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References).
+
+Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [1](docs/1. Intro to OpenMalaria_1day_key attributes.pptx), [2](docs/2. Intro to OpenMalaria_1day_drug interventions.pptx), [3](docs/3. Intro to OpenMalaria_1day_vector interventions.pptx).
+
 # Applications #
 
 The main applications of **OpenMalaria** are:
@@ -66,12 +73,6 @@ The status of **OpenMalaria** software development is summarized on [ohlo.net](h
 # Team #
 
 The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](http://www.swisstph.ch/en/about-us/departments/epidemiology-and-public-health-eph/health-systems-research-and-dynamical-modelling/dynamical-modelling.html), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk).  Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx)
-
-# References #
-
-The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References).
-
-Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [1](docs/1. Intro to OpenMalaria_1day_key attributes.pptx), [2](docs/2. Intro to OpenMalaria_1day_drug interventions.pptx), [3](docs/3. Intro to OpenMalaria_1day_vector interventions.pptx),
 
 # Offline Documentation #
 
