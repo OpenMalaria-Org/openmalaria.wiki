@@ -29,20 +29,20 @@
 - *Tools*
 	- [Windows utilities](UtilsWindows)
 	- [Scripts for running and analysing output](UtilsRunScripts)
-	- [Updating schema version](XmlUpdateScenario)
 	- [LiveGraph](LiveGraph)
 	- [Running scenarios](UtilsRunning)
 - *Technical Details*
 	- [Terminology](Terminology)
+	- [Input files](ScenarioDesign)
+	- [XML basics](ScenarioXML)
 	- [Current schema documentation (33)](GeneratedSchema33Doc)
 	- [XML syntax (generated document)]
 (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
-	- [Input files](ScenarioDesign)
-	- [XML basics](ScenarioXML)
 	- [XML snippets](snippets)
 - *Code development*
 	- [Changelog](Changelog)
 	- [Source code](Code#Source_code)
+	- [Updating schema version](XmlUpdateScenario)
 	- [Building and Testing](BuildSystem)
 		- [Building on Linux](UnixBuildOpenMalaria)
 		- [Building on Mac](MacBuildOpenMalaria)
