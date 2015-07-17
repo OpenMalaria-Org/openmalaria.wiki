@@ -12,7 +12,7 @@ The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for
 For public discussion, please use the [OpenMalaria](http://groups.google.com/group/openmalaria) google group.   A glossary of useful terms related to OpenMalaria can be found [here](Terminology)
 
 
-# References and further information #
+## References and further information ##
 
 The project publishes descriptions of the models and their use in the scientific literature (mostly open access).  Selected publications can be found [here](References).
 
