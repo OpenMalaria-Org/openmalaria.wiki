@@ -8,7 +8,6 @@
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
-- [Sequencing and time steps](ModelTimeUpdates)
 - *Simulating Interventions*
 	- [Preventive Interventions](ModelInterventions)
 	- [Case management](ScenarioHealthSystem)
@@ -26,17 +25,18 @@
 	- [Getting started (local simulations)](SetupOverview)
 		- [Compiled executables](Binaries)
 		- [Building from source](BuildSystem)
-- *Tools*
+*Tools*
 	- [Windows utilities](UtilsWindows)
 	- [Scripts for running and analysing output](UtilsRunScripts)
 	- [LiveGraph](LiveGraph)
 	- [Running scenarios](UtilsRunning)
-- *Technical Details*
-	- [Terminology](Terminology)
-	- [Input files](ScenarioDesign)
-	- [XML basics](ScenarioXML)
-	- [Current schema documentation (33)](GeneratedSchema33Doc)
-	- [XML syntax (generated document)]
+*Technical Details*
+- [Terminology](Terminology)
+- [Input files](ScenarioDesign)
+- [Sequencing and time steps](ModelTimeUpdates)
+- [XML basics](ScenarioXML)
+- [Current schema documentation (33)](GeneratedSchema33Doc)
+- [XML syntax (generated document)]
 (https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
 	- [XML snippets](snippets)
 - *Code development*
