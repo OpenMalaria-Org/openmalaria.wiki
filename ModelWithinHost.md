@@ -136,8 +136,26 @@ In addition to the specification of the model variants, the `<model>` element co
   <model>
 ```      
 
-1. A critical element here is the `parameters` element which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
+### `parameters` ###
+
+The `parameters` element This element also contains some attributes (placed _here_ for historical reasons):
+
+  * `interval` — number of days in a time-step
+  * `iseed` — seed of random-number-generator
+  * `delta` — unused and removed in schema version 19
+  * `latentp` — number of timesteps by which blood-stage infection is delayed from biting
+
+1. A critical element here is which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
 1. The `iseed="2359"` attribute assigns the seed for the random number generator.
 1. The `model` element also includes data for some [small human-related models](ModelHumanMisc).
 1. A `pharmacology` sub-element is required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source). 
+
+
+The `parameters` element describes a list of parameters which are fitted. Usually, one can just copy this section from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters. Ideally we should make a list of all fit parameter sets, together with the conditions under which they are valid, publically available somewhere.
+
+A list of which parameters may be specified can be found here: [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (the numbers, rather than names, are used to specify each parameter in scenario files).
+
+
+
+
 
