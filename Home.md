@@ -43,7 +43,7 @@ The value of a point estimate is greatly enhanced when the variability associate
 
 # Running **OpenMalaria** #
 
-Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML). There are several methods for running These simulations:
+Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML). There are several methods for running these simulations:
 
   * as a [stand-alone program](SetupOverview), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
 
