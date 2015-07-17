@@ -30,13 +30,15 @@ To understand the structure of **OpenMalaria** scenarios, copy one of the `scena
 
 The XML file has several sections corresponding to specific model blocks.  This wiki describes in detail each of the components of **OpenMalaria** and how they are configured in the XML as follows:
 
-  * '<demography .../>': simulated human [population size and age distribution](ModelDemography)
-  * '<model.../>': Models of [malaria dynamics in the absence of interventions](ModelWithinHost), parameterised with data from field studies. 
-  * The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission) in the chosen setting.
-  *   <healthSystem .../>: The assumptions about [case management](ScenarioHealthSystem): i.e.treatment seeking behaviour, diagnosis and delivery. 
-  * '<interventions .../>': The assumptions about [Interventions](ModelInterventions) (e.g. administering vaccines, deploying bed nets or changing the health system). 
-
-  *   <monitoring .../> The required [outputs from the simulation](Monitoring) — what data is returned, how it is categorised.
+  * `<model.../>`: Models of [malaria dynamics in the absence of interventions](ModelWithinHost), parameterised with data from field studies. 
+  * `<demography .../>`: simulated human [population size and age distribution](ModelDemography)
+  * `<entomology .../>`: The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission) in the chosen setting.
+  * `<healthSystem .../>`: The assumptions about [case management](ScenarioHealthSystem): i.e.treatment seeking behaviour, diagnosis and delivery. 
+  * `<interventions .../>`: The assumptions about [Interventions](ModelInterventions) (e.g. administering vaccines, deploying bed nets or changing the health system). 
+  * `<parasiteGenetics .../>`:
+  * `<diagnostics .../>`:
+  * `<pharmacology .../>`:
+  * `<monitoring .../>` The required [outputs from the simulation](Monitoring) — what data is returned, how it is categorised.
 
 In addition, the [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
@@ -52,7 +54,7 @@ where the letters abcdefghijklmno represent the name of the XML element or attri
 
 ### Scenario element: `scenario` ###
 
-The primary element in the file is called "scenario" (this encapsulates everything else in the file, except the XML header line).
+The primary element in the XML file is called "scenario" (this encapsulates everything else in the file, except the XML header line).
 
 It has the following attributes:
 
@@ -63,8 +65,6 @@ It has the following attributes:
 | name              | string    | user-friendly name for the scenario             |
 | wuID              | int       | BOINC workunit number (automatically set when needed) |
 | assimMode         | 0 or 1    | removes 3 columns from output.txt for BOINC usage (use 0 for local scenarios) |
-
-
 
 ## Test scenarios, and snippets ##
 
