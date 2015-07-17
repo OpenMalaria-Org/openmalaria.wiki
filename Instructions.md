@@ -32,7 +32,7 @@ What you want to simulate (Step #2) will determine which model(s) to use from th
 
 -Interventions (human stage, mosquito stage, and/or “special” interventions)
 
-Full descriptions of each model and how they work can be found [here](ModelsOverview).
+Full descriptions of each model and how they work can be found by following links from [here](ModelsOverview).
 
 [Key attributes presentation](docs/1. Intro to OpenMalaria_1day_key attributes.pptx)
 
@@ -58,10 +58,7 @@ In general, the types of information include:
 
 -Human availability
 
-A full list of these parameters as well as their definitions can be found [here](ScenarioDesign).
-
-A description of the XML syntax required for the scenario files can be found
-[here](XmlScenario)
+A full list of these parameters as well as their definitions can be found by following links from [here](ScenarioDesign) as can descriptions of the XML syntax required for the scenario files.
 
 
 ## 5.	Gather data ##
