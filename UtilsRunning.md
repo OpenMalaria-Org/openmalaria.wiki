@@ -57,19 +57,17 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 | rm | del | Delete a file |
 | read | pause | Something to wait for user input |
 
+Scripts can be edited by a text editor.  We recommend the following utilities:
+
+  * Various text editors and archive Tools for [Windows](UtilsWindows)
+  * MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
+  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
+
 ### Methods of running **OpenMalaria** for advanced users ###
 
   * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
-
-### Editing Scenario XML files and scripts ###
-
-Scripts and XML Format configuration files can be edited by a text editor.  We recommend the following approaches:
-
-  * [Windows](UtilsWindows) — a convenient text editor, and archive tool
-  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
-  * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
-  * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
 
 ### Command line options of **OpenMalaria** ###
 
