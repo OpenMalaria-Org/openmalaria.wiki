@@ -34,6 +34,7 @@ What you want to simulate (Step #2) will determine which model(s) to use from th
 
 Full descriptions of each model and how they work can be found [here](ModelsOverview).
 
+[Key attributes presentation](docs/1. Intro to OpenMalaria_1day_key attributes.pptx)
 
 ## 4.	Design your scenario ##
 
