@@ -27,7 +27,7 @@ To understand the structure of **OpenMalaria** scenarios, copy one of the `scena
 </om:scenario>
 ```
 
-The XML file has several sections corresponding to specific model blocks. The primary element in the XML file is called "scenario" and encapsulates everything else in the file, except the XML header line.  This is described [below](ScenarioDesign#scenario-element-scenario). The following links provide detailed documentation of each of the components of **OpenMalaria** and how they are configured:
+The XML file has several sections corresponding to specific model blocks. The primary element in the XML file, called "scenario", encapsulates everything else in the file, except the XML header line and is described [below](ScenarioDesign#scenario-element-scenario). Detailed documentation of each of the other components and how they are configured can be found by following the links in the following table:
 
 | XML element       | Content   | Description                                     |
 |:------------------|:----------|:------------------------------------------------|
