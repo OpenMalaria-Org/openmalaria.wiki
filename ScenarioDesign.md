@@ -4,7 +4,7 @@ Each **OpenMalaria** simulation corresponds to a single scenario defined by defi
 
 This wiki describes in detail each of the components of **OpenMalaria** and how they are configured in the XML in particular:
 
-  * [Fixed model parameters](ScenarioDesign#within-host-models), usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles gambiae_)
+  * [Fixed model parameters](ModelWithinHost), usually derived from some study or a model fitting run. To some extent parameters may be adapted to local situations but many parameters are fairly broad in applicability (e.g. to _P. falciparum_ or _Anopheles gambiae_)
   * The assumptions about [transmission](ModelTransmission) in the chosen setting.
   * The assumptions about [case management](ScenarioHealthSystem): i.e.treatment seeking behaviour, diagnosis and delivery. 
   * The assumptions about [Interventions](ModelInterventions) (e.g. administering vaccines, deploying bed nets or changing the health system). 
