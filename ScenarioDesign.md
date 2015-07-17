@@ -5,8 +5,7 @@ Each **OpenMalaria** simulation corresponds to a single scenario defined by defi
 The main input to the simulator is a file generally called `scenario.xml` (though it may be named something different if the `--scenario FILE` command-line option is passed to **OpenMalaria**). 
 
 ## Editing Scenario XML ##
-
-Scripts and XML Format configuration files can be edited by a text editor.  We recommend the following approaches:
+XML configuration files can be edited by a text editor.  We recommend the following approaches:
 
   * [Windows](UtilsWindows) — indicates convenient text editors, and archive tools
   * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
