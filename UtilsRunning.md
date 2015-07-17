@@ -64,7 +64,7 @@ Scripts can be edited by a text editor.  We recommend the following utilities:
   * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
   * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
 
-### Methods of running **OpenMalaria** for advanced users ###
+#### Methods of running **OpenMalaria** for advanced users ####
 
   * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
