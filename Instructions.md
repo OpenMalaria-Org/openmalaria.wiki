@@ -8,15 +8,14 @@ OpenMalaria can be used for simulating _P. falciparum_ epidemiology in specific 
 
 The model is written in C++. In order to run the model you need to download the simulator that contains all the necessary code in an executable version. This is updated from time to time.  For instance, as of April 2011 the current version of the OpenMalaria schema was version 26.  Check back periodically to ensure you have the most up to date version. If you are in doubt contact the OpenMalaria administrator. To run the OpenMalaria simulator you need to create an XML file that contains all the data on malaria in your study area (described in later steps).
 
-A description of how to download OpenMalaria for a PC can be found
-[here](openmalariaTools).  Note: This interface to OpenMalaria is not available yet for Mac users –contact the administrator if you would like to run OpenMalaria on a Mac.
+A description of how to get started working with **OpenMalaria** can be found [here](SetupOverview).  
 
 ## 2.	Decide on what you will be simulating ##
 
 Before doing anything else, collaborate with the research team and/or control program managers in the study area (if possible) to ensure field data is available for what you want to simulate. For example, if the field study is a cohort where people are tested for malaria using rapid diagnostic tests (RDTs), you will be simulating patent infections. If the field study is an entomological study where mosquitoes are trapped, dissected and analyzed for sporozoites, you will be simulating number of infectious mosquitoes.
 
 The full list of outputs OpenMalaria is able to simulate can be found
-[here](XmlMonitoring).  Try to keep the number of outputs limited to 3 or 4 maximum for ease of analysis. The models are driven by the simulated Entomological Inoculation Rate (EIR), which is the main measure of transmission so this should ideally be one of the outputs if you are interested in simulating the effects of interventions on transmission.
+[here](XMLMonitoring).  Try to keep the number of outputs limited to 3 or 4 maximum for ease of analysis. The models are driven by the simulated Entomological Inoculation Rate (EIR), which is the main measure of transmission so this should ideally be one of the outputs if you are interested in simulating the effects of interventions on transmission.
 
 It is important for this step to happen early on because you don’t want to get to the end of running simulations and find out your analysis is not relevant in the field. It will help immensely if everyone is on the same page at the beginning with what you are simulating and why.
 
@@ -33,8 +32,6 @@ What you want to simulate (Step #2) will determine which model(s) to use from th
 -Interventions (human stage, mosquito stage, and/or “special” interventions)
 
 Full descriptions of each model and how they work can be found by following links from [here](ModelsOverview).
-
-[Key attributes presentation](docs/1. Intro to OpenMalaria_1day_key attributes.pptx)
 
 ## 4.	Design your scenario ##
 
