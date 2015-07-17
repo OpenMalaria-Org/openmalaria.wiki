@@ -6,9 +6,8 @@
 1. different ways of modeling parasite densities, and how they evolve over time in infected humans, described [here](ModelWithinHost#within-host-models).
 1. different [models for pathogenesis](ModelClinical).
 
-The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps. Several model variants with 1-day time steps have also been developed.
-
-The `<model>` element of the XML contains the specification of which of the different model variants is required. These are determined by `<ModelOption>` subelements, as in the following example: 
+The `<model>` element of the XML contains the specification of which of the different model variants is required. 
+These are determined by `<ModelOption>` subelements, as in the following example: 
 
 ```xml
   <model>
@@ -21,8 +20,19 @@ The `<model>` element of the XML contains the specification of which of the diff
     ....
 ```
 where each option is assigned a value of "true" or "false".  Options that are not included are by default "false".
-The possible options including bug fixes as well as model variant switches, are listed in the following table:
 
+The main choices to make with regards to the model to use is the [within-host / infection model](ModelWithinHost#asexual-infection-models):
+  * "Descriptive" model: 5-day time-step; several parameterizations have been fit for this model
+  * "Empirical" model: 1-day time-step; currently has not been parameterized
+  * Molineaux model: 1-day time-step; parameter fitting is currently in progress
+
+This will also determine which [clinical / health system model](ModelClinical) may be used:
+  * 5-day timestep model with simple cure/fail response to treatment and immediately determined clinical outcome
+  * 1-day timestep model: treatments use full PKPD modelling with a daily effect on parasite densities; clinical outcome determined by both the parasite density and clinical decisions.
+
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so after selecting the within-host model(s) to use, an appropriate pre-parameterised  `<model>...</model>` element should be obtained from (https://github.com/SwissTPH/openmalaria.svn-archive/tree/master/download/experiments), or from the standard set of 14 parameterisations for the 5-day timestep in the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day). **Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour**.
+
+For completeness the possible model options (which include bug fixes as well as model variant switches), are listed in the following table:
 
 | ModelOption | Purpose |
 |:--------------------|:-----------------------------------------------------------------------------------|
@@ -86,7 +96,10 @@ In addition to the specification of the model variants, the `<model>` element co
   <model>
 ```      
 
-Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so **users are strongly recommended to download pre-parameterised XML from the [snippet library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/v33/models%205-day). Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour.**
+1. A critical element here is the `parameters` element which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
+1. The `iseed="2359"` attribute assigns the seed for the random number generator.
+1. The `model` element also includes data for some [small human-related models](ModelHumanMisc).
+1. A `pharmacology` sub-element is required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source). 
 
 # Infection of humans #
 
