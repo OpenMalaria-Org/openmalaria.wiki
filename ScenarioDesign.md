@@ -71,31 +71,6 @@ The following pages describe the models used and the way to configure them via t
   * [Pharmacology data](ScenarioPharmacology): library of drug model parameters for use in simulation of antimalarial drugs.
   * [Model](ScenarioDesign#within-host-models)
 
-### Within-host models ###
-
-## Model of Natural History ##
-
-The `model` element of he scenario file defines the model of the natural history of an individual malaria infection. A critical element here is the `parameters` element which has an `interval="5"` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. Some models of natural history work on a 5-day time-step, and some on a 1-day time-step (which has extra capabilities but results in a more complex and slower model). Note that several other parts of the configuration are entered using units of the length of a time-step.
-
-The main choices to make with regards to the model to use is the [within-host / infection model](ModelWithinHost#asexual-infection-models):
-  * "Descriptive" model: 5-day time-step; several parameterizations have been fit for this model
-  * "Empirical" model: 1-day time-step; currently has not been parameterized
-  * Molineaux model: 1-day time-step; parameter fitting is currently in progress
-
-This will also determine which [clinical / health system model](ModelClinical) may be used:
-  * 5-day timestep model with simple cure/fail response to treatment and immediately determined clinical outcome
-  * 1-day timestep model: treatments use full PKPD modelling with a daily effect on parasite densities; clinical outcome determined by both the parasite density and clinical decisions
-
-After selecting the within-host model to use, an appropriate `<model>...</model>` element should be copied. Note that while the sub-elements of `model` (in particular `ModelOptions`) _can_ be changed, in theory they have an effect on the optimal paramerization(s), so changing them would result in an invalid model.
-
-The `model` element also includes data for some [small human-related models](ModelHumanMisc).
-
-Our standard set of 14 parameterisations for the 5-day timestep can be downloaded from the link below (models-VER-5-day.7z where VER is the [schema version](Changelog)). There are some example experiments listed alongside. You will need a [7-zip archive program](http://7-zip.org/).
-
-https://github.com/SwissTPH/openmalaria.svn-archive/tree/master/download/experiments
-
-The `pharmacology` element is only required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source).
-
 # Overview #
 
 ## Simulation time and phases ##
@@ -135,10 +110,6 @@ The main input to the simulator is an [XML](http://www.w3schools.com/xml/default
 ## Scope of documentation ##
 
 This documentation is intended to aid individuals modifying existing scenario files, either by hand or with the scenario editor currently under development.
-
-## Contents ##
-
-
 
 # Scenario element: `scenario` #
 
@@ -183,52 +154,6 @@ Timestep 0 will always correspond to the first of January (up to 5th Jan with a 
 Note: The largest `surveyTime` sub-element value determines the length of the intervention period (and thus the number of post-warmup time steps that the simulation will run; see [Model Time Updates.](ModelTimeUpdates)).
 
 The `ageGroup` element contains a list of `group` sub-elements, each of which has an `upperbound` attribute. These (and the `lowerbound` attribute of `ageGroup`) define the age-groups which reports are divided into. The age-group specified in output data is the index within these groups, ordered by age (youngest to oldest), with the first age-group having index `1`.
-
-## Deployment of interventions: `interventions` ##
-
-The `interventions` element is organized informally into three sections, first descriptions of interventions (without associating times), second continuous interventions, and third timed interventions.
-
-### Descriptions ###
-
-Intervention descriptions are, at this time, all direct sub-elements of `interventions` and not some other element.
-
-The `MDADescription` element is only required when using _Mass Drug Administration_ interventions on a one-day timestep. It can then take a `schedule` sub-element describing a treatment dose or schedule taken by individuals covered by the administration campaign. There are currently no adherence/dose size/quality effects varying this; i.e. individuals either are not covered by the campaign and receive nothing or are and receive the full schedule.
-
-The `vaccineDescription` element describes vaccines.
-
-The `iptiDescription` describes _Intermittent Preventive Treatment for Infants_ . One important point: including this element also enables the IPT drug/within-host model, which adds a protective effect to every treatment. (This behaviour could be changed in the future to use a separate model-option switch.)
-
-The `anopheles` element, if used, should be listed for each mosquito species (using the `mosquito` attribute to associate with one of the mosquito species specified in entomological data). Each may contain descriptions for _Insecticide Treated Net_ (`ITNDescription`), _Indoor Residual Spraying_ (`IRSDescription`) and a mosquito repellant (`VADescription` — _Vector Availability_) intervention. Theses have sub-elements describing a parameter as a Weibull decay curve. All three have a `deterrency` parameter; additionally `ITNDescription` has `preprandialKillingEffect` and `postprandialKillingEffect` (chance of killing a mosquito before or after feeding) and `IRSDescription` has `killingEffect` (chance of killing mosquito while resting) parameters.
-
-### Continuous: `continuous` ###
-
-Interventions with continuous deployment are described by a `continuous` element. This accepts sub-elements `vaccine`, `ITN` and `ipti` (see descriptions above); these may occur more than once. (They must be listed in order of type; that is all `vaccine` elements before any `ITN` elements, etc.) Each has the same type with the following attributes:
-
-| `targetAgeYrs` | Intervention has a chance of being given to the human at this exact point of age. |
-|:---------------|:----------------------------------------------------------------------------------|
-| `coverage` | Chance of human recieving intervention at given point of age. |
-| `begin` | First timestep at which this item becomes active (defaults to 0, the start of the intervention period). |
-| `end` | First timestep at which this item becomes deactive (defaults to the maximum value for an int, 2<sup>31</sup>-1). |
-
-Multiple elements may be used for each intervention, e.g. to administer at several time points or make the intervention active for multiple independant time periods (if end-time = begin-time for two items, they meet with no overlap).
-
-### Timed: `timed` ###
-
-Timed interventions correspond to mass deployment at a specific time point. The `timed` element accepts a list of `intervention` sub-elements, each of which describes interventions occuring at a time specified by its `time` attribute. The following interventions may occur (and should be listed in this order within each `intervention`):
-
-| `changeHS` | Replaces the current health-system description with a new one. Must be a complete description of the health system (contain an `ImmediateOutcomes` or `EventScheduler` element, and a `CFR` element, as with the usual `healthSystem` element) |
-|:-----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `changeEIR` | Replaces EIR data with new, daily, data described here. Data must be sufficient to last until the end of the simulation. |
-| `importedInfectionsPerThousandHosts` | Not an intervention, but deployed the same way: a floating-point number describing the chance each individual recieves an infection (hence number introduced is unlikely to be exactly the number specified) |
-| `MDA` | Mass drug administration (clears infections directly for models with a 5-day timestep and administers drugs for models with a 1-day timestep) |
-| `vaccinate` | Mass vaccination campaign |
-| `ITN` | Mass ITN-deployment |
-| `IRS` | IRS spray round |
-| `VectorAvailability` (VectorDeterrent) | Mass mosquito-repellent deployment (e.g. house spraying) |
-| `ipti` | Mass IPTi campaign |
-| `larviciding` | Mosquito emergence-rate reduction intervention. Has an `anopheles` sub-element for each mosquito sub-species, containing the attributes: `mosquito` (name of sub-species), `effectiveness` (proportional reduction in mosquito emergence), `duration` (number of days the intervention is effective for). |
-
-The `MDA` through to `ipti` interventions above are all mass deployment. Each has its deployment described by the following attributes: `maxAge` and `minAge` describe the age-range applicable in years (optional; they default to 100 and 0 respectively), and `coverage` specifies the chance that each individual receives the intervention.
 
 ## Drug parameters: `drug` ##
 
