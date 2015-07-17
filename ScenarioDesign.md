@@ -28,7 +28,7 @@ To understand the structure of **OpenMalaria** scenarios, copy one of the `scena
 </om:scenario>
 ```
 
-The XML file has several sections corresponding to specific model blocks.  This wiki describes in detail each of the components of **OpenMalaria** and how they are configured in the XML as follows:
+The XML file has several sections corresponding to specific model blocks. The primary element in the XML file is called "scenario" and encapsulates everything else in the file, except the XML header line.  This is described [below](ScenarioDesign#scenario-element-scenario). The following links provide detailed documentation of each of the components of **OpenMalaria** and how they are configured:
 
 | XML element       | Content   | Description                                     |
 |:------------------|:----------|:------------------------------------------------|
@@ -37,9 +37,9 @@ The XML file has several sections corresponding to specific model blocks.  This 
 |`<entomology .../>`| The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission)| Setting specific details including seasonality and vector characteristics|
 |`<healthSystem .../>`| The assumptions about [case management](ScenarioHealthSystem)| i.e.treatment seeking, coverage etc.|
 |`<interventions .../>`| The assumptions about [Interventions](ModelInterventions)| (e.g. administering vaccines, deploying bed nets or changing the health system)|
-|`<parasiteGenetics .../>`|||
-|`<diagnostics .../>`|||
-|`<pharmacology .../>`| Pharmacokinetics and Pharmacodynamics||
+|`<parasiteGenetics .../>`||Option in v33+ only |
+|`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option in v33+ only |
+|`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ModelDrug)| Option in v33+ only |
 |`<monitoring .../>`|The required [outputs from the simulation](Monitoring) |what data is returned, how it is categorised.|
 
 In addition, the [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
@@ -56,8 +56,6 @@ where the letters abcdefghijklmno represent the name of the XML element or attri
 
 ### Scenario element: `scenario` ###
 
-The primary element in the XML file is called "scenario" (this encapsulates everything else in the file, except the XML header line).
-
 It has the following attributes:
 
 | attribute         | data type | purpose                                         |
@@ -70,13 +68,11 @@ It has the following attributes:
 
 ## Test scenarios, and snippets ##
 
-Constructing scenario files from scratch can be challenging: pre-existing [test scenarios](UtilsRunning#test-scenarios) You can view our base scenario [here](https://github.com/SwissTPH/openmalaria/commits/master/schema/scenario.xsd). A [library of XML snippets](snippets) contains templates and parameters useful in creating Scenarios and should be used as templates for any specific application. 
+Constructing scenario files from scratch can be challenging: pre-existing [test scenarios](UtilsRunning#test-scenarios) You can view our base scenario [here](https://github.com/SwissTPH/openmalaria/commits/master/schema/scenario.xsd). A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios and should be used as templates for any specific application. 
 
 The [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. The [centre scenario](http://www.malariajournal.com/content/supplementary/1475-2875-11-20-s1.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point. The construction of a complete scenario file then entails checking that the correct XML code is included for each module of the program as listed [above](UtilsRunning#scenario-files). 
 
 If you have built OpenMalaria from source, all of its test scenarios can be run via the `RUN_TESTS` build target (IDEs), by running `make test`, with `ctest`, or with custom settings via the `test/run.py` script. These tools are mostly aimed at testing the OpenMalaria executable and are [documented on the BuildSystem page](BuildSystem#running-the-tests).
-
-
 
 ## Simulation time and phases ##
 
