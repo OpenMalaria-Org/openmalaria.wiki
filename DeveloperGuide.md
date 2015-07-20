@@ -1,0 +1,48 @@
+Developer Guide
+====
+
+_This Guide is intended for OpenMalaria Developers (original by @tph-thuering)_
+_It contains notes regarding Continuous Integration with github_
+
+Integrating new features
+----
+
+If you want to work on a new feature, please create a new feature-branch from master or develop.
+
+```
+git checkout master
+git checkout -b "YOUR_BRANCH_NAME"
+ "Do work here"
+git commit
+git push "YOUR_BRANCH_NAME"
+```
+
+Once you have a new feature ready you can merge it to a MAJOR branch (named "schema-NUMBER").
+
+How to update to a new version
+----
+
+If you have implemented a new feature or a bugfix, update the version like this:
+
+```
+echo "schema-33.1" > version.txt 
+git add version.txt 
+git commit -m "Bump version to schema-33.1"
+git tag schema-33.1
+git push --tags
+```
+
+This will create an openMalaria-binary for download. (This means you don't have to build manually anymore).
+
+If a tag is pushed to our github repository, the following happens:
+
+(_ci_ = Continuous Integration Service, travis-ci for Linux and OS X, appveyor for Windows)
+
+- _ci_ checks out our repository and tries to build it
+- _ci_ runs unittests and scenario tests and gives feedback
+- _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
+
+Currently (2015-07-20) builds are [Linux](https://github.com/SwissTPH/openmalaria/issues/66)-only.
+
+We are working on integration of [OS X builds](https://github.com/SwissTPH/openmalaria/issues/65) and [Windows](https://github.com/SwissTPH/openmalaria/issues/54) as well.
+For more information see: [Build infrastructure Milestone](https://github.com/SwissTPH/openmalaria/milestones/Build%20infrastructure)
