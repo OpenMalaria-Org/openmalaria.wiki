@@ -1,6 +1,3 @@
-Developer Guide
-====
-
 _This Guide is intended for OpenMalaria Developers (original by @tph-thuering)_
 _It contains notes regarding Continuous Integration with github_
 
