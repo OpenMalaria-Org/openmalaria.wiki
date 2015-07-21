@@ -7,11 +7,11 @@ Use semantic versioning as follows:
 
 "schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1`
 
-- Increase MAJOR number when the XML is changed or there are bigger changes to OpenMalaria
-- Increase MINOR number when a small feature is added without changes to the XML
-- Increase PATCH number for bugfixes
+- Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible (possibly excepting changes which only affect a small number of XMLs), or when changes are very significant.
+- Increase MINOR number when a small feature is added and XML syntax changes do not render (most) XMLs written for the previous release incompatible.
+- Increase PATCH number for bug fix releases.
 
-The file version.txt should reflect the version.
+The file version.txt should reflect the version, and model/util/DocumentLoader.h should have the MAJOR number.
 Use "schema-MAJOR-dev" when working on a major feature, while MAJOR is the next version. 
 Or use "schema-MAJOR.MINOR-dev" when working on a minor feature.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
