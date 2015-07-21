@@ -12,7 +12,7 @@ Use semantic versioning as follows:
 - Increase PATCH number for bugfixes
 
 The file version.txt should reflect the version.
-Use "schema-MAJOR-dev" when working on a major feature, while MAJOR is the next version and remove "-dev" after finishing. 
+Use "schema-MAJOR-dev" when working on a major feature, while MAJOR is the next version. 
 Or use "schema-MAJOR.MINOR-dev" when working on a minor feature.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
 
