@@ -39,6 +39,8 @@ If a tag is pushed to our github repository, the following happens:
 - _ci_ runs unittests and scenario tests and gives feedback
 - _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
 
+For example see this build for a bugfix (schema-33.0.1): https://travis-ci.org/SwissTPH/openmalaria/builds/71915483#L528
+
 Currently (2015-07-20) builds are [Linux](https://github.com/SwissTPH/openmalaria/issues/66)-only.
 
 We are working on integration of [OS X builds](https://github.com/SwissTPH/openmalaria/issues/65) and [Windows](https://github.com/SwissTPH/openmalaria/issues/54) as well.
