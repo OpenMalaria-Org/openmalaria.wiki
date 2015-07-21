@@ -18,7 +18,19 @@ Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, 
 
 Tags and branches
 ----
+Development usually happens in feature-branches. This means:
+A developer who wants to work on a new feature creates a branch with a specific name based on master or develop.
 
+A feature-branch name should be speaking. For example: `vivax-bloodstage-update`
+
+OpenMalaria has multiple different versions in development but only 2 types of builds will be published:
+
+- release     (new version with either no change to the XML or a new MAJOR version which changes XML)
+- pre-release (new MAJOR version which is being worked on, but not all features are ready for release)
+
+A release or pre-release only happens when people want to use the new version and don't want or are not able to compile it themselves and need an executable of openMalaria to run on their computer or cluster.
+
+Releases are partially automated. If you want to release a new version you can tag a specific commit with the version-name and our continuous integration service will build binaries and upload them to [Github Releases](https://github.com/blog/1547-release-your-software)
 
 Integrating new features
 ----
