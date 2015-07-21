@@ -1,20 +1,40 @@
 _This Guide is intended for OpenMalaria Developers (original by @tph-thuering)_
 _It contains notes regarding Continuous Integration with github_
 
+Versioning
+----
+Use semantic versioning as follows:
+
+"schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1`
+
+- Increase MAJOR number when the XML is changed or there are bigger changes to OpenMalaria
+- Increase MINOR number when a small feature is added without changes to the XML
+- Increase PATCH number for bugfixes
+
+The file version.txt should reflect the version.
+Use "schema-MAJOR-dev" when working on a major feature, while MAJOR is the next version and remove "-dev" after finishing. 
+Or use "schema-MAJOR.MINOR-dev" when working on a minor feature.
+Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
+
+Tags and branches
+----
+
+
 Integrating new features
 ----
 
-If you want to work on a new feature, please create a new feature-branch from master or develop.
+If you want to work on a new feature, please create a new feature-branch from master or develop depending on urgency and other features.
 
 ```
 git checkout master
-git checkout -b "YOUR_BRANCH_NAME"
+git checkout -b "YOUR_FEATURE_BRANCH_NAME"
  "Do work here"
 git commit
-git push "YOUR_BRANCH_NAME"
+git push "YOUR_FEATURE_BRANCH_NAME"
 ```
 
-Once you have a new feature ready you can merge it to a MAJOR branch (named "schema-NUMBER").
+Once you have a new feature ready you can merge it to a MAJOR __branch__ (named "schema-NUMBER").
+
 
 How to update to a new version
 ----
