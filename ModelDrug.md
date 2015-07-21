@@ -22,7 +22,7 @@ The methodology required to simulate a one-compartment absorption-conversion PK 
 
 ### Two or three-compartment PK model (v34 and later) ###
 
-The methodology required to simulate a three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](http://github.com/SwissTPH/openmalaria/wiki/docs/pkpd3compeq.pdf) ).
+The methodology required to simulate a three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
 
 Note a two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
