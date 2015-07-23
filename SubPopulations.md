@@ -41,13 +41,12 @@ Following the intervention model parameters (in this case, `PEV`, but the same a
 
 | Option | Functionality | Purpose |
 |:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
-| _After x years_  | remove individuals from the sub-population when the time since the last deployment of this cohort to this human exceeds x years.
- | Intended for simulating trials with fixed duration of follow-up |
+| _After x years_  | remove individuals from the sub-population when the time since the last deployment of this cohort to this human exceeds x years.| Intended for simulating trials with fixed duration of follow-up |
 | _First bout only_ | remove individuals from the sub-population at the start of the first episode (start of a clinical bout) since they were recruited into the sub-population. | Intended for measuring time to first episode with active case detection |
 | _First treatment only_  | remove individuals from the sub-population when they first seek treatment after recruitment into the sub-population| Intended for measuring time to first episode with passive case detection |
 | _First infection only_  | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection after recruitment into the sub-population | Intended for measuring time to first infection, using active case detection |
 
-These are enabled via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership). None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
+These are enabled via the `afterYears`, `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership). None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
 
 ### Restriction of intervention deployment ###
 
