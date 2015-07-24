@@ -45,6 +45,10 @@ git commit
 git push "YOUR_FEATURE_BRANCH_NAME"
 ```
 
+If you work on a new feature and using a test scenario you can change .travis.yml to use
+`test/run.py SCENARIO` instead of the whole test sequence `ctest`.
+But please revert this change once you want to merge.
+
 Once you have a new feature ready you can merge it to a MAJOR __branch__ (named "schema-NUMBER").
 
 
