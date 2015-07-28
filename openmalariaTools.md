@@ -1,3 +1,5 @@
+__Note: This software is unmaintained__
+
 A GUI frontend for managing, creating and running local experiments.
 
 # Introduction #
