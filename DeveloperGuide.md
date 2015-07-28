@@ -12,9 +12,38 @@ Use semantic versioning as follows:
 - Increase PATCH number for bug fix releases.
 
 The file version.txt should reflect the version, and model/util/DocumentLoader.h should have the MAJOR number.
-Use "schema-MAJOR-dev" when working on a major feature, while MAJOR is the next version. 
-Or use "schema-MAJOR.MINOR-dev" when working on a minor feature.
+Use "schema-MAJOR-BRANCH" when working on a major feature, while MAJOR is the next version.
+Or use "schema-MAJOR.MINOR-BRANCH" when working on a minor feature.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
+
+openMalaria versions in the master branch don't have the "-BRANCH" suffix.
+
+Testing the version number of a openMalaria executable
+----
+
+You can see the openMalaria version just run this command:
+```
+./openMalaria --version
+```
+and the output looks like this:
+```
+OpenMalaria simulator of malaria epidemiology and control.
+For more information, see https://github.com/SwissTPH/openmalaria/wiki
+
+	schema version: 	34
+	program version:	schema-34-develop
+
+OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
+and Liverpool School Of Tropical Medicine.
+
+OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+are welcome to redistribute it under certain conditions. See the file COPYING
+or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
+redistribution.
+```
+for example: https://travis-ci.org/SwissTPH/openmalaria/builds/73035096#L573
+
+Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update) (pending)
 
 Tags and branches
 ----
