@@ -81,8 +81,6 @@ Simulations have essentially two phases: a **warm-up phase** which is used to in
 
 The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year.
 
-Prior to simulating the outcomes of an intervention or steady-state scenario in what we term the **intervention phase**, the code runs through a **warm-up phase**.
-
 [More on time...](ModelTimeUpdates)
 
 ## Model diagrams ##
