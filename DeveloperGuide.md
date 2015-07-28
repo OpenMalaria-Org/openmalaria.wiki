@@ -43,7 +43,7 @@ redistribution.
 ```
 for example: https://travis-ci.org/SwissTPH/openmalaria/builds/73035096#L573
 
-Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update) (pending)
+Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update) (merge into develop pending)
 
 Tags and branches
 ----
