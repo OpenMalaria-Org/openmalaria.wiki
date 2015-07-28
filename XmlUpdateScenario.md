@@ -2,7 +2,7 @@
 
 Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
 
-_Instructions will be added soon, if not please contact me (@tph-thuering)_
+_Instructions will be added soon, if not please mention me in #64 (@tph-thuering)_
 
 # Before schema-version 32 #
 
