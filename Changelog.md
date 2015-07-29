@@ -23,6 +23,11 @@ Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
 * New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
 	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
 
+Vivax:
+----
+TODO
+
+
 __Backwards-compatible schema changes__
 ----
 
