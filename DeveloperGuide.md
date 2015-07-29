@@ -3,21 +3,24 @@ _It contains notes regarding Continuous Integration with github_
 
 Versioning
 ----
-Use semantic versioning as follows:
+Everytime a new version of openMalaria needs to be built from source code to binary form, a decision has to be made how it is called.
 
-* releases
+openMalaria uses two kind of release names
+
+* releases, which are used for stable versions
   * `schema-MAJOR.MINOR.PATCH` e.g.: `schema-33.0.1`
-* pre-releases
-  * `schema-MAJOR[|.MINOR]-BRANCH` e.g.: `schema-34-vivax-bloodstage-update`
+* pre-releases, which are used for development versions
+  * `schema-MAJOR[|.MINOR]-BRANCH[-NUMBER]` e.g.: `schema-34-vivax-bloodstage-update-3`
 
+As a guideline, the following rules apply:
 
-- Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible (possibly excepting changes which only affect a small number of XMLs), or when changes are very significant.
-- Increase MINOR number when a small feature is added and XML syntax changes do not render (most) XMLs written for the previous release incompatible.
-- Increase PATCH number for bug fix releases.
+- Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible
+- Increase (or add) MINOR number when a small feature is added (e.g. backports from development versions) and XML syntax changes do not render XMLs written for the previous release incompatible e.g. annotation for documentation updates.
+- Increase (or add) PATCH number for bugfix releases.
 
 The file version.txt should reflect the version, and model/util/DocumentLoader.h should have the MAJOR number.
-Use "schema-MAJOR-BRANCH" when working on a major feature, while MAJOR is the next version.
-Or use "schema-MAJOR.MINOR-BRANCH" when working on a minor feature.
+
+Use "schema-MAJOR-BRANCH-NUMBER" when working on one or more features, while MAJOR is the next version.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
 
 openMalaria versions in the master branch (=release) don't have the "-BRANCH" suffix.
