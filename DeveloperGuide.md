@@ -31,7 +31,7 @@ OpenMalaria simulator of malaria epidemiology and control.
 For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
 	schema version: 	34
-	program version:	schema-34-develop
+	program version:	schema-33.1
 
 OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
 and Liverpool School Of Tropical Medicine.
@@ -43,7 +43,12 @@ redistribution.
 ```
 for example: https://travis-ci.org/SwissTPH/openmalaria/builds/73035096#L573
 
-Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update) (merge into develop pending)
+You can use the program version name to find the right version of the source code and executables.
+`https://github.com/SwissTPH/openmalaria/releases/tag/ + schema-33.1`
+=> https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1
+
+
+Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update)
 
 Tags and branches
 ----
@@ -89,8 +94,8 @@ If you have implemented a new feature or a bugfix, update the version like this:
 ```
 echo "schema-33.1" > version.txt 
 git add version.txt 
-git commit -m "Bump version to schema-33.1"
-git tag schema-33.1
+git commit -m "Bump version to `cat version.txt`"
+git tag `cat version.txt`
 git push --tags
 ```
 
