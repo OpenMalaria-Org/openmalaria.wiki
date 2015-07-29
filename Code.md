@@ -37,7 +37,7 @@ Current branches include `master` (mirrors the latest release), `schema-30` etc.
 | `ross-stat-dump` | Special-use extra outputs | closed without merge | Sept 2014 |
 | `DecisionTree` | Development of new health system model | merged | Sept 2014 |
 | `s31-vivax` | Development of a simple Vivax model for OM | merged | Apr 2014 |
-| `vaccine-schedules` | Alternative way of implementing vaccine repeat doses; an alternative solution was found | abandoned | Jan 2014 |
+| `vaccine-schedules` | Alternative way of implementing vaccine repeat doses; a simpler solution was found | abandoned | Jan 2014 |
 | `DIReview` | Review of "DescriptiveInfection" code | merged | Oct 2012 |
 | `input_mode_host_seeking` | ? | closed/merged | Sept 2012 |
 | `mosquito-elimination` | Pseudo-interventions to kill mosquitos | merged | June 2012 |
