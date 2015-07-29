@@ -5,10 +5,10 @@ Versioning
 ----
 Use semantic versioning as follows:
 
-* stable releases
-  * "schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1` or 
-* development releases
-  * "schema-MAJOR[|.MINOR]-BRANCH" for example: `schema-34-vivax-bloodstage-update`
+* releases
+  * `schema-MAJOR.MINOR.PATCH` e.g.: `schema-33.0.1`
+* pre-releases
+  * `schema-MAJOR[|.MINOR]-BRANCH` e.g.: `schema-34-vivax-bloodstage-update`
 
 
 - Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible (possibly excepting changes which only affect a small number of XMLs), or when changes are very significant.
@@ -20,7 +20,7 @@ Use "schema-MAJOR-BRANCH" when working on a major feature, while MAJOR is the ne
 Or use "schema-MAJOR.MINOR-BRANCH" when working on a minor feature.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
 
-openMalaria versions in the master branch (=stable) don't have the "-BRANCH" suffix.
+openMalaria versions in the master branch (=release) don't have the "-BRANCH" suffix.
 
 Testing the version number of a openMalaria executable
 ----
