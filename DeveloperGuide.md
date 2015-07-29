@@ -5,8 +5,11 @@ Versioning
 ----
 Use semantic versioning as follows:
 
-* stable releases: "schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1` or 
-* development releases: "schema-MAJOR-BRANCH" for example: `schema-34-vivax-bloodstage-update`
+* stable releases
+  * "schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1` or 
+* development releases
+  * "schema-MAJOR[|.MINOR]-BRANCH" for example: `schema-34-vivax-bloodstage-update`
+
 
 - Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible (possibly excepting changes which only affect a small number of XMLs), or when changes are very significant.
 - Increase MINOR number when a small feature is added and XML syntax changes do not render (most) XMLs written for the previous release incompatible.
