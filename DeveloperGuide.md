@@ -34,7 +34,7 @@ and the output looks like this:
 OpenMalaria simulator of malaria epidemiology and control.
 For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-	schema version: 	34
+	schema version: 	33
 	program version:	schema-33.1
 
 OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
