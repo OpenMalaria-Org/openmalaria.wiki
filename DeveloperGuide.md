@@ -5,7 +5,8 @@ Versioning
 ----
 Use semantic versioning as follows:
 
-"schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1`
+* stable releases: "schema-MAJOR.MINOR.PATCH" for example: `schema-33.0.1` or 
+* development releases: "schema-MAJOR-BRANCH" for example: `schema-34-vivax-bloodstage-update`
 
 - Increase MAJOR number when there are changes to the XML syntax rendering old scenario files incompatible (possibly excepting changes which only affect a small number of XMLs), or when changes are very significant.
 - Increase MINOR number when a small feature is added and XML syntax changes do not render (most) XMLs written for the previous release incompatible.
@@ -16,7 +17,7 @@ Use "schema-MAJOR-BRANCH" when working on a major feature, while MAJOR is the ne
 Or use "schema-MAJOR.MINOR-BRANCH" when working on a minor feature.
 Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
 
-openMalaria versions in the master branch don't have the "-BRANCH" suffix.
+openMalaria versions in the master branch (=stable) don't have the "-BRANCH" suffix.
 
 Testing the version number of a openMalaria executable
 ----
@@ -47,7 +48,6 @@ You can use the program version name to find the right version of the source cod
 `https://github.com/SwissTPH/openmalaria/releases/tag/ + schema-33.1`
 => https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1
 
-
 Semantic versioning has been implemented in this feature branch: [`semantic-versioning-update`](https://github.com/SwissTPH/openmalaria/commits/semantic-versioning-update)
 
 Tags and branches
@@ -64,7 +64,9 @@ OpenMalaria has multiple different versions in development but only 2 types of b
 
 A release or pre-release only happens when people want to use the new version and don't want or are not able to compile it themselves and need an executable of openMalaria to run on their computer or cluster.
 
-Releases are partially automated. If you want to release a new version you can tag a specific commit with the version-name and our continuous integration service will build binaries and upload them to [Github Releases](https://github.com/blog/1547-release-your-software)
+Releases are partially automated. If you want to release a new version you can tag a specific commit with the version-name and our continuous integration service will build binaries and upload them to [Github Releases](https://github.com/blog/1547-release-your-software).
+
+The build will be available under the URL `https://github.com/SwissTPH/openmalaria/releases/tag/YOUR_TAG_NAME`.
 
 Integrating new features
 ----
