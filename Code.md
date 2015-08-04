@@ -24,11 +24,11 @@ OpenMalaria branches
 
 The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `master` branch, or for the very latest code, use the `develop` branch.
 
-New changes should be committed to the `develop` branch or a *topic* branch forked from `develop`. For an explanation of the branch system see [*A successful git branching model*](http://nvie.com/posts/a-successful-git-branching-model/).
+New changes should be committed to the `develop` branch or a *feature* branch forked from `develop`. For an explanation of the branch system see [*A successful git branching model*](http://nvie.com/posts/a-successful-git-branching-model/).
 
-Current branches include `master` (mirrors the latest release), `schema-30` etc. (release branches which receive only minor fixes after creation), `develop` (the main branch for development, but does not contain work done in topic branches before completion, and *topic branches*:
+Current branches include `master` (mirrors the latest release), `schema-30` etc. (release branches which receive only minor fixes after creation), `develop` (the main branch for development, but does not contain work done in feature branches before completion, and *feature branches*:
 
-| **topic branch** | **purpose** | **status** | **last active** |
+| **feature branch** | **purpose** | **status** | **last active** |
 |------------------|-------------|------------|-----------------|
 | `vivax-mass-primaquine` | Vivax + mass Primaquine treatment intervention | WIP | August 2015 |
 | `appveyor-build`   | Windows build system testing with Appveyor continuous integration | WIP        | June 2015       |
