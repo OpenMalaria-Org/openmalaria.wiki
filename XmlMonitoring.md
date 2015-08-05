@@ -38,9 +38,9 @@ The "second column" column indicates the meaning of the contents of the second c
 | 8 | totalPatentInf  | age group |y | The sum of all detectable infections (where blood stage parasite density is above the detection limit) across all human hosts.  Includes super-infections.|
 | 9 |  |  |  | (removed) |
 | 10 | sumPyrogenThresh  | age group |y |  Sum of the pyrogenic threshold |
-| 11 | nTreatments1  | age group |24| number of treatments (1st line) (added to 1-day model in 24.1) |
-| 12 | nTreatments2  | age group |24| number of treatments (2nd line) (added to 1-day model in 24.1) |
-| 13 | nTreatments3  | age group |24| number of treatments (inpatient) (added to 1-day model in 24.1) |
+| 11 | nTreatments1  | age group |24| number of treatments (1st line) [see notes][#treatments] |
+| 12 | nTreatments2  | age group |24| number of treatments (2nd line) [see notes][#treatments] |
+| 13 | nTreatments3  | age group |24| number of treatments (inpatient) [see notes][#treatments] |
 | 14 | nUncomp  | age group |24|  number of episodes (uncomplicated) An episode of uncomplicated malaria is a period during which an individual has symptoms caused by malaria parasites present at the time of illness, where the symptoms do not qualifying as severe malaria.  The maximum length of the period of an episode is referred to as the health system memory and is generally set to 30 days: illness recurring within this period counts as the same episode.  Illness recurring over a longer duration than this is counted as more than one episode.   An illness caused by a pathogen other than malaria does not count as a malaria episode even if there is incidental parasitemia |
 | 15 | nSevere  | age group |24|  number of episodes (severe) Severe malaria is a potentially life-threatening  disease, diagnosable by clinical or laboratory evidence of vital organ dysfunction, requiring in-patient care. An episode of severe malaria is a period during which an individual has symptoms, qualifying as severe malaria, caused by malaria parasites present at the time of illness.  As with uncomplicated malaria, the maximum duration of an episode is set to the health system memory: illness recurring over a longer duration than this is counted as more than one episode.   |
 | 16 | nSeq  | age group |24|  recovered cases with sequelae |
@@ -167,6 +167,16 @@ The following table lists the measures that can be monitored in this way. The 'v
 | requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
 
 There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table above.
+
+## Notes ##
+
+### Treatments ###
+
+Reporting of treatments was added to the 1-day models in version 24.1.
+
+As of the next version of OpenMalaria released after 2015-08-05 (probably 34.x), `nTreatments1`/`2`/`3` are used to count the number of blood-stage treatments used and do not count liver-stage treatments, with the following exceptions: the ImmediateOutcomes model reports a treatment whenever cure rate and compliance probabilities indicate that one should be given; however it is possible that the health-system could have treatment actions configured to do nothing or administer liver-stage treatments only.
+
+`nPQTreatments` reports usage of any liver-stage treatments (from version 34.x as above) and thus is not Primaquine-specific.
 
 ### Missing values ###
 
