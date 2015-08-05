@@ -38,9 +38,9 @@ The "second column" column indicates the meaning of the contents of the second c
 | 8 | totalPatentInf  | age group |y | The sum of all detectable infections (where blood stage parasite density is above the detection limit) across all human hosts.  Includes super-infections.|
 | 9 |  |  |  | (removed) |
 | 10 | sumPyrogenThresh  | age group |y |  Sum of the pyrogenic threshold |
-| 11 | nTreatments1  | age group |24| number of treatments (1st line) [see notes][XmlScenario#treatments] |
-| 12 | nTreatments2  | age group |24| number of treatments (2nd line) [see notes][XmlScenario#treatments] |
-| 13 | nTreatments3  | age group |24| number of treatments (inpatient) [see notes][XmlScenario#treatments] |
+| 11 | nTreatments1  | age group |24| number of treatments (1st line) [see notes](XmlScenario#treatments) |
+| 12 | nTreatments2  | age group |24| number of treatments (2nd line) [see notes](XmlScenario#treatments) |
+| 13 | nTreatments3  | age group |24| number of treatments (inpatient) [see notes](XmlScenario#treatments) |
 | 14 | nUncomp  | age group |24|  number of episodes (uncomplicated) An episode of uncomplicated malaria is a period during which an individual has symptoms caused by malaria parasites present at the time of illness, where the symptoms do not qualifying as severe malaria.  The maximum length of the period of an episode is referred to as the health system memory and is generally set to 30 days: illness recurring within this period counts as the same episode.  Illness recurring over a longer duration than this is counted as more than one episode.   An illness caused by a pathogen other than malaria does not count as a malaria episode even if there is incidental parasitemia |
 | 15 | nSevere  | age group |24|  number of episodes (severe) Severe malaria is a potentially life-threatening  disease, diagnosable by clinical or laboratory evidence of vital organ dysfunction, requiring in-patient care. An episode of severe malaria is a period during which an individual has symptoms, qualifying as severe malaria, caused by malaria parasites present at the time of illness.  As with uncomplicated malaria, the maximum duration of an episode is set to the health system memory: illness recurring over a longer duration than this is counted as more than one episode.   |
 | 16 | nSeq  | age group |24|  recovered cases with sequelae |
@@ -98,7 +98,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |
-| 63 | nPQTreatments | age group | y | Number of liver-stage treatments administered [see notes][XmlScenario#treatments] |
+| 63 | nPQTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlScenario#treatments) |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
 
 #### Added in schema 33 ####
