@@ -61,12 +61,12 @@ As a guideline, the following rules apply for releases:
 
 Pre-Releases
 -----
-A pre-release of openMalaria is considered a version which has new models implemented in a state we do __not__ consider as stable and tested.
+Pre-Releases are new schema version which is being worked on, but not all features are ready for a release.
+It is considered a version which has new models implemented in a state we do __not__ consider as stable and tested.
 
 Regards to the XML Schema definition, this means there will be changes in a way that requires updates on older scenario XMLs.
 
-Use "schema-MAJOR-BRANCH-NUMBER" when working on one or more features, while MAJOR is the next version.
-Bugfixes can still use "schema-MAJOR.MINOR" while working in a separate branch, but must be updated to "schema-MAJOR.MINOR.PATCH" once this branch gets merged to develop or a schema-branch.
+Use `schema-MAJOR-BRANCH-NUMBER` when working on one or more features, while MAJOR is the next version.
 
 Tags and branches
 ----
@@ -75,12 +75,7 @@ A developer who wants to work on a new feature creates a branch with a specific 
 
 A feature-branch name should be speaking. For example: `vivax-bloodstage-update`
 
-OpenMalaria has multiple different versions in development but only 2 types of builds will be published:
-
-- release     (new version with either no change to the XML or a new MAJOR version which changes XML)
-- pre-release (new MAJOR version which is being worked on, but not all features are ready for release)
-
-A release or pre-release only happens when people want to use the new version and don't want or are not able to compile it themselves and need an executable of openMalaria to run on their computer or cluster.
+A release or pre-release only should happen when people want to use the new version and don't want or are not able to compile it themselves and need an executable of openMalaria to run on their computer or cluster.
 
 Integrating new features
 ----
