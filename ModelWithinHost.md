@@ -8,22 +8,6 @@
 
 These different model variants are specified in the [`model` element of the XML](ModelWithinHost#specification-of-model-variants): 
 
-# Infection of humans #
-
-In all cases, the number of infections introduced at each time step is sampled from a Poisson Distribution.
-Model variants may differ in how exposure (measured by the Entomological Inoculation Rate) is translated into simulated of infections of the human host. 
-Implemented variants are:
-  * InfectionIncidenceModel (the default): [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
-  * HeterogeneityWorkaroundII: emulates some old behaviour
-  * NegBinomMAII: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution.
-  * LogNormalMAII: Infections introduced by mass action with log normal variation in human availability.
-
-There are also two model variants for the susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection):
-  * Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).
-  * Fixed at 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
-
-The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific hosts and is described here.
-
 # Within-host models #
 
 The within-host models calculate parasite densities and infectiousness of human hosts. Within the OpenMalaria code, these reside within a set of classes within the `Host` namespace.
@@ -36,6 +20,20 @@ The within-host models cover the following steps in the parasite life-cycle:
   * Sexual stage (gametocyte) model: [Ross et al, 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931813) This uses the results of a statistical model for the relationship between asexual parasite densities of _Plasmodium falciparum_ and the infectivity of the host to mosquitoes, fitted to malariatherapy data. The model takes into account the delay between asexual parasitemia and infectivity resulting from the time course of gametocytemia, by making transmission depend on the asexual parasite density between 10 and 20 days earlier. It also allows for the need for the blood meal to contain gametocytes of both sexes if infection is to take place.
 
 In some way the [drug models](ModelDrug) could also be considered within-host models, though in the code they come under the `PkPd` directory and namespace.
+
+## Infection of humans ##
+
+The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific Hosts. 
+In all cases, the number of infections introduced at each time step is sampled from a Poisson Distribution. Different model variants, specified as described [below](ModelWithinHost#specification-of-model-variants) may
+differ in how exposure (measured by the Entomological Inoculation Rate) is translated into the expected number of new infections. 
+
+All the model variables allow for variation between hosts in availability to mosquitoes. In the default variant the susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection) follows Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11).
+In 'Mass Action' model variants the expected number of infections in any one host is proportional to that host's exposure.  The corresponds to tixing the susceptibility of humans at a constant value, by default 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
+ 
+Implemented variants of the models for human susceptibility are therefore:
+  * The default model variant as described in [Smith et al, (2006)](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/11)
+  * NEGATIVE_BINOMIAL_MASS_ACTION: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution (see below).
+  * LOGNORMAL_MASS_ACTION: Infections introduced by mass action with log normal variation in human availability.
 
 ## Asexual infection models ##
 
