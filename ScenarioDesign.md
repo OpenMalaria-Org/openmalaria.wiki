@@ -1,3 +1,16 @@
+**OpenMalaria** models the behaviour of malaria in humans the absence of interventions, and also the impacts that interventions have on this.  The simulation options for both the natural history of the pathogen and the interventions are specified in the same input file. 
+
+# Models of natural history of malaria in humans #
+
+**OpenMalaria** supports multiple ways of modeling the behaviour of malaria in humans the absence of interventions.  These model variants offer:  
+
+1. different algorithms for simulating how exposure (measured by the Entomological Inoculation Rate(EIR)) [is translated into infections of humans](ModelWithinHost#infection-of-humans).  The way in which the EIR is specified is described [here](ScenarioTransmission)).
+1. different ways of modeling parasite densities, and how they evolve over time in infected humans, described [here](ModelWithinHost#within-host-models).
+1. different [models for pathogenesis](ModelClinical).
+
+These different model variants are specified in the [`model` element of the XML](ModelWithinHost#specification-of-model-variants).
+
+
 # Scenarios #
 
 Each **OpenMalaria** simulation corresponds to a single scenario defined by defined by one input file [written in [Extensible Markup Language (XML)](ScenarioXML). Using models to make predictions usually involves running many distinct simulations to compare the effects of changes in model structure or parameters.  This section considers only how to set up a single simulation (_scenario_).  If you want to design an experiment evaluating the impact of one of more factors, and hence running many _scenarios_, you may want in addition to read about [designing experiments](ExperimentDesign).
