@@ -1,13 +1,3 @@
-# Models of natural history of malaria in humans #
-
-**OpenMalaria** is a platform supporting multiple ways of modeling the behaviour of malaria in humans the absence of interventions.  These model variants offer:  
-
-1. different algorithms for simulating how exposure (measured by the Entomological Inoculation Rate(EIR)) [is translated into infections of humans](ModelWithinHost#infection-of-humans).  The way in which the EIR is specified is described [here](ScenarioTransmission)).
-1. different ways of modeling parasite densities, and how they evolve over time in infected humans, described [here](ModelWithinHost#within-host-models).
-1. different [models for pathogenesis](ModelClinical).
-
-These different model variants are specified in the [`model` element of the XML](ModelWithinHost#specification-of-model-variants): 
-
 # Within-host models #
 
 The within-host models calculate parasite densities and infectiousness of human hosts. Within the OpenMalaria code, these reside within a set of classes within the `Host` namespace.
