@@ -98,7 +98,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |
-| 63 | nPQTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlMonitoring#treatments) |
+| 63 | nLiverStageTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlMonitoring#treatments) |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
 
 #### Added in schema 33 ####
@@ -176,7 +176,7 @@ Reporting of treatments was added to the 1-day models in version 24.1.
 
 As of the next version of OpenMalaria released after 2015-08-05 (probably 34.x), `nTreatments1`/`2`/`3` are used to count the number of blood-stage treatments used and do not count liver-stage treatments, with the following exceptions: (1) the ImmediateOutcomes model reports a treatment whenever cure rate and compliance probabilities indicate that one should be given; however it is possible that the health-system could have treatment actions configured to do nothing or administer liver-stage treatments only, (2) any PK/PD model treatments given are counted even if no blood-stage drugs are used, (3) if a decision tree deploys an intervention this is counted as a treatment, (4) the decision tree node "treatment failure" is counted.
 
-`nPQTreatments` reports usage of any liver-stage treatments (from version 34.x as above) and thus is not Primaquine-specific.
+`nLiverStageTreatments` reports usage of any liver-stage treatments (from version 34.x as above) and thus is not Primaquine-specific (renamed from `nPQTreatments`).
 
 ### Missing values ###
 
