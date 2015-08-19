@@ -8,8 +8,7 @@ Welcome to the **OpenMalaria** wiki on GitHub.
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions. These are also described (in more detail) in various [publications](References).
 
 The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for simulating the impact of interventions acting on humans(for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
-
-For public discussion, please use the [OpenMalaria](http://groups.google.com/group/openmalaria) google group.   A glossary of useful terms related to OpenMalaria can be found [here](Terminology)
+A glossary of useful terms related to OpenMalaria can be found [here](Terminology)
 
 
 ## References and further information ##
