@@ -39,6 +39,12 @@ Patients treated via a `treatPKPD` element must have a schedule and a dosage tab
 
 The schedule determines which drugs are administered and when; for example "CQ\_3\_dose" may specify three daily administrations of CQ. Poor drug quality and poor adherence may be modelled indirectly by using a dosage table with lower than expected quantities of active ingredient and using a schedule which misses certain doses.
 
+A schedule uses drug, time and "mg" triplets to specify doses. The "mg" value is usually not the total amount of drug given; this is determined in conjunction with a dosage table (the "mg" value may be multiplied, e.g. 1 pill for an infant and 4 for an adult, or multiplied directly by the patient's mass in kg).
+```xml
+      <medicate drug="CQ" hour="0" mg="10"/>
+      <medicate drug="CQ" hour="24" mg="10"/>
+```
+
 It is also possible to delay all doses (by some number of hours) without creating a new schedule:
 ```xml
 <treatPKPD schedule="AL_treat" dosage="AL_dosages" delay_h="84"/>
@@ -48,8 +54,8 @@ It is also possible to delay all doses (by some number of hours) without creatin
 
 Doses can be calculated in one of three ways:
 
-1.  According to age. In this case the `mg` specified in the schedule is a base amount (e.g. one pill or 1/4 pill), and multipliers are specified according to age group in the table: `<age lowerbound="5" dose_mult="2"/>` (`lowerbound` is an age in years; multiple `age` elements should be used).
-2.  According to weight (mass) in kg. This is the same as for age, except that `lowerbound` is now a mass in kg and `age` is replaced with `bodymass`.  Weight (mass) is computed using a [function mapping mass onto age in a piece-wise linear manner](ModelTransmission#host-weight-and-availability-to-mosquitoes). (This function does not allow for any variation between hosts or between samples).
+1.  According to age. In this case the `mg` specified in the schedule is a base amount (e.g. one pill or 1/4 pill) and is multiplied according to the relevant age group from the table, e.g. 2: `<age lowerbound="5" dose_mult="2"/>` (`lowerbound` is an age in years; multiple `age` elements should be used).
+2.  According to weight (mass) in kg. This is the same as for age, except that `lowerbound` is now a mass in kg and `age` is replaced with `bodymass`: `<bodymass lowerbound="20" dose_mult="3"/>`.  Weight (mass) is computed using a [function mapping mass onto age in a piece-wise linear manner](ModelTransmission#host-weight-and-availability-to-mosquitoes). (This function does not allow for any variation between hosts or between samples).
 3.  In terms of mg active ingredient per kg body mass (versions 34 and later). In this case a single `multiply` element is used: `<multiply by="kg"/>` and the `mg` specified in the schedule is mg/kg.
 
 For example, the code below configures one schedule of three doses over three days (using a base amount of active ingredient) and a dosage table multiplying the base quantities in the schedule to get a final quantity (based on body mass in this case, but optionally based on age):
