@@ -135,7 +135,7 @@ In addition to the specification of the model variants, the `<model>` element co
     </parameters> 
   <model>
 ```      
-1. The `interval` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Model variants using a 1-day time-step have extra capabilities but result in more complex and slower model for which parameterisations are less developed. Note that several other parts of the configuration are entered using units of the length of a time-step.
+1. The `interval` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Specifying a 1-day time-step results in more complex and slower runs for which parameterisations are less developed: in particular this invokes the 1-day time-step case management model, with 1-day discrete time stochastic processes determining access to care and treatment patterns. Several other parts of the configuration are entered using units of the length of a time-step. 
 1. The `iseed="2359"` attribute assigns the seed for the random number generator.
 1. `delta` — unused and removed in schema version 19.
 1. `latentp` — number of timesteps by which blood-stage infection is delayed from receipt of a mosquito bite
