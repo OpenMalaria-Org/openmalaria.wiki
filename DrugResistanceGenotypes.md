@@ -70,7 +70,7 @@ To monitor the effects on parasite gene frequencies and parasite load, three dif
 | 70 | nPatentByGenotype | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
 | 71 | logDensByGenotype | The number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities | 
 
-Records in the `output.txt` file appear for each genotype, which is identified by an integer value in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UtilsRunning#command-line-options-of-openmalaria) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
+Records in the `output.txt` file appear for each genotype, which is identified by an integer value (multiple of 1,000,000) added to the [age group number](Monitoring#survey-age-groups) (and to the number identifying the [cohort](Monitoring#monitoring-of-sub-populations-and-cohorts), if present) in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UtilsRunning#command-line-options-of-openmalaria) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
 
 ```xml
   <parasiteGenetics samplingMode="tracking">
@@ -85,7 +85,7 @@ The decode information will read:
 |Genotype|      mdr|init freq|fitness|
 |--------|---------|---------|-------|
 |       0|sensitive|    0.500|  1.000|
-|       1|resistant|    0.500|  1.000|
+| 1000000|resistant|    0.500|  1.000|
 
 
 There will be corresponding lines in 'output.txt' for each of the specified measures 69-71, and each age-group, for each of these genotypes: 
