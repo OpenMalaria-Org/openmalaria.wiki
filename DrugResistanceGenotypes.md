@@ -123,7 +123,7 @@ The decode information will then read:
 |  700000|   immune| a12|    0.023|  0.941|
 |  800000|   immune|a123|    0.003|  0.902|
 
-Genotype mapping:
+Phenotype mapping: 
 ----------
 |genotype|     phenotype|
 |--------| -------------|
