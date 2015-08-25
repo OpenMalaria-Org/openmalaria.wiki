@@ -70,7 +70,7 @@ To monitor the effects on parasite gene frequencies and parasite load, three dif
 | 70 | nPatentByGenotype | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
 | 71 | logDensByGenotype | The number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities | 
 
-Records in the 'output.txt' file appear for each genotype, which is identified by an integer value in the 2nd column of each record. To decode these genotype identifiers, **OpenMalaria** should be run from the command line with the --print-genotypes option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
+Records in the `output.txt` file appear for each genotype, which is identified by an integer value in the 2nd column of each record. To decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UtilsRunning#command-line-options-of-openmalaria) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
 
 ```xml
   <parasiteGenetics samplingMode="tracking">
