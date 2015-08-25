@@ -85,7 +85,14 @@ The decode information will read:
 |Genotype|      mdr|init freq|fitness|
 |--------|---------|---------|-------|
 |       0|sensitive|    0.500|  1.000|
-| 1000000|resistant|    0.500|  1.000|
+|  100000|resistant|    0.500|  1.000|
+
+Phenotype mapping: 
+----------
+|genotype|     phenotype|
+|--------| -------------|
+|       0|     sensitive|
+|  100000|     resistant|
 
 
 There will be corresponding lines in 'output.txt' for each of the specified measures 69-71, and each age-group, for each of these genotypes: 
