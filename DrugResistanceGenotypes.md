@@ -17,7 +17,7 @@ An example:
     <locus name="mdr">
       <allele name="sensitive" initialFrequency="0.5" fitness="1.00"/>
       <allele name="resistant" initialFrequency="0.45" fitness="0.99"/>
-      <allele name="highly resistant" initialFrequency="0.05" fitness="0.95"/>
+      <allele name="immune" initialFrequency="0.05" fitness="0.95"/>
     </locus>
   </parasiteGenetics>
 ```
@@ -33,20 +33,20 @@ An example:
 <drug abbrev="CQ">
   <PD>
     <!-- three alleles match those described above -->
-    <phenotype name="sensitive">
+    <phenotype name="CQ sensitive">
       <restriction onLocus="mdr" toAllele="sensitive"/>
       <max_killing_rate>3.45</max_killing_rate>
       <IC50>0.02</IC50>
       <slope>1.6</slope>
     </phenotype>
-    <phenotype name="resistant">
+    <phenotype name="CQ resistant">
       <restriction onLocus="mdr" toAllele="resistant"/>
       <max_killing_rate>3.45</max_killing_rate>
       <IC50>0.04</IC50>
       <slope>1.6</slope>
     </phenotype>
-    <phenotype name="highly resistant">
-      <restriction onLocus="mdr" toAllele="highly resistant"/>
+    <phenotype name="CQ immune">
+      <restriction onLocus="mdr" toAllele="immune"/>
       <max_killing_rate>3.45</max_killing_rate>
       <IC50>0.08</IC50>
       <slope>1.6</slope>
@@ -99,7 +99,7 @@ A more complex example with multiple loci:
     <locus name="mdr">
       <allele name="sensitive" initialFrequency="0.5" fitness="1.00"/>
       <allele name="resistant" initialFrequency="0.45" fitness="0.99"/>
-      <allele name="highly resistant" initialFrequency="0.05" fitness="0.95"/>
+      <allele name="immune" initialFrequency="0.05" fitness="0.95"/>
     </locus>
     <locus name="l2">
       <allele name="a1" initialFrequency="0.5" fitness="1.00"/>
@@ -111,14 +111,29 @@ A more complex example with multiple loci:
 
 The decode information will then read:
 
-|Genotype|             mdr|  l2|init freq|fitness|
-|--------|----------------|----|---------|-------|
-|       0|       sensitive|  a1|    0.250|  1.000|
-|       1|       sensitive| a12|    0.225|  0.990|
-|       2|       sensitive|a123|    0.025|  0.950|
-|       3|       resistant|  a1|    0.225|  0.990|
-|       4|       resistant| a12|    0.203|  0.980|
-|       5|       resistant|a123|    0.023|  0.941|
-|       6|highly resistant|  a1|    0.025|  0.950|
-|       7|highly resistant| a12|    0.023|  0.941|
-|       8|highly resistant|a123|    0.003|  0.902|
+|Genotype|      mdr|  l2|init freq|fitness|
+|--------|---------|----|---------|-------|
+|       0|sensitive|  a1|    0.250|  1.000|
+|  100000|sensitive| a12|    0.225|  0.990|
+|  200000|sensitive|a123|    0.025|  0.950|
+|  300000|resistant|  a1|    0.225|  0.990|
+|  400000|resistant| a12|    0.203|  0.980|
+|  500000|resistant|a123|    0.023|  0.941|
+|  600000|   immune|  a1|    0.025|  0.950|
+|  700000|   immune| a12|    0.023|  0.941|
+|  800000|   immune|a123|    0.003|  0.902|
+
+Genotype mapping:
+----------
+|genotype|     phenotype|
+|--------| -------------|
+|       0|  CQ sensitive|
+|  100000|  CQ sensitive|
+|  200000|  CQ sensitive|
+|  300000|  CQ resistant|
+|  400000|  CQ resistant|
+|  500000|  CQ resistant|
+|  600000|     CQ immune|
+|  700000|     CQ immune|
+|  800000|     CQ immune|
+
