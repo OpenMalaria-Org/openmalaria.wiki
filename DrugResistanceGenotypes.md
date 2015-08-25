@@ -62,4 +62,48 @@ An example:
 
 #### Monitoring of the dynamics of drug resistance ####
 
-To monitor the effects on parasite gene frequencies and parasite load, the number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities can be recorded in simulated surveys.
+To monitor the effects on parasite gene frequencies and parasite load, three different [survey measures](XmlMonitoring#monitoring-options) are available (in each case these are recorded by age-group):
+
+| id | measure | description |
+|:---|:--------|:------------|
+| 69 | nInfectByGenotype | The number of human hosts with an infection (patent or not), for each  genotype, at the time the survey is taken. |
+| 70 | nPatentByGenotype | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
+| 71 | logDensByGenotype | The number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities | 
+
+Records in the 'output.txt' file appear for each genotype, which is identified by an integer value in the 2nd column of each record. To decode these genotype identifiers, **OpenMalaria** should be run from the command line with the --print-genotypes option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
+
+```xml
+  <parasiteGenetics samplingMode="tracking">
+    <locus name="mdr">
+      <allele name="sensitive" initialFrequency="0.5" fitness="1.00"/>
+      <allele name="resistant" initialFrequency="0.45" fitness="0.99"/>
+      <allele name="highly resistant" initialFrequency="0.05" fitness="0.95"/>
+    </locus>
+  </parasiteGenetics>
+```
+The decode information will read:
+..... decode table here
+
+There will be corresponding lines in 'output.txt' for each of the specified measures 69-71, and each age-group, for each of these genotypes: 
+
+
+
+A more complex example with multiple loci:
+
+```xml
+  <parasiteGenetics samplingMode="tracking">
+    <locus name="mdr">
+      <allele name="sensitive" initialFrequency="0.5" fitness="1.00"/>
+      <allele name="resistant" initialFrequency="0.45" fitness="0.99"/>
+      <allele name="highly resistant" initialFrequency="0.05" fitness="0.95"/>
+    </locus>
+    <locus name="l2">
+      <allele name="a1" initialFrequency="0.5" fitness="1.00"/>
+      <allele name="a12" initialFrequency="0.45" fitness="0.99"/>
+      <allele name="a123" initialFrequency="0.05" fitness="0.95"/>
+    </locus>
+  </parasiteGenetics>
+```
+
+The decode information will then read:
+..... decode table here
