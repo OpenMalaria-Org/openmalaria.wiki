@@ -81,7 +81,12 @@ Records in the `output.txt` file appear for each genotype, which is identified b
   </parasiteGenetics>
 ```
 The decode information will read:
-..... decode table here
+
+|Genotype|      mdr|init freq|fitness|
+|--------|---------|---------|-------|
+|       0|sensitive|    0.500|  1.000|
+|       1|resistant|    0.500|  1.000|
+
 
 There will be corresponding lines in 'output.txt' for each of the specified measures 69-71, and each age-group, for each of these genotypes: 
 
@@ -105,4 +110,15 @@ A more complex example with multiple loci:
 ```
 
 The decode information will then read:
-..... decode table here
+
+|Genotype|             mdr|  l2|init freq|fitness|
+|--------|----------------|----|---------|-------|
+|       0|       sensitive|  a1|    0.250|  1.000|
+|       1|       sensitive| a12|    0.225|  0.990|
+|       2|       sensitive|a123|    0.025|  0.950|
+|       3|       resistant|  a1|    0.225|  0.990|
+|       4|       resistant| a12|    0.203|  0.980|
+|       5|       resistant|a123|    0.023|  0.941|
+|       6|highly resistant|  a1|    0.025|  0.950|
+|       7|highly resistant| a12|    0.023|  0.941|
+|       8|highly resistant|a123|    0.003|  0.902|
