@@ -11,14 +11,11 @@ Platform specific installation instructions:
 
 Windows
 ====
-
-Installation:
+Dependencies:
 ----
+> Technical prerequesites for running openMalaria.exe:
 
-1. Download [openMalaria-windows.zip](https://github.com/SwissTPH/openmalaria/releases/download/appveyor-deployment-test-1/openMalaria-windows.zip)
-1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
-
-__Technical prerequesites for running openMalaria.exe:__
+* XSD & xerces-c for using XML Schema
 
 _Either_
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
@@ -26,6 +23,12 @@ _Either_
 _or_
 
 * use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe is.
+
+Installation:
+----
+
+1. Download [openMalaria-windows.zip](https://github.com/SwissTPH/openmalaria/releases/download/appveyor-deployment-test-1/openMalaria-windows.zip)
+1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 OS X
 ====
@@ -43,7 +46,7 @@ Install dependencies
 
 Note: _Instruction for OS X only, tested with Yosemite (OS X 10.10.2)_
 
-Open a terminal and paste the following in:
+[Open a terminal (also known as command line)](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) and paste the following in:
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew update
