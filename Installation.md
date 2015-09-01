@@ -41,11 +41,7 @@ OS X
 Please consult the section about Troubleshooting below, if you get stuck.
 
 1. Install dependencies
-2. Installation
-3. Test Installation
-4. Run
-5. Troubleshooting
-6. Feedback
+1. Installation of openMalaria
 
 Install dependencies
 ================
@@ -65,7 +61,8 @@ Voilà, all required libraries are installed.
 Installation
 =========
 
-Download openMalaria-osx.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest) and unpack them in the folder you want to run openMalaria in.
+1. Download openMalaria-osx.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. unpack them in the folder you want to run openMalaria in.
 
 * openMalaria
 * scenario_SCHEMA_VERSION.xsd
@@ -78,33 +75,6 @@ Put those files into your desired folder called "ExperimentFolder" and do the fo
 
 2. ` cd "ExperimentFolder" `
 3. ` chmod +x ./openMalaria `
-
-Test Installation
-============
-
-run the downloaded "openMalaria" file to test if it works:
-
-After Installation put the first line in the terminal and hit Enter. (the rest is the expected output)
-
-```
-./openMalaria --version
-```
-You should see the following output:
-```
-OpenMalaria simulator of malaria epidemiology and control, schema version 34
-(oldest compatible: 32). For more information, see
-https://github.com/SwissTPH/openmalaria/wiki
-
-This is a prerelease version
-OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute and Liverpool
-School Of Tropical Medicine.
-OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
-are welcome to redistribute it under certain conditions. See the file COPYING
-or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
-redistribution.
-
-Printed help; exiting...
-```
 
 Run openMalaria
 =============
@@ -167,7 +137,7 @@ Testing on a Unix-system
 1. add ` --version` so it looks similar to this: 
 
 ```
-C:\projects\openmalaria\bin\openMalaria.exe --version
+./openMalaria --version
 ```
 
 Test output
