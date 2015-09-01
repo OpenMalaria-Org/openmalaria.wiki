@@ -7,6 +7,7 @@ Platform specific installation instructions:
 * [Test](#test)
   * [Test output](#test-output)
 * [Troubleshooting](#troubleshooting)
+* [Further steps](#further-steps)
 
 Windows
 ====
@@ -197,4 +198,7 @@ You might need to give the file permission to run as an executable like so:
 chmod +x openMalaria
 ```
 
-This enables you to Setup and Run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
+Further steps
+=========
+
+After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
