@@ -1,3 +1,5 @@
+> These installation instructions are valid once Schema-34 is released. Refer to https://github.com/SwissTPH/openmalaria/blob/master/version.txt for the latest version.
+
 Platform specific installation instructions:
 ----
 
