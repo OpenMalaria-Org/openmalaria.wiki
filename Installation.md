@@ -5,7 +5,7 @@ Platform specific installation instructions:
 * [OS X](#os-x)
 * [Linux](#linux)
 * [Test](#test)
-** [Test output](#test-output)
+  * [Test output](#test-output)
 * [Troubleshooting](#troubleshooting)
 
 Windows
