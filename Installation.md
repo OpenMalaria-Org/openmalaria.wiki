@@ -13,16 +13,13 @@ Windows
 ====
 Dependencies:
 ----
-> Technical prerequesites for running openMalaria.exe:
-
+> Installation requisites:
 * XSD & xerces-c for using XML Schema
 
-_Either_
+Choose 1 option:
+
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-
-_or_
-
-* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe is.
+* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be.
 
 Installation:
 ----
@@ -46,20 +43,23 @@ Install dependencies
 
 Note: _Instruction for OS X only, tested with Yosemite (OS X 10.10.2)_
 
-[Open a terminal (also known as command line)](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) and paste the following in:
+1. [Open a terminal (also known as command line)](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line). 
+1. copy and paste the following in:
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew update
 brew install cmake gcc xerces-c cxxtest boost gsl xsd
 ```
 
+Voilà, all required libraries are installed.
+
 Installation
 =========
 
-Copy the following files from the Download section below.
+Download openMalaria-osx.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest) and unpack them in the folder you want to run openMalaria in.
 
 * openMalaria
-* scenario_34.xsd
+* scenario_SCHEMA_VERSION.xsd
 
 Put those files into your desired folder called "ExperimentFolder" and do the following:
 
@@ -67,14 +67,8 @@ Put those files into your desired folder called "ExperimentFolder" and do the fo
 2. run the following command to change to your directory (Please adjust "ExperimentFolder" to your desired folder)
 3. Give yourself permission to run the file (Downloaded files usually cannot be executed, without any modification)
 
-2.
-```
-cd "ExperimentFolder"
-```
-3.
-```
-chmod +x ./openMalaria
-```
+2. ` cd "ExperimentFolder" `
+3. ` chmod +x ./openMalaria `
 
 Test Installation
 ============
