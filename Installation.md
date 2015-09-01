@@ -33,7 +33,7 @@ Choose 1 option:
 Installation:
 ----
 
-1. Download openMalaria-windows.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download openMalaria-windows.zip from a release or pre-release
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 OS X
