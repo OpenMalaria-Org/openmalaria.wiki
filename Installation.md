@@ -27,7 +27,7 @@ _or_
 Installation:
 ----
 
-1. Download [openMalaria-windows.zip](https://github.com/SwissTPH/openmalaria/releases/download/appveyor-deployment-test-1/openMalaria-windows.zip)
+1. Download openMalaria-windows.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 OS X
