@@ -4,7 +4,6 @@
 
 * [Download the latest stable version from here](https://github.com/SwissTPH/openmalaria/releases/latest)
 * [Download other versions](https://github.com/SwissTPH/openmalaria/releases)
-* [Show Latest version](https://raw.githubusercontent.com/SwissTPH/openmalaria/master/version.txt)
 
 Platform specific installation instructions:
 ----
