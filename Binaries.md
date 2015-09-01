@@ -1,3 +1,7 @@
+Before schema-33
+----
+_For installation instruction for versions later than schema 33 see here: [Installation](Installation)_
+
 Pre-compiled binaries are found in the [binary-archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive). There are separate downloads (.zip files) listed for each **OpenMalaria** version and operating system. (An explanation of the different version numbers is given below). Usually you will want to use the most recent version (i.e. the one with the highest number (xx)). 
 
 For example, downloads for 64-bit Windows should contain the following folders and files: (contact us if something you need is missing):
