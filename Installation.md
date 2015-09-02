@@ -21,7 +21,10 @@ Platform specific installation instructions:
 
 Windows
 ====
-Dependencies:
+1. [Install dependencies](Installation#install-dependencies-windows)
+1. [Installation of openMalaria](Installation#installation-windows)
+
+Install Dependencies (Windows)
 ----
 > Installation requisites:
 * XSD & xerces-c for using XML Schema
@@ -31,7 +34,7 @@ Choose 1 option:
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
 * use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be.
 
-Installation:
+Installation (Windows)
 ----
 
 1. Download openMalaria-windows.zip from a release or pre-release
