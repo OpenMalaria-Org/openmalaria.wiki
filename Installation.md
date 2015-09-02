@@ -5,7 +5,7 @@ If you want to try out bleeding edge new versions you can try pre-releases: http
 
 > Open a new issue on github if installation fails: [open issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation%20fails) and give some information about your circumstances e.g. _(What did you do? What do you expect openMalaria to do? What operating system are you using? Can you reproduce the error? How do you reproduce the error? What is life? Do we really exist?)_
 
-* [Download the latest stable version from here](https://github.com/SwissTPH/openmalaria/releases/latest)
+* [Download the latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 * [Download other versions](https://github.com/SwissTPH/openmalaria/releases)
 
 Platform specific installation instructions:
