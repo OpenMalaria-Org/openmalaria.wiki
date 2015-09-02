@@ -154,25 +154,7 @@ You might need to give the file permission to run as an executable like so:
 chmod +x openMalaria
 ```
 
-Run openMalaria
-------
-
-You need **at least** the following files for every release in the same folder:
-
-* `openMalaria` (Unices) or openMalaria.exe (Windows)
-* `scenario_VERSION.xsd` (for scenario.xml validation)
-* a `scenario.xml` (hint: scenario.xml must reference the correct scenario schema version and filename)
-
-Depending on your scenario some parameterization files, like `densities.csv` or `autoRegressionParameters.csv` are needed which can be found in the [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) folder.
-
-Where can I get all needed files?
------
-* the executable "openMalaria" / "openMalaria" via download from [releases](https://github.com/SwissTPH/openmalaria/releases)
-* scenario_VERSION.xsd from the corresponding git commit in the `schema/` folder: for example [scenario_33.xsd](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_33.xsd)
-* scenario.xml you have to provide on your own.
-**Read the page about [ScenarioDesign](ScenarioDesign) on how to assemble a valid scenario.xml file.**
-
-Error: unable to open scenario.xml
+unable to open scenario.xml
 -----
 
 If you see something like this below, openMalaria works, but obviously scenario.xml is not at the right place.
@@ -183,6 +165,27 @@ Error: Error: unable to open scenario.xml
 In: scenario.xml
 OpenMalaria: No such file or directory
 ```
+
+Frequently asked questions
+=======
+
+Needed files
+------
+
+You need **at least** the following files for every release in the same folder (or referenced by passing those references on the commandline):
+
+* `openMalaria` (Unices) or `openMalaria.exe` (Windows)
+* `scenario_VERSION.xsd` (for scenario.xml validation)
+* a `scenario.xml` (hint: scenario.xml must reference the correct scenario schema version and filename)
+
+Depending on your scenario some parameterization files, like `densities.csv` or `autoRegressionParameters.csv` are needed which can be found in the [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) folder.
+
+Where can I get all needed files?
+-----
+* the executable "openMalaria" / "openMalaria" via download from [releases](https://github.com/SwissTPH/openmalaria/releases)
+* scenario_VERSION.xsd from the corresponding release in the `schema` folder: for example [scenario_33.xsd](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_33.xsd)
+* *scenario.xml* you have to provide on your own. For reference you can try some [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) scenarios
+  * **Read the page about [ScenarioDesign](ScenarioDesign) on how to assemble a valid scenario.xml file.**
 
 Further steps
 =========
