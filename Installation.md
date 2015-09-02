@@ -2,7 +2,7 @@
 
 > This guide has been written before that point in time. Refer to https://github.com/SwissTPH/openmalaria/blob/master/version.txt for the latest version. If you want to try out bleeding edge new versions you can try pre-releases already: https://github.com/SwissTPH/openmalaria/releases (but there is no guarantee your scenarios work in pre-releases). 
 
-> Open a new issue on github if installation fails: [open issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation fails)
+> Open a new issue on github if installation fails: [open issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation%20fails)
 
 * [Download the latest stable version from here](https://github.com/SwissTPH/openmalaria/releases/latest)
 * [Download other versions](https://github.com/SwissTPH/openmalaria/releases)
