@@ -16,8 +16,8 @@ Platform specific installation instructions:
 * [Linux](#linux)
 * [Test](#test)
   * [Test output](#test-output)
-* [FAQ](#faq)
 * [Troubleshooting](#troubleshooting)
+* [FAQ](#faq)
 * [Further steps](#further-steps)
 
 Windows
