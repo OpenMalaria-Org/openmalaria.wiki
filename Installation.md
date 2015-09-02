@@ -195,7 +195,7 @@ FAQ
 Openmalaria does not run
 ------
 
-You need **at least** the following files for every release in the same folder (or referenced by passing those references on the commandline):
+You need **at least** the following files for every release in the same folder (or referenced by passing those references on the [commandline](UtilsRunning#command-line-options-of-openmalaria)):
 
 * `openMalaria` (Unices) or `openMalaria.exe` (Windows)
 * `scenario_VERSION.xsd` (for scenario.xml validation)
