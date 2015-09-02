@@ -132,8 +132,8 @@ and press enter.
 
 Testing on a Unix-system
 -----
-1. open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
-1. drag openMalaria.exe from Explorer into the new window on step 1.
+1. open a terminal
+1. change to the directory where openMalaria is
 1. add ` --version` so it looks similar to this: 
 
 ```
