@@ -41,8 +41,8 @@ OS X
 ====
 Please consult the section about Troubleshooting below, if you get stuck.
 
-1. Install dependencies
-1. Installation of openMalaria
+1. [Install dependencies](Installation#install-dependencies)
+1. [Installation of openMalaria](Installation#installation-os-x)
 
 Install dependencies
 ================
@@ -59,7 +59,7 @@ brew install cmake gcc xerces-c cxxtest boost gsl xsd
 
 Voilà, all required libraries are installed.
 
-Installation
+Installation (OS X)
 =========
 
 1. Download openMalaria-osx.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
