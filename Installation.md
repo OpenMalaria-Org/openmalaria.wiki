@@ -82,20 +82,38 @@ Put those files into your desired folder called "ExperimentFolder" and do the fo
 
 Linux
 ====
+
+**There are no automated builds yet for other linux versions than Ubuntu**
+This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts do it for you).
+
+[Ubuntu](Installation#ubuntu)
+[CentOS (Maia Cluster)](Installation#centos-maia-cluster)
+
 Ubuntu
 ----
 
-TODO: Insert Installation instructions here
+1. [Install dependencies](Installation#install-dependencies-ubuntu)
+1. [Installation of openMalaria](Installation#installation-linux)
 
-CentOS (Maia / BC2)
+Install dependencies (Ubuntu)
 ----
+`sudo apt-get install libxerces-c3.1 xsdcxx zlib1g`
 
-TODO: Insert Installation instructions here
-
-Fedora
+CentOS (Maia cluster)
 ----
+You might need to install the following dependencies to build it:
+`yum i boost-devel cmake git gcc-c++ glibc-devel gsl-devel xerces-c-devel zlib-devel`
 
-TODO: Insert Installation instructions here
+> TODO @tph-thuering: Update build-script and make it more usable
+
+Try this script to build: [build-maia-release.sh](https://gist.github.com/tph-thuering/305caed46a8da92d2026#file-build-maia-release-sh)
+
+Or if you know **docker** try this [Dockerfile](https://gist.github.com/tph-thuering/35223bc14543eb6772ad#file-openmalaria-maia-build-docker).
+
+Installation (Linux)
+----
+1. Download `openmalaria-linux.tar.gz`
+1. Extract files
 
 Test
 -----
@@ -173,7 +191,7 @@ OpenMalaria: No such file or directory
 Frequently asked questions
 =======
 
-Needed files
+Openmalaria does not run
 ------
 
 You need **at least** the following files for every release in the same folder (or referenced by passing those references on the commandline):
