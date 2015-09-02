@@ -16,6 +16,7 @@ Platform specific installation instructions:
 * [Linux](#linux)
 * [Test](#test)
   * [Test output](#test-output)
+* [FAQ](#faq)
 * [Troubleshooting](#troubleshooting)
 * [Further steps](#further-steps)
 
@@ -188,7 +189,7 @@ In: scenario.xml
 OpenMalaria: No such file or directory
 ```
 
-Frequently asked questions
+FAQ
 =======
 
 Openmalaria does not run
