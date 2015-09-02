@@ -210,6 +210,11 @@ Where can I get all needed files?
 * *scenario.xml* you have to provide on your own. For reference you can try some [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) scenarios
   * **Read the page about [ScenarioDesign](ScenarioDesign) on how to assemble a valid scenario.xml file.**
 
+Which is the latest version of openMalaria?
+----
+* For the latest stable version, consult this file: [`version.txt`](https://github.com/SwissTPH/openmalaria/blob/master/version.txt).
+* For development versions you will find the same file, but it is only updated on pre-releases, so be careful when using other version than stable releases from the `master` branch.
+
 Further steps
 =========
 
