@@ -16,9 +16,9 @@ Platform specific installation instructions:
 * [Linux](#linux)
 * [Test](#test)
   * [Test output](#test-output)
+* [Further steps](#further-steps)
 * [Troubleshooting](#troubleshooting)
 * [FAQ](#faq)
-* [Further steps](#further-steps)
 
 Windows
 ====
@@ -166,6 +166,10 @@ redistribution.
 
 Printed help; exiting...
 ```
+Further steps
+=========
+
+After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
 
 Troubleshooting
 ==========
@@ -214,8 +218,3 @@ Which is the latest version of openMalaria?
 ----
 * For the latest stable version, consult this file: [`version.txt`](https://github.com/SwissTPH/openmalaria/blob/master/version.txt).
 * For development versions you will find the same file, but it is only updated on pre-releases, so be careful when using other version than stable releases from the `master` branch.
-
-Further steps
-=========
-
-After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
