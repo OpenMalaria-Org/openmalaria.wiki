@@ -205,12 +205,12 @@ You need **at least** the following files for every release in the same folder (
 * `scenario_VERSION.xsd` (for scenario.xml validation)
 * a `scenario.xml` (hint: scenario.xml must reference the correct scenario schema version and filename)
 
-Depending on your scenario some parameterization files, like `densities.csv` or `autoRegressionParameters.csv` are needed which can be found in the [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) folder.
+Depending on your scenario some parameterization files, like `densities.csv` or `autoRegressionParameters.csv` are needed which can be found in the [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) folder or in the downloaded archive file.
 
 Where can I get all needed files?
 -----
 * the executable "openMalaria" / "openMalaria.exe" via download from [releases](https://github.com/SwissTPH/openmalaria/releases)
-* scenario_VERSION.xsd from the corresponding release in the `schema` folder: for example [scenario_34.xsd](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_34.xsd)
+* scenario_VERSION.xsd from the corresponding release in the [`schema`](https://github.com/SwissTPH/openmalaria/blob/master/schema/) folder: for example [scenario_34.xsd](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_34.xsd), for releases which introduced
 * *scenario.xml* you have to provide on your own. For reference you can try some [`test`](https://github.com/SwissTPH/openmalaria/tree/master/test) scenarios
   * **Read the page about [ScenarioDesign](ScenarioDesign) on how to assemble a valid scenario.xml file.**
 
