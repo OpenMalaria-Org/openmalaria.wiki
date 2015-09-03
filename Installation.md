@@ -14,7 +14,7 @@ Platform specific installation instructions:
 * [Windows](#windows)
 * [OS X](#os-x)
 * [Linux](#linux)
-* [Test](#test)
+* [Test (and check your version)](#test-and-check-your-version)
   * [Test output](#test-output)
 * [Further steps](#further-steps)
 * [Troubleshooting](#troubleshooting)
@@ -41,6 +41,8 @@ Installation (Windows)
 1. Download openMalaria-windows.zip from a release or pre-release
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
+You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
+
 OS X
 ====
 Please consult the section about Troubleshooting below, if you get stuck.
@@ -49,7 +51,7 @@ Please consult the section about Troubleshooting below, if you get stuck.
 1. [Installation of openMalaria](Installation#installation-os-x)
 
 Install dependencies
-================
+----
 
 Note: _Instruction for OS X only, tested with Yosemite (OS X 10.10.2)_
 
@@ -64,15 +66,15 @@ brew install cmake gcc xerces-c cxxtest boost gsl xsd
 Voilà, all required libraries are installed.
 
 Installation (OS X)
-=========
+----
 
 1. Download openMalaria-osx.zip from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
-1. unpack them in the folder you want to run openMalaria in.
+1. unpack them in the folder (from now on called "ExperimentFolder" you want to run openMalaria in.
 
 * openMalaria
 * scenario_SCHEMA_VERSION.xsd
 
-Put those files into your desired folder called "ExperimentFolder" and do the following:
+Put those files into your "ExperimentFolder" and do the following:
 
 1. Open a terminal
 2. run the following command to change to your directory (Please adjust "ExperimentFolder" to your desired folder)
@@ -80,6 +82,8 @@ Put those files into your desired folder called "ExperimentFolder" and do the fo
 
 2. ` cd "ExperimentFolder" `
 3. ` chmod +x ./openMalaria `
+
+You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
 
 Linux
 ====
@@ -116,8 +120,10 @@ Installation (Linux)
 1. Download `openmalaria-linux.tar.gz`
 1. Extract files
 
-Test
------
+You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
+
+Test (and check your version)
+======
 > To test if openMalaria works you can do the following steps:
 
 Testing on Windows
