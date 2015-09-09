@@ -41,7 +41,7 @@ New PK models:
 		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
 		* [`<compartment3>`](GeneratedSchema34Doc#-third-compartment-parameters), `<a13>`, `<a31>`
 		* Absorption rate constant ([`<k_a>`](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
-* (unifinished) Drug conversion model (TODO, not yet finished see [#53](https://github.com/SwissTPH/openmalaria/issues/53)) and [#134](https://github.com/SwissTPH/openmalaria/issues/134), will be patched in a follow up of schema-34 (probably schema-34.1)
+* (unifinished) Drug conversion model (TODO, not yet finished see [#53](https://github.com/SwissTPH/openmalaria/issues/53) and [#134](https://github.com/SwissTPH/openmalaria/issues/134), will be patched in a follow up of schema-34 (probably schema-34.1))
 	* [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
 		* `<metabolite>`: Metabolite drug (abbreviation)
 		* `<rate>`: Rate of conversion
