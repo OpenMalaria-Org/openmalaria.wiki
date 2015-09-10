@@ -45,7 +45,7 @@ You can now [test if openMalaria works (and check your version)](#test-and-check
 
 OS X
 ====
-Please consult the section about Troubleshooting below, if you get stuck.
+Please consult the section about [Troubleshooting](#troubleshooting) below, if you get stuck.
 
 1. [Install dependencies](Installation#install-dependencies)
 1. [Installation of openMalaria](Installation#installation-os-x)
