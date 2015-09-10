@@ -38,7 +38,7 @@ Choose 1 option:
 Installation (Windows)
 ----
 
-1. Download openMalaria-windows.zip from a release or pre-release
+1. Download openMalaria-windows.zip from the latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
@@ -117,7 +117,8 @@ Or if you know **docker** try this [Dockerfile](https://gist.github.com/tph-thue
 
 Installation (Linux)
 ----
-1. Download `openmalaria-linux.tar.gz`
+1. Download `openmalaria-linux.tar.gz` from the [latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
+
 1. Extract files
 
 You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
