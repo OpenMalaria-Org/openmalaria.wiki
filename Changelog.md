@@ -10,6 +10,8 @@ Current development
 Schema version 34
 ====
 
+Schema 34 code — released September 2015
+
 __Schema changes requiring updates to scenario XMLs__
 ----
 
@@ -66,6 +68,12 @@ It is assumed that when no `<usage>` element is given
 the usage modifier is 1 (100%)
 (proportion of use for a given intervention which modifies the protectional effect).
 
+Schema version 33.1
+====
+
+[Schema 33.1 code — released July 2015](https://github.com/SwissTPH/openmalaria/tree/ffb0219f3a1d71a1304f4c7d90def52ddcf4a8f0)
+
+Includes new semantic versioning: [Schema-33.1](https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1)
 
 
 Schema version 33
