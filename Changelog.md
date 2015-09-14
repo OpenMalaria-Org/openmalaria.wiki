@@ -17,8 +17,7 @@ For details about related work packages have a look at milestone [Schema-34](htt
 __Schema changes requiring updates to scenario XMLs__
 ----
 
-Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
-----
+#### Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)): ####
 
 [`<medicate>`](GeneratedSchema34Doc#-medicate):
 
@@ -27,8 +26,8 @@ Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
 * New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
 	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
 
-Vivax:
-----
+#### Vivax: ####
+
 * `<hypnozoiteReleaseDelayDays>` has been renamed to `<hypnozoiteRelease>` and has a new structure, which has an option to specify multiple release distributions of liverstage parasites (for simulation of delayed hypnozoite-releases).
 * `<primaquine>` has been renamed to `<liverStageDrug>`
 * Monitoring option nPQTreatments has been renamed to nLiverStageTreatments
@@ -37,8 +36,8 @@ Vivax:
 __Backwards-compatible schema changes__
 ----
 
-New PK models:
------
+#### New PK models: ####
+
 * Drug Three compartment model
 	* uses absorption rates for compartments 2 and 3:
 		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
@@ -51,8 +50,7 @@ New PK models:
 		* _`<molRatio>`: Molecular weight ratio_
         *  Details: see [#53](https://github.com/SwissTPH/openmalaria/issues/53) and [#134](https://github.com/SwissTPH/openmalaria/issues/134). Will be patched in a follow up release of schema-34 (see [Schema-34.1](https://github.com/SwissTPH/openmalaria/milestones/Schema-34.1) Milestone)_
 
-PKPD:
-----
+#### PKPD: ####
 
 [Dosages](GeneratedSchema34Doc#-dosages):
 
@@ -60,8 +58,7 @@ New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
 which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
 such as patient weight.
 
-Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56):
-----
+#### Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56): ####
 
 * [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
 * `<ITN>`'s [`<usage>`](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
