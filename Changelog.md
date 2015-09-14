@@ -10,7 +10,9 @@ Current development
 Schema version 34
 ====
 
-Schema 34 code — released September 2015
+[Schema 34 code — released September 2015](https://github.com/SwissTPH/openmalaria/tree/schema-34.0).
+
+For details about related work packages have a look at milestone [Schema-34](https://github.com/SwissTPH/openmalaria/issues?q=milestone%3A%22Schema+34%22+is%3Aclosed).
 
 __Schema changes requiring updates to scenario XMLs__
 ----
