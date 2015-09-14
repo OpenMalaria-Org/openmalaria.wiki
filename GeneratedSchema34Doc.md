@@ -3,9 +3,6 @@ Generated schema 34 documentation
 This page is automatically generated from the following schema file: `scenario_34.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-scenario_34.xsd generated at 2015-7-9
-of commit [4b3907f7a281ce595ea219083e831b5dcfe69e3c](https://github.com/SwissTPH/openmalaria/commit/4b3907f7a281ce595ea219083e831b5dcfe69e3c) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
-
 Key:
 ```
     abc             required (one)
@@ -2432,7 +2429,7 @@ IN ANY ORDER:
 |   <pSelfTreatUncomplicated ... /> 
 |   <pSeekOfficialCareUncomplicated2 ... /> 
 |   <pSeekOfficialCareSevere ... /> 
-| [ <primaquine ... /> ]
+| [ <liverStageDrug ... /> ]
 </ImmediateOutcomes>
 ```
 *   [drugRegimen](#elt-drugRegimen)
@@ -2444,7 +2441,7 @@ IN ANY ORDER:
 *   [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated)
 *   [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2)
 *   [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere)
-*   [primaquine](#elt-primaquine)
+*   [liverStageDrug](#elt-liverStageDrug)
 
 #### Documentation (type)
 
@@ -3383,26 +3380,37 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-primaquine"></a> primaquine
-========================================
-→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [primaquine](#elt-primaquine)
+<a name="elt-liverStageDrug"></a> liverStageDrug
+================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug)
 
 ```xml
-<primaquine>
+<liverStageDrug>
 IN ANY ORDER:
 |   <pHumanCannotReceive ... /> 
-|   <pUseUncomplicated ... /> 
+| [ <ignoreCannotReceive ... /> ]
+| [ <pUseUncomplicated ... /> ]
 |   <effectivenessOnUse ... /> 
-</primaquine>
+</liverStageDrug>
 ```
 *   [pHumanCannotReceive](#elt-pHumanCannotReceive)
+*   [ignoreCannotReceive](#elt-ignoreCannotReceive)
 *   [pUseUncomplicated](#elt-pUseUncomplicated)
 *   [effectivenessOnUse](#elt-effectivenessOnUse)
 
+#### Documentation (type)
 
-<a name="elt-pHumanCannotReceive"></a> pHumanCannotReceive
-==========================================================
-→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [primaquine](#elt-primaquine) → [pHumanCannotReceive](#elt-pHumanCannotReceive)
+Parameters for drug treatment which have an effect on the liver-stage of parasites (Primaquine and potentially Tafenoquine); for use with the Vivax model only.
+
+Note: if this section is not listed, the following default values are
+assumed: pHumanCannotReceive=0, pUseUncomplicated=0,
+effectivenessOnUse=1.
+
+
+
+<a name="elt-pHumanCannotReceive"></a> Probability that human is incompatible with liver-stage drug treatment
+=============================================================================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [pHumanCannotReceive](#elt-pHumanCannotReceive)
 
 ```xml
 <pHumanCannotReceive
@@ -3410,6 +3418,14 @@ IN ANY ORDER:
   />
 ```
 
+#### Documentation (element)
+
+Chance that a human is determined to be unable to receive liver-stage drug
+treatment. Treatment is neither reported or given for such humans.
+
+This is sampled once per human at birth.
+
+
 ### Attributes
 
 #### Input parameter value
@@ -3420,9 +3436,39 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-pUseUncomplicated"></a> pUseUncomplicated
-======================================================
-→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [primaquine](#elt-primaquine) → [pUseUncomplicated](#elt-pUseUncomplicated)
+<a name="elt-ignoreCannotReceive"></a> Ignore liver-stage drug treatment incompatibility
+========================================================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [ignoreCannotReceive](#elt-ignoreCannotReceive)
+
+```xml
+<ignoreCannotReceive
+    value=boolean
+  />
+```
+
+#### Documentation (element)
+
+If true, ignore pHumanCannotReceive and consider all humans eligible
+for treatment; if false (or not specified), do not treat those demed
+incompatible with liver-stage drug treatment.
+
+The point of this is that pHumanCannotReceive cannot be altered by
+changeHS interventions, but this property can be.
+
+
+### Attributes
+
+#### Input parameter value
+```xml
+value=boolean
+```
+
+A boolean value.
+
+
+<a name="elt-pUseUncomplicated"></a> Prob use in UC case
+========================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [pUseUncomplicated](#elt-pUseUncomplicated)
 
 ```xml
 <pUseUncomplicated
@@ -3430,6 +3476,16 @@ A double-precision floating-point value.
   />
 ```
 
+#### Documentation (element)
+
+This feature is deprecated; it is suggested to use the "simple
+treatment" feature configured to clear liver-stage parasites,
+leaving this option unset or zero.
+
+Chance of liver-stage drug treatment being used for routine treatment of an
+uncomplicated case.
+
+
 ### Attributes
 
 #### Input parameter value
@@ -3440,15 +3496,26 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-effectivenessOnUse"></a> effectivenessOnUse
-========================================================
-→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [primaquine](#elt-primaquine) → [effectivenessOnUse](#elt-effectivenessOnUse)
+<a name="elt-effectivenessOnUse"></a> Effectiveness
+===================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [ImmediateOutcomes](#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [effectivenessOnUse](#elt-effectivenessOnUse)
 
 ```xml
 <effectivenessOnUse
     value=double
   />
 ```
+
+#### Documentation (element)
+
+Chance that liver-stage drug treatment is effective.
+
+On application, a random variable is sampled against this probability.
+If false, the treatment does nothing; if true, the treatment clears all
+liver stage parasites. Where effectiveness is longer than a single
+time step (prophylactic effect), this sample still only happens once
+(thus either no effect or all liver stages cleared over multiple steps).
+
 
 ### Attributes
 
@@ -3473,7 +3540,7 @@ IN ANY ORDER:
 |   <pSelfTreatUncomplicated ... /> 
 |   <pSeekOfficialCareUncomplicated2 ... /> 
 |   <pSeekOfficialCareSevere ... /> 
-| [ <primaquine ... /> ]
+| [ <liverStageDrug ... /> ]
 |   <treeUCOfficial ... /> 
 |   <treeUCSelfTreat ... /> 
 |   <cureRateSevere ... /> 
@@ -3484,7 +3551,7 @@ IN ANY ORDER:
 *   [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated-2)
 *   [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2-2)
 *   [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere-2)
-*   [primaquine](#elt-primaquine-2)
+*   [liverStageDrug](#elt-liverStageDrug-2)
 *   [treeUCOfficial](#elt-treeUCOfficial)
 *   [treeUCSelfTreat](#elt-treeUCSelfTreat)
 *   [cureRateSevere](#elt-cureRateSevere)
@@ -3618,21 +3685,32 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-primaquine-2"></a> primaquine
-==========================================
-→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [DecisionTree5Day](#elt-DecisionTree5Day) → [primaquine](#elt-primaquine-2)
+<a name="elt-liverStageDrug-2"></a> liverStageDrug
+==================================================
+→ [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [DecisionTree5Day](#elt-DecisionTree5Day) → [liverStageDrug](#elt-liverStageDrug-2)
 
 ```xml
-<primaquine>
+<liverStageDrug>
 IN ANY ORDER:
 |   <pHumanCannotReceive ... /> 
-|   <pUseUncomplicated ... /> 
+| [ <ignoreCannotReceive ... /> ]
+| [ <pUseUncomplicated ... /> ]
 |   <effectivenessOnUse ... /> 
-</primaquine>
+</liverStageDrug>
 ```
 *   [pHumanCannotReceive](#elt-pHumanCannotReceive)
+*   [ignoreCannotReceive](#elt-ignoreCannotReceive)
 *   [pUseUncomplicated](#elt-pUseUncomplicated)
 *   [effectivenessOnUse](#elt-effectivenessOnUse)
+
+#### Documentation (type)
+
+Parameters for drug treatment which have an effect on the liver-stage of parasites (Primaquine and potentially Tafenoquine); for use with the Vivax model only.
+
+Note: if this section is not listed, the following default values are
+assumed: pHumanCannotReceive=0, pUseUncomplicated=0,
+effectivenessOnUse=1.
+
 
 
 <a name="elt-treeUCOfficial"></a> treeUCOfficial
@@ -10877,23 +10955,17 @@ value from Tanzanian data is 0.14.
 <vivax>
 IN ANY ORDER:
 |   <probBloodStageInfectiousToMosq ... /> 
-|   <numberHypnozoites ... /> 
-|   <hypnozoiteReleaseDelayDays ... /> 
+|   <hypnozoiteRelease ... /> 
 |   <bloodStageProtectionLatency ... /> 
 |   <bloodStageLengthDays ... /> 
-|   <pEventPrimary ... /> 
-|   <pEventSecondary ... /> 
-|   <pEventIsSevere ... /> 
+|   <clinicalEvents ... /> 
 </vivax>
 ```
 *   [probBloodStageInfectiousToMosq](#elt-probBloodStageInfectiousToMosq)
-*   [numberHypnozoites](#elt-numberHypnozoites)
-*   [hypnozoiteReleaseDelayDays](#elt-hypnozoiteReleaseDelayDays)
+*   [hypnozoiteRelease](#elt-hypnozoiteRelease)
 *   [bloodStageProtectionLatency](#elt-bloodStageProtectionLatency)
 *   [bloodStageLengthDays](#elt-bloodStageLengthDays)
-*   [pEventPrimary](#elt-pEventPrimary)
-*   [pEventSecondary](#elt-pEventSecondary)
-*   [pEventIsSevere](#elt-pEventIsSevere)
+*   [clinicalEvents](#elt-clinicalEvents)
 
 
 <a name="elt-probBloodStageInfectiousToMosq"></a> probBloodStageInfectiousToMosq
@@ -10916,9 +10988,55 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-numberHypnozoites"></a> numberHypnozoites
+<a name="elt-hypnozoiteRelease"></a> hypnozoiteRelease
 ======================================================
-→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [numberHypnozoites](#elt-numberHypnozoites)
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease)
+
+```xml
+<hypnozoiteRelease
+  [ pSecondRelease=double ] DEFAULT VALUE 0
+  >
+IN ANY ORDER:
+|   <numberHypnozoites ... /> 
+|   <firstRelease ... /> 
+| [ <secondRelease ... /> ]
+</hypnozoiteRelease>
+```
+*   [numberHypnozoites](#elt-numberHypnozoites)
+*   [firstRelease](#elt-firstRelease)
+*   [secondRelease](#elt-secondRelease)
+
+#### Documentation (type)
+
+This element defines probabilites when and how many hypnozoites are released from the liverstage into the blood.
+
+The gap between the start of a new brood of hypnozoites and its release are defined as follows:
+
+latentP + latentRelapseDays + randomReleaseDelay
+
+randomReleaseDelay is based on one or two lognormal distributions, which are defined in firstRelease and optionally secondRelease.
+
+You can define 2 release distributions, which get added together and represent the probability of hypnozoites which get released before winter (first release) or after (second release).
+
+You can omit the secondRelease element if no release to the blood happens after winter.
+
+
+### Attributes
+
+#### latent relapse days
+```xml
+pSecondRelease=double
+```
+**Default value:** 0
+
+
+Probability of a second release. If undefined it is zero.
+
+
+
+<a name="elt-numberHypnozoites"></a> Number of Hypnozoites
+==========================================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease) → [numberHypnozoites](#elt-numberHypnozoites)
 
 ```xml
 <numberHypnozoites
@@ -10926,6 +11044,17 @@ A double-precision floating-point value.
     base=double
   />
 ```
+
+#### Documentation (element)
+
+numberHypnozoites calculates the number of hypnozoites in the liver stage based on a base which is between 0 and 1.
+
+This number is random based on the following distribution and normalized:
+
+max
+∑ (base ^ n)
+n = 0
+
 
 ### Attributes
 
@@ -10940,34 +11069,62 @@ base=double
 ```
 
 
-<a name="elt-hypnozoiteReleaseDelayDays"></a> hypnozoiteReleaseDelayDays
-========================================================================
-→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteReleaseDelayDays](#elt-hypnozoiteReleaseDelayDays)
+<a name="elt-firstRelease"></a> firstRelease
+============================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease) → [firstRelease](#elt-firstRelease)
 
 ```xml
-<hypnozoiteReleaseDelayDays
-    min=double
-    mu=double
-    sigma=double
+<firstRelease
+    latentRelapseDays=int
   />
 ```
 
+#### Documentation (base type)
+
+Parameters of a normal distribution.
+
+Variates are sampled as: X ~ N( mu, sigma² ).
+
+
 ### Attributes
 
-#### min
+#### latent relapse days
 ```xml
-min=double
+latentRelapseDays=int
 ```
 
-#### mu
+
+Usually 15 days or 10 days (3 or 2 5-day timesteps).
+
+
+
+<a name="elt-secondRelease"></a> secondRelease
+==============================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease) → [secondRelease](#elt-secondRelease)
+
 ```xml
-mu=double
+<secondRelease
+    latentRelapseDays=int
+  />
 ```
 
-#### sigma
+#### Documentation (base type)
+
+Parameters of a normal distribution.
+
+Variates are sampled as: X ~ N( mu, sigma² ).
+
+
+### Attributes
+
+#### latent relapse days
 ```xml
-sigma=double
+latentRelapseDays=int
 ```
+
+
+Usually 15 days or 10 days (3 or 2 5-day timesteps).
+
 
 
 <a name="elt-bloodStageProtectionLatency"></a> bloodStageProtectionLatency
@@ -11014,12 +11171,36 @@ weibullShape=double
 ```
 
 
-<a name="elt-pEventPrimary"></a> pEventPrimary
-==============================================
-→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [pEventPrimary](#elt-pEventPrimary)
+<a name="elt-clinicalEvents"></a> clinicalEvents
+================================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [clinicalEvents](#elt-clinicalEvents)
 
 ```xml
-<pEventPrimary
+<clinicalEvents>
+IN THIS ORDER:
+|   <pPrimaryInfection ... /> 
+|   <pRelapseOne ... /> 
+|   <pRelapseTwoPlus ... /> 
+|   <pEventIsSevere ... /> 
+</clinicalEvents>
+```
+*   [pPrimaryInfection](#elt-pPrimaryInfection)
+*   [pRelapseOne](#elt-pRelapseOne)
+*   [pRelapseTwoPlus](#elt-pRelapseTwoPlus)
+*   [pEventIsSevere](#elt-pEventIsSevere)
+
+#### Documentation (type)
+
+This elements holds all information about probabilites for clinical events from infections and relapses.
+
+
+
+<a name="elt-pPrimaryInfection"></a> pPrimaryInfection
+======================================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [clinicalEvents](#elt-clinicalEvents) → [pPrimaryInfection](#elt-pPrimaryInfection)
+
+```xml
+<pPrimaryInfection
     a=double
     b=double
   />
@@ -11038,12 +11219,36 @@ b=double
 ```
 
 
-<a name="elt-pEventSecondary"></a> pEventSecondary
-==================================================
-→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [pEventSecondary](#elt-pEventSecondary)
+<a name="elt-pRelapseOne"></a> pRelapseOne
+==========================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [clinicalEvents](#elt-clinicalEvents) → [pRelapseOne](#elt-pRelapseOne)
 
 ```xml
-<pEventSecondary
+<pRelapseOne
+    a=double
+    b=double
+  />
+```
+
+### Attributes
+
+#### a
+```xml
+a=double
+```
+
+#### b
+```xml
+b=double
+```
+
+
+<a name="elt-pRelapseTwoPlus"></a> pRelapseTwoPlus
+==================================================
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [clinicalEvents](#elt-clinicalEvents) → [pRelapseTwoPlus](#elt-pRelapseTwoPlus)
+
+```xml
+<pRelapseTwoPlus
     a=double
     b=double
   />
@@ -11064,7 +11269,7 @@ b=double
 
 <a name="elt-pEventIsSevere"></a> pEventIsSevere
 ================================================
-→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [pEventIsSevere](#elt-pEventIsSevere)
+→ [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [clinicalEvents](#elt-clinicalEvents) → [pEventIsSevere](#elt-pEventIsSevere)
 
 ```xml
 <pEventIsSevere
