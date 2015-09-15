@@ -23,9 +23,6 @@ __Schema changes requiring updates to scenario XMLs__
 
 * Removed [`<duration>` (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
-* New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
-
 #### Vivax: ####
 
 * `<hypnozoiteReleaseDelayDays>` has been renamed to `<hypnozoiteRelease>` and has a new structure, which has an option to specify multiple release distributions of liverstage parasites (for simulation of delayed hypnozoite-releases).
@@ -54,9 +51,12 @@ __Backwards-compatible schema changes__
 
 [Dosages](GeneratedSchema34Doc#-dosages):
 
-New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
+* New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
 which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
 such as patient weight.
+* New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
+	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+
 
 #### Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56): ####
 
