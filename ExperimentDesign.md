@@ -121,7 +121,7 @@ The experiment creator can be used from [OpenMalariaTools](openmalariaTools).
 
 #### Stand-alone ####
 
-Alternatively, the experiment creator can be downloaded as a jar here: http://experiment-creator.openmalaria.googlecode.com/git/build/experiment_creator.jar
+Alternatively, the experiment creator can be downloaded as a jar here: https://github.com/SwissTPH/openmalaria.experiment-creator/blob/master/build/experiment_creator.jar
 
 To run this, you need to install a java run-time environment (JRE) if you don't have it already — install from your package manager or from [java.com](http://www.java.com/en/download/index.jsp). Then, open up a command-line, navigate to the saved jar file, and enter:
 ```
