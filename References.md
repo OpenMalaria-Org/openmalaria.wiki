@@ -8,6 +8,9 @@
 
 [Ensemble modeling of the likely public health impact of a pre-erythrocytic malaria vaccine](http://www.plosmedicine.org/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1001157)
 
+[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria]
+(http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
+
 ## Descriptions of models for malaria in mosquitoes ##
 [A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population](http://tandfprod.literatumonline.com/doi/abs/10.1080/17513750701769857)
 
