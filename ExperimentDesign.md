@@ -115,11 +115,16 @@ wuExperiment_5.xml,A2,B1,C2,1
 
 ### Installing ###
 
+#### Stand-alone (new version) ####
+
+Vecnet provided us a completely new [experiment creator](https://github.com/vecnet/vecnet.openmalaria).
+You can download it [here](https://bintray.com/swisstph/openmalaria/openmalaria/view)
+
 #### OpenMalariaTools ####
 
-The experiment creator can be used from [OpenMalariaTools](openmalariaTools).
+The experiment creator (old version) can be used from [OpenMalariaTools](openmalariaTools).
 
-#### Stand-alone ####
+#### Stand-alone (old version) ####
 
 Alternatively, the experiment creator can be downloaded as a jar here: https://github.com/SwissTPH/openmalaria.experiment-creator/blob/master/build/experiment_creator.jar
 
