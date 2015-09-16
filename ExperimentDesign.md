@@ -118,7 +118,7 @@ wuExperiment_5.xml,A2,B1,C2,1
 #### Stand-alone (new version) ####
 
 Vecnet provided us a completely new [experiment creator](https://github.com/vecnet/vecnet.openmalaria).
-You can download it [here](https://bintray.com/swisstph/openmalaria/openmalaria/view)
+You can download it [here](https://bintray.com/vecnet/Tools/om_exp_creator/view)
 
 #### OpenMalariaTools ####
 
@@ -126,7 +126,7 @@ The experiment creator (old version) can be used from [OpenMalariaTools](openmal
 
 #### Stand-alone (old version) ####
 
-Alternatively, the experiment creator can be downloaded as a jar here: https://github.com/SwissTPH/openmalaria.experiment-creator/blob/master/build/experiment_creator.jar
+Alternatively, the experiment creator can be downloaded as a jar here: [experiment_creator.jar](https://github.com/SwissTPH/openmalaria.experiment-creator/blob/master/build/)
 
 To run this, you need to install a java run-time environment (JRE) if you don't have it already — install from your package manager or from [java.com](http://www.java.com/en/download/index.jsp). Then, open up a command-line, navigate to the saved jar file, and enter:
 ```
