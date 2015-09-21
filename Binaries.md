@@ -1,6 +1,6 @@
-_For installation instruction for versions later than schema 33 see here: [Installation](Installation)_
+## Installation of versions of **OpenMalaria** before schema 34 ##
 
-## Before schema-34 ##
+_For installation instruction for versions later than schema 33 see here: [Installation](Installation)_
 
 Pre-compiled binaries are found in the [binary-archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive). There are separate downloads (.zip files) listed for each **OpenMalaria** version and operating system. (An explanation of the different version numbers is given below). Usually you will want to use the most recent version (i.e. the one with the highest number (xx)). 
 
