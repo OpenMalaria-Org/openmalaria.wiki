@@ -26,8 +26,8 @@
 
 ### Running simulations ###
 - [Getting started (local simulations)](SetupOverview)
-- [Installation](Installation)
-- [Compiled executables](Binaries)
+- [Installation of latest version](Installation)
+- [Installation of previous versions](Binaries)
 - [Building from source](BuildSystem)
 
 ### Tools ###
