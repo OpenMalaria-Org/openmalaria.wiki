@@ -26,6 +26,7 @@
 
 ### Running simulations ###
 - [Getting started (local simulations)](SetupOverview)
+- [Installation](Installation)
 - [Compiled executables](Binaries)
 - [Building from source](BuildSystem)
 
