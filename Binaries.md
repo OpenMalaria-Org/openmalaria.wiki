@@ -1,9 +1,3 @@
-## **OpenMalaria** Versions and Schema ##
-
-OpenMalaria's [scenarios](ScenarioDesign) are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the `--version` command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. `scenario_23.xsd`) must be present, usually in the working directory, when running a scenario.
-
-Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) are needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the [SchemaTranslator](XmlUpdateScenario) tool.
-
 _For installation instruction for versions later than schema 33 see here: [Installation](Installation)_
 
 ## Before schema-34 ##
