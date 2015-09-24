@@ -28,12 +28,16 @@ If you would like to donate your otherwise dormant cpu cycles to the project via
 
   * [UnixBuildBoinc](UnixBuildBoinc) [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev)
 
-The OpenMalaria source code is stored in a source-safed repository that is managed with [subversion](http://subversion.apache.org/packages.html). Technically, you don't need to have subversion installed to check out the source code, but it makes things simpler if you do. In any case, the code repository can be access via several command line or GUI or IDE tools.
-
 ## Download OpenMalaria source code ##
 Once the dependencies are installed, you are ready to download the source code. For this and the following steps, we assume you have set up a working directory (e.g. /home/yourname/workspace). We will refer to this as WORKSPACE from now.
 
-First, [check out the source code from the repository](http://code.google.com/p/openmalaria/source/checkout) and `cd` to the checkout directory, which should be WORKSPACE/openmalaria/.
+First, check out the source code from the repository and `cd` to the checkout directory, which should be WORKSPACE/openmalaria/.
+
+```
+cd WORKSPACE
+git clone https://github.com/SwissTPH/openmalaria.git
+cd openmalaria
+```
 
 To keep the generated files out of the way of the source code, its best to create a separate build directory under the source code directory:
 
