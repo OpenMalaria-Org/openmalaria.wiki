@@ -4,7 +4,7 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 
 ## Dependencies ##
 
-**OpenMalaria** has the usual dependencies. Most of these packages are distributed with your linux distribution and only need to be installed.
+**OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager.
 
   * Python 2.6 or 2.7 (not 3.x)
 
@@ -24,9 +24,9 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 
   * [zlib1g-dev](http://packages.debian.org/search?keywords=zlib1g-dev)
 
-If you would like to donate your otherwise dormant cpu cycles to the project via BOINC, also add
+OpenMalaria can be built to run as a Volunteer computing application using the [BOINC middleware] (http://boinc.berkeley.edu/). Build instructions for this special case can be found here [UnixBuildBoinc](UnixBuildBoinc). The BOINC developement libraries are only needed when building an OpenMalaria for BOINC: 
 
-  * [UnixBuildBoinc](UnixBuildBoinc) [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev)
+  * [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev)
 
 ## Download OpenMalaria source code ##
 Once the dependencies are installed, you are ready to download the source code. For this and the following steps, we assume you have set up a working directory (e.g. /home/yourname/workspace). We will refer to this as WORKSPACE from now.
