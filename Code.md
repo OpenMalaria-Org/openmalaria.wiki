@@ -30,6 +30,7 @@ Current branches include `master` (mirrors the latest release), `schema-30` etc.
 
 | **feature branch** | **purpose** | **status** | **last active** |
 |------------------|-------------|------------|-----------------|
+| `schema-34.0-cpp-11` | schema-34.0-branch for C++ 11 compatibility | WIP | October 2015 |
 | `vivax-mass-primaquine` | Vivax + mass Primaquine treatment intervention | WIP | August 2015 |
 | `appveyor-build`   | Windows build system testing with Appveyor continuous integration | WIP        | June 2015       |
 | `CERN-computing-challenge` | Build for CERN's computing challenge 2015  | closed without merge      | June 2015       |
