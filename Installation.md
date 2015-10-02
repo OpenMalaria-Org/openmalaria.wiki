@@ -30,11 +30,12 @@ Install Dependencies (Windows)
 ----
 > Installation requisites:
 * XSD & xerces-c for using XML Schema
+* Visual C++ Redistributable (MSVCP1x0.ddl, e.g. MSVCP140.dll) download from Microsoft [here]() or use the file from openmalaria-windows.zip
 
 Choose 1 option:
 
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be.
+* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be (or just unpack openmalaria-windows.zip).
 
 Installation (Windows)
 ----
@@ -182,6 +183,17 @@ After installation you should be able to setup and run openMalaria scenarios. Fo
 
 Troubleshooting
 ==========
+
+Windows: 0xc000007b Error message
+---------
+This means one of the dll's uses x86 (32bit) versions (e.g. MSVCP140.ddl from the Microsoft Visual C++ Redistributable).
+OpenMalaria downloads are always 64bit since schema-34.0 (September 2015).
+
+###  __Possible Fix__: ###
+
+Try to install the [Visual C++ Redistributable (x64 version) for Visual Studio 2015](https://www.microsoft.com/en-US/download/details.aspx?id=48145). This needs administrator-priviledges.
+
+Also make sure you have the xerces-c DLL in the same folder as OpenMalaria or have installed [xsd](Installation#install-dependencies-windows).
 
 File permissions on Unices (OS X, Linux, ...)
 ---------
