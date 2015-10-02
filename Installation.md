@@ -93,6 +93,7 @@ Linux
 This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts do it for you).
 
 [Ubuntu](Installation#ubuntu)
+
 [CentOS (Maia Cluster)](Installation#centos-maia-cluster)
 
 Ubuntu
