@@ -30,7 +30,7 @@ Install Dependencies (Windows)
 ----
 > Installation requisites:
 * XSD & xerces-c for using XML Schema
-* Visual C++ Redistributable (MSVCP1x0.dll, e.g. MSVCP140.dll) download from Microsoft [here]() or use the file from openmalaria-windows.zip
+* Visual C++ Redistributable (MSVCP1x0.dll, e.g. MSVCP140.dll) download from Microsoft [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145) or use the file from openmalaria-windows.zip
 
 Choose 1 option:
 
