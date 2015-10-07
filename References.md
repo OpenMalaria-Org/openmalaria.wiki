@@ -45,6 +45,9 @@
 
 [Modelling the cost-effectiveness of mass screening and treatment for reducing P. falciparum malaria burden](http://www.malariajournal.com/content/12/1/4)
 
+[Report from the expert review group on mass drug administration: background paper on MDA modelling]
+(http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
+
 ### _Vector control_ ###
 
 [Comparing the Effectiveness of Malaria Vector-Control Interventions Through a Mathematical Model](http://www.ajtmh.org/content/83/2/230.long)
