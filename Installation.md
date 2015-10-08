@@ -107,14 +107,17 @@ Install dependencies (Ubuntu)
 ----
 `sudo apt-get install libxerces-c3.1 xsdcxx zlib1g`
 
-CentOS (Maia cluster)
+CentOS
 ----
+CentOS is used on the [Uni Basel's SciCore cluster (Maia/BC2)](http://scicore.unibas.ch/) which is used by most of SwissTPH's [openmalaria team](https://github.com/orgs/SwissTPH/teams/openmalaria).
+
 You might need to install the following dependencies to build it:
 `yum i boost-devel cmake git gcc-c++ glibc-devel gsl-devel xerces-c-devel zlib-devel`
 
-> TODO @tph-thuering: Update build-script and make it more usable
+> TODO @tph-thuering: Update the maia/bc2 build-script and make it more usable. 
+> Instruction on module usage will follow. If you need this information please let me know by creating an [new issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Please%20update%20instructions%20for%20scicore%20installation)
 
-Try this script to build: [build-maia-release.sh](https://gist.github.com/tph-thuering/305caed46a8da92d2026#file-build-maia-release-sh)
+Try this script to build: [build-maia-release.sh](https://gist.github.com/tph-thuering/305caed46a8da92d2026#file-build-maia-release-sh) on a compute node on maia.
 
 Or if you know **docker** try this [Dockerfile](https://gist.github.com/tph-thuering/35223bc14543eb6772ad#file-openmalaria-maia-build-docker).
 
