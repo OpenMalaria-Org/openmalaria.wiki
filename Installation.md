@@ -186,8 +186,9 @@ Troubleshooting
 
 Windows: 0xc000007b Error message
 ---------
-This means one of the dll's uses x86 (32bit) versions (MSVCP140.dll or VCRUNTIME140.dll from the Microsoft Visual C++ Redistributable).
-OpenMalaria downloads are currently 32bit since schema-34.0 (September 2015). We don't have intention on building for x64.
+This means one of the dll's uses probably the wrong versions of dlls than openMalaria is built for (32bit/x86).
+OpenMalaria downloads are currently x86 since schema-34.0 (September 2015).
+We have no intention on building for 64bit/x64 specifically. If you need a built 64bit version, please create a github-issue by clicking [here](https://github.com/SwissTPH/openmalaria/issues/new?title=Request%20for%2064bit%20Windows%20build) and mention @tph-thuering.
 
 ###  __Possible Fix__: ###
 
