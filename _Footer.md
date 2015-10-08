@@ -1,4 +1,4 @@
-| XML Schema Version | Latest released program version |
+| XML Schema Version | Program version |
 |-----------------------|------------------------|
 | [__34__](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_34.xsd) | [__schema-34.0__](https://github.com/SwissTPH/openmalaria/releases/tag/schema-34.0) |
 ***
