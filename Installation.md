@@ -186,7 +186,7 @@ Troubleshooting
 
 Windows: 0xc000007b Error message
 ---------
-This means one of the dll's uses x86 (32bit) versions (e.g. MSVCP140.ddl from the Microsoft Visual C++ Redistributable).
+This means one of the dll's uses x86 (32bit) versions (MSVCP140.dll or VCRUNTIME140.dll from the Microsoft Visual C++ Redistributable).
 OpenMalaria downloads are always 64bit since schema-34.0 (September 2015).
 
 ###  __Possible Fix__: ###
