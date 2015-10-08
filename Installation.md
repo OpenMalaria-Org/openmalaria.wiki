@@ -30,7 +30,7 @@ Install Dependencies (Windows)
 ----
 > Installation requisites:
 * XSD & xerces-c for using XML Schema
-* Visual C++ Redistributable (MSVCP1x0.dll, e.g. MSVCP140.dll) download from Microsoft [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145) or use the file from openmalaria-windows.zip
+* Visual C++ Redistributable (MSVCP1x0.dll and VCRUNTIME1x0.dll are the files we need) download from Microsoft [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145) or use the file from openmalaria-windows.zip. Be sure to use the x86 (32bit) version.
 
 Choose 1 option:
 
@@ -40,7 +40,7 @@ Choose 1 option:
 Installation (Windows)
 ----
 
-1. Download openMalaria-windows.zip from the latest stable released version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download openMalaria-windows.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
