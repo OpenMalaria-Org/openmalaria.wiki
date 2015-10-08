@@ -95,7 +95,7 @@ This means: If you want to run openMalaria on another Linux distribution than Ub
 
 [Ubuntu](Installation#ubuntu)
 
-[CentOS (Maia Cluster)](Installation#centos-maia-cluster)
+[CentOS](Installation#centos)
 
 Ubuntu
 ----
