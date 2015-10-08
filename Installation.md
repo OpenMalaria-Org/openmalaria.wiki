@@ -188,7 +188,7 @@ Windows: 0xc000007b Error message
 ---------
 This means one of the dll's uses probably the wrong versions of dlls than openMalaria is built for (32bit/x86).
 OpenMalaria downloads are currently x86 since schema-34.0 (September 2015).
-We have no intention on building for 64bit/x64 specifically. If you need a built 64bit version, please create a github-issue by clicking [here](https://github.com/SwissTPH/openmalaria/issues/new?title=Request%20for%2064bit%20Windows%20build) and mention @tph-thuering.
+We have no intention on building for 64bit/x64 specifically. If you need a built 64bit version, please create a github-issue by clicking [here](https://github.com/SwissTPH/openmalaria/issues/new?title=Request%20for%2064bit%20Windows%20build) and mention [@tph-thuering](https://github.com/tph-thuering).
 
 ###  __Possible Fix__: ###
 
