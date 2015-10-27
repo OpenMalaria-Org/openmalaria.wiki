@@ -174,7 +174,7 @@ There's no central list of these outputs in the code; instead search for calls t
 
 Reporting of treatments was added to the 1-day models in version 24.1.
 
-As of the next version of OpenMalaria released after 2015-08-05 (probably 34.x), `nTreatments1`/`2`/`3` are used to count the number of blood-stage treatments used and do not count liver-stage treatments, with the following exceptions: (1) the ImmediateOutcomes model reports a treatment whenever cure rate and compliance probabilities indicate that one should be given; however it is possible that the health-system could have treatment actions configured to do nothing or administer liver-stage treatments only, (2) any PK/PD model treatments given are counted even if no blood-stage drugs are used, (3) if a decision tree deploys an intervention this is counted as a treatment, (4) the decision tree node "treatment failure" is counted.
+As of OpenMalaria version 34, `nTreatments1`/`2`/`3` are used to count the number of blood-stage treatments used and do not count liver-stage treatments, with the following exceptions: (1) the `ImmediateOutcomes` model reports a treatment whenever cure rate and compliance probabilities indicate that one should be given; however it is possible that the health-system could have treatment actions configured to do nothing or administer liver-stage treatments only, (2) any PK/PD model treatments given are counted even if no blood-stage drugs are used, (3) if a decision tree deploys an intervention this is counted as a treatment, (4) the decision tree node "treatment failure" is counted.
 
 `nLiverStageTreatments` reports usage of any liver-stage treatments (from version 34.x as above) and thus is not Primaquine-specific (renamed from `nPQTreatments`).
 
