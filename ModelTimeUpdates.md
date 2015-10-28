@@ -4,9 +4,13 @@
 
   * time steps are one or five days long (or both: the vector model and certain within host models use a one day time step internally even when the main simulation uses a five day step)
   * a year is exactly 365 (= 5 × 73) days; leap years are not modeled
-  * time 0 usually corresponds to 1st January, though up to version 32 this is neither explicitly set nor required
-  * the maximum human age is constant, defined in the scenario XML document (`maximumAgeYrs` attribute of the scenario's `<demography>` element)
+  * time 0 usually corresponds to 1st January, though up to version 32 this is neither explicitly set nor required (from version 33 it is possible to assign dates)
   * there are two measures of time in the simulator: time since the start of the simulation (used internally but not seen in scenario XML or outputs) and time since the start of the "intervention period"
+
+Regarding humans:
+
+  * the maximum human age is constant, defined in the scenario XML document (`maximumAgeYrs` attribute of the scenario's `<demography>` element)
+  * the age at which a human is considered adult is defined as the lowest age at which human availability to mosquitoes reaches its maximum value, and extracted from the input data ([see here](ModelTransmission#host-weight-and-availability-to-mosquitoes))
 
 
 # Simulation phases #
