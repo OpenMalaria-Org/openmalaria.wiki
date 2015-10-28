@@ -37,24 +37,22 @@ A list of all outputs currently implemented can be found [here](XmlMonitoring#su
 
 Surveys can take place at any time point, starting from the beginning of the intervention period. Surveys only report events which happened from the beginning of the time-step of the last survey until the end of the time-step _before_ the current survey time-step, and measures of the current state (such as the number of patent hosts) from the _beginning_ of the survey time-step.
 
-The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero.
+The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero. [Times may be specified in various units.](ModelTimeUpdates#specifying-times)
 
 ```xml
 <surveys diagnostic="RDT">
-  <surveyTime>18</surveyTime>
-  <surveyTime>37</surveyTime>
-  <surveyTime>55</surveyTime>
-  <surveyTime>73</surveyTime>
+  <surveyTime>90d</surveyTime>
+  <surveyTime>185d</surveyTime>
+  <surveyTime>275d</surveyTime>
+  <surveyTime>365d</surveyTime>
 </surveys>
 ```
 
-This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element and which is used to determine the criteria  for deciding if a human is counted as having a patent infection.)
+This example describes four quarterly surveys; these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element and which is used to determine the criteria  for deciding if a human is counted as having a patent infection.)
 
-Timestep 0 always corresponds to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
+By convention, timestep 0 corresponds to the first of January (up to 5th Jan with a 5-day timestep). Years are always modelled as 365 days long. [Caveat: prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset relative to transmission seasonality.]
 
 A report is made for those measures enabled under `SurveyOptions`. Reported data is either from the moment the survey is done (immediate data) or is collected over the time since the previous survey, or in some cases over a fixed time span (usually one year).
-
-Times can be specified in time steps, starting from 0, or as a date (see `monitoring/startDate`), or in days (e.g. 15d) or years (e.g. 1y). Relative times mean the time since the start of the intervention period, and must be non-negative (zero is valid, but some measures, e.g. nUncomp, will be zero).
 
 The simulation ends immediately after the last survey is taken.
 
