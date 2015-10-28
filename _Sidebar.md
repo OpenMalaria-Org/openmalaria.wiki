@@ -8,6 +8,7 @@
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
+- [Time in the models](ModelTimeUpdates)
 
 ### Simulating Interventions ###
 - [Preventive Interventions](ModelInterventions)
