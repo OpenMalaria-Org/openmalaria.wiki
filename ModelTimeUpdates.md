@@ -23,6 +23,7 @@ From version 33, the unit of a time duration may be specified:
 | 1t | one time step (i.e. 1 or 5 days) |
 | 15d | fifteen days (i.e. 3 or 15 steps) |
 | 1.2y | one plus one fifth years (i.e. 1.2 × 365 days, rounded to the nearest step) |
+| 2002-08-17 | 17th Aug 2002; dates are only valid if `startDate` is specified |
 
 Intervention deployment and survey times may instead be specified via dates. This is done by defining the date of the start of the intervention period:
 
