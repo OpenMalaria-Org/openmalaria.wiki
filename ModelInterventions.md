@@ -155,7 +155,7 @@ Deployment times and coverage details are described by the `continuous` and `tim
   <restrictToSubPop id="subpop2"/> <!-- optional -->
   <cumulativeCoverage .../> <!-- optional -->
   <deploy time="0" coverage="0.6"/>
-  <deploy time="73" coverage="0.6"/>
+  <deploy time="1y" coverage="0.6"/>
 </timed>
 ```
 
@@ -186,9 +186,9 @@ The target population is normally the entire simulated population, but attribute
   <timed>
     <cumulativeCoverage component="LLIN"/><!-- calculate coverage by membership in the LLIN sub-pop -->
     <deploy time="0" coverage="0.8"/>
-    <deploy time="73" coverage="0.8"/>
-    <deploy time="146" coverage="0.8"/>
-    <deploy time="219" coverage="0.8"/>
+    <deploy time="1y" coverage="0.8"/>
+    <deploy time="2y" coverage="0.8"/>
+    <deploy time="3y" coverage="0.8"/>
   </timed>
 </deployment>
 ```
@@ -263,12 +263,12 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
         <deploy coverage="0.95" targetAgeYrs="0.25" vaccMaxCumDoses="3" vaccMinPrevDoses="2"/>
       </continuous>
       <timed>
-        <deploy coverage="0.95" time="1" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="7" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="13" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="366" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="731" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="1096" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="1t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="7t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="13t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="366t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="731t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="1096t" vaccMaxCumDoses="3"/>
       </timed>
     </deployment>
     ...
