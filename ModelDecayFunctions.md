@@ -30,8 +30,8 @@ For certain interventions, the decay of efficacy is described by an XML element 
 
 ```xml
 <eltName L="10.0" function="exponential"/>
-<eltName L="3" function="weibull" k="1.5"/>
-<eltName L="3" function="weibull" k="1.5" mu="1" sigma="0.1"/>
+<eltName L="3d" function="weibull" k="1.5"/>
+<eltName L="3d" function="weibull" k="1.5" mu="1" sigma="0.1"/>
 ```
 
 The `function`, `L` and `k` attributes act as described above, with `k` optional (defaults to `1` if not specified). Note: `L` must be specified even when `function="constant"`, but is ignored in this case (so stick in any value to make OpenMalaria happy).
