@@ -5,10 +5,10 @@ All [issues](https://github.com/SwissTPH/openmalaria/issues) should have one `ty
 
 According to Tom, priorities have the following meaning:
 
-*   Critical means to be dealt with immediately.
-*   High means that the person assigned this should try to address it without waiting for anyone else to give the go-ahead.
-*   Medium means go ahead with this if you can do it easily and conveniently, but don't invest significant time or energy in it.
-*   Low (following Diggory's suggestion) means "not something anyone will do unless prompted by some related issue".
+*   **Critical** means to be dealt with immediately.
+*   **High** means that the person assigned this should try to address it without waiting for anyone else to give the go-ahead.
+*   **Medium** means go ahead with this if you can do it easily and conveniently, but don't invest significant time or energy in it.
+*   **Low** (following Diggory's suggestion) means "not something anyone will do unless prompted by some related issue".
 
 Types are:
 
