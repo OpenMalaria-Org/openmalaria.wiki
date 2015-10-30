@@ -26,4 +26,4 @@ Other tags:
 
 *   **help wanted**: I'm assigned this but need help! (Suggestion: tag someone or ask them directly.)
 *   **question**: It's not clear what to do about the issue.
-*   **No priority set**: tag Tom to get him to decide priority
+*   **No priority set**: waiting for Tom to decide the priority
