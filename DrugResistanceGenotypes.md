@@ -2,6 +2,8 @@
 
 Transmission must be described by the vector model, and the model must be in dynamic mode (i.e. not simply repeating the initial annual cycle).
 
+New infections are assigned genotypes randomly based on the initial frequencies chosen for this model until the end of the warm-up/initialisation phase. During the intervention period, genotypes are sampled according to the model outlined below (assuming `samplingMode="tracking"`; if `samplingMode="initial"` then initial frequencies are still used).
+
 If the "import infections" psuedo-intervention is used, imported infections will be assigned genotypes randomly based in the initial frequencies set in this model.
 
 ### Drug resistance in success/failure models ###
