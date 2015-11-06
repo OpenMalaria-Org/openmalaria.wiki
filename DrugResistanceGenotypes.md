@@ -1,3 +1,7 @@
+### Prerequisites
+
+Transmission must be described by the vector model, and the model must be in dynamic mode (i.e. not simply repeating the initial annual cycle).
+
 ### Drug resistance in success/failure models ###
 
 With the simple success/failure models in which drug treatment either clears all infections in the host  or does nothing (the treatSimple  option in the health system / intervention component) drug resistance can be included by reducing the probability that treatment is effective.  This does not allow for the effects of drug pressure on the level of resistance.
