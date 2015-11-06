@@ -1,6 +1,8 @@
-### Prerequisites
+### Interaction with other models
 
 Transmission must be described by the vector model, and the model must be in dynamic mode (i.e. not simply repeating the initial annual cycle).
+
+If the "import infections" psuedo-intervention is used, imported infections will be assigned genotypes randomly based in the initial frequencies set in this model.
 
 ### Drug resistance in success/failure models ###
 
