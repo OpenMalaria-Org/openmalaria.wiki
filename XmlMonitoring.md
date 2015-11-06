@@ -60,7 +60,7 @@ The "second column" column indicates the meaning of the contents of the second c
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
-| 30 | innoculationsPerAgeGroup | age group |n | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) |
+| 30 | innoculationsPerAgeGroup | age group |y | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) Output per-cohort only from v33. |
 | 31 | Vector\_Nv0 | vector species | n | Number of emerging mosquitoes that survive to the first feeding search per day at this time-step (mosquito emergence rate). |
 | 32 | Vector\_Nv  | vector species | n |  Host seeking mosquito population size at this time step. |
 | 33 | Vector\_Ov  | vector species | n |  Number of infected host seeking mosquitoes at this time step. |
