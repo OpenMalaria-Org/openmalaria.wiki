@@ -16,7 +16,7 @@ With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (
 
 #### Declaration of multiple parasite genotypes ####
 
-Genotypes are specified in the [parasiteGenetics element](GeneratedSchema33Doc#elt-parasiteGenetics), which in turn is part of the [drug element](GeneratedSchema33Doc#elt-drug).
+Genotypes are specified in the [parasiteGenetics element](GeneratedSchema34Doc#elt-parasiteGenetics), which in turn is part of the [drug element](GeneratedSchema34Doc#elt-drug).
 
 An example:
 
@@ -34,7 +34,7 @@ The "fitness" multiplies the within-host multiplication rate of the parasites, s
 
 #### Assignment of drug resistance phenotypes ####
 
-Each set of PD parameters is labelled a ["phenotype"](GeneratedSchema33Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](GeneratedSchema33Doc#elt-restriction) elements, i.e. the "restriction" specifies to which allele of which locus the specified pharmacodynamics apply.  The "restriction" elements are part of the "drug" specification:
+Each set of PD parameters is labelled a ["phenotype"](GeneratedSchema34Doc#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](GeneratedSchema34Doc#elt-restriction) elements, i.e. the "restriction" specifies to which allele of which locus the specified pharmacodynamics apply.  The "restriction" elements are part of the "drug" specification:
 
 An example:
 ```xml
