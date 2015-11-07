@@ -113,7 +113,11 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
 ## Treatment actions ##
 
-From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options. From schema 32:
+From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options.
+
+#### ImmediateOutcomes case management model
+
+From schema 32:
 
 ```xml
 <treatmentActions>
@@ -123,15 +127,32 @@ From schema 32, the action of treatments can be configured (see below under PK/P
   </QN>
 </treatmentActions>
 ```
+
 Different drug descriptions can be used for first-line, second-line and inpatient. Each description may have a descriptive `name`, as well as any number of `clearInfections` elements (zero elements implies the treatment does nothing, but since treatment rates can be set to zero and this is intended as a descriptor of effective treatment, doing this is discouraged; two elements may be useful to describe liver- and blood-stage effects separately).
 
 The `clearInfections` element has two parameters: `stage` (must be one of `blood`, `liver` or `both`) and `timesteps` (`-1`, `1` or a greater value). Infections are considered liver-stage on their first timestep (assumes 5-day timestep) and blood-stage thereafter. `-1` implies retroactive treatment: clear infections after having updated densities and simulated sickness events based on these densities, but before reporting patent hosts, sum-log-parasite density, etc; this action is a legacy of the model's history. `1` clears infections on the next update, before calculating the new densities, but after reporting patent hosts etc. for the previous timestep, and is recommended for short-action drugs. Larger values allow model of prophylactic step longer than the timestep and specify the number of future updates at which infections should be cleared: e.g. `2` clears for one extra timestep (thus ten days, for a 5-day timestep model, in which infections are cleared).
 
-### PK/PD Models 
+#### DecisionTree5Day programmable model
 
-From schema v33 pharmacokinetics and pharmacodynamics can be simulated with either timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
-  * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
-  * only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
+This model was added in schema v33 to allow pharmacokinetics and pharmacodynamics to be simulated on either 5-day or a 1-day base timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
+
+*   This functions only with the [[Molineaux within-host model|ModelWithinHost]].
+*   Only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
+
+The model is a generalisation of the older `ImmediateOutcomes` model, thus all scenarios can, if desired, be changed to use the `DecisionTree5Day` model instead.
+
+The model allows decision trees to be written for treatment in health centres as well as home-based treatment:
+
+```xml
+  <treeUCOfficial>
+    <treatSimple durationLiver="0" durationBlood="1t"/>
+  </treeUCOfficial>
+  <treeUCSelfTreat>
+    <noTreatment/>
+  </treeUCSelfTreat>
+```
+
+Documentation of available branching nodes in these trees can be found in the generated schema documentation under `→ scenario → healthSystem → DecisionTree5Day → treeUCOfficial` ([link for version 34](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-treeUCOfficial).
 
 ## Case fatality rates and sequelae rates ##
 
@@ -226,6 +247,8 @@ An example XML element using the `DecisionTree5Day` model:
   </treatmentSevere>
 </DecisionTree5Day>
 ```
+
+Documentation of the decision trees (`treeUCOfficial`, `treeUCSelfTreat`) is [above](ScenarioHealthSystem#treatment-actions).
 
 An equivalent example XML element using the `ImmediateOutcomes` model:
 
