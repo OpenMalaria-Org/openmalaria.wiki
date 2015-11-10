@@ -7,7 +7,7 @@
 Most users will want to:
 * [Download the latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 
-To run scenarios prepared for older Versions it may be necessary to:
+Run scenarios prepared for older Versions it may be necessary to:
 * [Download other versions](https://github.com/SwissTPH/openmalaria/releases)
 
 Platform specific installation instructions:
