@@ -58,8 +58,6 @@ Visual C++ Redistributable
 
 XSD (Windows)
 ----
->Choose 1 option:
-
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
 
 [Troubleshooting](#troubleshooting)
