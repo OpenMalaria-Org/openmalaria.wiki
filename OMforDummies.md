@@ -10,9 +10,9 @@ Windows
 
 3. Test installation:
 
-1. open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
-1. drag openMalaria.exe from Explorer into the new window on step 1.
-1. add ` --version` so it looks similar to this: 
+   * open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
+   * drag openMalaria.exe from Explorer into the new window on step 1.
+   * add ` --version` so it looks similar to this: 
 
 ```
 C:\projects\openmalaria\bin\openMalaria.exe --version
@@ -20,10 +20,7 @@ C:\projects\openmalaria\bin\openMalaria.exe --version
 
 and press enter.
 
-
-
-Test output
-----
+## Test output ##
 
 You will see the program and schema version as an output like here: 
 
