@@ -1,8 +1,4 @@
-There are several methods for running simulations:
-
-  * as a [stand-alone program](SetupOverview), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
-
-Users with login credentials can also run **OpenMalaria** via:
+There are several methods for running simulations, aside from the stand-alone program described in [Running OpenMalaria](Running OpenMalaria), however, these primarily require login credentials.
 
   * the [OpenMalaria Basic User Interface](https://ci.vecnet.org/ts_om/) (on the [Vector-Borne Disease Network (VecNet)](https://www.vecnet.org/) website).
 
