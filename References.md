@@ -36,7 +36,7 @@
 
 [Modeling the public health impact of malaria vaccines for developers and policymakers](http://www.biomedcentral.com/1471-2334/13/295)
 
-The public health impact of malaria vaccine RTS,S in malaria endemic Africa: country-specific predictions using 18 month follow-up Phase III data and simulation models.](http://www.biomedcentral.com/1741-7015/13/170)[
+[The public health impact of malaria vaccine RTS,S in malaria endemic Africa: country-specific predictions using 18 month follow-up Phase III data and simulation models.](http://www.biomedcentral.com/1741-7015/13/170)
 
 [The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
 
