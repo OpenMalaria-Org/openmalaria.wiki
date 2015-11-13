@@ -4,7 +4,7 @@ Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in sin
 
  * If you would like to run your own simulations, you can run them directly from the command line. To do this you should first install pre-built executables of **OpenMalaria** as described on the [Installation](Installation) page.
 
-Other methods of running **OpenMalaria** can be found [here](SimulationOptions)
+Other methods of running **OpenMalaria** can be found [here](SimulationOptions).
 
 ## Running scenarios ##
 
