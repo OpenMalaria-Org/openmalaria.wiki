@@ -177,7 +177,7 @@ Printed help; exiting...
 Further steps
 =========
 
-After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
+After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](Running OpenMalaria)
 
 Troubleshooting
 ==========
