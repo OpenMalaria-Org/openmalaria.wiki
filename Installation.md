@@ -241,6 +241,25 @@ OpenMalaria: No such file or directory
 FAQ
 =======
 
+Which dll files does openmalaria.exe need?
+----
+The following files are needed:
+
+  * MSVCP1X0.dll
+  * VCRUNTIME1X0.dll
+  * xerces-c_3_1_vc1X0.dll
+
+Where X stands for the VC compiler version, which compiled those dll files, usually 4 or 2 -> vc140 and vc120.
+
+When running openmalaria.exe it will check if those libraries are either in the same folder or in a Windows System Folder.
+
+Our automated build system includes a dependencies.txt file on every download,
+which shows the dependencies of openmalaria.exe - consult this file if you are unsure which dll's to use.
+
+> If you were following the advanced installation guide on windows and something does not work,
+> you can always go back and use the files provided in the download from the [easy installation](#easy-installation-windows)
+> _openmalaria-windows.zip_ and put them in the same folder where openmalaria.exe is.
+
 Openmalaria does not run
 ------
 
