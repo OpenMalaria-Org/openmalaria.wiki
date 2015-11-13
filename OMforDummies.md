@@ -39,3 +39,31 @@ redistribution.
 
 Printed help; exiting...
 ```
+
+If you **do not** get this output, please see [Troubleshooting]. If you did, congratulations! You can now run a test scenario.
+
+## Test Scenario ##
+
+In the OpenMalaria folder, you will find two files needed to run your scenario:
+   
+   * TestScenario.xml
+
+   * RunTestScenatio.bat
+
+(If you open the .bat file in Notepad or a similar program, you can change the line that says scenario.xml to match the file name of the scenario you are running. In this example scenario, you do not need to change the name.)
+
+1. Double click on RunTestScenario.bat. A command line will open and execute the scenario.
+
+2. In the folder, two new files will have appeared:
+
+   * ctsout.txt
+
+   * output.txt
+
+You can open these in Excel or a similar program to analyze the output.
+
+## Output Interpretation ##
+
+
+   
+   
