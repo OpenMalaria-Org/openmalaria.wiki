@@ -5,9 +5,9 @@ Welcome to the **OpenMalaria** wiki on GitHub.
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
 **OpenMalaria** is an open source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  It is based on microsimulations of _Plasmodium falciparum_ malaria in humans, originally developed for simulating malaria vaccines and described
-[here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations.  These are also described (in more detail) in various [publications](References). 
+[here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations.  
 
-# Helpful introductory information #
+# Getting Started #
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
@@ -26,11 +26,11 @@ Skip to:
 [Running OpenMalaria](Running OpenMalaria)
 
 
-# Team #
+## Team ##
 
 The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](http://www.swisstph.ch/en/about-us/departments/epidemiology-and-public-health-eph/health-systems-research-and-dynamical-modelling/dynamical-modelling.html), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk).  Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx)
 
-# Offline Documentation #
+## Offline Documentation ##
 
 In case you wish to have access to the documentation on this wiki without an internet connection, you can clone this repository:
 
