@@ -1,4 +1,4 @@
-There are several methods for running these simulations:
+There are several methods for running simulations:
 
   * as a [stand-alone program](SetupOverview), capable of simulating a few hand-crafted scenarios and producing results analyzable with spread-sheets or simple scripts.
 
