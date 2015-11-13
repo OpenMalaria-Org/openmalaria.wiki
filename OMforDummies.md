@@ -12,12 +12,11 @@ Windows
 
    * open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
    * drag openMalaria.exe from Explorer into the command window.
-   * add ` --version` so it looks similar to this: 
+   * add ` --version` so it looks similar to this and press enter: 
 
 ```
 C:\projects\openmalaria\bin\openMalaria.exe --version
 ```
-   * press enter.
 
 **Test output**
 
