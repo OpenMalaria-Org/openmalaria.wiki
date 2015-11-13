@@ -18,27 +18,52 @@ Platform specific installation instructions:
 
 Windows
 ====
-1. [Install dependencies](Installation#install-dependencies-windows)
-1. [Installation of openMalaria](Installation#installation-windows)
+There are 2 possible installation routes.
 
-Install Dependencies (Windows)
+1. [Easy Installation](#easy-installation-windows)
+1. [Advanced Installation](#advanced-installation-windows)
+
+Easy Installation (Windows)
 ----
-> Installation requisites:
-* XSD & xerces-c for using XML Schema
-* Visual C++ Redistributable (MSVCP1x0.dll and VCRUNTIME1x0.dll are the files we need) download from Microsoft [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145) or use the file from openmalaria-windows.zip. Be sure to use the x86 (32bit) version.
 
-Choose 1 option:
+If you don't want to install additional libraries on your computer,
+we provide a download which includes all needed library files in one zip-file.
 
-* Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be (or just unpack openmalaria-windows.zip).
-
-Installation (Windows)
-----
+__Do the following:__
 
 1. Download openMalaria-windows.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
-You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
+You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
+
+Advanced Installation (Windows)
+----
+
+If you have admin rights and want to install additional libraries on your computer, do the following:
+
+1. Download openMalaria-windows-no-libs.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Unpack `openMalaria-windows-no-libs.zip` to your folder where you want to run openMalaria
+1. [Install Dependencies](#install-dependencies-windows)
+
+You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
+
+Install Dependencies (Windows)
+----
+> Installation requisites:
+* [Visual C++ Redistributable](#visual-c++-redistributable)
+* [XSD & xerces-c for using XML Schema](#xsd-windows)
+
+Visual C++ Redistributable
+----
+* download it from Microsoft and __be sure to use the x86 (32bit) version__ [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145).
+
+XSD (Windows)
+----
+>Choose 1 option:
+
+* Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
+
+[Troubleshooting](#troubleshooting)
 
 OS X
 ====
