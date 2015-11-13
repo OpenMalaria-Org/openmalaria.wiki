@@ -48,7 +48,7 @@ In the OpenMalaria folder, you will find two files needed to run your scenario:
    
    * TestScenario.xml
 
-   * RunTestScenatio.bat
+   * RunTestScenario.bat
 
 (If you open the .bat file in Notepad or a similar program, you can change the line that says scenario.xml to match the file name of the scenario you are running. In this example scenario, you do not need to change the name.)
 
