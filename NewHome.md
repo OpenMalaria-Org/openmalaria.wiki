@@ -17,8 +17,11 @@ Three introductory PowerPoint presentations providing an idea of some of the cap
 
 Skip to:
 [Applications of OpenMalaria](Applications)
+
 [Installation Guide](Installation)
+
 [Download OpenMalaria](https://github.com/SwissTPH/openmalaria/releases/latest)
+
 [Running OpenMalaria]
 
 
