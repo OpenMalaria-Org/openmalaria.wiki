@@ -23,7 +23,7 @@ Skip to:
 
 [Download OpenMalaria](https://github.com/SwissTPH/openmalaria/releases/latest)
 
-[Running OpenMalaria]
+[Running OpenMalaria](Running OpenMalaria)
 
 
 # Team #
