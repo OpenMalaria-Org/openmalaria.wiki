@@ -47,6 +47,8 @@ If you have admin rights and want to install additional libraries on your comput
 
 You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
 
+> [Troubleshooting](#troubleshooting)
+
 Install Dependencies (Windows)
 ----
 * [Visual C++ Redistributable](#visual-c++-redistributable)
@@ -59,8 +61,6 @@ Visual C++ Redistributable
 XSD (Windows)
 ----
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-
-[Troubleshooting](#troubleshooting)
 
 OS X
 ====
