@@ -3,8 +3,7 @@ Here is a how-to guide for quickly installing and running a test scenario in **O
 ## Installation ##
 Windows
 
-1. Make sure you have downloaded the latest stable version:
-* [Download here](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Make sure you have downloaded the latest stable version from [here](https://github.com/SwissTPH/openmalaria/releases/latest)
 
 2. Unzip the folder. It is important to keep all dependencies (e.g. **.dll** files) in the unzipped folder, as you will run OpenMalaria from here.
 
