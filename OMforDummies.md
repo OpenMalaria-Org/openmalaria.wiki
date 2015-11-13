@@ -8,21 +8,20 @@ Windows
 
 2. Unzip the folder. It is important to keep all dependencies (e.g. **.dll** files) in the unzipped folder, as you will run OpenMalaria from here.
 
-3. Test installation:
+3. Test installation. If you have done it correctly, you will get the output shown under Test Output below.
 
    * open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
-   * drag openMalaria.exe from Explorer into the new window on step 1.
+   * drag openMalaria.exe from Explorer into the command window.
    * add ` --version` so it looks similar to this: 
 
 ```
 C:\projects\openmalaria\bin\openMalaria.exe --version
 ```
+   * press enter.
 
-and press enter.
+**Test output**
 
-## Test output ##
-
-You will see the program and schema version as an output like here: 
+If OpenMalaria has installed correctly, you will see the following output: 
 
 ```
 OpenMalaria simulator of malaria epidemiology and control.
