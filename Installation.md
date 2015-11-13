@@ -31,7 +31,7 @@ we provide a download which includes all needed library files in one zip-file.
 
 __Do the following:__
 
-1. Download openMalaria-windows.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download `openMalaria-windows.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
@@ -41,15 +41,16 @@ Advanced Installation (Windows)
 
 If you have admin rights and want to install additional libraries on your computer, do the following:
 
-1. Download openMalaria-windows-no-libs.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download `openMalaria-windows-no-libs.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows-no-libs.zip` to your folder where you want to run openMalaria
 1. [Install Dependencies](#install-dependencies-windows)
 
 You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
 
+> [Troubleshooting](#troubleshooting)
+
 Install Dependencies (Windows)
 ----
-> Installation requisites:
 * [Visual C++ Redistributable](#visual-c++-redistributable)
 * [XSD & xerces-c for using XML Schema](#xsd-windows)
 
@@ -59,11 +60,7 @@ Visual C++ Redistributable
 
 XSD (Windows)
 ----
->Choose 1 option:
-
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-
-[Troubleshooting](#troubleshooting)
 
 OS X
 ====
@@ -156,7 +153,7 @@ Test (and check your version)
 Testing on Windows
 -----
 
-1. open a Windows command prompt (<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">⊞</span> Win</kbd> + <kbd class="keyboard-key nowrap" style="padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em; border: 1px solid rgb(170, 170, 170); border-radius: 0.2em; box-shadow: 0.1em 0.2em 0.2em rgb(221, 221, 221); background-color: rgb(249, 249, 249); background-image: linear-gradient(to bottom, rgb(238, 238, 238), rgb(249, 249, 249), rgb(238, 238, 238));">R</kbd> -> Type `cmd` and press Enter-button)
+1. open a Windows command prompt (<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">⊞</span> Win</kbd> + <kbd class="keyboard-key nowrap" style="padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em; border: 1px solid rgb(170, 170, 170); border-radius: 0.2em; box-shadow: 0.1em 0.2em 0.2em rgb(221, 221, 221); background-color: rgb(249, 249, 249); background-image: linear-gradient(to bottom, rgb(238, 238, 238), rgb(249, 249, 249), rgb(238, 238, 238));">R</kbd> -> Type `cmd` and press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">↵</span>Enter</kbd>-button)
 1. drag openMalaria.exe from Explorer into the new window on step 1.
 1. add ` --version` so it looks similar to this: 
 
