@@ -31,7 +31,7 @@ we provide a download which includes all needed library files in one zip-file.
 
 __Do the following:__
 
-1. Download openMalaria-windows.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download `openMalaria-windows.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
 
 You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
@@ -41,7 +41,7 @@ Advanced Installation (Windows)
 
 If you have admin rights and want to install additional libraries on your computer, do the following:
 
-1. Download openMalaria-windows-no-libs.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download `openMalaria-windows-no-libs.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
 1. Unpack `openMalaria-windows-no-libs.zip` to your folder where you want to run openMalaria
 1. [Install Dependencies](#install-dependencies-windows)
 
