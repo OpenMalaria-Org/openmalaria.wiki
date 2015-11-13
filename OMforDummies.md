@@ -44,7 +44,7 @@ If you **do not** get this output, please see [Troubleshooting]. If you did, con
 
 ## Test Scenario ##
 
-In the OpenMalaria folder, you will find two files needed to run your scenario:
+In the unzipped OpenMalaria folder that you downloaded, you will find two files needed to run your scenario:
    
    * TestScenario.xml
 
