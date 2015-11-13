@@ -49,7 +49,6 @@ You can now [test if openMalaria is installed correctly (and at the same time ch
 
 Install Dependencies (Windows)
 ----
-> Installation requisites:
 * [Visual C++ Redistributable](#visual-c++-redistributable)
 * [XSD & xerces-c for using XML Schema](#xsd-windows)
 
