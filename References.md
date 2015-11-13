@@ -14,8 +14,9 @@
 ## Descriptions of models for malaria in mosquitoes ##
 [A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population](http://tandfprod.literatumonline.com/doi/abs/10.1080/17513750701769857)
 
-
 [A Periodically-Forced Mathematical Model for the Seasonal Dynamics of Malaria in Mosquitoes](http://www.springerlink.com/content/80n87323r7450183/)
+
+[Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287) 
 
 
 ## Applications ##
@@ -35,6 +36,10 @@
 
 [Modeling the public health impact of malaria vaccines for developers and policymakers](http://www.biomedcentral.com/1471-2334/13/295)
 
+The public health impact of malaria vaccine RTS,S in malaria endemic Africa: country-specific predictions using 18 month follow-up Phase III data and simulation models.](http://www.biomedcentral.com/1741-7015/13/170)[
+
+[The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
+
 ### _Drug therapy_ ###
 
 [Modelling the Epidemiological Impact of Intermittent Preventive Treatment against Malaria in Infants](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0002661)
@@ -47,6 +52,8 @@
 
 [Report from the expert review group on mass drug administration: background paper on MDA modelling]
 (http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
+
+[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria.](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
 ### _Vector control_ ###
 
@@ -73,3 +80,7 @@
 [Estimating malaria transmission through mathematical models](http://www.sciencedirect.com/science/article/pii/S1471492213001359)
 
 [Seasonally Dependent Relationships between Indicators of Malaria Transmission and Disease Provided by Mathematical Model Simulations](http://www.ploscompbiol.org/article/info%3Adoi%2F10.1371%2Fjournal.pcbi.1003812)
+
+[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
+
+
