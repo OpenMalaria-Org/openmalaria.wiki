@@ -9,6 +9,10 @@ This wiki details the model components required to capture the transmission of m
 
 # Getting Started #
 
+**OpenMalaria How-To** - An easy guide to downloading and installing OpenMalaria, and running your first scenario.
+
+##Additional information##
+
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
 Selected publications can be found [here](References).
@@ -16,10 +20,6 @@ Selected publications can be found [here](References).
 Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [Key Attributes](docs/1. Intro to OpenMalaria_1day_key attributes.pptx), [Drug Interventions](docs/2. Intro to OpenMalaria_1day_drug interventions.pptx), [Vector Interventions](docs/3. Intro to OpenMalaria_1day_vector interventions.pptx).
 
 [Applications of OpenMalaria](Applications)
-
-OpenMalaria How-To
-
-Fore more information or explanation, skip to:
 
 [Installation Guide](Installation)
 
