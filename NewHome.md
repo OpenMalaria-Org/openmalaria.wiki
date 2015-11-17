@@ -15,9 +15,11 @@ Selected publications can be found [here](References).
 
 Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [Key Attributes](docs/1. Intro to OpenMalaria_1day_key attributes.pptx), [Drug Interventions](docs/2. Intro to OpenMalaria_1day_drug interventions.pptx), [Vector Interventions](docs/3. Intro to OpenMalaria_1day_vector interventions.pptx).
 
-Skip to:
-
 [Applications of OpenMalaria](Applications)
+
+OpenMalaria How-To
+
+Fore more information or explanation, skip to:
 
 [Installation Guide](Installation)
 
@@ -25,10 +27,6 @@ Skip to:
 
 [Running OpenMalaria](Running OpenMalaria)
 
-
-## Advanced Users ##
-
-If you are already familiar with **OpenMalaria**, you will find the tools you need [here]
 
 ## Team ##
 
