@@ -40,7 +40,7 @@
 
 [The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
 
-### _Case Management and other Drug-based interventions_ ###
+### _Case management and other drug-based interventions_ ###
 
 [Modelling the Epidemiological Impact of Intermittent Preventive Treatment against Malaria in Infants](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0002661)
 
