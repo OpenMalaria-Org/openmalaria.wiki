@@ -40,7 +40,7 @@
 
 [The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
 
-### _Drug therapy_ ###
+### _Case Management and other Drug-based interventions_ ###
 
 [Modelling the Epidemiological Impact of Intermittent Preventive Treatment against Malaria in Infants](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0002661)
 
@@ -69,7 +69,7 @@
 
 [Effects of changing mosquito host searching behaviour on the cost effectiveness of a mass distribution of long-lasting, insecticidal nets: a modelling study](http://www.malariajournal.com/content/pdf/1475-2875-12-215.pdf)
 
-### _Site specific_ ###
+### _Site specific simulation of integrated strategies_ ###
 
 [Simulation of malaria epidemiology and control in the highlands of western Kenya](http://www.malariajournal.com/content/11/1/357)
 
