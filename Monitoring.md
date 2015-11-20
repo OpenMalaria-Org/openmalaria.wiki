@@ -68,6 +68,12 @@ Where a large number of surveys are carried out at a regular interval, the follo
 
 The lower time (in this case 8y) refers to the time of the first survey.
 
+Surveys may be "non-reporting". This means that "condition" variables are updated but no outputs are written. Adding non-reporting surveys should not have any effect on output (besides the updating of condition variables) except that, when diagnostics are stochastic, random number generation will be affected.
+
+```xml
+<surveyTime reported="false">20d</surveyTime>
+```
+
 ### Survey age groups ###
 
 The `ageGroup` element describes which age-groups human-specific data is segregated into. Examples:
