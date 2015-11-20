@@ -56,7 +56,9 @@ A report is made for those measures enabled under `SurveyOptions`. Reported data
 
 The simulation ends immediately after the last survey is taken.
 
-Where a large number of surveys are carried out at a regular interval, the following syntax is availability.
+#### Regular repetition of surveys
+
+Where a large number of surveys are carried out at a regular interval, the following syntax is available.
 
 ```xml
 <surveys diagnostic="RDT">
@@ -68,7 +70,9 @@ Where a large number of surveys are carried out at a regular interval, the follo
 
 The lower time (in this case 8y) refers to the time of the first survey.
 
-Surveys may be "non-reporting". This means that "condition" variables are updated but no outputs are written. Adding non-reporting surveys should not have any effect on output (besides the updating of condition variables) except that, when diagnostics are stochastic, random number generation will be affected.
+#### Unreported surveys
+
+Surveys may be "non-reporting". This means that "condition" variables are updated but no outputs are written. Adding unreported surveys should not have any effect on output (besides the updating of condition variables) except that, when diagnostics are stochastic, random number generation will be affected.
 
 ```xml
 <surveyTime reported="false">20d</surveyTime>
