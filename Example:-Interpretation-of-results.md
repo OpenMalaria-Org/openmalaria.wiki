@@ -6,5 +6,12 @@ For the output that is monitored at specific time points, or surveys, open the f
 Next, click anywhere in this table, then go to the tab "Insert" and select "Pivot table". The default range should be output!$A$1:$D$730, the radio-button "New Worksheet" should be selected, and click "OK".
 A new worksheet will open with a pivot table menu. Drag "Survey" to the Row Labels box, drag "Group" to the Report Filter box, drag "Type" to the Column Labels box, and drag "Value" to the values box. 
 
-The pivot table , 
+The pivot table that results shows for every (monthly) monitored survey (in rows), outcomes for monitoring measures 0 (number of people in the population at the survey time-step), 3 (number of people with patent parasiteamia at the survey time step), 14 (number of uncomplicated malaria episodes that occurred between the previous and the current time step), 15 (number of severe malaria episodes that occurred between the previous and the current time step), and 36 (the simulated entomological inoculation rate per adult per time step). 
+
+Parasite prevalence can be calculated by dividing outcome measure 3 by outcome measure 0. 
+Overall malaria incidence per person per month can be calculated by dividing the sum of outcome measures 14 and 15 by outcome measure 0.
+
+Exercise:
+Make a graph of parasite prevalence against time. Observe the seasonal pattern with one annual peak.
+In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
 
