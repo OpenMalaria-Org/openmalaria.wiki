@@ -1,5 +1,9 @@
 This page will walk the first-time **OpenMalaria** user through downloading, installing, and running a test scenario. 
 
+* [Windows](#windows)
+* [OS X](#os-x)
+* [Linux](#linux)
+
 ##Windows##
 1. Download the latest build (version) of OpenMalaria, 'openMalaria-windows.zip' [here](https://github.com/SwissTPH/openmalaria/releases/latest).
     
