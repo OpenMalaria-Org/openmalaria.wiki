@@ -36,13 +36,13 @@ Your output will look like this:
      ```
 If it doesn't, see [Troubleshooting](Installation) on the detailed Installation page.
 
-If it does, congratulations! You have successfully installed OpenMalaria. Time to run a scenario!
+If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
 
-1. Open the folder, double click 'run-example-scenario.bat'
+4. Open the folder, double click 'run-example-scenario.bat'
      * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
      * You will see a command window open and can watch the progress of the simulation.
-     * 
-2. 
+
+5. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  
 
 
 
