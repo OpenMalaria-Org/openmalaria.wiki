@@ -34,7 +34,7 @@ Your output will look like this:
 
      Printed help; exiting...
      ```
-If it doesn't, see [Troubleshooting](Installation #troubleshooting)
+If it doesn't, see [Troubleshooting](Installation)
 ##OS##
 
 
