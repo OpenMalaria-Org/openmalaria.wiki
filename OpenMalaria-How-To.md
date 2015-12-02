@@ -17,10 +17,7 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 
      and press enter.
 
-     Test output
-     ----
-
-     You will see the program and schema version as an output like here: 
+    Your output will look like this: 
 
      ```
      OpenMalaria simulator of malaria epidemiology and control.
