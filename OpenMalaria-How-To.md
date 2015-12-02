@@ -40,7 +40,9 @@ Your output should look similar to this:
      ```
 If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
-If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
+If it does, congratulations! You have successfully installed OpenMalaria. You can now close the cmd window by typing "exit" or by clicking on the "x" button. 
+
+Time to run an example scenario!
 
 1. Open the folder, double click 'run-example-scenario.bat'
      * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
