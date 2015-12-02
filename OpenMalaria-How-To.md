@@ -34,7 +34,18 @@ Your output will look like this:
 
      Printed help; exiting...
      ```
-If it doesn't, see [Troubleshooting](Installation)
+If it doesn't, see [Troubleshooting](Installation) on the detailed Installation page.
+
+If it does, congratulations! You have successfully installed OpenMalaria. Time to run a scenario!
+
+1. Open the folder, double click 'run-example-scenario.bat'
+     * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
+     * You will see a command window open and can watch the progress of the simulation.
+     * 
+2. 
+
+
+
 ##OS##
 
 
