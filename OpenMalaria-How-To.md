@@ -50,7 +50,7 @@ Time to run an example scenario!
      * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
      * You will see a command window open and can watch the progress of the simulation. If a security warning comes up with the message "The publisher could not be verified. Are you sure you want to run this software?", click "Run".
 
-2. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  
+2. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results) for an example with Excel.
  
 
 ##OS X##
