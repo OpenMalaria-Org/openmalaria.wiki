@@ -34,7 +34,7 @@ Your output will look like this:
 
      Printed help; exiting...
      ```
-If it doesn't, see [Troubleshooting](Installation) on the detailed Installation page.
+If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
 
