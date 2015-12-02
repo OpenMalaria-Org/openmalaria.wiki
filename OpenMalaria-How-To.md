@@ -15,7 +15,7 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
      C:\projects\openmalaria\bin\openMalaria.exe --version
      ```
 
-     Your output will look like this: 
+Your output will look like this: 
 
      ```
      OpenMalaria simulator of malaria epidemiology and control.
@@ -34,7 +34,7 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 
      Printed help; exiting...
      ```
-
+If it doesn't, see [Troubleshooting](Installation (#troubleshooting))
 ##OS##
 
 
