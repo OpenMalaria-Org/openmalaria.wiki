@@ -19,7 +19,7 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
      C:\projects\openmalaria\bin\openMalaria.exe --version
      ```
 
-Your output will look like this: 
+Your output should look similar to this: 
 
      ```
      OpenMalaria simulator of malaria epidemiology and control.
