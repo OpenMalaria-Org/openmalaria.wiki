@@ -42,16 +42,16 @@ If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
 
-4. Open the folder, double click 'run-example-scenario.bat'
+1. Open the folder, double click 'run-example-scenario.bat'
      * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
      * You will see a command window open and can watch the progress of the simulation.
 
-5. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  
+2. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  
 
 
 
 ##OS X##
-1. Download the latest build (version) of OpenMalaria, openMalaria-osx.zip [here](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download the latest build (version) of OpenMalaria, openMalaria-osx.zip [here](https://github.com/SwissTPH/openmalaria/releases/latest).
 
 1. Unpack them in the folder (from now on called "ExperimentFolder") from which you want to run OpenMalaria.
      * openMalaria
@@ -102,7 +102,7 @@ If it does, congratulations! You have successfully installed OpenMalaria. Time t
 **There are no automated builds yet for other linux versions than Ubuntu**
      *This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts [here](Installation#install-dependencies-ubuntu) do it for you).
 
-1. Download the latest build (version) of OpenMalaria, `openmalaria-linux.tar.gz` [here](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Download the latest build (version) of OpenMalaria, `openmalaria-linux.tar.gz` [here](https://github.com/SwissTPH/openmalaria/releases/latest).
 
 2. Extract files.
 
