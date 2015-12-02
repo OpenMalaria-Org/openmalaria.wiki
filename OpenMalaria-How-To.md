@@ -46,16 +46,92 @@ If it does, congratulations! You have successfully installed OpenMalaria. Time t
 
 
 
-##OS##
+##OS X##
+1. Download the latest build (version) of OpenMalaria, openMalaria-osx.zip [here](https://github.com/SwissTPH/openmalaria/releases/latest)
 
+1. Unpack them in the folder (from now on called "ExperimentFolder") from which you want to run OpenMalaria.
+     * openMalaria
+     * scenario_SCHEMA_VERSION.xsd
+
+2. Put those files into your "ExperimentFolder" and do the following:
+     1. Open a terminal
+     2. Run the following command to change to your directory (Please adjust "ExperimentFolder" to your desired folder)
+     3. Give yourself permission to run the file (Downloaded files usually cannot be executed, without any modification)
+     4. ` cd "ExperimentFolder" `
+     5. ` chmod +x ./openMalaria `
+
+3. Test to see if installation was successful:
+     1. open a terminal
+     1. change to the directory where openMalaria is
+     1. add ` --version` so it looks similar to this: 
+
+     ```
+     ./openMalaria --version
+     ```
+
+Your output will look like this: 
+
+     ```
+     OpenMalaria simulator of malaria epidemiology and control.
+
+     For more information, see https://github.com/SwissTPH/openmalaria/wiki
+
+     	     schema version: 	     34
+	     program version:	     YOUR_PROGRAM_VERSION
+
+     OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
+     and Liverpool School Of Tropical Medicine.
+     OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+     are welcome to redistribute it under certain conditions. See the file COPYING
+     or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
+     redistribution.
+
+     Printed help; exiting...
+     ```
+If it doesn't, see [Troubleshooting](Installation#troubleshooting).
+
+If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
+
+4. 
 
 ##Linux##
-Testing on a Unix-system
------
-1. open a terminal
-1. change to the directory where openMalaria is
-1. add ` --version` so it looks similar to this: 
+**There are no automated builds yet for other linux versions than Ubuntu**
+     *This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts [here](Installation#install-dependencies-ubuntu) do it for you).
 
-```
-./openMalaria --version
-```
+1. Download the latest build (version) of OpenMalaria, `openmalaria-linux.tar.gz` [here](https://github.com/SwissTPH/openmalaria/releases/latest)
+
+2. Extract files.
+
+3. Test to see if installation was successful:
+     1. open a terminal
+     1. change to the directory where openMalaria is
+     1. add ` --version` so it looks similar to this: 
+
+     ```
+     ./openMalaria --version
+     ```
+
+Your output will look like this: 
+
+     ```
+     OpenMalaria simulator of malaria epidemiology and control.
+
+     For more information, see https://github.com/SwissTPH/openmalaria/wiki
+
+     	     schema version: 	     34
+	     program version:	     YOUR_PROGRAM_VERSION
+
+     OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
+     and Liverpool School Of Tropical Medicine.
+     OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+     are welcome to redistribute it under certain conditions. See the file COPYING
+     or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
+     redistribution.
+
+     Printed help; exiting...
+     ```
+If it doesn't, see [Troubleshooting](Installation#troubleshooting).
+
+If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
+
+4. 
