@@ -45,6 +45,8 @@ If it does, congratulations! You have successfully installed OpenMalaria. You ca
 
 ***
 
+###Run an example scenario
+
 Time to run an example scenario!
 
 1. Open the folder, double click `run-example-scenario.bat`
