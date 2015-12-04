@@ -23,10 +23,10 @@ For the output that is monitored at specific time points, or surveys, open the f
 Now, a table should open in cells _A1_ to _D729_, without a header row.
 
 1. Insert a top row above this table by right-clicking on the row-label "1", and selecting **Insert** from the drop-down menu. 
-2. Now insert the text `Survey` in cell _A1_, the text `Group` in cell _B1_, the text `Type` in cell _C1_, and the text `Value` in cell _B1_.
+2. Now insert the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_.
 3. Next, click anywhere in this table, then go to the tab **Insert** and select **Pivot table**. The default range should be `output!$A$1:$D$730`, the radio-button "New Worksheet" should be _selected_, and click "OK".
 A new worksheet will open with a pivot table menu.
-4. Drag `Survey` to the Row Labels box, drag `Group` to the Report Filter box, drag `Type` to the Column Labels box, and drag `Value` to the values box. 
+4. Drag "`S`" to the Row Labels box, drag "`G`" to the Report Filter box, drag "`T`" to the Column Labels box, and drag "`V`" to the values box. 
 
 The pivot table that results, shows for every _(monthly)_ monitored survey _(in rows)_, outcomes for monitoring measures:
 * `0` _(number of people in the population at the survey time-step)_, 
@@ -48,3 +48,4 @@ Overall **malaria incidence** per person per month can be calculated by dividing
 Make a graph of parasite prevalence against time. Observe the seasonal pattern with one annual peak.
 In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
 
+Check your result by comparing with [this ready made example in MS Excel](https://github.com/SwissTPH/openmalaria/wiki/example/schema_34/output.xls)
