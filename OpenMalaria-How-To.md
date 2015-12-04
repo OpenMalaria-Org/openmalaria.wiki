@@ -23,7 +23,6 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 
 Your output should look similar to this: 
 
-     ```
      OpenMalaria simulator of malaria epidemiology and control.
 
      For more information, see https://github.com/SwissTPH/openmalaria/wiki
@@ -39,16 +38,22 @@ Your output should look similar to this:
      redistribution.
 
      Printed help; exiting...
-     ```
+
 If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. You can now close the cmd window by typing "exit" or by clicking on the "x" button. 
 
+***
+
 Time to run an example scenario!
 
-1. Open the folder, double click 'run-example-scenario.bat'
-     * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, 'example_scenario.xml'
-     * You will see a command window open and can watch the progress of the simulation. If a security warning comes up with the message "The publisher could not be verified. Are you sure you want to run this software?", click "Run".
+1. Open the folder, double click `run-example-scenario.bat`
+     * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, `example_scenario.xml`
+     * You will see a command window open and can watch the progress of the simulation. If a security warning comes up with the message:
+
+     > "The publisher could not be verified. Are you sure you want to run this software?"
+
+     __click "Run"__.
 
 2. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results) for an example with Excel.
  
@@ -78,7 +83,7 @@ Time to run an example scenario!
 
 Your output will look like this: 
 
-     ```
+```
      OpenMalaria simulator of malaria epidemiology and control.
 
      For more information, see https://github.com/SwissTPH/openmalaria/wiki
@@ -94,7 +99,7 @@ Your output will look like this:
      redistribution.
 
      Printed help; exiting...
-     ```
+```
 If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
