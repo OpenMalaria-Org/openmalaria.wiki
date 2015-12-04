@@ -12,6 +12,7 @@ Platform specific installation instructions:
 * [Linux](#linux)
 * [Test (and check your version)](#test-and-check-your-version)
   * [Test output](#test-output)
+* [Example scenario](#example-scenario)
 * [Further steps](#further-steps)
 * [Troubleshooting](#troubleshooting)
 * [FAQ](#faq)
@@ -196,6 +197,11 @@ redistribution.
 
 Printed help; exiting...
 ```
+Example scenario
+=========
+
+You can find example files either in the wiki here: [example files](example) or after release `schema-34.1` in the [release downloads](https://github.com/SwissTPH/openmalaria/releases)
+
 Further steps
 =========
 
