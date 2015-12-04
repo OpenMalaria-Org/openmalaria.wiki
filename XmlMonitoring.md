@@ -24,6 +24,7 @@ These tables document the values used in the code. These are defined in [model/m
 
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
+### Survey measures table
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
