@@ -5,16 +5,23 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 * [Linux](#linux)
 
 ##Windows##
-If you have Microsoft Windows with a working copy of MS Excel or OpenOffice, [download of OpenMalaria schema version 34 that includes an example of post-processing of results in Microsoft Excel, by clicking on this text](https://github.com/SwissTPH/openmalaria/releases/download/schema-34-example-test-10/openMalaria-windows.zip)
-
-
 1. Download the latest build (version) of OpenMalaria that includes a test example, 'openMalaria-windows.zip' [here] (https://github.com/SwissTPH/openmalaria/releases/tag/schema-34-example-test-10). Note that the latest version, which does not necessarily include a test example, can be found [here] (https://github.com/SwissTPH/openmalaria/releases/latest).
     
 2. Extract (unzip) the folder to your desktop or wherever you want to run OpenMalaria.
 
 3. Check if this folder contains the files 'vcruntime140.dll' and 'xerces-c_3_1_vc120.dll'. If they are in a sub-folder (e.g. x86), move them up one level to the main folder.
 
-4. Open the folder and test to see if installation was successful:
+4. Open the main folder, double click `run-example-scenario.bat`
+     * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, `example_scenario.xml`
+     * You will see a command window open and can watch the progress of the simulation. If a security warning comes up with the message:
+
+     > "The publisher could not be verified. Are you sure you want to run this software?"
+
+     __click "Run"__.
+
+5. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results) for an example with Excel.
+
+An alternative to check to test to see if installation was successful:
 
      1. Open a Windows command prompt (<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">⊞</span> Win</kbd> + <kbd class="keyboard-key nowrap" style="padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em; border: 1px solid rgb(170, 170, 170); border-radius: 0.2em; box-shadow: 0.1em 0.2em 0.2em rgb(221, 221, 221); background-color: rgb(249, 249, 249); background-image: linear-gradient(to bottom, rgb(238, 238, 238), rgb(249, 249, 249), rgb(238, 238, 238));">R</kbd> -> Type `cmd` and press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">↵</span>Enter</kbd>-button)
      1. Drag openMalaria.exe from Explorer into the new window on step i
@@ -48,20 +55,6 @@ If it does, congratulations! You have successfully installed OpenMalaria. You ca
 
 ***
 
-###Run an example scenario
-
-Time to run an example scenario!
-
-1. Open the folder, double click `run-example-scenario.bat`
-     * This file is a batch file that takes the necessary files included in the folder and runs the scenario, in this case, `example_scenario.xml`
-     * You will see a command window open and can watch the progress of the simulation. If a security warning comes up with the message:
-
-     > "The publisher could not be verified. Are you sure you want to run this software?"
-
-     __click "Run"__.
-
-2. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'ctsout.txt' and 'output.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results) for an example with Excel.
- 
 
 ##OS X##
 1. Download the latest build (version) of OpenMalaria, openMalaria-osx.zip [here](https://github.com/SwissTPH/openmalaria/releases/latest).
