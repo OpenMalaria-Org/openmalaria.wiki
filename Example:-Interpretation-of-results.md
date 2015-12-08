@@ -90,4 +90,4 @@ This type of continuous output is mostly used to check if the model is running p
 
 #### Next step:
 
-As a next step to understanding OpenMalaria, we suggest to read [here for information on the Scenario Design](https://github.com/SwissTPH/openmalaria/wiki/ScenarioDesign), while studying the `example_scenario.xml` file in your folder, and while comparing with its resulting outputs.
+As a next step to understanding OpenMalaria, we suggest to read [here for information on the Scenario Design](https://github.com/SwissTPH/openmalaria/wiki/ScenarioDesign), while studying the `example_scenario.xml` file in your folder (open it with a text editor such as Notepad++), and while comparing with its resulting outputs.
