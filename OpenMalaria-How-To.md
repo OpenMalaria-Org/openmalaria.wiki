@@ -17,7 +17,6 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 If a security warning comes up with the message:
      > "The publisher could not be verified. Are you sure you want to run this software?"
      __click `"Run"`__.
-
 Or, if a similar message from "Winsdows protect your PC" comes up,
      __click `"Run anywways"`__.
 
