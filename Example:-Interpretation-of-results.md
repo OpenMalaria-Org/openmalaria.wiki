@@ -30,7 +30,9 @@ Or, alternatively, if you have difficulty locating Microsoft Excel in your "Open
 
 A worksheet will open in Excel with a table in cells _A1_ to _D729_, without a header row.
 
+It is useful to organize this data in a pivot table. For this, the table needs a header row.
 
+Open [this ready made example in MS Excel](https://github.com/SwissTPH/openmalaria/wiki/example/schema_34/output.xls).
 
 ***
 
