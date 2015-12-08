@@ -87,3 +87,7 @@ and a **table** in cells _A2_ to _L1464_.
 
 The first column indicates the number of the time step _(in this case, with intervals of 5 days)_, and further columns with values for variables selected to be monitored. 
 This type of continuous output is mostly used to check if the model is running properly.
+
+#### Next step:
+
+As a next step to understanding OpenMalaria, we suggest to read [here for information on the Scenario Design](https://github.com/SwissTPH/openmalaria/wiki/ScenarioDesign), while studying the 'example_scenario.xml' file in your folder, and while comparing with its resulting outputs.
