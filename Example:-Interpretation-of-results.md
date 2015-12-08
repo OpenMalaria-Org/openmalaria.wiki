@@ -1,5 +1,5 @@
 This is a guide to interpreting the results from the example scenario in **Microsoft Excel**.
-#### Open the example scenario
+#### Open the example scenario in Microsoft Excel
 After [running the example](OpenMalaria-How-To#run-an-example-scenario), open the output.txt file in Excel.
 
 Either:
