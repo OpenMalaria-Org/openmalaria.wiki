@@ -23,9 +23,7 @@ or, if a similar message from "Winsdows protect your PC" comes up,
 5. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: 'output.txt' and 'ctsout.txt'. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here for an example how to post-process these results in Excel] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results).
 
 An alternative check to test to see if installation was successful:
-
-     1. Open a Windows command prompt 
-
+Open a Windows command prompt 
 Type `cmd` and press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">↵</span>Enter</kbd>-button)
      1. Drag openMalaria.exe from Explorer into the new window on step i
      1. Add ` --version` so it looks similar to this and press enter: 
