@@ -59,7 +59,7 @@ Overall **malaria incidence** per person per month was calculated by dividing th
 
 #### Generating a Pivot Table
 
-For the output that is monitored at specific time points, or surveys, open the file `output.txt`, following the steps [above](#Open-the-output-of-the-example-scenario-run-in-Microsoft-Excel). 
+For the output that is monitored at specific time points, or surveys, open the file `output.txt`, following the steps [above](#open-the-output-of-the-example-scenario-run-in-microsoft-excel). 
 
 
 1. Insert a top row above this table by right-clicking on the row-label "1", and selecting **Insert** from the drop-down menu. 
