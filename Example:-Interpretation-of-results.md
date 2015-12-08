@@ -1,14 +1,14 @@
 This is a guide to interpreting the results from the example scenario in **Microsoft Excel**.
 #### Open the output of the example scenario run in Microsoft Excel
 
-The output.txt file contains the output data resulting from the monitoring at specific time points, or surveys.
+The `output.txt` file contains the output data resulting from the monitoring at specific time points, or surveys.
 
-After [running the example](OpenMalaria-How-To#run-an-example-scenario), open the output.txt file in Excel.
+After [running the example](OpenMalaria-How-To#run-an-example-scenario), open the `output.txt` file in Excel.
  
 
 Either:
 
-1. __right-click__ the file output.txt, 
+1. __right-click__ the file `output.txt`, 
 
 2. __left-click__ on "Open with" from the drop-down menu and then 
 
@@ -24,7 +24,7 @@ Or, alternatively, if you have difficulty locating Microsoft Excel in your "Open
 
 4. then __browse__ to your folder, and 
 
-5. __double-click__ on output.txt, 
+5. __double-click__ on `output.txt`, 
 
 6. __follow the Text Import Wizard__ importing the file as a delimited (delimited with Tabs), and General column data format.
 
@@ -34,7 +34,7 @@ It is useful to organize this data in a pivot table. For this, the table needs a
 
 Open [this ready made example in MS Excel](https://github.com/SwissTPH/openmalaria/wiki/example/schema_34/output.xls).
 
-The worksheet __output__ in output.xls is similar to the one you have just created by simulation, except a header row has been inserted with the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_. Then, a pivot table was inserted as a new worksheet. For a quick guide on how to do this yourself, click [here](#generating-a-pivot-table).
+The worksheet __output__ in `output.xls` is similar to the one you have just created by simulation, except a header row has been inserted with the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_. Then, a pivot table was inserted as a new worksheet. For a quick guide on how to do this yourself, click [here](#generating-a-pivot-table).
 
 Worksheet __Pivot Table_output_1__ contains this pivot table in cells A4 to F86 that has been generated from the data table. 
 
