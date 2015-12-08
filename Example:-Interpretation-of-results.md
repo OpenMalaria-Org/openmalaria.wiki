@@ -12,7 +12,17 @@ Either:
 
 Or, alternatively, if you have difficulty locating Microsoft Excel in your "Open with" drop-down menu, 
 
-open Excel, in the "File" tab, select "Open", make sure that in the file-type selector field (near the File name field), instead of "All Excel Files", you select "All Files", then browse to your folder, and double-click on output.txt, follow the Text Import Wizard importing the file as a delimited (delimited with Tabs), and General column data format.
+1. __open Excel__, 
+
+2. __in the "File" tab, select "Open"__, 
+
+3. __make sure__ that in the file-type selector field (near the File name field), instead of "All Excel Files", you select "All Files", 
+
+4. then __browse__ to your folder, and 
+
+5. __double-click__ on output.txt, 
+
+6. __follow the Text Import Wizard__ importing the file as a delimited (delimited with Tabs), and General column data format.
 
 A worksheet will open in Excel.
 
