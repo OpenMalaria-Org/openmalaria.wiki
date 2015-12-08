@@ -3,8 +3,11 @@ This is a guide to interpreting the results from the example scenario in **Micro
 After [running the example](OpenMalaria-How-To#run-an-example-scenario), open the output.txt file in Excel.
 
 Either:
+
 1. __right-click__ the file output.txt, 
+
 2. __left-click__ on "Open with" from the drop-down menu and then 
+
 3. __select__ "Microsoft Excel". 
 
 Or, alternatively, if you have difficulty locating Microsoft Excel in you  "Open with" drop-down menu, open Excel, in the "File" tab, select "Open", make sure that in the file-type selector field (near the File name field), instead of "All Excel Files", you select "All Files", then browse to your folder, and double-click on output.txt, follow the Text Import Wizard importing the file as a delimited (delimited with Tabs), and General column data format.
