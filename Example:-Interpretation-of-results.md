@@ -34,7 +34,7 @@ It is useful to organize this data in a pivot table. For this, the table needs a
 
 Open [this ready made example in MS Excel](https://github.com/SwissTPH/openmalaria/wiki/example/schema_34/output.xls).
 
-The worksheet __output__ in output.xls is similar to the one you have just created by simulation, except a header row has been inserted with the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_. Then, a pivot table was inserted as a new worksheet. For a quick guide on how to do this yourself, click [here] (#generating_a_pivot_table).
+The worksheet __output__ in output.xls is similar to the one you have just created by simulation, except a header row has been inserted with the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_. Then, a pivot table was inserted as a new worksheet. For a quick guide on how to do this yourself, click [here](#generating_a_pivot_table).
 
 Worksheet __Pivot Table_output_1__ contains this pivot table in cells A4 to F86 that has been generated from the data table. We have created another table in cells H4 to O85 that refer to the pivot table 
 
