@@ -36,14 +36,30 @@ Open [this ready made example in MS Excel](https://github.com/SwissTPH/openmalar
 
 The worksheet __output__ in output.xls is similar to the one you have just created by simulation, except a header row has been inserted with the text "`S`" for "Survey" in cell _A1_, the text "`G`" for "Group" in cell _B1_, the text "`T`" for "Type" in cell _C1_, and the text "`V`" for  "Value"  in cell _D1_. Then, a pivot table was inserted as a new worksheet. For a quick guide on how to do this yourself, click [here](#generating-a-pivot-table).
 
-Worksheet __Pivot Table_output_1__ contains this pivot table in cells A4 to F86 that has been generated from the data table. We have created another table in cells H4 to O85 that refer to the pivot table 
+Worksheet __Pivot Table_output_1__ contains this pivot table in cells A4 to F86 that has been generated from the data table. 
+
+The pivot table shows for every _(quarterly)_ monitored survey _(in rows)_, outcomes for monitoring measures:
+* `0` nHost (number of people in the population at the survey time-step)_, 
+* `3` nPatent (number of people with patent parasitaemia at the survey time step), 
+* `14` nUncomp (number of uncomplicated malaria episodes that occurred between the previous and the current time step),
+* `15` nSevere (number of severe malaria episodes that occurred between the previous and the current time step), and
+
+Note that the last monitored outcome, `36` simulated_EIR (the simulated entomological inoculation rate per adult per time step), was hidden from this pivot table.
+
+> If you want to know more about other monitoring measures consult this [table](XmlMonitoring#survey-measures-table).
+
+
+We have created another table in cells H4 to O85 that refer to the pivot table, with sensible column names. 
+
+**Parasite prevalence** was calculated by dividing outcome measure `3` by outcome measure `0`.
+Overall **malaria incidence** per person per month was calculated by dividing the sum of outcome measures `14` and `15` by outcome measure `0`. A figure was inserted to the right of the table showing how prevalence and incidence changed over time.
+
 
 ***
 
 #### Generating a Pivot Table
 
-For the output that is monitored at specific time points, or surveys, open the file `output.txt`, following the steps [above](#open-the-example-scenario). 
-
+For the output that is monitored at specific time points, or surveys, open the file `output.txt`, following the steps [above](#Open-the-output-of-the-example-scenario-run-in-Microsoft-Excel). 
 
 
 1. Insert a top row above this table by right-clicking on the row-label "1", and selecting **Insert** from the drop-down menu. 
@@ -52,27 +68,12 @@ For the output that is monitored at specific time points, or surveys, open the f
 A new worksheet will open with a pivot table menu.
 4. Drag "`S`" to the Row Labels box, drag "`G`" to the Report Filter box, drag "`T`" to the Column Labels box, and drag "`V`" to the values box. 
 
-The pivot table that results, shows for every _(monthly)_ monitored survey _(in rows)_, outcomes for monitoring measures:
-* `0` _(number of people in the population at the survey time-step)_, 
-* `3` (number of people with patent parasitaemia at the survey time step), 
-* `14` (number of uncomplicated malaria episodes that occurred between the previous and the current time step),
-* `15` (number of severe malaria episodes that occurred between the previous and the current time step), and
-* `36` (the simulated entomological inoculation rate per adult per time step).
-
-> If you want to know more about other monitoring measures consult this [table](XmlMonitoring#survey-measures-table).
-
-**Parasite prevalence** can be calculated by dividing outcome measure `3` by outcome measure `0`.
-
-Overall **malaria incidence** per person per month can be calculated by dividing the sum of outcome measures `14` and `15` by outcome measure `0`.
-
+#### Exercise:
+Observe the seasonal pattern with one annual peak.
+In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
+Can you make a similar figure from your own simulated output.txt file?
 
 ***
-
-#### Exercise:
-Make a graph of parasite prevalence against time. Observe the seasonal pattern with one annual peak.
-In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
-
-Check your result by comparing with [this ready made example in MS Excel](https://github.com/SwissTPH/openmalaria/wiki/example/schema_34/output.xls)
 
 
 It contains "`##`" in cells _A1_ and _B1_, 
