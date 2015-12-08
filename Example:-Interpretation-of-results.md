@@ -14,7 +14,7 @@ Or, alternatively, if you have difficulty locating Microsoft Excel in your "Open
 
 1. __open Excel__, 
 
-2. __in the "File" tab, select "Open"__, 
+2. in the "File" tab, __select "Open"__, 
 
 3. __make sure__ that in the file-type selector field (near the File name field), instead of "All Excel Files", you select "All Files", 
 
