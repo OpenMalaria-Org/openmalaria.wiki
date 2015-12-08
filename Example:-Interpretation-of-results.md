@@ -1,6 +1,7 @@
 This is a guide to interpreting the results from the example scenario in **Microsoft Excel**.
 #### Open the example scenario
 After [running the example](OpenMalaria-How-To#run-an-example-scenario), open the output.txt file in Excel.
+
 Either:
 1. __right-click__ the file output.txt, 
 2. __left-click__ on "Open with" from the drop-down menu and then 
