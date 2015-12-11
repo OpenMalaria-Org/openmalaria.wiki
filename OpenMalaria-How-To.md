@@ -18,7 +18,7 @@ If a security warning comes up with the message:
      > "The publisher could not be verified. Are you sure you want to run this software?"
      __click `"Run"`__.
 Or, if a similar message from "Winsdows protect your PC" comes up,
-     __click `"Run anywways"`__.
+     __click `"Run anyways"`__.
 
 5. Once the simulation is complete, close the command window. Return to your OpenMalaria folder. Inside, you will see two new files: `output.txt` and `ctsout.txt`. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.  See [here for an example how to post-process these results in Excel] (https://github.com/SwissTPH/openmalaria/wiki/Example:-Interpretation-of-results).
 
