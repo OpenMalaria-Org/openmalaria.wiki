@@ -50,7 +50,7 @@
 
 [Modelling the cost-effectiveness of mass screening and treatment for reducing P. falciparum malaria burden](http://www.malariajournal.com/content/12/1/4)
 
-[Report from the expert review group on mass drug administration: background paper on MDA modelling]
+[Report from the WHO expert review group on mass drug administration: background paper on MDA modelling]
 (http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
 
 [Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria.](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
