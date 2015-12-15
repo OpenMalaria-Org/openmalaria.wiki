@@ -55,6 +55,11 @@ We have created another table in cells H4 to O85 that refer to the pivot table, 
 Overall **malaria incidence** per person per month was calculated by dividing the sum of outcome measures `14` and `15` by outcome measure `0`. A figure was inserted to the right of the table showing how prevalence and incidence changed over time.
 
 
+#### Exercise:
+Observe the seasonal pattern with one annual peak.
+In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
+Can you make a similar figure from your own simulated `output.txt` file?
+
 ***
 
 #### Generating a Pivot Table
@@ -67,11 +72,6 @@ For the output that is monitored at specific time points, or surveys, open the f
 3. Next, click anywhere in this table, then go to the tab **Insert** and select **Pivot table**. The default range should be `output!$A$1:$D$730`, the radio-button "New Worksheet" should be _selected_, and click "OK".
 A new worksheet will open with a pivot table menu.
 4. Drag "`S`" to the Row Labels box, drag "`G`" to the Report Filter box, drag "`T`" to the Column Labels box, and drag "`V`" to the values box. 
-
-#### Exercise:
-Observe the seasonal pattern with one annual peak.
-In this example, 1 round of indoor residual spraying was deployed to reduce transmission. In which year was this deployed?
-Can you make a similar figure from your own simulated `output.txt` file?
 
 ***
 #### Continuously monitored output
