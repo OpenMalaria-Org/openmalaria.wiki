@@ -1,4 +1,5 @@
-This is a guide to interpreting the results from the example scenario in **Microsoft Excel**.
+This is a guide to using **Microsoft Excel** to interpret the results from the example scenario (that simulates an indoor residual spraying round in an endemic malaria setting).
+
 #### Open the output of the example scenario run in Microsoft Excel
 
 The `output.txt` file contains the output data resulting from the monitoring at specific time points, or surveys.
