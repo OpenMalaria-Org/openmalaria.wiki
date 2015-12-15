@@ -26,7 +26,7 @@ Or, alternatively, if you have difficulty locating Microsoft Excel in your "Open
 
 5. __double-click__ on `output.txt`, 
 
-6. __follow the Text Import Wizard__ importing the file as a delimited (delimited with Tabs), and General column data format.
+6. __follow the Text Import Wizard__ importing the file with a delimited (delimited with Tabs), and General column data format.
 
 A worksheet will open in Excel with a table in cells _A1_ to _D729_, without a header row.
 
