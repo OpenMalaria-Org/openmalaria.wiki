@@ -83,4 +83,7 @@
 
 [Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
 
+[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
+(http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
+
 
