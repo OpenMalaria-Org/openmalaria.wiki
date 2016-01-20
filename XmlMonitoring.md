@@ -10,7 +10,7 @@ The monitoring system is described [here](Monitoring) and within the [scenario c
 
 Survey measures are output at specified time points in the simulation, with the timing of the Surveys as described in the `surveys` element of the xml, which is a sub-element of the [Monitoring element](XmlScenario#Monitoring_element:_monitoring). The effect of including a measure in the xml is that this output will appear in the main text file output: `output.txt` (see also the description of [outputs](OutputFiles))
 
-The following table lists the available measures that can be monitored at any given Survey.  ## Survey measures ##
+The following table lists the available measures that can be monitored at any given Survey.  
 
 The `SurveyOptions` element controls which survey measures are [output](OutputFiles#measures). Omitting an option has the same effect as listing it with value "false". The "measure" in the table should be input into the XML to enable an output, which will appear in the `output.txt` with a numeric "id" (also below). Configuration example:
 ```xml
@@ -24,6 +24,7 @@ These tables document the values used in the code. These are defined in [model/m
 
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
+### Survey measures table
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|

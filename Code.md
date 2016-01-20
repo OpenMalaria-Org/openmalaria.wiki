@@ -50,10 +50,3 @@ You can find a little more information about organisation of the repository in
 * and here the actual [branches](https://github.com/SwissTPH/openmalaria/branches)
 
 
-Doxygen documentation
--------------
-
-The OpenMalaria code is, to a large extent, documented with [Doxygen](http://www.doxygen.org/)-style comments. At one point in time this was used to generate HTML documentation of the code, but due to lack of use and some minor issues we no longer do this. It is suggested to read the code instead.
-
-[Outdated documentation](http://www.malariacontrol.net/openmalaria/html/)
-

@@ -113,7 +113,11 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
 ## Treatment actions ##
 
-From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options. From schema 32:
+From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options.
+
+#### ImmediateOutcomes case management model
+
+From schema 32:
 
 ```xml
 <treatmentActions>
@@ -123,15 +127,32 @@ From schema 32, the action of treatments can be configured (see below under PK/P
   </QN>
 </treatmentActions>
 ```
+
 Different drug descriptions can be used for first-line, second-line and inpatient. Each description may have a descriptive `name`, as well as any number of `clearInfections` elements (zero elements implies the treatment does nothing, but since treatment rates can be set to zero and this is intended as a descriptor of effective treatment, doing this is discouraged; two elements may be useful to describe liver- and blood-stage effects separately).
 
 The `clearInfections` element has two parameters: `stage` (must be one of `blood`, `liver` or `both`) and `timesteps` (`-1`, `1` or a greater value). Infections are considered liver-stage on their first timestep (assumes 5-day timestep) and blood-stage thereafter. `-1` implies retroactive treatment: clear infections after having updated densities and simulated sickness events based on these densities, but before reporting patent hosts, sum-log-parasite density, etc; this action is a legacy of the model's history. `1` clears infections on the next update, before calculating the new densities, but after reporting patent hosts etc. for the previous timestep, and is recommended for short-action drugs. Larger values allow model of prophylactic step longer than the timestep and specify the number of future updates at which infections should be cleared: e.g. `2` clears for one extra timestep (thus ten days, for a 5-day timestep model, in which infections are cleared).
 
-### PK/PD Models 
+#### DecisionTree5Day programmable model
 
-From schema v33 pharmacokinetics and pharmacodynamics can be simulated with either timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
-  * this functions only with the [[Molineaux within-host model|ModelWithinHost]].
-  * only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
+This model was added in schema v33 to allow pharmacokinetics and pharmacodynamics to be simulated on either 5-day or a 1-day base timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
+
+*   This functions only with the [[Molineaux within-host model|ModelWithinHost]].
+*   Only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
+
+The model is a generalisation of the older `ImmediateOutcomes` model, thus all scenarios can, if desired, be changed to use the `DecisionTree5Day` model instead.
+
+The model allows decision trees to be written for treatment in health centres as well as home-based treatment:
+
+```xml
+  <treeUCOfficial>
+    <treatSimple durationLiver="0" durationBlood="1t"/>
+  </treeUCOfficial>
+  <treeUCSelfTreat>
+    <noTreatment/>
+  </treeUCSelfTreat>
+```
+
+Documentation of available branching nodes in these trees can be found in the generated schema documentation under `→ scenario → healthSystem → DecisionTree5Day → treeUCOfficial` ([link for version 34](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-treeUCOfficial).
 
 ## Case fatality rates and sequelae rates ##
 
@@ -175,11 +196,24 @@ In practice, we always use the same data-set here. Some graphs, showing non-inte
 
 When the simulation uses a granularity of 5-day timesteps, fevers can be considered to occur entirely within a single timestep, and thus it is reasonable to decide parasitological, clinical and cost outcomes within a single timestep — hence this model was named the immediate outcome clinical model. Bouts of sickness are assumed to have concluded within this time period (either the individual recovers or dies). Following recovery, the individual can experience another bout at the next time step, but bouts of illness occurring within the health system memory of a previous bout are considered to be a recurrence of the same episode. The severity assigned to the episode (for reporting purposes) is that of the most severe bout within the health system memory (default 30-day) period.
 
-An initial bout of uncomplicated clinical malaria may either be treated at home or in peripheral health facilities, or go untreated, with the probability of a parasitological cure dependent on drug efficacy and patient compliance. In this model, treatment either completely clears parasites or has no effect. An uncomplicated malaria case that was treated during the health system memory is assumed to either seek care or not. If care is sought, it is assumed to take place in the formal health system, with treatment being based on the second-line drug. Severe malaria cases can either be treated as an inpatient, or not be treated at all, each with a corresponding age-specific case fatality rate. Parasites are cleared in all hospitalized cases who survive. The epidemiologic effect depends stochastically on the values of the joint probabilities of the clinical and parasitologic outcomes, conditional on the clinical event.
-
 Predictions are made across a range of different transmission intensities, by varying the entomological inoculation rate, and across case management scenarios with different coverage rates, by varying the decision tree probabilities.
 
-#### Parameterisation of the five-day timestep decision tree ####
+There are two models of case management here:
+
+1.  The original model, `ImmediateOutcomes`, assumes a fixed model of case-management and treatment, with additions made over time to support new use-cases.
+2.  The `DecisionTree5Day` model uses programmable decision trees, thus allowing simulation of new treatment strategies without adapting the OpenMalaria simulator.
+
+For both models, severe malaria cases can either be treated as an inpatient, or not be treated at all, each with a corresponding age-specific case fatality rate. Parasites are cleared in all hospitalized cases who survive. The epidemiologic effect depends stochastically on the values of the joint probabilities of the clinical and parasitologic outcomes, conditional on the clinical event.
+
+#### ImmediateOutcomes model
+
+An initial bout of uncomplicated clinical malaria may either be treated at home or in peripheral health facilities, or go untreated, with the probability of a parasitological cure dependent on drug efficacy and patient compliance. In this model, treatment either completely clears parasites or has no effect. An uncomplicated malaria case that was treated during the health system memory is assumed to either seek care or not. If care is sought, it is assumed to take place in the formal health system, with treatment being based on the second-line drug.
+
+#### DecisionTree5Day programmable model
+
+An initial bout of uncomplicated clinical malaria may either be treated at home or in peripheral health facilities, or go untreated. For each of the cases that a bout is treated at home or that it is treated in a health facility, a decision tree can be specified to describe treatment. These decision trees describe a tree of possible end-points and may choose branches based on a variety of options: chance, the result of a diagnostic test, whether the case is a relapse, and the age of the patient. End-points may describe any of the following outcomes: treatment via a simple immediate-outcomes model, treatment via PK/PD simulation (one-day time-step within-host models only), treatment failure, no treatment, and optionally deployment of any human-specific intervention supported by OpenMalaria to this individual (e.g. a bed net or a vaccine).
+
+### Parameterisation of the five-day timestep decision tree
 
 Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
 1. for uncomplicated disease by setting `pSeekOfficialCareUncomplicated1`, and `pSeekOfficialCareUncomplicated2` to the coverage for uncomplicated disease (see below);
@@ -191,7 +225,32 @@ More generally, key parameters that should be considered are:
 1. The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
 1. Coverage of case management for uncomplicated disease which should be adjusted to allow for the time step used in the decision tree (most often data are available on access to care, using 14 day recall data from Demographic and Health Surveys). Details of this mapping are available from Penny et al (2015) Suppl info Table S5. Factors converting data on access to care to effective coverage, for 43 African countries are available from [Galactionova et al, (2015)](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127818)
 
-More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.. An example XML element:
+More complicated 5-day timestep case management decision trees and parameterisations can be used for simulating variations in access, adherence, compliance etc.
+
+An example XML element using the `DecisionTree5Day` model:
+
+```xml
+<DecisionTree5Day name="example name">
+  <pSeekOfficialCareUncomplicated1 value="0.04"/>
+  <pSelfTreatUncomplicated value="0.0"/>
+  <pSeekOfficialCareUncomplicated2 value="0.04"/>
+  <pSeekOfficialCareSevere value="0.48"/>
+  <treeUCOfficial>
+    <treatSimple durationLiver="0" durationBlood="1t"/>
+  </treeUCOfficial>
+  <treeUCSelfTreat>
+    <noTreatment/>
+  </treeUCSelfTreat>
+  <cureRateSevere value="1.0"/>
+  <treatmentSevere>
+    <clearInfections stage="blood" timesteps="1t"/>
+  </treatmentSevere>
+</DecisionTree5Day>
+```
+
+Documentation of the decision trees (`treeUCOfficial`, `treeUCSelfTreat`) is [above](ScenarioHealthSystem#treatment-actions).
+
+An equivalent example XML element using the `ImmediateOutcomes` model:
 
 ```xml
 <ImmediateOutcomes name="example name">

@@ -1,13 +1,8 @@
-## **OpenMalaria** Versions and Schema ##
 
-OpenMalaria's [scenarios](ScenarioDesign) are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the `--version` command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. `scenario_23.xsd`) must be present, usually in the working directory, when running a scenario.
+Make sure you have downloaded the latest stable version:
+* [Download here](https://github.com/SwissTPH/openmalaria/releases/latest)
 
-Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) are needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the [SchemaTranslator](XmlUpdateScenario) tool.
-Most users will therefore want to:
-* [Download the latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
-
-To run scenarios prepared for older Versions it may be necessary to:
-* [Download other versions](https://github.com/SwissTPH/openmalaria/releases)
+Note: To run scenarios prepared for older Versions it may be necessary to download other versions, which can be done [here](https://github.com/SwissTPH/openmalaria/releases).
 
 Platform specific installation instructions:
 =====
@@ -17,33 +12,56 @@ Platform specific installation instructions:
 * [Linux](#linux)
 * [Test (and check your version)](#test-and-check-your-version)
   * [Test output](#test-output)
+* [Example scenario](#example-scenario)
 * [Further steps](#further-steps)
 * [Troubleshooting](#troubleshooting)
 * [FAQ](#faq)
 
 Windows
 ====
-1. [Install dependencies](Installation#install-dependencies-windows)
-1. [Installation of openMalaria](Installation#installation-windows)
+There are 2 possible installation routes.
+
+1. [Easy Installation](#easy-installation-windows)
+1. [Advanced Installation](#advanced-installation-windows)
+
+Easy Installation (Windows)
+----
+
+If you don't want to install additional libraries on your computer,
+we provide a download which includes all needed library files in one zip-file.
+
+__Do the following:__
+
+1. Download `openMalaria-windows.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
+
+You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
+
+Advanced Installation (Windows)
+----
+
+If you have admin rights and want to install additional libraries on your computer, do the following:
+
+1. Download `openMalaria-windows-no-libs.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
+1. Unpack `openMalaria-windows-no-libs.zip` to your folder where you want to run openMalaria
+1. [Install Dependencies](#install-dependencies-windows)
+
+You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
+
+> [Troubleshooting](#troubleshooting)
 
 Install Dependencies (Windows)
 ----
-> Installation requisites:
-* XSD & xerces-c for using XML Schema
-* Visual C++ Redistributable (MSVCP1x0.dll and VCRUNTIME1x0.dll are the files we need) download from Microsoft [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145) or use the file from openmalaria-windows.zip. Be sure to use the x86 (32bit) version.
+* [Visual C++ Redistributable](#visual-c++-redistributable)
+* [XSD & xerces-c for using XML Schema](#xsd-windows)
 
-Choose 1 option:
-
-* Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
-* use the provided xerces-c library dll _(xerces-c_3_1_vc120.dll)_ by copying it into your folder where openMalaria.exe will be (or just unpack openmalaria-windows.zip).
-
-Installation (Windows)
+Visual C++ Redistributable
 ----
+* download it from Microsoft and __be sure to use the x86 (32bit) version__ [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145).
 
-1. Download openMalaria-windows.zip from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
-1. Unpack `openMalaria-windows.zip` to your folder where you want to run openMalaria
-
-You can now [test if openMalaria works (and check your version)](#test-and-check-your-version).
+XSD (Windows)
+----
+* Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
 
 OS X
 ====
@@ -136,7 +154,7 @@ Test (and check your version)
 Testing on Windows
 -----
 
-1. open a cmd prompt (Windows-Button + R -> Type 'cmd' and press Enter-button)
+1. open a Windows command prompt (<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">⊞</span> Win</kbd> + <kbd class="keyboard-key nowrap" style="padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em; border: 1px solid rgb(170, 170, 170); border-radius: 0.2em; box-shadow: 0.1em 0.2em 0.2em rgb(221, 221, 221); background-color: rgb(249, 249, 249); background-image: linear-gradient(to bottom, rgb(238, 238, 238), rgb(249, 249, 249), rgb(238, 238, 238));">R</kbd> -> Type `cmd` and press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; -moz-border-radius: 0.2em; -webkit-border-radius: 0.2em; border-radius: 0.2em; -moz-box-shadow: 0.1em 0.2em 0.2em #ddd; -webkit-box-shadow: 0.1em 0.2em 0.2em #ddd; box-shadow: 0.1em 0.2em 0.2em #ddd; background-color: #f9f9f9; background-image: -moz-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -o-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: -webkit-linear-gradient(top, #eee, #f9f9f9, #eee); background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;"><span class="Unicode">↵</span>Enter</kbd>-button)
 1. drag openMalaria.exe from Explorer into the new window on step 1.
 1. add ` --version` so it looks similar to this: 
 
@@ -179,10 +197,15 @@ redistribution.
 
 Printed help; exiting...
 ```
+Example scenario
+=========
+
+You can find example files either in the wiki here: [example files](example) or after release `schema-34.1` in the [release downloads](https://github.com/SwissTPH/openmalaria/releases)
+
 Further steps
 =========
 
-After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](../wiki#running-openmalaria)
+After installation you should be able to setup and run openMalaria scenarios. Follow instructions here: [Running OpenMalaria](Running OpenMalaria)
 
 Troubleshooting
 ==========
@@ -220,6 +243,25 @@ OpenMalaria: No such file or directory
 
 FAQ
 =======
+
+Which dll files does openmalaria.exe need?
+----
+The following files are needed:
+
+  * MSVCP1X0.dll
+  * VCRUNTIME1X0.dll
+  * xerces-c_3_1_vc1X0.dll
+
+Where X stands for the VC compiler version, which compiled those dll files, usually 4 or 2 -> vc140 and vc120.
+
+When running openmalaria.exe it will check if those libraries are either in the same folder or in a Windows System Folder.
+
+Our automated build system includes a dependencies.txt file on every download,
+which shows the dependencies of openmalaria.exe - consult this file if you are unsure which dll's to use.
+
+> If you were following the advanced installation guide on windows and something does not work,
+> you can always go back and use the files provided in the download from the [easy installation](#easy-installation-windows)
+> _openmalaria-windows.zip_ and put them in the same folder where openmalaria.exe is.
 
 Openmalaria does not run
 ------

@@ -3,7 +3,7 @@
 ## Overall summary of the project ##
 [Towards a comprehensive simulation model of malaria epidemiology and control](http://journals.cambridge.org/action/displayAbstract?fromPage=online&aid=2657312)
 
-## Descriptions of models for malaria in humans ##
+## Models for malaria in humans ##
 [AJTMH 75 supplement 2, 2006](http://www.ajtmh.org/content/75/2_suppl)
 
 [Ensemble modeling of the likely public health impact of a pre-erythrocytic malaria vaccine](http://www.plosmedicine.org/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1001157)
@@ -11,11 +11,12 @@
 [Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria]
 (http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
-## Descriptions of models for malaria in mosquitoes ##
+## Models for malaria in mosquitoes ##
 [A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population](http://tandfprod.literatumonline.com/doi/abs/10.1080/17513750701769857)
 
-
 [A Periodically-Forced Mathematical Model for the Seasonal Dynamics of Malaria in Mosquitoes](http://www.springerlink.com/content/80n87323r7450183/)
+
+[Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287) 
 
 
 ## Applications ##
@@ -35,7 +36,11 @@
 
 [Modeling the public health impact of malaria vaccines for developers and policymakers](http://www.biomedcentral.com/1471-2334/13/295)
 
-### _Drug therapy_ ###
+[The public health impact of malaria vaccine RTS,S in malaria endemic Africa: country-specific predictions using 18 month follow-up Phase III data and simulation models.](http://www.biomedcentral.com/1741-7015/13/170)
+
+[The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
+
+### _Case management and other drug-based interventions_ ###
 
 [Modelling the Epidemiological Impact of Intermittent Preventive Treatment against Malaria in Infants](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0002661)
 
@@ -45,8 +50,10 @@
 
 [Modelling the cost-effectiveness of mass screening and treatment for reducing P. falciparum malaria burden](http://www.malariajournal.com/content/12/1/4)
 
-[Report from the expert review group on mass drug administration: background paper on MDA modelling]
+[Report from the WHO expert review group on mass drug administration: background paper on MDA modelling]
 (http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
+
+[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria.](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
 ### _Vector control_ ###
 
@@ -62,7 +69,7 @@
 
 [Effects of changing mosquito host searching behaviour on the cost effectiveness of a mass distribution of long-lasting, insecticidal nets: a modelling study](http://www.malariajournal.com/content/pdf/1475-2875-12-215.pdf)
 
-### _Site specific_ ###
+### _Site specific simulation of integrated strategies_ ###
 
 [Simulation of malaria epidemiology and control in the highlands of western Kenya](http://www.malariajournal.com/content/11/1/357)
 
@@ -73,3 +80,10 @@
 [Estimating malaria transmission through mathematical models](http://www.sciencedirect.com/science/article/pii/S1471492213001359)
 
 [Seasonally Dependent Relationships between Indicators of Malaria Transmission and Disease Provided by Mathematical Model Simulations](http://www.ploscompbiol.org/article/info%3Adoi%2F10.1371%2Fjournal.pcbi.1003812)
+
+[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
+
+[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
+(http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
+
+
