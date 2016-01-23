@@ -10,6 +10,8 @@ Current development
 #### Expected deaths / severe cases
 [Ticket 151](#151)
 
+[Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#added-in-schema-35)
+
 #### Triggered interventions
 
 [Unreported surveys](Monitoring#unreported-surveys).
