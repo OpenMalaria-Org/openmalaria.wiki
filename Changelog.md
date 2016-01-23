@@ -8,7 +8,7 @@ Current development
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
 #### Expected deaths / severe cases
-[Ticket 151](#151)
+[Ticket 151](https://github.com/SwissTPH/openmalaria/issues/151)
 
 [Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#added-in-schema-35)
 
