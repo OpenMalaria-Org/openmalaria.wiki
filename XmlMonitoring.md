@@ -116,6 +116,56 @@ The "second column" column indicates the meaning of the contents of the second c
 | 72 | nHostDrugConcNonZero | age group | y | For each drug type in the pharmacology section of the XML, report the number of humans with non-zero concentration of this drug in their blood. |
 | 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
 
+#### Added in schema 35 ####
+These add expected counts of deaths and cases of severe disease, calculated by adding up the probabilities of events occurring across all relevant humans.
+
+Expected direct deaths (74, 75) and sequelae (77) are calculated from the
+sum over all steps in the reporting period of
+the sum over humans with severe malaria of the probability of direct
+death/sequelae, where 75 is the sub-set who are also in hospital.
+
+##### Expected number of indirect deaths
+
+This is calculated as the sum over all steps in the reporting period of
+the sum over humans with a malaria bout (severe or not) of the
+proability of indirect death due to malaria, assuming that they do not
+die of another cause in the mean-time.
+
+Note that indirect death is only possible in the simulation when the
+individual is sick, so the expemctation of this event is the same as were
+it applied to all humans (sick or not).
+
+It does not quite tally with reports of indirect death, since the
+probability of indirect death is calculated ahead of the actual death
+and death may occur earlier for another reason (direct death,
+outmigration).
+
+Humans already 'doomed' to die as an 'indirect mortality' are excluded
+from the sum.
+
+##### Expected number of severe bouts of malaria.
+
+This is calculated as the sum over all steps in the reporting period of
+the sum over humans with a malaria bout (severe or not) of the bout
+becoming severe. For the 5-day time-step this is calculated once per
+bout (which lasts one time-step). For other time-steps exact behaviour
+is not yet defined.
+
+This includes both "severe malaria" and "complications due to
+coinfection" (the same as the `nSevere` output).
+
+Note that this has the same expectation as the probability of a severe
+bout when not already given that there will be a malaria bout, but may
+be more noisy.
+
+| id | measure | second column | cohort | description |
+|:---|:--------|:--------------|:-------|:------------|
+| 74 | expectedDirectDeaths | age group | y | Expected number of direct malaria deaths, from those with severe disease. |
+| 75 | expectedHospitalDeaths | age group | y | Subset of measure 74 which occur in hospital. |
+| 76 | expectedIndirectDeaths | age group | y | Expected number of indirect malaria deaths (see notes above). |
+| 77 | expectedSequelae | age group | y | Expected number of sequelae, from those with severe disease. |
+| 78 | expectedSevere | age group | y | Expected number of severe bouts of malaria (see notes above). |
+
 ## Continuous measures ##
 
 Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continous output is enabled by adding a sub-element to `continuous`.
