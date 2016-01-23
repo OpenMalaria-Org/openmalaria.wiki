@@ -7,6 +7,9 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+#### Expected deaths / severe cases
+[Ticket 151](#151)
+
 #### Triggered interventions
 
 [Unreported surveys](Monitoring#unreported-surveys).
