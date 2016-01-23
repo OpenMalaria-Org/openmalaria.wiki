@@ -71,6 +71,8 @@ From schema 32, human-targeting interventions are described in terms of "compone
 
   * A "deployment programme" describes how one or more components are deployed; each `<deployment>` element specifies one or more components that are deployed simultaneously, for instance as a package of interventions that might be given to children at a specific age, or to some proportion of the population at a timed household visit. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and if necessary screening interventions. 
 
+  * From schema 35, [conditions of deployment](InterventionConditions) may be specified. This allows reactive interventions, e.g. mass screen and treat when a certain number of cases are detected, as well as any other type of conditional deployment. (The reactive deployment actually works by conditionally deploying very frequently.)
+
 Multiple `<component>` elements corresponding to the same intervention (e.g. multiple vaccines of the same type) can be specified by using different `id` values, and the same `<component>` (e.g. a specific vaccine) can be deployed to different population groups (e.g. via continuous distribution with catch-up visits).
 
 The XML description is as follows, (where all `component` elements must come before `deployment` elements):
@@ -160,6 +162,15 @@ Deployment times and coverage details are described by the `continuous` and `tim
 ```
 
 **Timed** (mass-deployment) campaigns: at each time given ([days, steps or dates; see link](ModelTimeUpdates#specifying-times)), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
+
+**Regular deployments** (from schema 35) allow many evenly-spaced deployments to be specified more easily. Example:
+
+```xml
+        <timed>
+          <deploy coverage="0.8" time="19t" repeatStep="1y" repeatEnd="20.027y"/>
+          <deploy coverage="0.8" time="37t" repeatStep="1y" repeatEnd="20.027y"/>
+        </timed>
+```
 
 The target population is normally the entire simulated population, but attributes of the `deploy` elements and the `restrictToSubPop` element can change this. [`restrictToSubPop`](ModelIntervMisc#recruitment-only) allows deployment to be restricted to a previously specified sub-population. [`cumulativeDeployment`](ModelInterventions#target-coverage-level) is used to target individuals who do not already have the intervention. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list in which they appear, but that multiple `continuous` and `timed` lists may be used.  Further attributes allowed in `deploy` elements are:
 
