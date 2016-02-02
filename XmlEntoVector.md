@@ -38,4 +38,4 @@ Mosquito-host interaction parameters for these categories are then described wit
 
 ## Parameter initialisation and changes in values during simulation ##
 
-Note that `proportionMosqLaidEggsSameDay`, `probabilitySurvivalFeedingCycle`, `humanBloodIndex`, and `nonHumanHostRelEntoAvailability` are not model parameters, are used to calculate the availability of both human and non-human hosts to mosquitoes and the mosquito death rate while host seeking  in the absence of interventions. The simulated values of all these quantities may alter in the course of the intervention phase of the simulation.
+Note that `proportionMosqLaidEggsSameDay`, `probabilitySurvivalFeedingCycle`, `humanBloodIndex`, and `nonHumanHostRelEntoAvailability` are not model parameters, but are used to calculate the availability of both human and non-human hosts to mosquitoes and the mosquito death rate while host seeking  in the absence of interventions. The simulated values of all these quantities may alter in the course of the intervention phase of the simulation.
