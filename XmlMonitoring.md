@@ -117,46 +117,20 @@ The "second column" column indicates the meaning of the contents of the second c
 | 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
 
 #### Added in schema 35 ####
-These add expected counts of deaths and cases of severe disease, calculated by adding up the probabilities of events occurring across all relevant humans.
+These add expected counts of deaths and cases of severe disease, calculated by adding up the probabilities of events occurring across all relevant humans.  These measures are included in order to enable prediction of relatively rare events in small simulations, and are an alternative to measure 16-19 which output counts of discrete events. 
 
-Expected direct deaths (74, 75) and sequelae (77) are calculated from the
-sum over all steps in the reporting period of
-the sum over humans with severe malaria of the probability of direct
-death/sequelae, where 75 is the sub-set who are also in hospital.
+Expected direct deaths (74, 75) and sequelae (77) are calculated from the sum over all steps in the reporting period of
+the sum over humans with severe malaria of the probability of direct death/sequelae, where 75 is the sub-set who are also in hospital. There may be a selection bias in the expected number of deaths computed in this way because unlike deaths counted by measures 17 and 19, the computation of expected deaths does not result in selective removal of susceptible individuals from the population.
 
 ##### Expected number of indirect deaths
 
-This is calculated as the sum over all steps in the reporting period of
-the sum over humans with a malaria bout (severe or not) of the
-proability of indirect death due to malaria, assuming that they do not
-die of another cause in the mean-time.
+This is calculated as the sum over all steps in the reporting period of the sum over humans with a malaria bout (severe or not) of the probability of indirect death due to malaria, assuming that they do not die of another cause in the mean-time.
 
-Note that indirect death is only possible in the simulation when the
-individual is sick, so the expemctation of this event is the same as were
-it applied to all humans (sick or not).
+Indirect death is only possible in the simulation when the individual is sick, so the expected number of such events can be used to estimate the case fatality rate (using sick humans as the denominator), or the mortality rate (using all humans as the denominator).  There is a small bias in the expected number of indirect deaths computed this way, because the probability of indirect death is calculated ahead of the actual death and individuals may be removed from the population at risk earlier than the specified date of death (e.g. owing to direct deaths, or outmigration). Humans already 'doomed' to die as an 'indirect mortality' are excluded from the computation of expected rates of indirect mortality.  There may also be a selection bias in the expected number of indirect deaths computed in this way because unlike indirect deaths counted by measure 18, the computation of expected deaths does not result in selective removal of susceptible individuals from the population.
 
-It does not quite tally with reports of indirect death, since the
-probability of indirect death is calculated ahead of the actual death
-and death may occur earlier for another reason (direct death,
-outmigration).
+##### Expected number of bouts of severe malaria.
 
-Humans already 'doomed' to die as an 'indirect mortality' are excluded
-from the sum.
-
-##### Expected number of severe bouts of malaria.
-
-This is calculated as the sum over all steps in the reporting period of
-the sum over humans with a malaria bout (severe or not) of the bout
-becoming severe. For the 5-day time-step this is calculated once per
-bout (which lasts one time-step). For other time-steps exact behaviour
-is not yet defined.
-
-This includes both "severe malaria" and "complications due to
-coinfection" (the same as the `nSevere` output).
-
-Note that this has the same expectation as the probability of a severe
-bout when not already given that there will be a malaria bout, but may
-be more noisy.
+This is calculated as the sum over all steps in the reporting period and over all malaria bouts (severe or not) of the bout becoming severe. For 5-day time-steps this is calculated once per bout (which lasts one time-step). For other time-steps exact behaviour is not yet defined. This includes both severe malaria resulting from hyperparasitaemia or from complications due to coinfection (as with the `nSevere` output).  There may also be a selection bias in the expected number of bouts of severe malaria computed in this way because unlike severe episodes counted by measure 15, the computation of expected bouts does not result in selective treatment of susceptible individuals.
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -217,7 +191,7 @@ The following table lists the measures that can be monitored in this way. The 'v
 | resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
 | requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
 
-There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table above.
+There is no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- with an initial argument corresponding to the output identifier in the table above.
 
 ## Notes ##
 
