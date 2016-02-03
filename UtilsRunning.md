@@ -68,7 +68,7 @@ Scripts can be edited by a text editor.  We recommend the following utilities:
 
   * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
   * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
-  * [Via the VecNet OpenMalaria interface](https://github.com/vecnet/om) (this is used for teaching purposes)
+  * Via the [VecNet OpenMalaria interface](https://github.com/vecnet/om) (this is used for teaching purposes)
 
 ### Command line options of **OpenMalaria** ###
 
