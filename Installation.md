@@ -108,12 +108,11 @@ You can now [test if openMalaria works (and check your version)](#test-and-check
 Linux
 ====
 
-**There are no automated builds yet for other linux versions than Ubuntu**
-This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts do it for you).
+**There are no automated builds yet for other linux versions than Ubuntu.** This means that if you want to run openMalaria on a different Linux distribution you will probably have to build it yourself (or let the build-scripts do it for you). Normally this is not difficult so long as you have a semi-modern system which provides the needed dependencies.
 
-[Ubuntu](Installation#ubuntu)
-
-[CentOS](Installation#centos)
+*   [Ubuntu](Installation#ubuntu)
+*   [Build from source](UnixBuildOpenMalaria)
+*   [CentOS](Installation#centos)
 
 Ubuntu
 ----
