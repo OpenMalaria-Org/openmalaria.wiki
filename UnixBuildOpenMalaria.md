@@ -79,7 +79,7 @@ cmake-gui ..
 # You can use *ccmake* or just *cmake* instead of *cmake-gui*
 ```
 
-This will let you tweak a few things if need be. Normally you don't need to change anything unless dependencies are not installed in standard locations in which case you may need to change those. Additionally:
+This will let you tweak a few things if need be. Normally you don't need to change anything except `CMAKE_BUILD_TYPE` unless dependencies are not installed in standard locations in which case you may need to change those. Additionally:
 
 | option | |
 | ------- | --- |
