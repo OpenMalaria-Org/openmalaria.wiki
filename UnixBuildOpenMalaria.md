@@ -82,7 +82,7 @@ cmake-gui ..
 This will let you tweak a few things if need be. Normally you don't need to change anything unless dependencies are not installed in standard locations in which case you may need to change those. Additionally:
 
 | option | |
-|:-------|:|
+| ------- | --- |
 | `CMAKE_BUILD_TYPE` | If you leave this blank or as `Debug`, the compiled code will be slow. If you use `Release`, compiled code will run simulations much faster. If you use `RelWithDebInfo` you get a compromise which can still be used for debugging. |
 | `OM_BOINC_INTEGRATION` | Enables BOINC. You do not want this unless deploying a new version on malariacontrol.net. |
 | `OM_CXXTEST_ENABLE` | This is normally on, but can be turned off (if so most tests don't get run). |
