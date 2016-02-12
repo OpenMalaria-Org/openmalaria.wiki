@@ -88,7 +88,7 @@ This will let you tweak a few things if need be. Normally you don't need to chan
 | `OM_CXXTEST_ENABLE` | This is normally on, but can be turned off (if so most tests don't get run). |
 | `OM_CXXTEST_USE_PYTHON` | This uses Python instead of Perl. Sometimes turning it on helps. |
 | `OM_STATICALLY_LINK` | This can be useful if you wish to share the compiled code but can cause build problems. I recommend not using it. |
-| CMAKE\_VERBOSE\_MAKEFILE | If you're having trouble building and want to tweak the linker command, you'll need more detail in the makefile |
+| `CMAKE_VERBOSE_MAKEFILE` | If you're having trouble building and want to tweak the linker command, you'll need more detail in the makefile |
 
 You can re-run cmake if necessary or proceed to compiling.
 
