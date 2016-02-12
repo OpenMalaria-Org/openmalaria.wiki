@@ -4,24 +4,22 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 
 ## Dependencies ##
 
-**OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager.
+**OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager, so a line like one of the following should suffice:
+
+    # Newer Fedora releases; for older ones substitute 'dnf' for 'yum'
+    sudo dnf install gcc python2 cmake gsl-devel boost xerces-c-devel xsd
+    
+    # Debian, Ubuntu etc.
+    sudo apt-get install gcc python2 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx
 
   * Python 2.6 or 2.7 (not 3.x)
-
   * C++ compiler (GCC or Clang). We use the older C++98 standard to maintain compatibility with older compilers.
-
   * CMake (recommended: the Qt-based cmake-gui or ccmake)
-
-  * Java - you'll need Java to run the experiment builder tool and schema translator; both [OpenJDK](http://openjdk.java.net/) and [Sun/Oracle Java](http://java.com/en/) should work
-
+  * Java - you'll need Java to run the experiment builder tool and schema translator but not for OpenMalaria itself; both [OpenJDK](http://openjdk.java.net/) and [Sun/Oracle Java](http://java.com/en/) should work.
   * gsl − If not included in your linux distribution, install from [libgsl0-dev](http://packages.debian.org/search?keywords=libgsl0-dev). For older linux distributions, please check that you are using gsl version >= 13, otherwise some black box tests might fail.
-
   * libboost1.42 or later
-
   * [UnixBuildXercesC](UnixBuildXercesC) [libxerces-c2-dev](http://packages.debian.org/search?keywords=libxerces-c2-dev)
-
   * XSD (from Code Synthesis; often called xsdcxx) − Install the [xsdcxx](http://packages.debian.org/search?keywords=xsdcxx) package or manually compile and install from: http://codesynthesis.com/products/xsd/download.xhtml
-
   * [zlib1g-dev](http://packages.debian.org/search?keywords=zlib1g-dev)
 
 OpenMalaria can be built to run as a Volunteer computing application using the [BOINC middleware] (http://boinc.berkeley.edu/). Build instructions for this special case can be found here [UnixBuildBoinc](UnixBuildBoinc). The BOINC developement libraries are only needed when building an OpenMalaria for BOINC: 
