@@ -10,6 +10,8 @@ Current development
 Schema version 35
 =========
 
+[Schema 35 code — released February 2016](https://github.com/SwissTPH/openmalaria/tree/schema-35.0).
+
 #### Expected deaths / severe cases
 
 The goal of this change is to allow simulations to be run with smaller population sizes while still getting useful data on rare events (deaths, severe cases and sequelae). Extra outputs allow the expected number of cases to be calculated. Formulae for doing this have not yet been derived or experimentally proved. See [ticket 151](https://github.com/SwissTPH/openmalaria/issues/151).
@@ -22,7 +24,7 @@ Triggered interventions allow deployments to be enabled (or disabled) by specifi
 
 *   [Conditions of deployment](ModelInterventions#human-allocated-interventions)
 *   [Unreported surveys](Monitoring#unreported-surveys)
-*   Regular deployments [link; see down a few paragraphs](ModelInterventions#deployment-programmes)
+*   Regular deployments ([link; see down a few paragraphs](ModelInterventions#deployment-programmes))
 
 Schema version 34
 ====
