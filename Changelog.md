@@ -18,7 +18,11 @@ The goal of this change is to allow simulations to be run with smaller populatio
 
 #### Triggered interventions
 
-[Unreported surveys](Monitoring#unreported-surveys).
+Triggered interventions allow deployments to be enabled (or disabled) by specific conditions. [Documentation](InterventionConditions). Related features:
+
+*   [Conditions of deployment](ModelInterventions#human-allocated-interventions)
+*   [Unreported surveys](Monitoring#unreported-surveys)
+*   Regular deployments [link; see down a few paragraphs](ModelInterventions#deployment-programmes)
 
 Schema version 34
 ====
