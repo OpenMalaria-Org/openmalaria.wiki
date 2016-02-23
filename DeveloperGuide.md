@@ -111,6 +111,12 @@ git push $(cat version.txt)
 ```
 This will create an openMalaria-binary for download. (This means you don't have to build manually anymore).
 
+> In case you pushed tags you did not want to push, you can delete them on the repository like this:
+```
+$ git tag -d release01
+$ git push origin :refs/tags/release01
+```
+
 Continuous Integration
 ----
 If a tag is pushed to our github repository, the following happens:
