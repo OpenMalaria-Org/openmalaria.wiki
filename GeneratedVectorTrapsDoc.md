@@ -3,9 +3,6 @@ Generated schema _ documentation
 This page is automatically generated from the following schema file: `scenario_current.xsd`.
 I recommend against editing it because edits will likely be lost later.
 
-This state represents a prerelease for schema-scenario_current.xsd generated at 2016-1-20
-of commit [986fad17b893a21833e1d248c2a390bcc3ee0ec1](https://github.com/SwissTPH/openmalaria/commit/986fad17b893a21833e1d248c2a390bcc3ee0ec1) in branch _[develop](https://github.com/SwissTPH/openmalaria/tree/develop)_
-
 Key:
 ```
     abc             required (one)
@@ -4443,11 +4440,13 @@ IN ANY ORDER:
 | [ <seekingDeathRateIncrease ... /> ]
 | [ <probDeathOvipositing ... /> ]
 | [ <emergenceReduction ... /> ]
+| [ <baitedTrap ... /> ]
 </anopheles>
 ```
 *   [seekingDeathRateIncrease](#elt-seekingDeathRateIncrease)
 *   [probDeathOvipositing](#elt-probDeathOvipositing)
 *   [emergenceReduction](#elt-emergenceReduction)
+*   [baitedTrap](#elt-baitedTrap)
 
 #### Documentation (type)
 
@@ -4816,6 +4815,185 @@ initial=double
 <a name="elt-decay-3"></a> decay
 ================================
 → [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [emergenceReduction](#elt-emergenceReduction) → [decay](#elt-decay-3)
+
+```xml
+<decay
+    function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hill" or "smooth-compact")
+  [ L=string ]
+  [ k=double ] DEFAULT VALUE 1.0
+  [ mu=double ] DEFAULT VALUE 0
+  [ sigma=double ] DEFAULT VALUE 0
+  />
+```
+
+#### Documentation (type)
+
+Specification of decay or survival of a parameter.
+
+
+### Attributes
+
+#### function
+```xml
+function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hill" or "smooth-compact")
+```
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+Determines which decay function to use. Available decay functions,
+for age t in years:
+
+constant: 1
+
+step: 1 for t less than L, otherwise 0
+
+linear: 1 - t/L for t less than L, otherwise 0
+
+exponential: exp( - t/L * log(2) )
+
+weibull: exp( -(t/L)^k * log(2) )
+
+hill: 1 / (1 + (t/L)^k)
+
+smooth-compact: exp( k - k / (1 - (t/L)^2) ) for t less than L, otherwise 0
+
+
+#### L
+```xml
+L=string
+```
+**Units:** User-defined (defaults to years)
+**Min:** 0
+
+
+(Time) scale parameter of distribution: this is either the age of
+complete decay (smooth-compact, step and linear functions) or the age
+at which the parameter has decayed to half its original value
+(exponential, weibull and hill). Not used when function="constant"
+(i.e. no decay).
+
+This value can be specified in years, days or steps (e.g. 2y, 180d or
+100t). When the unit is not specified years are assumed. The value is
+used without rounding except when sampling an age of decay, when the
+rounding happens as late as possible.
+
+
+#### k
+```xml
+k=double
+```
+**Units:** none
+**Min:** 0
+**Default value:** 1.0
+
+
+Shape parameter of distribution. If not specified, default value of
+1 is used. Meaning depends on function; not used in some cases.
+
+
+#### μ (mu)
+```xml
+mu=double
+```
+**Min:** 0
+**Default value:** 0
+
+
+If sigma is non-zero, heterogeneity of decay is introduced via a random
+variable sampled from the log-normal distribution with mu and sigma as
+specified. Both mu and sigma default to zero when not specified.
+
+The decay rate is multiplied by this variable (effectively, the
+half-life is divided by it).
+
+Note that with m=0, the median of the variable and the median value of
+L is unchanged, and thus the time at which the median decay amongst the
+population of decaying objects reaches half (assuming exponential,
+Weibull or Hill decay) is L. With m=-½σ² (negative half sigma squared)
+the mean of the variable will be 1 and mean of the half-life L, but the
+time at which mean decay of the population has reached half may not be
+L.
+
+
+#### σ (sigma)
+```xml
+sigma=double
+```
+**Min:** 0
+**Default value:** 0
+
+
+If sigma is non-zero, heterogeneity of decay is introduced via a random
+variable sampled from the log-normal distribution with mu and sigma as
+specified. Both mu and sigma default to zero when not specified.
+
+The decay rate is multiplied by this variable (effectively, the
+half-life is divided by it).
+
+
+
+<a name="elt-baitedTrap"></a> Baited trap
+=========================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [baitedTrap](#elt-baitedTrap)
+
+```xml
+<baitedTrap
+    relativeAvailability=double
+    ratioToHumans=double
+  >
+IN THIS ORDER:
+|   <decay ... /> 
+</baitedTrap>
+```
+*   [decay](#elt-decay-4)
+
+#### Documentation (element)
+
+Baited traps attract and kill mosquitoes. They are modelled as a
+non-human-host where the probability of mosquitoes surviving
+feeding is zero (since otherwise the simulator would assume
+surviving mosquitoes have had a blood meal), and where this "host"
+is initially not present.
+
+Parameterisation: "relativeAvailability" is the availability of a
+single trap relative to an average unprotected human adult to the
+mosquito species, and "ratioToHumans" is the number of traps per
+human.
+
+
+### Attributes
+
+#### Relative availability
+```xml
+relativeAvailability=double
+```
+**Min:** 0
+**Max:** inf
+
+
+The availability of a single trap relative to an average
+unprotected adult human (i.e. if this is 0.5 then half as many
+mosquitoes will be attracted to this trap as to an average
+unprotected adult).
+
+
+#### Ratio to humans
+```xml
+ratioToHumans=double
+```
+**Min:** 0
+**Max:** inf
+
+
+The number of traps per adult human.
+
+
+
+<a name="elt-decay-4"></a> decay
+================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [baitedTrap](#elt-baitedTrap) → [decay](#elt-decay-4)
 
 ```xml
 <decay
@@ -5381,7 +5559,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </PEV>
 ```
-*   [decay](#elt-decay-4)
+*   [decay](#elt-decay-5)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -5395,9 +5573,9 @@ from commencing.
 Description of a vaccine's effect
 
 
-<a name="elt-decay-4"></a> Decay of effect
+<a name="elt-decay-5"></a> Decay of effect
 ==========================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV) → [decay](#elt-decay-4)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV) → [decay](#elt-decay-5)
 
 ```xml
 <decay
@@ -5591,7 +5769,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </BSV>
 ```
-*   [decay](#elt-decay-4)
+*   [decay](#elt-decay-5)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -5617,7 +5795,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </TBV>
 ```
-*   [decay](#elt-decay-4)
+*   [decay](#elt-decay-5)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -6855,7 +7033,7 @@ IN THIS ORDER:
 </GVI>
 ```
 *   [usage](#elt-usage-3)
-*   [decay](#elt-decay-5)
+*   [decay](#elt-decay-6)
 *   [anophelesParams](#elt-anophelesParams-3)
 
 #### Documentation (element)
@@ -6897,9 +7075,9 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-decay-5"></a> Decay
+<a name="elt-decay-6"></a> Decay
 ================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [decay](#elt-decay-5)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [decay](#elt-decay-6)
 
 ```xml
 <decay
