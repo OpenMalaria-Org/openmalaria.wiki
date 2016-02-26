@@ -36,11 +36,11 @@ For details about related work packages have a look at milestone [Schema-34](htt
 __Schema changes requiring updates to scenario XMLs__
 ----
 
-#### Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)): ####
+#### Pharmacokinetics ([PK](schema-34#-pk)): ####
 
-[`<medicate>`](GeneratedSchema34Doc#-medicate):
+[`<medicate>`](schema-34#-medicate):
 
-* Removed [`<duration>` (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
+* Removed [`<duration>` (link to schema-33 doc)](schema-33#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
 #### Vivax: ####
 
@@ -56,11 +56,11 @@ __Backwards-compatible schema changes__
 
 * Drug Three compartment model
 	* uses absorption rates for compartments 2 and 3:
-		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
-		* [`<compartment3>`](GeneratedSchema34Doc#-third-compartment-parameters), `<a13>`, `<a31>`
-		* Absorption rate constant ([`<k_a>`](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
+		* [`<compartment2>`](schema-34#-second-compartment-parameters), `<a12>`, `<a21>`
+		* [`<compartment3>`](schema-34#-third-compartment-parameters), `<a13>`, `<a31>`
+		* Absorption rate constant ([`<k_a>`](schema-34#-absorption-rate-constant-k_a))
 * _Drug conversion model (experimental)_
-	* _[Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)_
+	* _[Conversion parameters](schema-34#-conversion-parameters-parent-drug)_
 		* _`<metabolite>`: Metabolite drug (abbreviation)_
 		* _`<rate>`: Rate of conversion_
 		* _`<molRatio>`: Molecular weight ratio_
@@ -68,19 +68,19 @@ __Backwards-compatible schema changes__
 
 #### PKPD: ####
 
-[Dosages](GeneratedSchema34Doc#-dosages):
+[Dosages](schema-34#-dosages):
 
-* New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
-which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
+* New [`<multiply>`](schema-34#-multiply) child element for `<dosages>`
+which multiplies the dose [`<by>`](schema-34#by-what) some quantity -
 such as patient weight.
-* New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+* New drug decay constants (as alternative to [drug half-life](schema-34#-drug-half-life)):
+	* elimination rate ([`<k>`](schema-34#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](schema-34#-constant-associated-with-elimination-rate-m_exponent))
 
 
 #### Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56): ####
 
-* [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
-* `<ITN>`'s [`<usage>`](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
+* [`<GVI>`](schema-34#-generic-vector-intervention) and [`<IRS>`](schema-34#-indoor-residual-spraying) now have an optional `<usage>` element.
+* `<ITN>`'s [`<usage>`](schema-34#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
 
 It is assumed that when no `<usage>` element is given
 the usage modifier is 1 (100%)

@@ -152,7 +152,7 @@ The model allows decision trees to be written for treatment in health centres as
   </treeUCSelfTreat>
 ```
 
-Documentation of available branching nodes in these trees can be found in the generated schema documentation under `→ scenario → healthSystem → DecisionTree5Day → treeUCOfficial` ([link for version 34](https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchema34Doc#elt-treeUCOfficial).
+Documentation of available branching nodes in these trees can be found in the generated schema documentation under `→ scenario → healthSystem → DecisionTree5Day → treeUCOfficial` ([link for version 34](https://github.com/SwissTPH/openmalaria/wiki/schema-34#elt-treeUCOfficial).
 
 ## Case fatality rates and sequelae rates ##
 

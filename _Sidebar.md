@@ -41,9 +41,9 @@
 - [Terminology](Terminology)
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
-- [Current schema documentation (35)](GeneratedSchema35Doc)
+- [Current schema documentation (35)](schema-35)
 - [XML syntax (generated documentation)]
-(https://github.com/SwissTPH/openmalaria/wiki/GeneratedSchemaDocIndex)
+(https://github.com/SwissTPH/openmalaria/wiki/schema-Index)
 - [XML snippets](snippets)
 
 ### Code development ###

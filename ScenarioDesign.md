@@ -41,7 +41,7 @@ The XML file has several sections corresponding to specific model blocks. The pr
 |`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ModelDrug)| Option in v33+ only |
 |`<monitoring .../>`|The required [outputs from the simulation](Monitoring) |what data is returned, how it is categorised.|
 
-In addition, the [automatically generated schema documentation](GeneratedSchemaDocIndex) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
+In addition, the [automatically generated schema documentation](schema-Index) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
 Key:
 ```

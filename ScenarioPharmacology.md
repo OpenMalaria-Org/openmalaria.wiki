@@ -105,7 +105,7 @@ The specific PK/PD drug description depends on the drugs structural PK model.
 
 The option to choose which PK model to use for each drug was added in version 34 (previous versions include include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model.
 
-For more information on the PK model methodology see [antimalarial drug modelling](ModelDrug) or for definitions of the PK/PD parameters see the following [reference](GeneratedSchema33Doc#elt-drug).
+For more information on the PK model methodology see [antimalarial drug modelling](ModelDrug) or for definitions of the PK/PD parameters see the following [reference](schema-33#elt-drug).
 
 #### Description of a one-compartment PK model ####
 A drug with a one-compartment PK model can be specified as follows:
@@ -125,7 +125,7 @@ A drug with a one-compartment PK model can be specified as follows:
   </PK>
 </drug>
 ```
-For more information on individual parameters see the following [reference](GeneratedSchema34Doc#-pk).
+For more information on individual parameters see the following [reference](schema-34#-pk).
 
 The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) for one-compartment drugs includes parameters for artemether, artesunate, DHA, chloroquine, lumefrantrine, mefloquine and piperaquine.
 
@@ -166,7 +166,7 @@ To model artemether (AR) with the active metabolite DHA, the PK element would ha
 
 #### Description of a two- or three-compartment PK model ####
 
-To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below) and the [_m_exponent_] (GeneratedSchema34Doc#elt-m_exponent).
+To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below) and the [_m_exponent_] (schema-34#elt-m_exponent).
 
 Two new elements, `<compartment2>` and `<compartment3>`, are also required to describe the rate (per day) antimalarial drugs move between the PK compartments. They requires estimates of the exchange rate between the central and first peripheral compartment (_a12_ and _a21_) and/or between the central and second peripheral compartment (_a13_ and _a31_).
 
