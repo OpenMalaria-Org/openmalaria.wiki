@@ -793,6 +793,7 @@ IN ANY ORDER:
 | [ <insertR_0Case ... /> ]
 | [ <uninfectVectors ... /> ]
 | [ <vectorPop ... /> ]
+| [ <vectorTrap ... /> ]
 | [ <human ... /> ]
 </interventions>
 ```
@@ -802,6 +803,7 @@ IN ANY ORDER:
 *   [insertR_0Case](#elt-insertR_0Case)
 *   [uninfectVectors](#elt-uninfectVectors)
 *   [vectorPop](#elt-vectorPop)
+*   [vectorTrap](#elt-vectorTrap)
 *   [human](#elt-human)
 
 #### Documentation (element)
@@ -4440,13 +4442,11 @@ IN ANY ORDER:
 | [ <seekingDeathRateIncrease ... /> ]
 | [ <probDeathOvipositing ... /> ]
 | [ <emergenceReduction ... /> ]
-| [ <baitedTrap ... /> ]
 </anopheles>
 ```
 *   [seekingDeathRateIncrease](#elt-seekingDeathRateIncrease)
 *   [probDeathOvipositing](#elt-probDeathOvipositing)
 *   [emergenceReduction](#elt-emergenceReduction)
-*   [baitedTrap](#elt-baitedTrap)
 
 #### Documentation (type)
 
@@ -4934,69 +4934,159 @@ half-life is divided by it).
 
 
 
-<a name="elt-baitedTrap"></a> Baited trap
-=========================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [baitedTrap](#elt-baitedTrap)
+<a name="elt-timed-2"></a> Vector population intervention deployment
+====================================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [timed](#elt-timed-2)
 
 ```xml
-<baitedTrap
-    relativeAvailability=double
-    ratioToHumans=double
-  >
+<timed>
 IN THIS ORDER:
-|   <decay ... /> 
-</baitedTrap>
+| ( <deploy ... /> )+
+</timed>
 ```
-*   [decay](#elt-decay-4)
+*   [deploy](#elt-deploy-4)
 
 #### Documentation (element)
 
-Baited traps attract and kill mosquitoes. They are modelled as a
+List of timed vector population intervention deployment
+
+
+
+<a name="elt-deploy-4"></a> deploy
+==================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [timed](#elt-timed-2) → [deploy](#elt-deploy-4)
+
+```xml
+<deploy
+    time=string
+  />
+```
+
+### Attributes
+
+#### Time
+```xml
+time=string
+```
+**Units:** User defined (defauls to steps)
+**Min:** 0
+
+
+Time at which this deployment occurs.
+
+See doc on intervention period and on monitoring/startDate for
+details of how times work. Can be specified in steps, days,
+years, or as a date (examples: 15t, 75d, 0.2y, 2000-03-16).
+
+
+
+<a name="elt-vectorTrap"></a> Baited trap
+=========================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap)
+
+```xml
+<vectorTrap>
+IN THIS ORDER:
+|   <description ... /> 
+| [ <timed ... /> ]
+</vectorTrap>
+```
+*   [description](#elt-description-2)
+*   [timed](#elt-timed-3)
+
+#### Documentation (element)
+
+Traps attract and kill mosquitoes. They are modelled as a
 non-human-host where the probability of mosquitoes surviving
 feeding is zero (since otherwise the simulator would assume
-surviving mosquitoes have had a blood meal), and where this "host"
-is initially not present.
+surviving mosquitoes have had a blood meal), and where this
+"host" is initially not present.
 
-Parameterisation: "relativeAvailability" is the availability of a
-single trap relative to an average unprotected human adult to the
-mosquito species, and "ratioToHumans" is the number of traps per
-human.
+Model: each type of trap has has an initial availability
+relative to a human and a decay in availability. Each
+deployment has a fixed maximum lifespan, after which the
+traps from that deployment are removed (it is up to the
+user whether this is after availability is effectively zero
+or sooner, either coinciding with a redeployment or
+causing a reduction in overall effectiveness of traps).
+
+
+
+<a name="elt-description-2"></a> Description
+============================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2)
+
+```xml
+<description
+    mosquito=string
+  >
+IN THIS ORDER:
+|   <relativeAvailability ... /> 
+|   <decayOfAvailability ... /> 
+</description>
+```
+*   [relativeAvailability](#elt-relativeAvailability)
+*   [decayOfAvailability](#elt-decayOfAvailability)
+
+#### Documentation (element)
+
+Parameters associated with a vector trap intervention, per
+mosquito species.
 
 
 ### Attributes
 
-#### Relative availability
+#### Species/subspecies/variant name
 ```xml
-relativeAvailability=double
+mosquito=string
 ```
-**Min:** 0
-**Max:** inf
 
 
-The availability of a single trap relative to an average
-unprotected adult human (i.e. if this is 0.5 then half as many
-mosquitoes will be attracted to this trap as to an average
-unprotected adult).
+Name of the species/subspecies/variant.
 
 
-#### Ratio to humans
+
+<a name="elt-relativeAvailability"></a> Initial relative availability
+=====================================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2) → [relativeAvailability](#elt-relativeAvailability)
+
 ```xml
-ratioToHumans=double
+<relativeAvailability
+    value=double
+  />
 ```
-**Min:** 0
-**Max:** inf
+
+#### Documentation (element)
+
+Describes the availiability of a trap to a
+host-seeking mosquito relative to an average
+unprotected adult.
+
+I.e. if this parameter is 2, then each trap will on
+average attract twice as many mosquitoes as
+unprotected adults.
+
+This is the initial availability; it may decay
+towards zero depending on the configured
+decay function.
 
 
-The number of traps per adult human.
+### Attributes
+
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 
 
-
-<a name="elt-decay-4"></a> decay
-================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [baitedTrap](#elt-baitedTrap) → [decay](#elt-decay-4)
+<a name="elt-decayOfAvailability"></a> Decay of availability
+============================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2) → [decayOfAvailability](#elt-decayOfAvailability)
 
 ```xml
-<decay
+<decayOfAvailability
     function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hill" or "smooth-compact")
   [ L=string ]
   [ k=double ] DEFAULT VALUE 1.0
@@ -5004,6 +5094,11 @@ The number of traps per adult human.
   [ sigma=double ] DEFAULT VALUE 0
   />
 ```
+
+#### Documentation (element)
+
+Describes how availability decays to zero.
+
 
 #### Documentation (type)
 
@@ -5113,49 +5208,68 @@ half-life is divided by it).
 
 
 
-<a name="elt-timed-2"></a> Vector population intervention deployment
-====================================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [timed](#elt-timed-2)
+<a name="elt-timed-3"></a> Vector trap intervention deployment
+==============================================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [timed](#elt-timed-3)
 
 ```xml
 <timed>
 IN THIS ORDER:
-| ( <deploy ... /> )+
+|   <deploy ... /> 
 </timed>
 ```
-*   [deploy](#elt-deploy-4)
+*   [deploy](#elt-deploy-5)
 
 #### Documentation (element)
 
-List of timed vector population intervention deployment
+List of timed vector trap intervention deployment
 
 
 
-<a name="elt-deploy-4"></a> deploy
+<a name="elt-deploy-5"></a> deploy
 ==================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [timed](#elt-timed-2) → [deploy](#elt-deploy-4)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [timed](#elt-timed-3) → [deploy](#elt-deploy-5)
 
 ```xml
 <deploy
-    time=string
+    ratioToHumans=double
+    lifespan=string
   />
 ```
 
 ### Attributes
 
-#### Time
+#### Ratio to humans
 ```xml
-time=string
+ratioToHumans=double
 ```
-**Units:** User defined (defauls to steps)
 **Min:** 0
+**Max:** inf
 
 
-Time at which this deployment occurs.
+The number of traps deployed, by this
+deployment, per adult human.
 
-See doc on intervention period and on monitoring/startDate for
-details of how times work. Can be specified in steps, days,
-years, or as a date (examples: 15t, 75d, 0.2y, 2000-03-16).
+E.g. if there are currently 100 traps and 1000
+humans, then a ratio of 0.1 will increase the
+number of traps to 200.
+
+
+#### Lifespan
+```xml
+lifespan=string
+```
+**Units:** Steps or Days or Years
+
+
+Life of the trap until replaced or removed, e.g.
+"73t" or "1y". After this time period, these traps
+will be removed from the simulation.
+
+New deployments do not automatically remove old
+traps. Existing traps cannot be refurbished in the
+model. It may make sense to make the end-of-life
+coincide with a new deployment.
 
 
 
@@ -5559,7 +5673,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </PEV>
 ```
-*   [decay](#elt-decay-5)
+*   [decay](#elt-decay-4)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -5573,9 +5687,9 @@ from commencing.
 Description of a vaccine's effect
 
 
-<a name="elt-decay-5"></a> Decay of effect
+<a name="elt-decay-4"></a> Decay of effect
 ==========================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV) → [decay](#elt-decay-5)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV) → [decay](#elt-decay-4)
 
 ```xml
 <decay
@@ -5769,7 +5883,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </BSV>
 ```
-*   [decay](#elt-decay-5)
+*   [decay](#elt-decay-4)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -5795,7 +5909,7 @@ IN THIS ORDER:
 | ( <initialEfficacy ... /> )+
 </TBV>
 ```
-*   [decay](#elt-decay-5)
+*   [decay](#elt-decay-4)
 *   [efficacyB](#elt-efficacyB)
 *   [initialEfficacy](#elt-initialEfficacy)
 
@@ -7033,7 +7147,7 @@ IN THIS ORDER:
 </GVI>
 ```
 *   [usage](#elt-usage-3)
-*   [decay](#elt-decay-6)
+*   [decay](#elt-decay-5)
 *   [anophelesParams](#elt-anophelesParams-3)
 
 #### Documentation (element)
@@ -7075,9 +7189,9 @@ value=double
 A double-precision floating-point value.
 
 
-<a name="elt-decay-6"></a> Decay
+<a name="elt-decay-5"></a> Decay
 ================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [decay](#elt-decay-6)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [decay](#elt-decay-5)
 
 ```xml
 <decay
@@ -7539,7 +7653,7 @@ IN THIS ORDER:
 *   [component](#elt-component-3)
 *   [condition](#elt-condition)
 *   [continuous](#elt-continuous-2)
-*   [timed](#elt-timed-3)
+*   [timed](#elt-timed-4)
 
 #### Documentation (element)
 
@@ -7670,7 +7784,7 @@ IN THIS ORDER:
 </continuous>
 ```
 *   [restrictToSubPop](#elt-restrictToSubPop)
-*   [deploy](#elt-deploy-5)
+*   [deploy](#elt-deploy-6)
 
 #### Documentation (element)
 List of ages at which deployment takes place
@@ -7727,9 +7841,9 @@ instead restricted to the complement of that sub-population, i.e. to
 those 
 
 
-<a name="elt-deploy-5"></a> deploy
+<a name="elt-deploy-6"></a> deploy
 ==================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [continuous](#elt-continuous-2) → [deploy](#elt-deploy-5)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [continuous](#elt-continuous-2) → [deploy](#elt-deploy-6)
 
 ```xml
 <deploy
@@ -7788,9 +7902,9 @@ years, or as a date (examples: 15t, 75d, 0.2y, 2000-03-16).
 
 
 
-<a name="elt-timed-3"></a> Mass (timed) deployment
+<a name="elt-timed-4"></a> Mass (timed) deployment
 ==================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-3)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-4)
 
 ```xml
 <timed>
@@ -7802,7 +7916,7 @@ IN THIS ORDER:
 ```
 *   [restrictToSubPop](#elt-restrictToSubPop-2)
 *   [cumulativeCoverage](#elt-cumulativeCoverage)
-*   [deploy](#elt-deploy-6)
+*   [deploy](#elt-deploy-7)
 
 #### Documentation (element)
 
@@ -7817,7 +7931,7 @@ may be repeated.
 
 <a name="elt-restrictToSubPop-2"></a> restrictToSubPop
 ======================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-3) → [restrictToSubPop](#elt-restrictToSubPop-2)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-4) → [restrictToSubPop](#elt-restrictToSubPop-2)
 
 ```xml
 <restrictToSubPop
@@ -7863,7 +7977,7 @@ those
 
 <a name="elt-cumulativeCoverage"></a> Cumulative coverage
 =========================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-3) → [cumulativeCoverage](#elt-cumulativeCoverage)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-4) → [cumulativeCoverage](#elt-cumulativeCoverage)
 
 ```xml
 <cumulativeCoverage
@@ -7907,9 +8021,9 @@ selecting people.
 
 
 
-<a name="elt-deploy-6"></a> deploy
+<a name="elt-deploy-7"></a> deploy
 ==================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-3) → [deploy](#elt-deploy-6)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-4) → [deploy](#elt-deploy-7)
 
 ```xml
 <deploy
