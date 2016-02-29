@@ -4987,12 +4987,10 @@ years, or as a date (examples: 15t, 75d, 0.2y, 2000-03-16).
 ```xml
 <vectorTrap>
 IN THIS ORDER:
-|   <description ... /> 
-| [ <timed ... /> ]
+| ( <intervention ... /> )+
 </vectorTrap>
 ```
-*   [description](#elt-description-2)
-*   [timed](#elt-timed-3)
+*   [intervention](#elt-intervention-2)
 
 #### Documentation (element)
 
@@ -5012,9 +5010,45 @@ causing a reduction in overall effectiveness of traps).
 
 
 
+<a name="elt-intervention-2"></a> intervention
+==============================================
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2)
+
+```xml
+<intervention
+  [ name=string ]
+  >
+IN THIS ORDER:
+| ( <description ... /> )+
+| [ <timed ... /> ]
+</intervention>
+```
+*   [description](#elt-description-2)
+*   [timed](#elt-timed-3)
+
+#### Documentation (type)
+
+Parameters and deployment of one type of trap. In case multiple types
+of trap are needed simultaneously, multiple elements can be used. Note
+that different types of trap do not interact except that all will
+attract mosquitoes.
+
+
+### Attributes
+
+#### Descriptive name for type of trap
+```xml
+name=string
+```
+
+
+Optional name for this type of trap
+
+
+
 <a name="elt-description-2"></a> Description
 ============================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2) → [description](#elt-description-2)
 
 ```xml
 <description
@@ -5048,7 +5082,7 @@ Name of the species/subspecies/variant.
 
 <a name="elt-relativeAvailability"></a> Initial relative availability
 =====================================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2) → [relativeAvailability](#elt-relativeAvailability)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2) → [description](#elt-description-2) → [relativeAvailability](#elt-relativeAvailability)
 
 ```xml
 <relativeAvailability
@@ -5083,7 +5117,7 @@ A double-precision floating-point value.
 
 <a name="elt-decayOfAvailability"></a> Decay of availability
 ============================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [description](#elt-description-2) → [decayOfAvailability](#elt-decayOfAvailability)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2) → [description](#elt-description-2) → [decayOfAvailability](#elt-decayOfAvailability)
 
 ```xml
 <decayOfAvailability
@@ -5098,6 +5132,12 @@ A double-precision floating-point value.
 #### Documentation (element)
 
 Describes how availability decays to zero.
+
+If decay heterogeneity/variance is used, there will be a
+sample once-per-deployment (i.e. all traps of the same
+deployment will be affected the same way). There is no
+support for variances between traps (except in this crude
+way, between deployments).
 
 
 #### Documentation (type)
@@ -5210,12 +5250,12 @@ half-life is divided by it).
 
 <a name="elt-timed-3"></a> Vector trap intervention deployment
 ==============================================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [timed](#elt-timed-3)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2) → [timed](#elt-timed-3)
 
 ```xml
 <timed>
 IN THIS ORDER:
-|   <deploy ... /> 
+| ( <deploy ... /> )*
 </timed>
 ```
 *   [deploy](#elt-deploy-5)
@@ -5228,7 +5268,7 @@ List of timed vector trap intervention deployment
 
 <a name="elt-deploy-5"></a> deploy
 ==================================
-→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [timed](#elt-timed-3) → [deploy](#elt-deploy-5)
+→ [scenario](#elt-scenario) → [interventions](#elt-interventions) → [vectorTrap](#elt-vectorTrap) → [intervention](#elt-intervention-2) → [timed](#elt-timed-3) → [deploy](#elt-deploy-5)
 
 ```xml
 <deploy
