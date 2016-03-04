@@ -220,6 +220,9 @@ Where case management is not the primary interest of the simulation, a [simple p
 1. for severe disease by setting `pSeekOfficialCareSevere`, 
 need to be specified. The other parameters of the case management model can be assigned default values.
 
+Values for the effective coverage are often obtained from survey data using 14 day recalls.  These are used via [a mapping of these values onto corresponding 5-day time steps](   
+http://static-content.springer.com/esm/art%3A10.1186%2Fs12936-015-0864-3/MediaObjects/12936_2015_864_MOESM1_ESM.pdf)
+
 More generally, key parameters that should be considered are:
 
 1. The `healthSystemMemory` parameter is the maximum age (units: time-steps) at which a previous bout of fever/sickness is considered part of the current episode: 0 means the memory covers a single timestep (the reporting one), 1 means the memory extends back to events from the previous timestep (i.e. memory is 2×length-of-timestep), and negative values mean truely no memory. (This controls whether second-line treatment is used and whether a new episode is reported.)
