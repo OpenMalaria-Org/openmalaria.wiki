@@ -6,7 +6,7 @@ The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for
 
 ## Simulation of current malariological situations ##
 
-Simulations of _status quo_ malaria situations can be used to estimate parameters that have not been measured from field data.  For instance, models can be used to predict mortality rates from entomological data. Such simulations are also useful for validating the underlying models. **//This paragraph needs to be reworded//**
+**OpenMalaria** provides a way of relating different malaria indicators, such as prevalence, inoculation rates, clinical incidence, and mortality. Simulations of _status quo_ malaria situations can be used to estimate parameters that have not been measured from field data.  For instance, models can be used to predict mortality rates from entomological data. Such simulations are also useful for validating the relationships in models, and for improving their calibration to data.
 
 ## Prediction of epidemiological impacts of interventions ##
 
