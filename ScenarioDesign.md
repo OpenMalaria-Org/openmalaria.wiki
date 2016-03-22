@@ -108,11 +108,13 @@ This documentation is intended to aid individuals modifying existing scenario fi
 
 ## Demography element: `demography` ##
 
-Describes the population size and age structure. Most of our scenarios use the same age-structure data from Ifakara, Tanzania. Adjusting the population size is useful, since it has a major impact on run-time and stochasticity of results (1000-100000 individuals are often used in experiments; testing scenarios often use less).
+[Describes the population size and age structure](ModelDemography). Most of our scenarios use the same age-structure data from Ifakara, Tanzania. Adjusting the population size is useful, since it has a major impact on run-time and stochasticity of results (1000-100000 individuals are often used in experiments; testing scenarios often use less).
 
 ## Monitoring element: `monitoring` ##
 
 The `monitoring` element is used to describe two types of output: continuous (or at least regular) reporting of single values, and survey data, which may be irregular and is usually sub-divided by age-group or another differentiator.
+
+Details on the [Monitoring system](Monitoring) and on [configuring monitoring](XmlMonitoring).
 
 ### Measures: `continuous`, `SurveyOptions` ###
 
