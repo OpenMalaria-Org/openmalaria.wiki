@@ -125,7 +125,7 @@ A simulation **study** comprises a set of scenarios used to make a specific set 
 
 ##### Survey
 
-A monitoring "event" which reports on the state of the simulation (e.g. number of infected humans) and statistics accumulated since the last reporting "event" (e.g. number of fevers). [See here](Monitoring#surveys)
+A monitoring "event" which reports on the state of the simulation (e.g. number of infected humans) and statistics accumulated since the last reporting "event" (e.g. number of fevers). See [here for a description](Monitoring#surveys) or [here for a list of measures available](XmlMonitoring#survey-measures).
 
 ##### Sweep
 
