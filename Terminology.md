@@ -107,3 +107,7 @@ A **sweep** is one factor (parameter) which varies in an experiment.
 ##### Time step
 
 Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long.
+
+##### Treatment action
+
+The action of treatment: usually administration of a drug, but may include other interventions such as distribution of bed-nets. [More details](ScenarioHealthSystem#treatment-actions).
