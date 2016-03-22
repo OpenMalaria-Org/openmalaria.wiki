@@ -14,7 +14,7 @@ Depending on the options used, clinical and parasitological outcomes may depend 
 
 ### Notation ###
 
-The following notation is used:
+From the [Glossary](Terminology):
 
   * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
   * bout -- a "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
