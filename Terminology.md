@@ -43,7 +43,7 @@ Determination of (financial) costs associated with deploying an intervention. Th
 
 ##### Demography
 
-A description of the ages and gender ratio of the simulated human population from which simulated individuals will be drawn. [More ...](ScenarioDesign#demography-element-demography)
+A description of the ages and gender ratio of the simulated human population from which simulated individuals will be drawn. [More ...](ModelDemography)
 
 ##### Diagnostic
 
@@ -122,6 +122,10 @@ Clinical malaria illness that is life-threatening if left untreated.
 ##### Study
 
 A simulation **study** comprises a set of scenarios used to make a specific set of comparisons between settings or interventions.  A field **study** is conducted on location with real patients. Results from field studies are used to parameterize models.
+
+##### Survey
+
+A monitoring "event" which reports on the state of the simulation (e.g. number of infected humans) and statistics accumulated since the last reporting "event" (e.g. number of fevers). [See here](Monitoring#surveys)
 
 ##### Sweep
 
