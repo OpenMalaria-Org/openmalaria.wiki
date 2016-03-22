@@ -2,6 +2,8 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 # Glossary #
 
+### A-F
+
 ##### Arm
 
 Each sweep must have one or (usually) more values for each of its factors. An **arm** is one value for one sweep (one value for one parameter)
@@ -34,6 +36,8 @@ Largely synonymous with a study, an **experiment** has a base scenario with one 
 
 A **full factorial** experiment is one where all possible scenarios are generated: all combinations of one arm per sweep are used.
 
+### G-M
+
 ##### Health system memory
 
 The pre-determined, fixed period of time, currently set at 30 days, during which all bouts of illness are considered to be related to the same infection. The **health system memory** has implications for reporting and for treatment practices.
@@ -62,6 +66,8 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 
 **OpenMalaria** is the name of the C++ project and is the implementation of our simulator; i.e. the source code on this website.
 
+### N-S
+
 ##### Parameterization
 
 Each *model* has several parameters. A choice of values for each of these parameters leads to a **parameterization** of a *model*. We usually use a fitting process involving several *scenarios* modelling field trials in order to find an optimal parameterizations.
@@ -85,6 +91,8 @@ A simulation **study** comprises a set of scenarios used to make a specific set 
 ##### Sweep
 
 A **sweep** is one factor (parameter) which varies in an experiment.
+
+### T-Z
 
 ##### Time step
 
