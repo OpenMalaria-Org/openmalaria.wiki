@@ -62,6 +62,8 @@ The **OpenMalaria** simulator platform supports several **models**: each is a se
 
 In the past, both *components* and *implementations* have been referred to as **models**.
 
+### <a name="n-s"/> [N-S](Terminology#n-s) ([back to top](Terminology#glossary))
+
 ##### Non-malarial fever
 
 A febrile illness, accompanied or not by parasites in the blood, which is not caused by malaria parasites.
@@ -69,8 +71,6 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 ##### OpenMalaria
 
 **OpenMalaria** is the name of the C++ project and is the implementation of our simulator; i.e. the source code on this website.
-
-### <a name="n-s"/> [N-S](Terminology#n-s) ([back to top](Terminology#glossary))
 
 ##### Parameterization
 
