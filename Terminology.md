@@ -2,7 +2,7 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 # Glossary #
 
-| [A-C](Terminology#a-c) | [D-F](Terminology#d-f) | [G-M](Terminology#g-m) | [N-S](Terminology#n-s) | [T-Z](Terminology#t-z) |
+| [A-C](Terminology#a-c) | [D-F](Terminology#d-f) | [G-M](Terminology#g-m) | [N-P](Terminology#n-p) | [Q-S](Terminology#q-s) | [T-Z](Terminology#t-z) |
 
 ### <a name="a-c"/> [A-C](Terminology#a-c) ([back to top](Terminology#glossary))
 
@@ -62,7 +62,7 @@ The **OpenMalaria** simulator platform supports several **models**: each is a se
 
 In the past, both *components* and *implementations* have been referred to as **models**.
 
-### <a name="n-s"/> [N-S](Terminology#n-s) ([back to top](Terminology#glossary))
+### <a name="n-p"/> [N-P](Terminology#n-p) ([back to top](Terminology#glossary))
 
 ##### Non-malarial fever
 
@@ -75,6 +75,8 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 ##### Parameterization
 
 Each *model* has several parameters. A choice of values for each of these parameters leads to a **parameterization** of a *model*. We usually use a fitting process involving several *scenarios* modelling field trials in order to find an optimal parameterizations.
+
+### <a name="q-s"/> [Q-S](Terminology#q-s) ([back to top](Terminology#glossary))
 
 ##### Scenario
 
