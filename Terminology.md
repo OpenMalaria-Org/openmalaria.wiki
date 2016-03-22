@@ -18,7 +18,7 @@ A "bout of sickness" describes a fever, malarial or otherwise, or period of seve
 
 Death rates among severe malaria patients. [More details](ScenarioHealthSystem#case-fatality-rates-and-sequelae-rates).
 
-##### Case management model
+##### Case management
 
 Model of patient treatment and treatment outcomes (recovery, death, sequelae). [More details](ScenarioHealthSystem#case-management).
 
@@ -30,6 +30,10 @@ There are two models for this, with three total variants:
 ##### Change health system
 
 An intervention to change health system parameters. See [here](ScenarioHealthSystem#change-health-system).
+
+##### Clinical
+
+Encompasses anything related to [case management](Terminology#case-management), [pathogenesis](Terminology#pathogenesis) and [case outcomes](). [See this page](ModelClinical).
 
 ##### Cohort
 
@@ -57,6 +61,10 @@ A test used to determine whether a person is infected [with a *Plasmodium* paras
 
 **Entomological Infection Rate** — measured as the number of infectious mosquito bytes received by a typical unprotected adult human in one year. See [specifying transmission](ScenarioTransmission#specifying-transmission-in-the-vector-model).
 
+##### Entomology
+
+The study of insects. Within OpenMalaria, this means mosquitoes. Sometimes *entomology* is used as a pseudonym for [transmission](Terminology#transmission). Also see [Mosquito Population Dynamics](ModelMosqPopDynamics).
+
 ##### Episode
 
 The health-system's reporting unit; only one malaria **episode** is possible in a 30-day period. Therefore, each bout is either considered the start of a new episode, or, if it occurs within 30 days of a previous bout, part of the same episode. Thus, at least in low transmission settings, an episode should roughly correspond to one malaria infection (which can cause multiple bouts). An episode's severity (non-malarial, malarial or severe) is considered to be that of its worst bout.
@@ -82,6 +90,10 @@ The pre-determined, fixed period of time, currently set at 30 days, during which
 ##### Implementation
 
 Each *component* needs at least one **implementation**, describing how the relevent processes are simulated. Logically, these can also be called *models*.
+
+##### Intervention period
+
+The final [phase](Transimssion#phase) of the simulation during which interventions may be deployed and monitoring happens. [See here](ModelTimeUpdates#intervention-period).
 
 ##### Intervention
 
@@ -109,9 +121,17 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 
 **OpenMalaria** is the name of the C++ project and is the implementation of our simulator; i.e. the source code on this website.
 
+##### Pathogenesis
+
+A model in OpenMalaria determining, at each time point when a human is otherwise healthy, whether the individual becomes sick and whether this sickness is classified as "uncomplicated" or "severe". [See this page](ModelClinical#pathogenesis).
+
 ##### Parameterization
 
 Each *model* has several parameters. A choice of values for each of these parameters leads to a **parameterization** of a *model*. We usually use a fitting process involving several *scenarios* modelling field trials in order to find an optimal parameterizations.
+
+##### Phase
+
+The simulation is divided into several **phases**: warm-up, transmission stabilisation and intervention deployment. [More ...](ModelTimeUpdates#simulation-phases)
 
 ### <a name="q-s"/> [Q-S](Terminology#q-s) ([back to top](Terminology#glossary))
 
@@ -143,7 +163,7 @@ A **sweep** is one factor (parameter) which varies in an experiment.
 
 ##### Time step
 
-Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long. Many parts of the XML support a unit suffix — e.g. `10d` (days) or `2t` (steps).
+Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long. Many parts of the XML support a unit suffix — e.g. `10d` (days) or `2t` (steps). See [more on time steps](ModelTimeUpdates), [especially here](ModelTimeUpdates#time-steps).
 
 ##### Transmission
 
