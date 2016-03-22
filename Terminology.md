@@ -12,7 +12,7 @@ Each sweep must have one or (usually) more values for each of its factors. An **
 
 ##### Bout
 
-In our 1 day time-step clinical model, a **bout** of sickness is considered to be a fever or severe illness that usually lasts no more than 5 days. When an individual recovers (or dies), that bout is considered over. 
+A "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
 
 ##### Component
 
@@ -26,7 +26,7 @@ A description of the ages and gender ratio of the simulated human population fro
 
 ##### Diagnostic
 
-A test used to determine whether a person is infected [with a *Plasmodium* parasite]. [More on this page](ScenarioHealthSystem#diagnostics).
+A test used to determine whether a person is infected [with a *Plasmodium* parasite]. Can be used in case-management, screen-and-treat interventions and monitoring. [More on this page](ScenarioHealthSystem#diagnostics).
 
 ##### Episode
 
@@ -34,7 +34,7 @@ The health-system's reporting unit; only one malaria **episode** is possible in 
 
 ##### Event
 
-In clinical models, an occurrence without measurable duration.
+In clinical models, an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
 
 ##### Experiment
 
