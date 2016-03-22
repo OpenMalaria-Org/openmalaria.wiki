@@ -2,9 +2,9 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 # Glossary #
 
-| [A-F](Terminology#a-f) | [G-M](Terminology#g-m) | [N-S](Terminology#n-s) | [T-Z](Terminology#t-z) |
+| [A-C](Terminology#a-c) | [D-F](Terminology#d-f) | [G-M](Terminology#g-m) | [N-S](Terminology#n-s) | [T-Z](Terminology#t-z) |
 
-### <a name="a-f"/> [A-F](Terminology#a-f) ([back to top](Terminology#glossary))
+### <a name="a-c"/> [A-C](Terminology#a-c) ([back to top](Terminology#glossary))
 
 ##### Arm
 
@@ -17,6 +17,8 @@ In our 1 day time-step clinical model, a **bout** of sickness is considered to b
 ##### Component
 
 The simulator is divided up into several **components**: e.g. within-host, transmission, health-system. From a computing perspective these may be called *interfaces*.
+
+### <a name="d-f"/> [D-F](Terminology#d-f) ([back to top](Terminology#glossary))
 
 ##### Demography
 
