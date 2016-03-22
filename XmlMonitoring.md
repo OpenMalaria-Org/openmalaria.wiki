@@ -14,7 +14,9 @@ Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://g
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
-### Survey measures table
+| [0-29](XmlMonitoring#0-29) | 74-78 |
+
+### <a name="0-29"/> Measures 0-29
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -49,6 +51,8 @@ The "second column" column indicates the meaning of the contents of the second c
 | 28 |  |  |  | (removed) |
 | 29 |  |  |  | (removed) |
 
+### <a name="30-55"/> Measures 30-55
+
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
 | 30 | innoculationsPerAgeGroup | age group |y | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) Output per-cohort only from v33. |
@@ -78,7 +82,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 54 | nAntibioticTreatments | age group | y | Report number of antibiotic treatments administered |
 | 55 | nMassScreenings | age group | y | Report number of screenings used by MDA/MSAT when deployed via timed deployment |
 
-#### Added in schema 32 ####
+### <a name="56-64"/> Measures 56-64 (added in schema 32)
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -92,7 +96,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 63 | nLiverStageTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlMonitoring#treatments) |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
 
-#### Added in schema 33 ####
+### <a name="65-73"/> Measures 65-73 (added in schema 33)
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -106,7 +110,8 @@ The "second column" column indicates the meaning of the contents of the second c
 | 72 | nHostDrugConcNonZero | age group | y | For each drug type in the pharmacology section of the XML, report the number of humans with non-zero concentration of this drug in their blood. |
 | 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
 
-#### Added in schema 35 ####
+### <a name="74-78"/> Measures 74-78 (added in schema 35)
+
 These add expected counts of deaths and cases of severe disease, calculated by adding up the probabilities of events occurring across all relevant humans.  These measures are included in order to enable prediction of relatively rare events in small simulations, and are an alternative to measure 16-19 which output counts of discrete events. 
 
 Expected direct deaths (74, 75) and sequelae (77) are calculated from the sum over all steps in the reporting period of
