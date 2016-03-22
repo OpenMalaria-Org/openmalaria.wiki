@@ -43,7 +43,7 @@ Determination of (financial) costs associated with deploying an intervention. Th
 
 ##### Demography
 
-A description of the ages and gender ratio of the simulated human population from which simulated individuals will be drawn.
+A description of the ages and gender ratio of the simulated human population from which simulated individuals will be drawn. [More ...](ScenarioDesign#demography-element-demography)
 
 ##### Diagnostic
 
@@ -87,6 +87,10 @@ The **OpenMalaria** simulator platform supports several **models**: each is a se
 
 In the past, both *components* and *implementations* have been referred to as **models**.
 
+##### Monitoring
+
+The component of OpenMalaria responsible for [surveys](Terminology#survey) and tracking events such as treatment seeking and intervention deployment. [See here](Monitoring) or, [for configuration options, here](XmlMonitoring)
+
 ### <a name="n-p"/> [N-P](Terminology#n-p) ([back to top](Terminology#glossary))
 
 ##### Non-malarial fever
@@ -105,7 +109,7 @@ Each *model* has several parameters. A choice of values for each of these parame
 
 ##### Scenario
 
-A scenario is a single simulation run by the model.  Encoded in XML, the **scenario** file includes a description of what exactly **OpenMalaria** should the simulate: the *model* and  its *parameterization*,the *demographic_setting,*interventions*applied, and information about the healthsystem, if relevant to the*study*.*
+A scenario is a single simulation run by the model.  Encoded in [XML](ScenarioXML), the [**scenario** file](ScenarioDesign) includes a description of what exactly **OpenMalaria** should the simulate: the *model* and  its *parameterization*,the *demographic_setting,*interventions*applied, and information about the healthsystem, if relevant to the*study*.*
 
 ##### Seed
 
@@ -127,8 +131,12 @@ A **sweep** is one factor (parameter) which varies in an experiment.
 
 ##### Time step
 
-Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long.
+Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long. Many parts of the XML support a unit suffix — e.g. `10d` (days) or `2t` (steps).
 
 ##### Treatment action
 
 The action of treatment: usually administration of a drug, but may include other interventions such as distribution of bed-nets. [More details](ScenarioHealthSystem#treatment-actions).
+
+##### XML
+
+A data storage format defined by the World Wide Web Consortium (W3C), which is used to describe OpenMalaria scenarios. [XML basics](ScenarioXML).
