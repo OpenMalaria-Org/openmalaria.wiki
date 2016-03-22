@@ -25,11 +25,19 @@ Model of patient treatment and treatment outcomes (recovery, death, sequelae). [
 There are two models for this, with three total variants:
 
 *   [Five day model](ScenarioHealthSystem#five-day-timestep-decision-tree). [`ImmediateOutcomes` implementation](ScenarioHealthSystem#immediateoutcomes-case-management-model), [`DecisionTree5Day` implementation](ScenarioHealthSystem#decisiontree5day-programmable-model)
-*   [One day model](ScenarioHealthSystem#one-day-timestep-decision-tree)
+*   [One day model](ScenarioHealthSystem#one-day-timestep-decision-tree). [`EventScheduler` implementation](ScenarioHealthSystem#1-day-timestep-eventscheduler)
+
+##### Change health system
+
+An intervention to change health system parameters. See [here](ScenarioHealthSystem#change-health-system).
 
 ##### Component
 
 The simulator is divided up into several **components**: e.g. within-host, transmission, health-system. From a computing perspective these may be called *interfaces*.
+
+##### Costing
+
+Determination of (financial) costs associated with deploying an intervention. This is calculated outside OpenMalaria. [Some information](ScenarioHealthSystem#costing)
 
 ### <a name="d-f"/> [D-F](Terminology#d-f) ([back to top](Terminology#glossary))
 
