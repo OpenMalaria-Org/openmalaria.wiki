@@ -14,6 +14,19 @@ Each sweep must have one or (usually) more values for each of its factors. An **
 
 A "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
 
+##### Case fatality rate
+
+Death rates among severe malaria patients. [More details](ScenarioHealthSystem#case-fatality-rates-and-sequelae-rates).
+
+##### Case management model
+
+Model of patient treatment and treatment outcomes (recovery, death, sequelae). [More details](ScenarioHealthSystem#case-management).
+
+There are two models for this, with three total variants:
+
+*   [Five day model](ScenarioHealthSystem#five-day-timestep-decision-tree). [`ImmediateOutcomes` implementation](ScenarioHealthSystem#immediateoutcomes-case-management-model), [`DecisionTree5Day` implementation](ScenarioHealthSystem#decisiontree5day-programmable-model)
+*   [One day model](ScenarioHealthSystem#parameterisation-of-the-five-day-timestep-decision-tree)
+
 ##### Component
 
 The simulator is divided up into several **components**: e.g. within-host, transmission, health-system. From a computing perspective these may be called *interfaces*.
