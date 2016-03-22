@@ -4,24 +4,14 @@
 
 # Monitoring options #
 
-The monitoring system is described [here](Monitoring) and within the [scenario configuration reference](XmlScenario#Monitoring_element:_monitoring).
+[The monitoring system is described here](Monitoring).
 
 ## Survey measures ##
 
-Survey measures are output at specified time points in the simulation, with the timing of the Surveys as described in the `surveys` element of the xml, which is a sub-element of the [Monitoring element](XmlScenario#Monitoring_element:_monitoring). The effect of including a measure in the xml is that this output will appear in the main text file output: `output.txt` (see also the description of [outputs](OutputFiles))
+See here [for a description of survey measures](Monitoring#survey-measures). 
+Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.h).
 
-The following table lists the available measures that can be monitored at any given Survey.  
-
-The `SurveyOptions` element controls which survey measures are [output](OutputFiles#measures). Omitting an option has the same effect as listing it with value "false". The "measure" in the table should be input into the XML to enable an output, which will appear in the `output.txt` with a numeric "id" (also below). Configuration example:
-```xml
-<SurveyOptions>
-  <option name="nHost" value="true"/>
-  <option name="nPatent" value="true"/>
-</SurveyOptions>
-```
-
-These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.h](https://github.com/SwissTPH/openmalaria/blob/develop/model/mon/OutputMeasures.h) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
-
+Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
 ### Survey measures table
