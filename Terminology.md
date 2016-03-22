@@ -31,6 +31,10 @@ There are two models for this, with three total variants:
 
 An intervention to change health system parameters. See [here](ScenarioHealthSystem#change-health-system).
 
+##### Cohort
+
+A **cohort** is a sub-population which can be monitored separately and can used to target intervention deployment. [See sub-populations](SubPopulations).
+
 ##### Component
 
 The simulator is divided up into several **components**: e.g. within-host, transmission, health-system. From a computing perspective these may be called *interfaces*.
@@ -48,6 +52,10 @@ A description of the ages and gender ratio of the simulated human population fro
 ##### Diagnostic
 
 A test used to determine whether a person is infected [with a *Plasmodium* parasite]. Can be used in case-management, screen-and-treat interventions and monitoring. [More on this page](ScenarioHealthSystem#diagnostics).
+
+##### EIR
+
+**Entomological Infection Rate** — measured as the number of infectious mosquito bytes received by a typical unprotected adult human in one year. See [specifying transmission](ScenarioTransmission#specifying-transmission-in-the-vector-model).
 
 ##### Episode
 
@@ -137,9 +145,17 @@ A **sweep** is one factor (parameter) which varies in an experiment.
 
 Sometimes referred to as **timestep** or **time-step**, this refers to the discrete time intervals used in the simulation. Existing models use a time step 1, 2 or 5 days long. Many parts of the XML support a unit suffix — e.g. `10d` (days) or `2t` (steps).
 
+##### Transmission
+
+Transfer of a parasite from one host (usually a human in our context) to another. [Documentation of our models](ScenarioTransmission).
+
 ##### Treatment action
 
 The action of treatment: usually administration of a drug, but may include other interventions such as distribution of bed-nets. [More details](ScenarioHealthSystem#treatment-actions).
+
+##### Within-Host models
+
+These are models of parasite replication (and thus density) within humans. [See this page](ModelWithinHost).
 
 ##### XML
 
