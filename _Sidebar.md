@@ -6,7 +6,6 @@
 	- [Sub Populations and cohorts](SubPopulations)
 - [Levels of Transmission](ScenarioTransmission)
 - [Parasite Dynamics within humans](ModelWithinHost)
-- [Human infectiousness to mosquitoes](ModelTransmission)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
