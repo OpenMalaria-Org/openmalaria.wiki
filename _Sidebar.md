@@ -38,7 +38,7 @@
 - [Running scenarios](UtilsRunning)
 
 ### Technical Details ###
-- [Terminology](Terminology)
+- [Terminology / Glossary](Terminology)
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
 - [Current schema documentation (35)](schema-35)
