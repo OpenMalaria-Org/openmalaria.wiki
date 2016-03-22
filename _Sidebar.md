@@ -1,5 +1,5 @@
 ### [Introduction](Home) 
-- [Terminology / Glossary](Terminology)
+- [Terminology / Glossary / Index](Terminology)
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
