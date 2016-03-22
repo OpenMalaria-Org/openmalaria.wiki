@@ -4,7 +4,7 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 | [A-F](Terminology#a-f) | [G-M](Terminology#g-m) | [N-S](Terminology#n-s) | [T-Z](Terminology#t-z) |
 
-### <a name="a-f"/> A-F [(back to top)](Terminology#glossary)
+### <a name="a-f"/> [A-F](Terminology#a-f) [(back to top)](Terminology#glossary)
 
 ##### Arm
 
