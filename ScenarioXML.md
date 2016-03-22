@@ -1,5 +1,13 @@
 # XML Basics #
 
+## Editing
+
+We recommend the following approaches:
+
+  * [Windows](UtilsWindows) — indicates convenient text editors, and archive tools
+  * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+  * Linux — Kate, vim, emacs, gedit, eclipse (or many more)
+
 Scenarios are written in XML. There is a (long and confusing) standard describing XML [here](http://www.w3.org/TR/REC-xml/), and a (much more accessible) tutorial [here](http://www.w3schools.com/xml/default.asp). The basic information is:
 
 1. The following things enclosed by angle brackets are called elements. Each one must be closed, either with the short form `<.../>` or the long form `<x>...</x>`.
