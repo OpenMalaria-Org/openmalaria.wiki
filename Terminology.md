@@ -25,7 +25,7 @@ Model of patient treatment and treatment outcomes (recovery, death, sequelae). [
 There are two models for this, with three total variants:
 
 *   [Five day model](ScenarioHealthSystem#five-day-timestep-decision-tree). [`ImmediateOutcomes` implementation](ScenarioHealthSystem#immediateoutcomes-case-management-model), [`DecisionTree5Day` implementation](ScenarioHealthSystem#decisiontree5day-programmable-model)
-*   [One day model](ScenarioHealthSystem#parameterisation-of-the-five-day-timestep-decision-tree)
+*   [One day model](ScenarioHealthSystem#one-day-timestep-decision-tree)
 
 ##### Component
 
