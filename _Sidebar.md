@@ -1,4 +1,6 @@
 ### [Introduction](Home) 
+- [Terminology / Glossary](Terminology)
+
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
 	- [Sub Populations and cohorts](SubPopulations)
@@ -38,7 +40,6 @@
 - [Running scenarios](UtilsRunning)
 
 ### Technical Details ###
-- [Terminology / Glossary](Terminology)
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
 - [Current schema documentation (35)](schema-35)
