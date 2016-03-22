@@ -4,7 +4,7 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 | [A-F](Terminology#a-f) | [G-M](Terminology#g-m) | [N-S](Terminology#n-s) | [T-Z](Terminology#t-z) |
 
-### <a name="a-f"/> [A-F](Terminology#a-f) [(back to top)](Terminology#glossary)
+### <a name="a-f"/> [A-F](Terminology#a-f) ([back to top](Terminology#glossary))
 
 ##### Arm
 
@@ -38,7 +38,7 @@ Largely synonymous with a study, an **experiment** has a base scenario with one 
 
 A **full factorial** experiment is one where all possible scenarios are generated: all combinations of one arm per sweep are used.
 
-### G-M
+### <a name="g-m"/> [G-M](Terminology#g-m) ([back to top](Terminology#glossary))
 
 ##### Health system memory
 
@@ -68,7 +68,7 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 
 **OpenMalaria** is the name of the C++ project and is the implementation of our simulator; i.e. the source code on this website.
 
-### N-S
+### <a name="n-s"/> [N-S](Terminology#n-s) ([back to top](Terminology#glossary))
 
 ##### Parameterization
 
@@ -94,7 +94,7 @@ A simulation **study** comprises a set of scenarios used to make a specific set 
 
 A **sweep** is one factor (parameter) which varies in an experiment.
 
-### T-Z
+### <a name="t-z"/> [T-Z](Terminology#t-z) ([back to top](Terminology#glossary))
 
 ##### Time step
 
