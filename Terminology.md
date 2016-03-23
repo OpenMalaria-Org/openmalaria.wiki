@@ -2,9 +2,9 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 # Glossary / Index #
 
-| [A-C](Terminology#a-c) | [D-F](Terminology#d-f) | [G-M](Terminology#g-m) | [N-P](Terminology#n-p) | [Q-S](Terminology#q-s) | [T-Z](Terminology#t-z) |
+| [A-B](Terminology#a-b) | | [C](Terminology#c) | [D-F](Terminology#d-f) | [G-J](Terminology#g-j) | [K-M](Terminology#k-m) | [N-R](Terminology#n-r) | [S](Terminology#s) | [T-Z](Terminology#t-z) |
 
-### <a name="a-c"/> [A-C](Terminology#a-c) ([back to top](Terminology#glossary))
+### <a name="a-b"/> [A-B](Terminology#a-b) ([back to top](Terminology#glossary))
 
 ##### Applying OpenMalaria to field sites
 
@@ -21,6 +21,8 @@ A "bout of sickness" describes a fever, malarial or otherwise, or period of seve
 ##### Building OpenMalaria
 
 [The process of converting source code to binary code that a CPU can run](BuildSystem) (also known as compiling).
+
+### <a name="c"/> [C](Terminology#c) ([back to top](Terminology#glossary))
 
 ##### Case fatality rate
 
@@ -134,6 +136,8 @@ During the a simulation of a *scenario*, some type of **intervention** may be us
 
 Case management and treatment is also an intervention in the sense that it intervenes on the natural state of the system, but also not an intervention in that it may already be present in the initial state of the modelled system (however, *changing* CM/treatment is still an intervention). Much of the model code is written with the latter convention.
 
+### <a name="k-m"/> [K-M](Terminology#k-m) ([back to top](Terminology#glossary))
+
 ##### LiveGraph
 
 [LiveGraph](LiveGraph) is a tool which can be used to visualise live outputs of running simulations via [continuous monitoring](Monitoring#continuous).
@@ -148,7 +152,7 @@ In the past, both *components* and *implementations* have been referred to as **
 
 The component of OpenMalaria responsible for [surveys](Terminology#survey) and tracking events such as treatment seeking and intervention deployment. [See here](Monitoring) or, [for configuration options, here](XmlMonitoring)
 
-### <a name="n-p"/> [N-P](Terminology#n-p) ([back to top](Terminology#glossary))
+### <a name="n-r"/> [N-R](Terminology#n-r) ([back to top](Terminology#glossary))
 
 ##### Non-malarial fever
 
@@ -194,7 +198,7 @@ See [this page for help on running simulations](SetupOverview#running-your-own-s
 
 A script used to run OpenMalaria's test scenarios (and potentially other simulations). See [this page](UtilsRunScripts#runpy).
 
-### <a name="q-s"/> [Q-S](Terminology#q-s) ([back to top](Terminology#glossary))
+### <a name="s"/> [S](Terminology#s) ([back to top](Terminology#glossary))
 
 ##### Scenario
 
