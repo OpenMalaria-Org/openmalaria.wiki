@@ -14,6 +14,10 @@ Each sweep must have one or (usually) more values for each of its factors. An **
 
 A "bout of sickness" describes a fever, malarial or otherwise, or period of severe illness, usually lasting no more than five days.
 
+##### Building OpenMalaria
+
+[The process of converting source code to binary code that a CPU can run](BuildSystem) (also known as compiling).
+
 ##### Case fatality rate
 
 Death rates among severe malaria patients. [More details](ScenarioHealthSystem#case-fatality-rates-and-sequelae-rates).
@@ -97,6 +101,10 @@ The pre-determined, fixed period of time, currently set at 30 days, during which
 
 Each *component* needs at least one **implementation**, describing how the relevent processes are simulated. Logically, these can also be called *models*.
 
+##### Installation
+
+[Help on installing the OpenMalaria simulator](Installation).
+
 ##### Intervention period
 
 The final [phase](Transimssion#phase) of the simulation during which interventions may be deployed and monitoring happens. [See here](ModelTimeUpdates#intervention-period).
@@ -110,6 +118,9 @@ During the a simulation of a *scenario*, some type of **intervention** may be us
 
 Case management and treatment is also an intervention in the sense that it intervenes on the natural state of the system, but also not an intervention in that it may already be present in the initial state of the modelled system (however, *changing* CM/treatment is still an intervention). Much of the model code is written with the latter convention.
 
+##### LiveGraph
+
+[LiveGraph](LiveGraph) is a tool which can be used to visualise live outputs of running simulations via [continuous monitoring](Monitoring#continuous).
 
 ##### Model
 
@@ -150,6 +161,18 @@ In OpenMalaria, [**pharmacology**](ScenarioPharmacology) concerns [models of dru
 ##### Phase
 
 The simulation is divided into several **phases**: warm-up, transmission stabilisation and intervention deployment. [More ...](ModelTimeUpdates#simulation-phases)
+
+##### `plotResult.py`
+
+A script which allows some simple visualisations of one or a few scenario output files to be rapidly produced (useful for quickly checking a couple of outputs but not for full analysis). [See here](UtilsRunScripts#plotresultpy).
+
+##### Running simulations
+
+See [this page for help on running simulations](SetupOverview#running-your-own-simulations) and [this page for more instructions](UtilsRunning).
+
+##### `run.py`
+
+A script used to run OpenMalaria's test scenarios (and potentially other simulations). See [this page](UtilsRunScripts#runpy).
 
 ### <a name="q-s"/> [Q-S](Terminology#q-s) ([back to top](Terminology#glossary))
 
