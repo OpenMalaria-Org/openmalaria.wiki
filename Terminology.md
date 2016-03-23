@@ -93,6 +93,10 @@ A **full factorial** experiment is one where all possible scenarios are generate
 
 ### <a name="g-m"/> [G-M](Terminology#g-m) ([back to top](Terminology#glossary))
 
+##### Generated (schema) documentation
+
+[Wiki pages generated from the internal documentation](schema-Index) in the [schema](Terminology#schema).
+
 ##### Health system memory
 
 The pre-determined, fixed period of time, currently set at 30 days, during which all bouts of illness are considered to be related to the same infection. The **health system memory** has implications for reporting and for treatment practices.
@@ -180,6 +184,16 @@ A script used to run OpenMalaria's test scenarios (and potentially other simulat
 
 A scenario is a single simulation run by the model.  Encoded in [XML](ScenarioXML), the [**scenario** file](ScenarioDesign) includes a description of what exactly **OpenMalaria** should the simulate: the *model* and  its *parameterization*,the *demographic_setting,*interventions*applied, and information about the healthsystem, if relevant to the*study*.*
 
+##### Schema
+
+OpenMalaria simulations are described in an [XML](Terminology#xml) document. XML supports a schema format, **XSD**, describing what content is allowed in XML files. Schema files for released versions are named after the version, e.g. `scenario_35.xsd`. These "release versions" are generated from several smaller schema files, starting with [`schema/scenario.xsd`](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario.xsd).
+
+The schema serves several purposes:
+
+*   Allows generation of C++ code to read XML files via [Code Synthesis's XSD](http://www.codesynthesis.com/products/xsd/)
+*   Documents what is allowed in XML scenario files without requiring reading the C++ code (however, there are a few additional restrictions enforced by the C++ code which cannot be enforced in the XSD schema)
+*   Houses user-facing documentation (see [generated documentation](Terminology#generated-schema-documentation))
+
 ##### Seed
 
 In stochastic modeling, we have a bit of conundrum, we need to be able to generate a random sequence but we also need to be able to reproduce our results in order to test them.  In order to achieve both goals simultaneously, we must declare the starting point for the (pseudo-) random number generator when it is called. This starting point, or **seed** is generally a positive integer. If no seed is given, the simulator will take the initial value from the computer's cpu clock - the simulation would run, but we would not be able to repeat it. Additionally, when we say that an experiment was run with 5 **seeds**, we mean that each scenario was run 5 times, each time with a different random seed.
@@ -221,3 +235,7 @@ These are models of parasite replication (and thus density) within humans. [See 
 ##### XML
 
 A data storage format defined by the World Wide Web Consortium (W3C), which is used to describe OpenMalaria scenarios. [XML basics](ScenarioXML).
+
+##### XSD
+
+See [schema](Terminology#schema).
