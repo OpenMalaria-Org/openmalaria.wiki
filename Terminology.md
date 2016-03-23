@@ -97,9 +97,13 @@ The final [phase](Transimssion#phase) of the simulation during which interventio
 
 ##### Intervention
 
-During the a simulation of a *scenario*, some type of **intervention** may be used, usually with the aim of reducing malaria transmission, prevalence, clinical manifestations or costs. These *interventions* may be deployed at a point in time (**timed** mode) or whenever humans reach a certain age (**continuous** mode).
+During the a simulation of a *scenario*, some type of **intervention** may be used, usually with the aim of reducing malaria transmission, prevalence, clinical manifestations or costs. These *interventions* may be deployed at a point in time (**timed** mode), whenever humans reach a certain age (**continuous** mode), or as part of *treatment*. See:
 
-The methods for simulating the deployment of interventions in **OpenMalaria** have also been used to simulate the effects of other phenomena which are not interventions, therefore termed **pseudo interventions** (see <a href='ModelInterventions#Pseudo_interventions.md'>examples</a>).
+*   [Preventive interventions](ModelInterventions#preventive-interventions) (IRS, screen-and-treat, larviciding, etc.)
+*   [Pseudo interventions](ModelIntervMisc#pseudo-interventions) (import infections, change EIR, etc.)
+
+Case management and treatment is also an intervention in the sense that it intervenes on the natural state of the system, but also not an intervention in that it may already be present in the initial state of the modelled system (however, *changing* CM/treatment is still an intervention). Much of the model code is written with the latter convention.
+
 
 ##### Model
 
@@ -128,6 +132,10 @@ A model in OpenMalaria determining, at each time point when a human is otherwise
 ##### Parameterization
 
 Each *model* has several parameters. A choice of values for each of these parameters leads to a **parameterization** of a *model*. We usually use a fitting process involving several *scenarios* modelling field trials in order to find an optimal parameterizations.
+
+##### Pharmacology
+
+In OpenMalaria, [**pharmacology**](ScenarioPharmacology) concerns [models of drug absorption and action](ModelDrug#antimalarial-drug-modelling) within the body ([parameterising](ScenarioPharmacology#drug-pkpd-parameterisations)), [drug resistance and parasite genotypes](DrugResistanceGenotypes) and [treatment doses and schedules](ScenarioPharmacology#treatment-schedules-and-pkpd-parameterisations).
 
 ##### Phase
 
