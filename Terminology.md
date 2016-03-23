@@ -1,6 +1,6 @@
 Some of the terminology used by **OpenMalaria** project is quite specific. A quick browse through the glossary below is recommended.
 
-# Glossary #
+# Glossary / Index #
 
 | [A-C](Terminology#a-c) | [D-F](Terminology#d-f) | [G-M](Terminology#g-m) | [N-P](Terminology#n-p) | [Q-S](Terminology#q-s) | [T-Z](Terminology#t-z) |
 
