@@ -42,7 +42,7 @@ The following table lists interventions which have been implemented in **OpenMal
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-health-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-health-system)  |  yes  |  no  |  yes  | yes | 
-| Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines-deprecated) | yes  | yes |  yes  | yes |
+| Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines) | yes  | yes |  yes  | yes |
 | Mass drug administration  | `<human>` | [`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
 |Intermittent Preventive Treatment |`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
 |Test and Treat|`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-drug-administration), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
