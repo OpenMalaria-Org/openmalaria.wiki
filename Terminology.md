@@ -2,7 +2,7 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 # Glossary / Index #
 
-| [A-B](Terminology#a-b) | | [C](Terminology#c) | [D-F](Terminology#d-f) | [G-J](Terminology#g-j) | [K-M](Terminology#k-m) | [N-R](Terminology#n-r) | [S](Terminology#s) | [T-Z](Terminology#t-z) |
+| [A-B](Terminology#a-b) | [C](Terminology#c) | [D-F](Terminology#d-f) | [G-J](Terminology#g-j) | [K-M](Terminology#k-m) | [N-R](Terminology#n-r) | [S](Terminology#s) | [T-Z](Terminology#t-z) |
 
 ### <a name="a-b"/> [A-B](Terminology#a-b) ([back to top](Terminology#glossary))
 
@@ -105,7 +105,7 @@ Largely synonymous with a study, an **experiment** has a base scenario with one 
 
 A **full factorial** experiment is one where all possible scenarios are generated: all combinations of one arm per sweep are used.
 
-### <a name="g-m"/> [G-M](Terminology#g-m) ([back to top](Terminology#glossary))
+### <a name="g-j"/> [G-J](Terminology#g-j) ([back to top](Terminology#glossary))
 
 ##### Generated (schema) documentation
 
