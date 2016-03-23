@@ -6,6 +6,10 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 ### <a name="a-c"/> [A-C](Terminology#a-c) ([back to top](Terminology#glossary))
 
+##### Applying OpenMalaria to field sites
+
+[See this article](Instructions).
+
 ##### Arm
 
 Each sweep must have one or (usually) more values for each of its factors. An **arm** is one value for one sweep (one value for one parameter)
@@ -35,9 +39,17 @@ There are two models for this, with three total variants:
 
 An intervention to change health system parameters. See [here](ScenarioHealthSystem#change-health-system).
 
+##### Change-log
+
+[A list of the primary changes between OpenMalaria versions can be found here](Changelog).
+
 ##### Clinical
 
 Encompasses anything related to [case management](Terminology#case-management), [pathogenesis](Terminology#pathogenesis) and [case outcomes](). [See this page](ModelClinical).
+
+##### Code
+
+See [this page for information about the OpenMalaria code](Code).
 
 ##### Cohort
 
@@ -170,6 +182,10 @@ The simulation is divided into several **phases**: warm-up, transmission stabili
 
 A script which allows some simple visualisations of one or a few scenario output files to be rapidly produced (useful for quickly checking a couple of outputs but not for full analysis). [See here](UtilsRunScripts#plotresultpy).
 
+##### Publications
+
+[This page lists publications made regarding OpenMalaria models or their applications](References).
+
 ##### Running simulations
 
 See [this page for help on running simulations](SetupOverview#running-your-own-simulations) and [this page for more instructions](UtilsRunning).
@@ -194,6 +210,10 @@ The schema serves several purposes:
 *   Documents what is allowed in XML scenario files without requiring reading the C++ code (however, there are a few additional restrictions enforced by the C++ code which cannot be enforced in the XSD schema)
 *   Houses user-facing documentation (see [generated documentation](Terminology#generated-schema-documentation))
 
+##### Schema translator
+
+A tool previously used to [update XML files to a more recent OpenMalaria version](XmlUpdateScenario).
+
 ##### Seed
 
 In stochastic modeling, we have a bit of conundrum, we need to be able to generate a random sequence but we also need to be able to reproduce our results in order to test them.  In order to achieve both goals simultaneously, we must declare the starting point for the (pseudo-) random number generator when it is called. This starting point, or **seed** is generally a positive integer. If no seed is given, the simulator will take the initial value from the computer's cpu clock - the simulation would run, but we would not be able to repeat it. Additionally, when we say that an experiment was run with 5 **seeds**, we mean that each scenario was run 5 times, each time with a different random seed.
@@ -201,6 +221,10 @@ In stochastic modeling, we have a bit of conundrum, we need to be able to genera
 ##### Severe malaria
 
 Clinical malaria illness that is life-threatening if left untreated.
+
+##### Snippet library
+
+There has been some effort put into collecting "template" *snippets* of XML to ease writing new XML files. See [this page](snippets).
 
 ##### Study
 
