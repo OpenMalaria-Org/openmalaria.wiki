@@ -15,7 +15,7 @@ From Version 33 onwards, the primary distinction in the description of intervent
   * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
   * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#
-change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-EIR), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
+change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
 
 ```xml
 <interventions name="example of intervention descriptions">
@@ -54,8 +54,8 @@ The following table lists interventions which have been implemented in **OpenMal
 |Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Zoo-prophylaxis|`<vectorPop>`| [see host independent vector control](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
 |Insecticidal baits|`<vectorPop>`| [`<seekingDeathRateIncrease>`](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
-|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
-|Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
+|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
+|Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
 
 An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
 
