@@ -252,6 +252,27 @@ Sometimes referred to as **timestep** or **time-step**, this refers to the discr
 
 Transfer of a parasite from one host (usually a human in our context) to another. [Documentation of our models](ScenarioTransmission).
 
+##### Treatment
+
+Certain parts of the code require a precise definition of what is considered *treatment* (this affects reporting and what is considered a second-line case). We define treatment as occurring during case management when:
+
+Severe cases: when the patient visits hospital (irrespective of outcome).
+
+Uncomplicated cases, using the `DecisionTree5Day` code: when any of the following happens
+
+*   "treatment failure" is selected as the case management outcome
+*   "simple treatment" is used to clear blood-stage parasites (but not otherwise, if the only action is to liver stages)
+*   PK/PD treatment is administered (even if the treatment schedule happens to be empty)
+*   any intervention (or pseudo-intervention) is deployed to the patient (irrespective of what kind of intervention this is)
+
+Uncomplicated cases, using the `ImmediateOutcomes` code: when all of:
+
+*   the patient seeks treatment
+*   and the patient access any provider (including self treatment if the case is first-line)
+*   and, if diagnostics are used for UC treatment seeking, the diagnostic returns positive for infection
+
+(1-day / `EventScheduler` should be similar to `DecisionTree5Day`, but the code needs checking.)
+
 ##### Treatment action
 
 The action of treatment: usually administration of a drug, but may include other interventions such as distribution of bed-nets. [More details](ScenarioHealthSystem#treatment-actions).
