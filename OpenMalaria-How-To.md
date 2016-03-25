@@ -5,7 +5,7 @@ This page will walk the first-time **OpenMalaria** user through downloading, ins
 * [Linux](#linux)
 
 ##Windows##
-1. Download the latest build (version) of OpenMalaria that includes a test example, 'openMalaria-windows.zip' [here] (https://github.com/SwissTPH/openmalaria/releases/tag/schema-34-example-test-10). 
+1. Download the latest build (version) of OpenMalaria that includes a test example, 'openMalaria-windows.zip' [here] (https://github.com/SwissTPH/openmalaria/releases/latest). 
     
 2. Extract (unzip) the folder to your desktop or wherever you want to run OpenMalaria.
 
@@ -47,7 +47,7 @@ Your output should look similar to this:
 
      For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-     	     schema version: 	     34
+     	     schema version: 	     35
 	     program version:	     YOUR_PROGRAM_VERSION
 
      OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
@@ -96,7 +96,7 @@ Your output will look like this:
 
      For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-     	     schema version: 	     34
+     	     schema version: 	     35
 	     program version:	     YOUR_PROGRAM_VERSION
 
      OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
@@ -138,7 +138,7 @@ Your output will look like this:
 
      For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-     	     schema version: 	     34
+     	     schema version: 	     35
 	     program version:	     YOUR_PROGRAM_VERSION
 
      OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
