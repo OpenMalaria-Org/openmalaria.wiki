@@ -33,6 +33,31 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
+##### Categorisation
+
+Survey measures can be modified to disable some categorisation and to change the output code. For example, if multiple cohorts are used but per-cohort outputs are not needed for all outputs, one can do:
+
+```
+  <option name="nHost"/> <!-- implicitly, byCohort="true" where available -->
+  <option name="nInfect" byCohort="false"/>
+```
+
+Several other modifications can be made. The full list of options is:
+
+```
+  <option name="nInfect"
+    outputNumber="1"
+    byAge="true"
+    byCohort="true"
+    bySpecies="false"
+    byGenotype="false"
+    byDrugType="false" />
+```
+
+Restrictions: the same output number cannot be used by multiple active measures, and categorisation options cannot be enabled where they default to disabled for the measure. The same measure may be used multiple times so long as the `outputNumber` is always different.
+
+##### Only new episodes (only at risk)
+
 From Version 35 the option `<SurveyOptions onlyNewEpisode="true">` is available. If set, some statistics exclude humans who have been treated in the recent past (precisely, when the time of last treatment was before the current step and no more than health-system-memory days/steps ago). This is a rough replacement for the `REPORT_ONLY_AT_RISK` option, with one difference: the maximum age of treatment for `REPORT_ONLY_AT_RISK` was fixed at 20 days. The affected measures are those with the following `ID` values[in the table of survey measures](XmlMonitoring#survey-measures): 0-6,8,10,62,68-73.
 
 ### Survey time points ###
