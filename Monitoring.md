@@ -33,6 +33,28 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
+From Version 35 the option <SurveyOptions onlyNewEpisode="true"> is available.
+
+If set, some statistics exclude humans who have been treated in the recent past (precisely, when the time of last treatment was before the current step and no more than health-system-memory days/steps ago). This is a rough replacement for the `REPORT_ONLY_AT_RISK` option, with one difference: the maximum age of treatment for
+`REPORT_ONLY_AT_RISK` was fixed at 20 days. The affected measures are indicated [in the table of survey measures](XmlMonitoring#survey-measures).
+
+      nHost (0),
+      nInfect(1),
+      nExpectd (2),
+      nPatent (3),
+      sumLogPyrogenThres (4),
+      sumlogDens (5),
+      totalInfs (6),
+      totalPatentInf (8),
+      sumPyrogenThresh (10),
+      nSubPopRemovalFirstEvent (62),
+      sumAge (68),
+      nInfectByGenotype (69),
+      nPatentByGenotype (70),
+      logDensByGenotype (71),
+      nHostDrugConcNonZero (72),
+      sumLogDrugConcNonZero (73).
+
 ### Survey time points ###
 
 Surveys can take place at any time point, starting from the beginning of the intervention period. Surveys only report events which happened from the beginning of the time-step of the last survey until the end of the time-step _before_ the current survey time-step, and measures of the current state (such as the number of patent hosts) from the _beginning_ of the survey time-step.
