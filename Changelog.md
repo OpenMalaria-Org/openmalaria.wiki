@@ -7,6 +7,13 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/SwissTPH/openmalaria/wiki/Monitoring#categorisation)
+
+[`onlyNewEpisode` monitoring option](Monitoring#only-new-episodes-only-at-risk) replaces `REPORT_ONLY_AT_RISK` model option. Both affect many measures simultaneously.
+
+Vector traps intervention.
+
+
 Schema version 35
 =========
 
