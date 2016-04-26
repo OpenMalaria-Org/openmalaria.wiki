@@ -3,7 +3,7 @@
 ## Overall summary of the project ##
 [Towards a comprehensive simulation model of malaria epidemiology and control](http://journals.cambridge.org/action/displayAbstract?fromPage=online&aid=2657312)
 
-[BBC News article on the Project]
+[BBC News article on the project]
 (http://news.bbc.co.uk/2/hi/programmes/click_online/7329990.stm)
 
 ## Models for malaria in humans ##
