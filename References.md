@@ -78,6 +78,8 @@
 
 [Modeling the cost effectiveness of malaria control interventions in the highlands of Western Kenya](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0107700)
 
+[Operational strategies of anti-malarial drug campaigns for malaria elimination in Zambia’s southern province: a simulation study](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1202-0)
+
 ### _Transmission estimation_ ###
 
 [Estimating malaria transmission through mathematical models](http://www.sciencedirect.com/science/article/pii/S1471492213001359)
