@@ -99,7 +99,7 @@ This functions similarly to compareOutput.py but reads the ctsout.txt files. It 
 
 # plotResult.py #
 
-Code: [util/plotResult.py](https://github.com/SwissTPH/openmalaria/blob/master/util/plotResult.py)
+Code: [plotResult.py](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py)
 
 This is a command-line script designed to produce rapid visualisations of output.txt files. A couple of examples:
 
@@ -168,4 +168,4 @@ util/plotResult.py outputA.txt outputB.txt -e 'm in [11,12,13]' -g x-axis -f lin
 util/plotResult.py outputA.txt outputB.txt -e 'm in [11,12,13]' -s x-axis -f line -a
 ```
 
-This script can be run directly from the source code directory, or you can download [plotResult.py](https://raw.githubusercontent.com/SwissTPH/openmalaria/master/util/plotResult.py) and [readOutput.py](https://raw.githubusercontent.com/SwissTPH/openmalaria/master/util/readOutput.py) then run with [Python](https://www.python.org/) (use Python 2.x, not 3.x).
+This script can be run directly from the source code directory, or you can download [plotResult.py](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py) and [readOutput.py](https://raw.githubusercontent.com/SwissTPH/openmalaria/master/util/readOutput.py) then run with [Python](https://www.python.org/) (use Python 2.x, not 3.x).
