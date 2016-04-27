@@ -7,6 +7,11 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema version 36
+==========
+
+[Schema 36 code — released April 2016](https://github.com/SwissTPH/openmalaria/tree/schema-36.0).
+
 Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/SwissTPH/openmalaria/wiki/Monitoring#categorisation)
 
 [`onlyNewEpisode` monitoring option](Monitoring#only-new-episodes-only-at-risk) replaces `REPORT_ONLY_AT_RISK` model option. Both affect many measures simultaneously.
