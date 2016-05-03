@@ -9,7 +9,7 @@ Comments welcome but be warned edits will most likely be lost.
 Index
 -----
 
-*   [Development (Vector traps)](GeneratedVectorTrapsDoc)
+*   [scenario_36.xsd](schema-36)
 *   [scenario_35.xsd](schema-35)
 *   [scenario_34.xsd](schema-34)
 *   [scenario_33.xsd](schema-33)
