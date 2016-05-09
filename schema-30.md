@@ -2651,7 +2651,7 @@ Name of vaccine
 #### Documentation (element)
 
 Specification of decay of efficacy. Documentation: see DecayFunction type
-or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -3438,7 +3438,7 @@ The standard deviation of variates.
 #### Documentation (element)
 
 Decay curve for insecticide content of nets. Documentation: see DecayFunction
-type or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 The distribution of decay rates over nets is covariant with the
 distribution of ripRate and holeRate over nets. This distribution is
@@ -3572,7 +3572,7 @@ half-life is divided by it).
 
 Specifies the rate at which nets are disposed of over time.
 Documentation: see DecayFunction type or
-http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 In the current model, nets are disposed of randomly (no correlation
 with state of decay) such that the chance of each net surviving until
@@ -3988,7 +3988,7 @@ strength is calculated as the product of an input parameter and
 #### Documentation (element)
 
 Description of decay of IRS. Documentation: see DecayFunction type or
-http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -4327,7 +4327,7 @@ The standard deviation of variates.
 #### Documentation (element)
 
 Decay curve for insecticide content of IRS. Documentation: see DecayFunction
-type or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -4671,7 +4671,7 @@ Name of intervention
 #### Documentation (element)
 
 Description of decay of vector deterrent. Documentation: see DecayFunction type or
-http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -7189,7 +7189,7 @@ pre-erythrocytic latent period, in time steps
     name=string
     number=int
     value=double
-    include=boolean
+  [ include=boolean ]
   />
 ```
 

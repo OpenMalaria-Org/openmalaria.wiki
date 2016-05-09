@@ -2461,7 +2461,7 @@ pre-erythrocytic latent period, in time steps
     name=string
     number=int
     value=double
-    include=boolean
+  [ include=boolean ]
   />
 ```
 

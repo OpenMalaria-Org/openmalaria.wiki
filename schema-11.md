@@ -3229,7 +3229,7 @@ name=string
 
 ```xml
 <ageGroup
-    minAge=double
+  [ minAge=double ]
   />
 ```
 
@@ -3302,7 +3302,7 @@ pos=integer
 
 ```xml
 <ageGroup
-    minAge=double
+  [ minAge=double ]
   />
 ```
 
@@ -3389,7 +3389,7 @@ pre-erythrocytic latent period, in time steps
     name=string
     number=int
     value=double
-    include=boolean
+  [ include=boolean ]
   />
 ```
 

@@ -5305,7 +5305,7 @@ Description of a vaccine's effect
 #### Documentation (element)
 
 Specification of decay of efficacy. Documentation: see DecayFunction type
-or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -5787,7 +5787,7 @@ The standard deviation of variates.
 #### Documentation (element)
 
 Decay curve for insecticide content of nets. Documentation: see DecayFunction
-type or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 The distribution of decay rates over nets is covariant with the
 distribution of ripRate and holeRate over nets. This distribution is
@@ -5925,7 +5925,7 @@ half-life is divided by it).
 
 Specifies the rate at which nets are disposed of over time.
 Documentation: see DecayFunction type or
-http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 In the current model, nets are disposed of randomly (no correlation
 with state of decay) such that the chance of each net surviving until
@@ -6428,7 +6428,7 @@ The standard deviation of variates.
 #### Documentation (element)
 
 Decay curve for insecticide content of IRS. Documentation: see DecayFunction
-type or http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -6750,7 +6750,7 @@ wanted, a separate component can be used for each action.
 
 Description of decay of all intervention effects.
 Documentation: see DecayFunction type or
-http://code.google.com/p/openmalaria/wiki/ModelDecayFunctions
+https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
 
 
 #### Documentation (type)
@@ -10383,7 +10383,7 @@ Can be specified in steps (e.g. 3t) or days (e.g. 15d).
     name=string
     number=int
     value=double
-    include=boolean
+  [ include=boolean ]
   />
 ```
 
