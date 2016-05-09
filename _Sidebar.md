@@ -43,7 +43,7 @@
 - [XML basics](ScenarioXML)
 - [Current schema documentation (36)](schema-36)
 - [XML syntax (generated documentation)]
-(https://github.com/SwissTPH/openmalaria/wiki/schema-Index)
+(https://github.com/SwissTPH/openmalaria/wiki/schema-index)
 - [XML snippets](snippets)
 
 ### Code development ###
