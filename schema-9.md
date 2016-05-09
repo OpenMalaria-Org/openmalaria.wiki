@@ -3,6 +3,7 @@ This page is automatically generated from the following schema file: `scenario_9
 I recommend against editing it because edits will likely be lost later.
 
 Key:
+```
   abc           required (one)
 [ def ]         optional (zero or one)
 ( ghi )*        any number (zero or more)
