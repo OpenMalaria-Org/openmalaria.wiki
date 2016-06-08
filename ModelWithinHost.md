@@ -87,14 +87,14 @@ For completeness the possible model options (which include bug fixes as well as 
 |NON_MALARIA_FEVERS|The presentation model includes simulation of non-malaria fevers. Default: Non-malaria fevers are not simulated.|
 |INCLUDES_PK_PD|Deprecated: PKPD code is enabled in all compatible within-host models. Use a PK & PD model for drug effects|This enables simulation of the pharmacokinetics and pharmacodynamics of drugs, allowing simulation of partial treatment. The alternate treatment model gives drugs all-or-nothing effects, and is available	regardless of whether this option is enabled. The available PKPD model, "LSTM", is that developed by Liverpool School of Tropical Medicine. Use of a 1-day within-host model is required.|
 |CLINICAL_EVENT_SCHEDULER|Use revised clinical and case management model, ClinicalEventScheduler.	Default: use the Tediosi et al case management model (Case management as described in AJTMH 75 (suppl 2) pp90-103), ClinicalImmediateOutcomes.	
-|MUELLER_PRESENTATION_MODEL|Clinical episodes occur in response to a simple parasite density trigger. Default: Use the Ross et al presentation model (Clinical episodes are a stochastic function as described in AJTMH 75 (suppl 2) pp56-62).|
-|TRANS_HET|Simple heterogeneity. Defaults: No heterogeneity. (Transmission) heterogeneity is incompatible with NEGATIVE_BINOMIAL_MASS_ACTION and LOGNORMAL_MASS_ACTION because both try to adjust _EIRFactor and it is not confirmed that the ways they do this is 	compatible.	Allow simple heterogeneity in transmission|
-|COMORB_HET|Allow simple heterogeneity in comorbidity |
-|TREAT_HET|Allow simple heterogeneity in treatment seeking|
-|COMORB_TRANS_HET|Allow correlated heterogeneities in transmission and comorbidity|
-|TRANS_TREAT_HET|Allow correlated heterogeneities in transmission and treatment seeking|
-|COMORB_TREAT_HET|Allow correlated heterogeneities comorbidity and treatment seeking|
-|TRIPLE_HET|Allow correlated heterogeneities in transmission, comorbidity and treatment seeking|
+|MUELLER_PRESENTATION_MODEL|Clinical episodes occur in response to a simple parasite density trigger. Default: Use the Smith et al presentation model (Clinical episodes are a stochastic function as described in [Smith et al 2006](http://www.ncbi.nlm.nih.gov/pubmed/16931816)) |
+|TRANS_HET|Simple transmission heterogeneity as described in [Ross&Smith 2010](http://malariajournal.biomedcentral.com/articles/10.1186/1475-2875-9-132). The default is no transmission heterogeneity. This simple transmission heterogeneity is incompatible with NEGATIVE_BINOMIAL_MASS_ACTION and LOGNORMAL_MASS_ACTION because both try to adjust _EIRFactor and it is not confirmed that the ways they do this is compatible. |
+|COMORB_HET|Allow simple heterogeneity in comorbidity as described in Ross & Smith 2010|
+|TREAT_HET|Allow simple heterogeneity in treatment seeking as described in Ross & Smith 2010|
+|COMORB_TRANS_HET|Allow correlated heterogeneities in transmission and comorbidity as described in Ross & Smith 2010|
+|TRANS_TREAT_HET|Allow correlated heterogeneities in transmission and treatment seeking as described in Ross & Smith 2010|
+|COMORB_TREAT_HET|Allow correlated heterogeneities comorbidity and treatment seeking as described in Ross & Smith 2010|
+|TRIPLE_HET|Allow correlated heterogeneities in transmission, comorbidity and treatment seeking as described in Ross & Smith 2010|
 |EMPIRICAL_WITHIN_HOST_MODEL|Selection of within host models. Parasite densities are predicted from an empirical model|
 |MOLINEAUX_WITHIN_HOST_MODEL| Use Molineaux within host model |
 |PENNY_WITHIN_HOST_MODEL|Use Penny infection model |
