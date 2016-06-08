@@ -15,14 +15,18 @@ These model variants are specified within the [`<model>` XML element](ModelWithi
 
 ### Severe episodes ###
 
-Severe episodes are a subset of the acute episodes. Two sub-categories of severe malaria are considered: episodes with extremely high parasite densities or acute episodes accompanied by a co-morbidity or other risk factor enhancing susceptibility. Episodes with extremely high parasite densities are modelled using a constant threshold. Co-morbidity is modelled with an age-dependent function. The model is presented in [Ross et al; 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/63)
+Severe episodes are a subset of the acute episodes. Two sub-categories of severe malaria are considered [Ross et al 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/63): 
+
+ * **Acute episodes with extremely high parasite densities**: These are modelled using a constant parasite density threshold.
+ * **Acute episodes accompanied by a co-morbidity or other risk factor enhancing susceptibility**: Co-morbidity is modelled with an age-dependent function. 
 
 ### Direct and indirect mortality ###
 
- * **Direct mortality** results from a severe malaria episode. The probability of death is age-dependent and also depends on whether the individual presents for treatment at a hospital or not. 
+ * **Direct mortality** results from a severe malaria episode. The probability of death is age-dependent and also depends on whether the individual presents for treatment at a hospital or not. The model, described in [Ross et al 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/63), was parameterized using hospital data and malaria-specific mortality rates. 
  * **Indirect mortality**
-* **Indirect mortality** ..
-* **Neonatal mortality** The model determines if a neonate dies due to <i>P. falciparum</i> malaria infection of their mother while pregnant. These are counted as indirect deaths. Individual pregnancies are not simulated, instead the stochastic model relates the probability of indirect deaths in the neonatal period to the prevalence in individuals of childbearing age. The model is presented in: [Ross, Smith; 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/74) and has two stages (i) the prevalence of <i>P. falciparum</i> in the general population to the prevalence in primigravidae and (ii) the prevalence in primigravidae to indirect malaria neonatal mortality. 
+* **Indirect mortality** Indirect deaths are considered as those that would not have occurred in the absence of malaria, but would not have been classified as malaria by a competent physician. The earlier malaria illness serves to weaken the host. An age-dependent function is used to provide the probability of indirect mortality conditional on an acute 
+episode having occurred. The model, described in [Ross et al 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/63), was fitted to all-cause mortality rates iin settings with varying malaria transmission intensities.
+* **Neonatal mortality** The model determines if a neonate dies due to <i>P. falciparum</i> malaria infection of their mother while pregnant. These are counted as indirect deaths. Individual pregnancies are not simulated, instead the stochastic model relates the probability of indirect deaths in the neonatal period to the prevalence in individuals of childbearing age. The model is presented in [Ross&Smith 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/74) and has two stages (i) the prevalence of <i>P. falciparum</i> in the general population to the prevalence in primigravidae and (ii) the prevalence in primigravidae to indirect malaria neonatal mortality. 
 
 
 
