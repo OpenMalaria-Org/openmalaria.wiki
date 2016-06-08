@@ -33,7 +33,7 @@ Each non-malarial fever has a certain age-based probability of needing antibioti
 
 # Neonatal mortality #
 
-<i>P. falciparum</i> malaria infections in pregnant women can cause neonatal mortality, and these are counted as indirect deaths. Individual pregnancies are not simulated, instead the stochastic model relates the probability of indirect deaths in the neonatal period to the prevalence in individuals of childbearing age over the previous five months. The model is presented in: [Ross, Smith; 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/74) and has two stages (i) the prevalence of <i>P. falciparum</i> in the general population to the prevalence in primigravidae and (ii) the prevalence in primigravidae to indirect malaria neonatal mortality. 
+This stochastic model determines if a neonate dies due to <i>P. falciparum</i> malaria infection in their mother while pregnant, and these are counted as indirect deaths. Individual pregnancies are not simulated, instead the stochastic model relates the probability of indirect deaths in the neonatal period to the prevalence in individuals of childbearing age. The model is presented in: [Ross, Smith; 2006](http://www.ajtmh.org/cgi/content/abstract/75/2_suppl/74) and has two stages (i) the prevalence of <i>P. falciparum</i> in the general population to the prevalence in primigravidae and (ii) the prevalence in primigravidae to indirect malaria neonatal mortality. 
 
 
 
