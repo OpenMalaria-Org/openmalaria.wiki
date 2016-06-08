@@ -89,15 +89,15 @@ For completeness the possible model options (which include bug fixes as well as 
 |CLINICAL_EVENT_SCHEDULER|Use revised clinical and case management model, ClinicalEventScheduler.	Default: use the Tediosi et al case management model (Case management as described in AJTMH 75 (suppl 2) pp90-103), ClinicalImmediateOutcomes.	
 |MUELLER_PRESENTATION_MODEL|Clinical episodes occur in response to a simple parasite density trigger. Default: Use the Ross et al presentation model (Clinical episodes are a stochastic function as described in AJTMH 75 (suppl 2) pp56-62).|
 |TRANS_HET|Simple heterogeneity. Defaults: No heterogeneity. (Transmission) heterogeneity is incompatible with NEGATIVE_BINOMIAL_MASS_ACTION and LOGNORMAL_MASS_ACTION because both try to adjust _EIRFactor and it is not confirmed that the ways they do this is 	compatible.	Allow simple heterogeneity in transmission|
-|COMORB_HET|Allow simple heterogeneity in comorbidity|
+|COMORB_HET|Allow simple heterogeneity in comorbidity |
 |TREAT_HET|Allow simple heterogeneity in treatment seeking|
 |COMORB_TRANS_HET|Allow correlated heterogeneities in transmission and comorbidity|
 |TRANS_TREAT_HET|Allow correlated heterogeneities in transmission and treatment seeking|
 |COMORB_TREAT_HET|Allow correlated heterogeneities comorbidity and treatment seeking|
 |TRIPLE_HET|Allow correlated heterogeneities in transmission, comorbidity and treatment seeking|
 |EMPIRICAL_WITHIN_HOST_MODEL|Selection of within host models. Parasite densities are predicted from an empirical model|
-|MOLINEAUX_WITHIN_HOST_MODEL| Use Molineaux within host model|
-|PENNY_WITHIN_HOST_MODEL|Use Penny infection model.|
+|MOLINEAUX_WITHIN_HOST_MODEL| Use Molineaux within host model |
+|PENNY_WITHIN_HOST_MODEL|Use Penny infection model |
 |MEAN_DURATION_GAMMA|Selection of gamma distribution for Molineaux or Penny within host models. Use Gamma distribution for mean duration (Molineaux model)|
 |FIRST_LOCAL_MAXIMUM_GAMMA|Use Gamma distribution for first local maximum (Molineaux model)|
 |PARASITE_REPLICATION_GAMMA|Use Gamma distribution for first local maximum (Molineaux model)|
@@ -109,7 +109,7 @@ For completeness the possible model options (which include bug fixes as well as 
 |VECTOR_LIFE_CYCLE_MODEL|Turn on vector life-cycle model. Allows better larviciding and vector population dynamics modelling. Requires vector model.|
 |VECTOR_SIMPLE_MPD_MODEL|Turn on the simple mosquito population dynamics model (simpler version of life-cycle model). Requires vector model.|
 |MOLINEAUX_PAIRWISE_SAMPLE|Sample case-specific densities P*c and P*m as a pair from one of the 35 patient records.|
-|VIVAX_SIMPLE_MODEL|Use a simple Vivax model instead of Falciparum.	See "Individual-Based Model for Plasmodium vivax", Ross, Briet|Hardy, Chitnis (unpublished?). |
+|VIVAX_SIMPLE_MODEL|Use a simple vivax model instead of falciparum. In preparation.	 |
 |PROPHYLACTIC_DRUG_ACTION_MODEL|Deprecated|
 |INDIRECT_MORTALITY_FIX|Bug fixes:	Without this, the 5-day case management leaves uncomplicated cases with indirect mortality untreated, and the 1-day case management	forgets to apply indirect mortality if the sickness state doesn't change. This option fixes both bugs (though only one would have any effect, |
 |CFR_PF_USE_HOSPITAL|Potentially a bug-fix: for in-hospital severe malaria patients where treatment fails to clear parasites, enabling this option selects the use of hospital Case-Fatality-Rate (as described in AJTMH supplement); otherwise the community CFR is used (old model behaviour, whether a bug or intended behaviour). This is disabled by default since model parameters have been fitted with this disabled. New models could be fit with the option enabled.|
