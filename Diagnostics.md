@@ -86,5 +86,3 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
 ![img/graphs/RDT_model_correlation.png](img/graphs/RDT_model_correlation.png)
 
-
-Documentation of available branching nodes in these trees can be found in the generated schema documentation under `→ scenario → healthSystem → DecisionTree5Day → treeUCOfficial` ([link for version 34](https://github.com/SwissTPH/openmalaria/wiki/schema-34#elt-treeUCOfficial).
