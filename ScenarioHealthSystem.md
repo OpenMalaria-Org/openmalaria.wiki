@@ -5,7 +5,7 @@
 Model specifications are required for:
 
 1. The [Health System Memory](ScenarioHealthSystem#health-system-memory). 
-1. The [diagnostics](ScenarioHealthSystem#diagnostics) used.
+1. The [diagnostics](Diagnostics#diagnostics) used.
 1. The [effect of treatment](ScenarioHealthSystem#treatment-actions). 
 1. [Case fatality rates and sequelae rates](ScenarioHealthSystem#case-fatality-rates-and-sequelae-rates)
 1. A decision tree on either a [five-day](ScenarioHealthSystem#five-day-timestep-decision-tree) (the usual/default) or [one-day](ScenarioHealthSystem#one-day-timestep-decision-tree) timestep. 
