@@ -26,7 +26,9 @@ IN THIS ORDER:
 </diagnostic>
 ```
 
-where the name of the diagnostic is a string that is used to refer to it elsewhere in the XML (i.e. in the clinical decision tree, the specification of monitoring options, and/or in test-and-treat interventions). A diagnostic is also used in the context of [neonatal mortality](ModelClinical#direct-and-indirect-mortality), where the probability of death depends on the prevalence in the population of child-bearing age.
+where the name of the diagnostic is a string that is used to refer to it elsewhere in the XML (i.e. in the clinical decision tree, the specification of monitoring options, and/or in test-and-treat interventions). A diagnostic is also used in the context of [neonatal mortality](ModelClinical#direct-and-indirect-mortality), where the probability of death depends on the prevalence in the population of child-bearing age. The neonatal diagnostic does need to be mentioned in every scenario where it is used. Alternatively, it can use another diagnostic among those listed in the scenario's diagnostics section, or it can be omitted (then it uses the monitoring diagnostic).
+
+
 
 The parasite density units refers to the methodology used to determine densities (for comparison with the nominal cut-off density of the diagnostic).  This may take values: "Other","Garki", or "Malariatherapy". Parasite densities, as estimated according to standard microscopy methods (counting against 200 leucocytes),  the Garki method(counting the proportion of microscopy fields positive for parasites), and as derived from Malariatherapy data(counting the number of parasites seen in a large number of microscopy fields) are not equivalent. Internally, a "bias" factor is used to convert values estimated by one methods to values comparable with another (see AJTMHv75 supplement 2 pp20-21). If the is option not specified, "Other" is assumed, unless the GARKI_DENSITY_BIAS model option is used, in which case "Garki" must be specified.
 
