@@ -207,26 +207,7 @@ The model section, (excluding here the "human" and "parameters" sections, looks 
 
 
 
-Diagnostic testing
-
-In OpenMalaria, when a person has both a non-malarial fever and a malarial fever at the same time in a time step, (s)he is counted as having a malarial fever, and not (also) as having a non-malarial fever.
-If (s)he has a non-malarial fever and is treated, and has another fever within the health system memory period, and if this one is treated as well, it is recorded as a second line treatment.
-
-These fevers then are treated like malarial fevers in the health system module, on a 5 day time-step basis. There is no prophylactic effect (drug tails). 
-This corresponds to a system where there is no diagnostic testing and only presumptive treatment. All three categories of fevers (fevers without parasites, fevers with incidental parasites, and malarial fevers) have an equal probability of being treated.
-
-If we want to introduce diagnostic testing in the five-day timestep model, (apart from the drug tails) we would want to model a system where fevers without parasites are not treated (but where fevers with incidental parasites, and malarial fevers are treated).
-Just excluding non-malarial fevers from the model (the current default) does not simulate the fevers with incidental parasitaemia that would get treatment.
-
-For the modeling of treatment with diagnostic testing, since there are currently no drug-tails in the five-day time step, we could simply include non-malarial fevers, since the drug regimens administered to non-parasitaemic fever patients have zero effect other than their costs.
-The number of diagnostic tests would be equal to the number of treatments monitored in OpenMalaria.
-The number of treatments distributed will have to be calculated using the parasite prevalence (in each time step), the number of malarial fevers, the number of non-malarial fevers, and the number of diagnostic tests (called nTreatment).
-This number is equal to the number of diagnostic tests minus the number of tests in non malarial fever that do not have accidental parasitaemia. 
-The number of negative diagnostic tests, D[3] in the branching process below, is calculated by making use of a branching process (see NonMalarialFevers.pptx).
-
-I think that the (only) trouble with this solution is that it requires taking surveys every 5-day timestep, because of possibly changing prevalence of patent parasitaemia (and this can make the output file very large). Maybe it is possible to track the number of negative tests as a new outcome measure in OpenMalaria?
-For some applications (e.g. costing of diagnostic testing), non-malarial fever must be simulated.
-Age-based incidence of non-malarial fever, is modeled using age-specific incidence data as follows:
+An alternative, simpler, set of age-specific incidence rates of non-malarial fever, (derived from a meta-analysis of multiple studies) is as follows:
 
 | **Age-group**| **All fever pppy**| **Estimated non-malarial fevers pppy**|
 |:-------------|:------------------|:--------------------------------------|
@@ -239,7 +220,7 @@ Age-based incidence of non-malarial fever, is modeled using age-specific inciden
 
 _Table: Estimated incidence of non-malarial fevers. Source: Incidence of non-malarial fever in various age-groups and epidemiological settings, Allan Schapira, 8/12/2009._
 
-In order to transform this into a continuous function for frequency given age, we interpolate linearly on the data-points generated as follows:
+In order to transform any such dataset into a continuous function for frequency given age, we interpolate linearly on the data-points generated as follows:
 1.	For each age group, add a data point centred on the age axis with frequency as given in the age group.
 2.	Add data points at ages 0 and infinity, taking frequency from that of the youngest and oldest age groups.
 We model the incidence of non-malarial fever as an interpolated linear function. Non-malarial fevers can only start at a given time point if it has been determined that a malarial fever is not starting at that time point. If both a non-malarial fever and a malarial fever occur within the health system memory, only the malaria episode is reported.
