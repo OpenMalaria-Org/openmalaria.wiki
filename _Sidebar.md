@@ -17,6 +17,7 @@
 - [Pharmacology data](ScenarioPharmacology)
 - [Drug (PKPD) action](ModelDrug)
 - [Drug resistance](DrugResistanceGenotypes)
+- [Diagnostics](Diagnostics)
 - [Decay of intervention effects](ModelDecayFunctions)
 - [Pseudo-interventions and related functionality](ModelIntervMisc)
 - [Deprecated intervention specifications](InterventionsDeprecated)
