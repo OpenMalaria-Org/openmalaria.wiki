@@ -13,7 +13,7 @@ Model specifications are required for:
 Depending on the options used, clinical and parasitological outcomes may depend on the models for [drug action](ModelDrug), pathogenesis, and [within-host dynamics](ModelWithinHost).
 
 ### Notation ###
-
+  
 From the [Glossary](Terminology):
 
   * event -- an occurrence without measurable duration. This can be a bout in the five-day time step model since the whole bout occurs on a single time step, but in the one-day time step model an event is strictly a state-change.
