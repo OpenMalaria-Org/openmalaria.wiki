@@ -37,19 +37,6 @@ Non-malarial fevers can be simulated to account for co-incidental parasitaemia b
 
 Non-malaria fevers are simulated as events with a defined age incidence.     
 
-For now, I have used the Kilombero Malaria Project data described in Smith et al., 1995 "Is fever a good sign for clinical malaria", focusing only on axillary temperature, and combining this data with the malaria attributable fraction (MAF) from the same paper to calculate the incidence of non-malarial fever (NMF), attached (kmpfeverFinalsummary.xlsx).
-This ignores all the non-elevated temperature related illness which could also lead to treatment seeking (the point of that paper), but since in OpenMalaria, we also only look at fever as a symptom triggering malaria treatment seeking, this seems balanced to me. 
-I then fit a smoothing spline through the data to obtain age-incidence.
-#Rcode##
-data<-read.csv("Z:/Projects/Active/3567_Malaria Modelling_Smith/3. Data & Analysis/Documentation for OpenMalaria/wiki/NonMalarialFevers/kmpfever2.csv")
-ss.res <- smooth.spline(x=data$AGE+0.5, y=data$INCNMF, w=data$TOTAL, df=7)
-ss.res
-smooth<-predict(ss.res, x=c(0,c(0:89)+0.5, 90))
-smooth
-plot(smooth$x, smooth$y, type="l", ylim=c(0, 0.1))
-points(x=data$AGE, y=data$INCNMF)
-#########
-
 In OpenMalaria, the way to specify the age-incidence is a bit convoluted and works as follows: It takes the average age between two lower bounds on consecutive lines, and assigns the value of the first line. This is then subsequently interpolated linearly. The below example generates four points: one at c(0,0.7076), at c(2.5,0.8538),at c(7.5,1.0), and at c(10,0), and there is an additional point at c(50, 0), where 50 is midway between 10 and 90, the maximum age.
 
 <incidence>
@@ -90,6 +77,20 @@ for(j in 1:length(smooth$x)){
 text<-paste(text.res, collapse="\n")
 writeChar(paste(as.character(text), sep=""), "C:/Users/briet/Desktop/WorkFV/kmpfever3.xml", useBytes = TRUE, eos=NULL)
 ################3
+For now, I have used the Kilombero Malaria Project data described in Smith et al., 1995 "Is fever a good sign for clinical malaria", focusing only on axillary temperature, and combining this data with the malaria attributable fraction (MAF) from the same paper to calculate the incidence of non-malarial fever (NMF), attached (kmpfeverFinalsummary.xlsx).
+This ignores all the non-elevated temperature related illness which could also lead to treatment seeking (the point of that paper), but since in OpenMalaria, we also only look at fever as a symptom triggering malaria treatment seeking, this seems balanced to me. 
+I then fit a smoothing spline through the data to obtain age-incidence.
+
+#Rcode##
+data<-read.csv("Z:/Projects/Active/3567_Malaria Modelling_Smith/3. Data & Analysis/Documentation for OpenMalaria/wiki/NonMalarialFevers/kmpfever2.csv")
+ss.res <- smooth.spline(x=data$AGE+0.5, y=data$INCNMF, w=data$TOTAL, df=7)
+ss.res
+smooth<-predict(ss.res, x=c(0,c(0:89)+0.5, 90))
+smooth
+plot(smooth$x, smooth$y, type="l", ylim=c(0, 0.1))
+points(x=data$AGE, y=data$INCNMF)
+#########
+
 
 The model section, (excluding here the "human" and "parameters" sections, looks then as follows for schema 30:
 
