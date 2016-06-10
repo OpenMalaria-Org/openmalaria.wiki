@@ -26,7 +26,7 @@ The "healthSystemMemory" parameter specifies the duration of the period for whic
 
 ## Diagnostics ##
 
-The same (or different) diagnostics can be specified for use in case management, monitoring of survey outputs and test-and-treat interventions. The description of diagnostic tests (in the `<diagnostics>` element of the XML) is [here](Diagnostics).
+The same (or different) diagnostics can be specified for use in case management, monitoring of survey outputs and test-and-treat interventions. A description of diagnostic tests (in the `<diagnostics>` element of the XML) can be found [here](Diagnostics#diagnostics).
 
 ## Treatment actions ##
 
