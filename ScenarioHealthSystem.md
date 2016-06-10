@@ -26,7 +26,9 @@ The "healthSystemMemory" parameter specifies the duration of the period for whic
 
 ## Diagnostics ##
 
-Diagnostics are specified in the `<diagnostics>` element of the XML.  This comprises a list of all the different diagnostic tests used in the simulation, including those used in case management, in the monitoring of survey outputs and in test-and-treat interventions. It has the syntax: 
+The same (or different) diagnostics can be specified for use in case management, monitoring of survey outputs and test-and-treat interventions. The description of diagnostic tests (in the `<diagnostics>` element of the XML) entails specifying parameters that determine both the specificity and sensitivity.  If a diagnostic is specified for use in case management, it will be applied to those simulated fevers for which treatment is sought. The model option for non-malaria fevers needs to be activated to ensure correct simulation of treatment of incidental parasitaemia, and tracking of numbers of diagnostic tests.    
+
+The `<diagnostics>` element comprises a list of all the different diagnostic tests used in the simulation, including those used in case management, in the monitoring of survey outputs and in test-and-treat interventions. It has the syntax: 
 
 ```xml
 <diagnostics>
@@ -34,8 +36,7 @@ IN THIS ORDER:
 | ( <diagnostic ... /> )*
 </diagnostics>
 ```
-
-The same (or different) diagnostics can be specified for use in case Management, monitoring of survey outputs and test-and-treat interventions. The different diagnostic tests in the list (each corresponding to a different `<diagnostic ... />` sub-element) may represent rapid diagnostic tests (RDTs), polymerase chain reaction (PCR) tests, microscopy, or any other real or hypothetical test.  The Syntax 
+The different diagnostic tests in the list (each corresponding to a different `<diagnostic ... />` sub-element) may represent rapid diagnostic tests (RDTs), polymerase chain reaction (PCR) tests, microscopy, or any other real or hypothetical test.  The Syntax 
 
 The syntax for these sub-elements is: 
 
