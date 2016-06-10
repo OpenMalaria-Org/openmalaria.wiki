@@ -10,7 +10,7 @@ IN THIS ORDER:
 | ( <diagnostic ... /> )*
 </diagnostics>
 ```
-The different diagnostic tests in the list (each corresponding to a different `<diagnostic ... />` sub-element) may represent rapid diagnostic tests (RDTs), polymerase chain reaction (PCR) tests, microscopy, or any other real or hypothetical test.  The Syntax 
+The different diagnostic tests in the list (each corresponding to a different `<diagnostic ... />` sub-element) may represent rapid diagnostic tests (RDTs), polymerase chain reaction (PCR) tests, microscopy, or any other real or hypothetical test.  
 
 The syntax for these sub-elements is: 
 
