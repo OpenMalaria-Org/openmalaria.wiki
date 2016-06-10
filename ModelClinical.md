@@ -31,7 +31,7 @@ episode having occurred. The model, described in [Ross et al 2006](http://www.aj
 
 
 
-### Non malarial fevers and diagnostic testing ###
+### Non malarial fevers ###
 
 Non-malarial fevers can be simulated to account for co-incidental parasitaemia being treated. Without non-malarial fevers, only malarial fevers trigger treatment. 
 
