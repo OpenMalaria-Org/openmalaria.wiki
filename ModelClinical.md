@@ -52,47 +52,25 @@ The incidence 'value' is the probability per 5-day time step of having one or mo
 
 Daily prevalence of fever needs to be converted into 1-day time step incidence of fever, and then 5-day time step incidence of fever.
 
-The assumption I make is that the daily incidence of fever bouts that have the possibility of triggering treatment that day is the same as the 'point' prevalence of fever. 
+The assumption made is that the daily incidence of fever bouts that have the possibility of triggering treatment that day is the same as the 'point' prevalence of fever. 
 I prefer to use the term 'fever bout' as an uninterrupted period of time with temperature above a threshold (of say 37.5 C), over the term 'fever episode', if this is similar to malaria episode, which could comprise of a set of bouts due to the same aetiology. Note that this is slightly different from: A bout of illness: An uninterrupted set of days during which a patient is considered, or considers himself or herself to be ill for at least part of each day (Crowell et al., 2013  http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3585385/table/pone-0057297-t001/)
 
 This assumption is perhaps quite bold.
  
-In the cross sectional data, the temperature is taken once (at some point during the day), and the person is declared as febrile or not. If a fever bout lasts less than a day, it is of course well possible that the fever bout is missed. Perhaps the shorter bouts are less likely to trigger treatment anyway? I am not aware of any data on the length of bouts of any non-malarial fevers.
+In the cross sectional data, the temperature is taken once (at some point during the day), and the person is declared as febrile or not. If a fever bout lasts less than a day, it is of course well possible that the fever bout is missed. Perhaps the shorter bouts are less likely to trigger treatment anyway, but we not aware of any data on the length of bouts of any non-malarial fevers.
  
-I think this assumption I make is similar in the malaria therapy data used in OpenMalaria (I don't think there are records of temperature throughout the day for the entire period, but I may be wrong), on the basis of which it is decided whether the patient was febrile or not that day. In OpenMalaria, per day, one parasite density is sampled per person, and calculated whether it is high enough to cause a fever that day.
-If malarial fever bouts last roughly as long as non-malarial fever bouts, is the error in the assumption comparable? 
+This assumption is similar in the malaria therapy data used in OpenMalaria, on the basis of which it is decided whether the patient was febrile or not that day. In OpenMalaria, per day, one parasite density is sampled per person, and calculated whether it is high enough to cause a fever that day.
+If malarial fever bouts last roughly as long as non-malarial fever bouts, the error in the assumption might be comparable. 
 In the five-day time step, five parasite densities are sampled and the highest taken to calculate if there is a malarial fever (at least one) that time-step.
 
 In order to convert the daily incidence of non-malarial fever to 5-day time step incidence of having at least one fever per 5-day time step (that could trigger treatment similarly to malarial fevers), we can not simply multiply the incidence by five, but must calculate it as 5-day probability of a NMF triggering treatment = 1-(1-dailyProbNMF)^5, assuming that every day with the non-malarious illness has the same probability of being febrile.
 
-
-#R code to prepare xml snippet for incidence:##########
-out<-c(0,c(0:89)+0.5, 90)
-age<-c(0,0,1:90)
-cbind(age, out)
-text.res<-array(dim=c(length(smooth$x)))
-for(j in 1:length(smooth$x)){
-	text.res[j]<-paste("		<group lowerbound=\"",age[j], "\" value=\"", 1-(1-smooth$y[j])^5, "\"/>", sep="")
-}
-text<-paste(text.res, collapse="\n")
-writeChar(paste(as.character(text), sep=""), "C:/Users/briet/Desktop/WorkFV/kmpfever3.xml", useBytes = TRUE, eos=NULL)
-################3
-For now, I have used the Kilombero Malaria Project data described in Smith et al., 1995 "Is fever a good sign for clinical malaria", focusing only on axillary temperature, and combining this data with the malaria attributable fraction (MAF) from the same paper to calculate the incidence of non-malarial fever (NMF), attached (kmpfeverFinalsummary.xlsx).
-This ignores all the non-elevated temperature related illness which could also lead to treatment seeking (the point of that paper), but since in OpenMalaria, we also only look at fever as a symptom triggering malaria treatment seeking, this seems balanced to me. 
-I then fit a smoothing spline through the data to obtain age-incidence.
-
-#Rcode##
-data<-read.csv("Z:/Projects/Active/3567_Malaria Modelling_Smith/3. Data & Analysis/Documentation for OpenMalaria/wiki/NonMalarialFevers/kmpfever2.csv")
-ss.res <- smooth.spline(x=data$AGE+0.5, y=data$INCNMF, w=data$TOTAL, df=7)
-ss.res
-smooth<-predict(ss.res, x=c(0,c(0:89)+0.5, 90))
-smooth
-plot(smooth$x, smooth$y, type="l", ylim=c(0, 0.1))
-points(x=data$AGE, y=data$INCNMF)
-#########
+Using Kilombero Malaria Project data described in Smith et al., 1995 "Is fever a good sign for clinical malaria", focusing only on axillary temperature, and combining this data with the malaria attributable fraction (MAF) from the same paper to calculate the incidence of non-malarial fever (NMF), a parameterization was made.
+This ignores all the non-elevated temperature related illness which could also lead to treatment seeking (the point of that paper), but since in OpenMalaria, we also only look at fever as a symptom triggering malaria treatment seeking, this seems balanced. 
+A smoothing spline was fit through the data to obtain age-incidence.
 
 
-The model section, (excluding here the "human" and "parameters" sections, looks then as follows for schema 30:
+The model section (excluding here the "human" and "parameters" sections), looks as follows for schema 30:
 
 	<model>
 		<ModelOptions>
