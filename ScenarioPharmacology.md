@@ -342,6 +342,34 @@ Some examples (t values taken from the integration and measured in days):
     t: 0.0495134    fP: 27.6       fM: 27.6
     t: 0.0754866    fP: 27.6       fM: 27.6
 
+#### Specification of PD parameters
+
+The PD parameters of a drug are specified within the <drug> element. Each <drug> element must contain one <PD> element, which in turn specifies one or more <phenotype> elements. In the simple case where spread of drug resistance is not being simulated, only a single <phenotype> element is needed.
+(When spread of drug resistance is simulated the parasite locus involved in resistance must be indicated and there must be multiple phenotypes identifed by names with different PD. <restriction> elements are then required to link the specific PD to the associated allele.) 
+
+```xml
+<PD
+  [ locus=string ]
+<phenotype
+  [ name=string ]
+  >
+IN THIS ORDER:
+| ( <restriction ... /> )*
+|   <max_killing_rate ... /> 
+|   <IC50 ... /> 
+|   <slope ... /> 
+</phenotype>
+</PD>
+```
+
+The other PD parameters, which are required, are:
+
+|  XML element | Symbol | Name          |  Units | Description   | 
+|:-------------|:-------|:------------- |:------ |:------------- |
+| `<max_killing_rate>` | k1  | Maximum killing rate |   |             | 
+| `<IC50>` | IC50  | IC50  |   | Drug concentration at which half the maximum killing rate is achieved |
+| `<slope>` | n  | slope |  | Slope of effect curve   |   |
+
 ## Drug resistance ##
 
 When explicit PK/PD modeling is implemented, the parasite population can be divided into [multiple genotypes](DrugResistanceGenotypes) with different drug resistance phenotypes, for modeling of the spread of drug resistance and its effects.
