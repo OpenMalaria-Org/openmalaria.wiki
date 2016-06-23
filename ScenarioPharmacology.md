@@ -155,6 +155,50 @@ The option to choose which PK model to use for each drug was added in version 34
 For definitions of the PK/PD parameters see the following [reference](schema-33#elt-drug).
 Pharmacokinetic/pharmacodynamic (PK/PD) parameters for specific drugs can be found in the pharmacology library. 
 
+#### General specification of PK parameters
+
+In general, the PK parameters of a drug are specified within the <drug> element. Each <drug> element must contain one <PK> element.
+
+```xml
+<PK>
+IN THIS ORDER:
+|   <negligible_concentration ... /> 
+| EXACTLY ONE OF:
+| |   <half_life ... /> 
+| | IN THIS ORDER:
+| | |   <k ... /> 
+| | |   <m_exponent ... /> 
+| [ <k_a ... /> ]
+| [ <conversion ... /> ]
+|   <vol_dist ... /> 
+| [ <compartment2 ... /> ]
+| [ <compartment3 ... /> ]
+</PK>
+```
+
+where the PK parameters are:
+
+|  XML element | Symbol | Name          |  Units | Description   | 
+|:-------------|:-------|:------------- |:------ |:------------- |
+| `<negligible_concentration>` |   | Concentration at which negligible | Concentration below which drug's effects are deemed negligible and can
+be removed from simulation |             | 
+| `<half_life>` |   | drug half-life |   | Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
+and m_exponent.
+ |
+| `<k>` | k  |  |  | Constant or distribution associated with elimination rate (k)   | Variable used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
+the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t). If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
+ |
+| `<m_exponent>` | n  |  |  | Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
+| `<k_a>` | n  | slope |  | Constant or distribution used for absorption rate  |   |
+| `<vol_dist>` | n  | slope |  | Volume of Distribution   |   |
+| `<compartment2>` | n  | slope |  | Volume of Distribution   |   |
+| `<compartment3>` | n  | slope |  | Volume of Distribution   |   |
+| `<vol_dist>` | n  | slope |  | Volume of Distribution   |   |
+
+
+
+
+
 #### One-compartment PK model ####
 
 A drug with a one-compartment PK model can be specified as follows:
