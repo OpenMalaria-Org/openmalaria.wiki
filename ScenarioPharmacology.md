@@ -142,18 +142,12 @@ It is also possible to delay all doses relative to a standard schedule by some n
 
 ### PK models ###
 
-The specific PK/PD drug description depends on the structural PK model for the drug, which can be chosen from one of three PK models (described below). 
+The specific PK/PD drug description depends on the structural PK model for the drug.  From v34 this can be chosen from any of the following: 
 
-
-The methodology required to simulate a one-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) is described in [Winter & Hastings (2011)](http://aac.asm.org/content/55/7/3380.full.pdf+html). 
-The methodology required to simulate a one-compartment absorption-conversion PK model was described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). It allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
-The methodology required to simulate a three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
-Note a two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
-
-
-The option to choose which PK model to use for each drug was added in version 34 (previous versions include include a one-compartment PK model only). A drugs PK structure can now (i.e. v34+) be described using either a one-compartment PK model, a three-compartment PK model or a one compartment absorption-conversion PK model.
-For definitions of the PK/PD parameters see the following [reference](schema-33#elt-drug).
-Pharmacokinetic/pharmacodynamic (PK/PD) parameters for specific drugs can be found in the pharmacology library. 
+1. One-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) [Winter & Hastings (2011)](http://aac.asm.org/content/55/7/3380.full.pdf+html). 
+2. One-compartment absorption-conversion PK model as described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). This allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
+3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
+4. A two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
 #### General specification of PK parameters
 
@@ -178,26 +172,21 @@ IN THIS ORDER:
 
 where the PK parameters are:
 
-|  XML element | Symbol | Name          |  Units | Description   | 
-|:-------------|:-------|:------------- |:------ |:------------- |
-| `<negligible_concentration>` |   | Concentration at which negligible | Concentration below which drug's effects are deemed negligible and can
-be removed from simulation |             | 
-| `<half_life>` |   | drug half-life |   | Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
+*  `negligible_concentration` Concentration below which drug's effects are deemed negligible and can be removed from simulation
+*  `half_life` Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
 and m_exponent.
- |
-| `<k>` | k  |  |  | Constant or distribution associated with elimination rate (k)   | Variable used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
+*  `k` Constant or distribution associated with elimination rate (k) used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
 the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t). If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
- |
-| `<m_exponent>` | n  |  |  | Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
-| `<k_a>` | n  | slope |  | Constant or distribution used for absorption rate  |   |
-| `<vol_dist>` | n  | slope |  | Volume of Distribution   |   |
-| `<compartment2>` | n  | slope |  | Volume of Distribution   |   |
-| `<compartment3>` | n  | slope |  | Volume of Distribution   |   |
-| `<vol_dist>` | n  | slope |  | Volume of Distribution   |   |
+*  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
+*  `k_a` Constant or distribution used for absorption rate. Not allowed for one compartment models, but required for two and three compartment models and one compartment with conversion model (for the parent drug
+only)
+*  `conversion` 
+*  `vol_dist` Volume of Distribution
+*  `compartment2`
+*  `compartment3`
 
-
-
-
+Pharmacokinetic/pharmacodynamic (PK/PD) parameter values for specific drugs can be found in the pharmacology library. 
+For more documentation of these parameters is given below and in the [automatically generated documentation](schema-36#elt-drug).
 
 #### One-compartment PK model ####
 
