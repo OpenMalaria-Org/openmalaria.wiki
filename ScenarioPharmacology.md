@@ -344,12 +344,11 @@ Some examples (t values taken from the integration and measured in days):
 
 #### Specification of PD parameters
 
-The PD parameters of a drug are specified within the <drug> element. Each <drug> element must contain one <PD> element, which in turn specifies one or more <phenotype> elements. In the simple case where spread of drug resistance is not being simulated, only a single <phenotype> element is needed.
-(When spread of drug resistance is simulated the parasite locus involved in resistance must be indicated and there must be multiple phenotypes identifed by names with different PD. <restriction> elements are then required to link the specific PD to the associated allele.) 
+The PD parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one <PD> element, which in turn specifies one or more `<phenotype>` elements. In the simple case where spread of drug resistance is not being simulated, only a single `<phenotype>` element is needed.
+(When spread of drug resistance is simulated the parasite locus involved in resistance must be indicated and there must be multiple phenotypes identifed by name with different PD parameters. `<restriction>` elements are then required to link the specific PD parameter set to the associated allele.) 
 
 ```xml
-<PD
-  [ locus=string ]
+<PD [ locus=string ] >
 <phenotype
   [ name=string ]
   >
