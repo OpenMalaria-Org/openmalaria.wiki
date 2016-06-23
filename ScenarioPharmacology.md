@@ -162,6 +162,92 @@ To model artemether (AR) with the active metabolite DHA, the PK element would ha
   </drug>
 ```
 
+Drug factor calculation for conversion model (and multiple independent drugs)
+===========
+
+This describes how drug killing/survival factors are handled in OpenMalaria.
+
+
+Combining factors from independent drugs
+-----------------
+
+If multiple drugs ever act independently and simultaneously, OpenMalaria will
+track each drug separately. In order to calculate a combined killing factor, OM
+instead calculates the survival factor (one minus the killing factor) for each
+drug, then multiplies these.
+
+Where immunity impedes parasite growth as an immunity model external from the
+parasite growth model, a survival factor is calculated and multiplied with the
+drug survival factor.
+
+
+Combining factors from the conversion model
+--------------
+
+The killing factor is calculated from the parent-metabolite
+conversion model by taking the maximum killing factor from each drug. 
+
+Given factors `fP(t)` and `fM(t)` at time `t`, where a `P` suffix denotes the
+parent drug and `M` the metabolite,
+
+    fP(t) = (VP * cP(t) ^ nP) / (cP(t) ^ nP + KnP)
+    fM(t) = (VM * cM(t) ^ nM) / (cM(t) ^ nM + KnM)
+
+(where V is the max killing rate, c(t) the concentration and `Kn = IC50^n`).
+
+OpenMalaria calculates the survival factor for some duration as:
+
+    exp( -intg[ max(fP(t), fM(t)) ] )
+
+this is slightly different from:
+
+    exp( -max( intg[fP(t)], intg[fC(t)] ) )
+
+(the version used by Kay et al ) but leads to very similar results and is presumably more computationally efficient because only one 
+
+numerical integration is required. The duration over which this is calculated may be less than the length of a time step in OpenMalaria 
+
+(in the case that drugs are medicated within the time step); in this case the derived factor is taken as the product
+of the factors for each duration.
+
+From the values for``fP(t)` and `fM(t)` it is evident that the metabolite's factor is usually dominant, however very early on the parent's factor is dominant.
+Some examples (t values taken from the integration and measured in days):
+
+    t: 0.5  fP: 9.20111e-16        fM: 6.45989e-09
+    t: 0.025446     fP: 27.6       fM: 27.6
+    t: 0.974554     fP: 2.75989e-41        fM: 9.48623e-30
+    t: 0.129234     fP: 27.5905    fM: 27.5999
+    t: 0.870766     fP: 1.05425e-35        fM: 3.55206e-25
+    t: 0.297077     fP: 7.54448e-05        fM: 2.82587
+    t: 0.702923     fP: 1.12215e-26        fM: 8.59868e-18
+    t: 0.00427231   fP: 27.6       fM: 27.5976
+    t: 0.995728     fP: 2.00495e-42        fM: 1.10585e-30
+    t: 0.0675678    fP: 27.6       fM: 27.6
+    t: 0.932432     fP: 5.08541e-39        fM: 6.81698e-28
+    t: 0.206956     fP: 4.4491     fM: 27.549
+    t: 0.793044     fP: 1.59612e-31        fM: 9.38058e-22
+    t: 0.396108     fP: 3.56035e-10        fM: 0.000199352
+    t: 0.603892     fP: 2.37787e-21        fM: 1.89258e-13
+    t: 0.25 fP: 0.0256563  fM: 25.1034
+    t: 0.012723     fP: 27.6       fM: 27.6
+    t: 0.487277     fP: 4.44757e-15        fM: 2.30648e-08
+    t: 0.0646172    fP: 27.6       fM: 27.6
+    
+    t: 0.0625       fP: 27.6       fM: 27.6
+    t: 0.00318076   fP: 27.6       fM: 27.5833
+    t: 0.121819     fP: 27.5962    fM: 27.6
+    t: 0.0161543    fP: 27.6       fM: 27.6
+    t: 0.108846     fP: 27.5992    fM: 27.6
+    t: 0.0371347    fP: 27.6       fM: 27.6
+    t: 0.0878653    fP: 27.5999    fM: 27.6
+    t: 0.000534039  fP: 27.6       fM: 0.0809831
+    t: 0.124466     fP: 27.5947    fM: 27.6
+    t: 0.00844597   fP: 27.6       fM: 27.6
+    t: 0.116554     fP: 27.598     fM: 27.6
+    t: 0.0258695    fP: 27.6       fM: 27.6
+    t: 0.0991305    fP: 27.5998    fM: 27.6
+    t: 0.0495134    fP: 27.6       fM: 27.6
+    t: 0.0754866    fP: 27.6       fM: 27.6
 
 
 #### Description of a two- or three-compartment PK model ####
