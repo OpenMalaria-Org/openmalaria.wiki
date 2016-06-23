@@ -168,17 +168,11 @@ Drug factor calculation for conversion model (and multiple independent drugs)
 This describes how drug killing/survival factors are handled in OpenMalaria.
 
 
-Combining factors from independent drugs
------------------
+#### Combining drug factors from independent drugs ####
 
-If multiple drugs ever act independently and simultaneously, OpenMalaria will
-track each drug separately. In order to calculate a combined killing factor, OM
-instead calculates the survival factor (one minus the killing factor) for each
-drug, then multiplies these.
+If multiple drug act independently and simultaneously, each drug is tracked separately. In order to calculate a combined killing factor, the survival factor (one minus the killing factor) is calculated separately for each drug, then these are multiplied to give an overall killing factor.
 
-Where immunity impedes parasite growth as an immunity model external from the
-parasite growth model, a survival factor is calculated and multiplied with the
-drug survival factor.
+Where immunity impedes parasite growth via an immunity model external to the parasite growth model, a survival factor is calculated and multiplied with the drug survival factor.
 
 
 Combining factors from the conversion model
@@ -203,9 +197,7 @@ this is slightly different from:
 
     exp( -max( intg[fP(t)], intg[fC(t)] ) )
 
-(the version used by Kay et al ) but leads to very similar results and is presumably more computationally efficient because only one 
-
-numerical integration is required. The duration over which this is calculated may be less than the length of a time step in OpenMalaria 
+(the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** 
 
 (in the case that drugs are medicated within the time step); in this case the derived factor is taken as the product
 of the factors for each duration.
