@@ -4,7 +4,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
   1. A simple success/failure model in which drug treatment either clears all infections in the host ([`treatSimple`](ScenarioHealthSystem#decisiontree5day-programmable-model) in health system / intervention component) or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available]( )
+  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](blob/develop/test/scenarioKK_20150612.xml).
   
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
@@ -353,8 +353,7 @@ The other PD parameters, which are required, are:
 |  XML element | Symbol | Name          |  Units | Description   | 
 |:-------------|:-------|:------------- |:------ |:------------- |
 | `<max_killing_rate>` | k1  | Maximum killing rate | per day  |             | 
-| `<IC50>` | IC50  | IC50  | mg/l  | Drug concentration at which half the maximum killing rate is achieved. The IC50 can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)).
- |
+| `<IC50>` | IC50  | IC50  | mg/l  | Drug concentration at which half the maximum killing rate is achieved. The IC50 can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)). |
 | `<slope>` | n  | slope |  | Slope of effect curve   |   |
 
 ## Sampling PKPD parameters from log normal distributions (v34+) ##
@@ -373,7 +372,7 @@ where, `mean` is the untransformed mean and `sigma` is the standard deviation pa
 For the parameters `IC50` and `vol_dist` specification of log-normal sampling requires only the addition of the `sigma` parameter, e.g.
 
 ```xml
-<IC50="0.053" sigma="0"/>
+<IC50="0.2" sigma="0.3"/>
 ```
 
 To get an equivalent sample for `k` in R:
