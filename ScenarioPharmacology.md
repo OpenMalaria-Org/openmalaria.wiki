@@ -182,7 +182,7 @@ IN THIS ORDER:
 ```
 
 Some of these parameters are required for only a subset of the four different PK models. 
-More documentation is given below separately for each of the the models.  The [automatically generated documentation](schema-37#elt-drug) also provides additional details.
+More documentation is given below separately for each of the the models.  The [automatically generated documentation](schema-36#-drug-parameters-pk-pd-and-usage) also provides additional details.
 
 #### One-compartment PK model 
 
@@ -209,9 +209,9 @@ Where the PK parameters are:
 *  `half_life` time (in days since dosing) at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life). Alternatively, elimination rate can be explicitly specified via k
 and m_exponent.
 *  `k` Constant or distribution associated with elimination rate (k) used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
-the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t).  Where t is time in days. If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
+the next parameter (an alternative to specifying elimination rate via half_life). The basic form of decay is C(t) = C0 * exp(-λ*t), where t is time in days. If `sigma` > 0, k is sampled per-human from the log-normal distribution (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)).
 *  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.
-*  `vol_dist` Volume of Distribution in litres/kg
+*  `vol_dist` Volume of Distribution in litres/kg. The volume of distribution can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)).
 
 #### One-compartment PK model with drug absorption and conversion ####
 
@@ -295,31 +295,6 @@ while a three-compartment PK model also requires:
 </PK>
 ```
 
-#### Sampling PKPD parameters from log normal distributions (v34+) ####
-
-Note if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
-
-The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes PK parameters for piperaquine when described using a two or three-compartment PK model.
-
-
-In versions 34 and later of OpenMalaria parameter variability per-human can be added to certain PK parameters using the `sigma` (_σ_) parameter. 
-
-If `sigma` is present and greater than 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
-
-#### Sampling the elimination rate `k` (v34+) ####
-
-In versions 34 and later of OpenMalaria it is possible to specify the elimination rate `k` instead of a half-life, and to enable sampling per-human of this parameter (when sigma>0):
-```xml
-<k mean="0.053" sigma="0"/>
-```
-Here, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. To get an equivalent sample in R:
-```
-mean <- 0.053
-sigma <- 0.1
-mu <- log(mean) - sigma*sigma / 2
-hist(rlnorm(10000, mu, sigma), breaks=300)
-```
-
 ### PD models ###
 
 The pharmacodynamic (PD) effects of drugs are captured by calculating drug killing factors (1 - parasite survival), which are applied at each time-step to determine how the parasite density at the next step depends on the drug concentration determined from the PK model.
@@ -377,9 +352,37 @@ The other PD parameters, which are required, are:
 
 |  XML element | Symbol | Name          |  Units | Description   | 
 |:-------------|:-------|:------------- |:------ |:------------- |
-| `<max_killing_rate>` | k1  | Maximum killing rate |   |             | 
-| `<IC50>` | IC50  | IC50  |   | Drug concentration at which half the maximum killing rate is achieved |
+| `<max_killing_rate>` | k1  | Maximum killing rate | per day  |             | 
+| `<IC50>` | IC50  | IC50  | mg/l  | Drug concentration at which half the maximum killing rate is achieved. The IC50 can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)).
+ |
 | `<slope>` | n  | slope |  | Slope of effect curve   |   |
+
+## Sampling PKPD parameters from log normal distributions (v34+) ##
+
+In versions 34 and later of OpenMalaria parameter variability per-human can be added to the following PKPD parameters:
+
+`IC50, k, vol_dist, a12, a21, a13, a31`.
+
+This is achieved using the `sigma` (_σ_) parameter. if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
+For the parameters `k, a12, a21, a13` and `a31` the syntax is as follows:
+
+```xml
+<k mean="0.053" sigma="0.1"/>
+```
+where, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. 
+For the parameters `IC50` and `vol_dist` specification of log-normal sampling requires only the addition of the `sigma` parameter, e.g.
+
+```xml
+<IC50="0.053" sigma="0"/>
+```
+
+To get an equivalent sample for `k` in R:
+```
+mean <- 0.053
+sigma <- 0.1
+mu <- log(mean) - sigma*sigma / 2
+hist(rlnorm(10000, mu, sigma), breaks=300)
+```
 
 ## Drug resistance ##
 
