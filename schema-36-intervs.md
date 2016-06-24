@@ -1029,6 +1029,9 @@ Description of base parameters of the clinical model.
 </maxUCSeekingMemory>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 0
+**Max:** unbounded
 
 Maximum number of timesteps (including first day of case) that an individual with an uncomplicated case of
 malaria will remember he/she was sick before resetting. 
@@ -1041,6 +1044,9 @@ malaria will remember he/she was sick before resetting.
 </uncomplicatedCaseDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
 
 Fixed length of an uncomplicated case of malarial or non-malarial
 sickness (from treatment seeking until return to life-as-usual).
@@ -1054,6 +1060,9 @@ Usually 3.
 </complicatedCaseDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
 
 Fixed length of a complicated or severe case of malaria
 (from treatment seeking until return to life-as-usual).
@@ -1066,6 +1075,9 @@ Fixed length of a complicated or severe case of malaria
 </complicatedRiskDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
 
 Number of days for which humans are at risk of death during a severe
 or complicated case of malaria. Cannot be greater than the duration
@@ -1079,6 +1091,9 @@ of a complicated case or less than 1 day.
 </dailyPrImmUCTS>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 It is sometimes desirable to model delays to treatment-seeking in
 uncomplicated cases. While treatment of drugs can be delayed within
@@ -1144,6 +1159,9 @@ respectively).
 </prTreatment>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability of a non-malaria fever being treated with an antibiotic
 given that no malaria diagnostic was used but independent of need.
@@ -1211,6 +1229,9 @@ IN THIS ORDER:
 *  [group](#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Base case fatality rate for non-malaria fevers (probability of
 death from a fever requiring antibiotic treatment given that no
@@ -1271,6 +1292,9 @@ Lower bound of age group
 </TreatmentEfficacy>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that treatment would prevent a death (i.e. CFR is
 multiplied by one minus this when treatment occurs).
@@ -1334,6 +1358,9 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Initial cure rate
 
@@ -1441,6 +1468,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0
+**Max:** 1name:P(self-treat)
 
 Probability of self-treatment
 
@@ -1473,6 +1503,9 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Adherence to treatment
 
@@ -1499,6 +1532,9 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Effectiveness of treatment for non-compliant patients
 
@@ -1898,6 +1934,9 @@ Describes what this compliance option represents (e.g.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -1916,6 +1955,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with uncomplicated disease without
 recent history of disease (i.e. first line) will self-treat.
@@ -1936,6 +1978,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -1954,6 +1999,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with severe disease
 obtains appropriate care
@@ -1996,6 +2044,9 @@ effectivenessOnUse=1.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
 
 Chance that a human is determined to be unable to receive liver-stage drug
 treatment. Treatment is neither reported or given for such humans.
@@ -2038,6 +2089,9 @@ A boolean value.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
 
 This feature is deprecated; it is suggested to use the "simple
 treatment" feature configured to clear liver-stage parasites,
@@ -2060,6 +2114,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
 
 Chance that liver-stage drug treatment is effective.
 
@@ -2083,6 +2140,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -2101,6 +2161,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with uncomplicated disease without
 recent history of disease (i.e. first line) will self-treat.
@@ -2121,6 +2184,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -2139,6 +2205,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a patient with severe disease
 obtains appropriate care
@@ -2269,6 +2338,8 @@ An optional piece of documentation attached to this node.
   />
 ```
 #### Documentation (element)
+**Min:** 0
+**Max:** 1
 
 The probability of clearing parasites given access to
 appropriate (hospital) care, for a severe case.
@@ -2438,6 +2509,7 @@ Can be specified in steps (e.g. 1t) or days (e.g. 365d).
   />
 ```
 #### Documentation (type)
+**Units:** Imported cases per thousand people per year
 A time-rate pair.
 ### Attributes
 #### Time of start
@@ -2512,6 +2584,7 @@ IN THIS ORDER:
 *  [timedDeployment](#elt-timedDeployment-4)
 
 #### Documentation (element)
+**Units:** List of elements
 
 Removes all infections from mosquitoes -- resulting in zero EIR to
 humans, until such time that mosquitoes are re-infected and become
@@ -2558,6 +2631,7 @@ IN THIS ORDER:
 *  [intervention](#elt-intervention)
 
 #### Documentation (element)
+**Units:** List of elements
 A list of parameterisations of generic vector host-inspecific interventions.
 # <a name="elt-intervention"></a> intervention
 → [scenario](schema-36#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention)
@@ -2574,6 +2648,7 @@ IN THIS ORDER:
 *  [timed](#elt-timed-2)
 
 #### Documentation (type)
+**Units:** List of elements
 
 An intervention which may have various effects on the vector populations as a whole. (Not host specific.)
 
@@ -2616,6 +2691,9 @@ IN ANY ORDER:
 *  [emergenceReduction](#elt-emergenceReduction)
 
 #### Documentation (type)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Descriptions of the effects of vector interventions with per-species effects.
 
@@ -2638,6 +2716,7 @@ IN THIS ORDER:
 *  [decay](#elt-decay)
 
 #### Documentation (element)
+**Units:** dimensionless
 
 Describe an effect on the increase in the death rate while host
 seeking (mu_vA) due to this intervention.
@@ -2757,6 +2836,7 @@ IN THIS ORDER:
 *  [decay](#elt-decay-2)
 
 #### Documentation (element)
+**Units:** dimensionless
 
 Describe an effect of increased mortality while ovipositing
 due to this intervention. Enter the probability of dying due to
@@ -2873,6 +2953,7 @@ IN THIS ORDER:
 *  [decay](#elt-decay-3)
 
 #### Documentation (element)
+**Units:** dimensionless
 
 Describe an effect on emergence of pupa into adults: this value is the
 proportion of emerging pupa which are killed by this intervention.
@@ -3099,6 +3180,9 @@ Name of the species/subspecies/variant.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** inf
 
 Describes the availiability of a trap to a
 host-seeking mosquito relative to an average
@@ -3690,6 +3774,9 @@ half-life is divided by it).
   />
 ```
 #### Documentation (element)
+**Units:** Positive real
+**Min:** 0.001
+**Max:** 1.00E+06
 
 Measure of variation in vaccine efficacy: efficacy is sampled from
 a beta distribution with efficacyB its beta parameter and its alpha
@@ -3709,6 +3796,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Mean efficacy values before decay (see efficacyB and decay parameter
 descriptions for sampling and decay). The i-th value in this list
@@ -3800,6 +3890,9 @@ Description of bed-net interventions (ITNs, LLINs).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Usage of nets by humans, from 0 to 1.
 
@@ -3824,6 +3917,8 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Holes per annum
+**Min:** 0
 
 The rate at which new holes are made in nets.
 
@@ -3864,6 +3959,8 @@ variance of the log of samples.
   />
 ```
 #### Documentation (element)
+**Units:** Rips per existing hole per annum
+**Min:** 0
 
 Each existing hole has a probability of being ripped bigger according
 to a Poisson process with this rate as (only) parameter.
@@ -3905,6 +4002,8 @@ variance of the log of samples.
   />
 ```
 #### Documentation (element)
+**Units:** none
+**Min:** 0
 
 This factor expresses how important rips are in increasing the hole.
 
@@ -3926,6 +4025,8 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** mg/m²
+**Min:** 0
 
 The insecticide concentration of new nets is Gaussian distributed with
 mean "mu" and a standard deviation "sigma". The standard deviation
@@ -3965,6 +4066,7 @@ The standard deviation of variates.
   />
 ```
 #### Documentation (element)
+**Units:** none
 
 Decay curve for insecticide content of nets. Documentation: see DecayFunction
 type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
@@ -4069,6 +4171,7 @@ half-life is divided by it).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
 
 Specifies the rate at which nets are disposed of over time.
 Documentation: see DecayFunction type or
@@ -4215,6 +4318,9 @@ See also "usage" (proportion of time nets are used by humans).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of net on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4265,6 +4371,7 @@ IN ANY ORDER:
 *  [attacking](#elt-attacking)
 
 #### Documentation (element)
+**Units:** dimensionless
 
 Effect of net on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4283,6 +4390,7 @@ pEnt×pAtt divided by a base factor to normalise the output to
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
 
 pEnt represents the relative probability of entering due to
 ITNs: pEnt = exp(log(P)×p) where P is the insecticide
@@ -4313,6 +4421,7 @@ insecticideScalingFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
 
 pAtt represents the relative probability of attacking a human
 after entering a house due to ITNs (i.e. of feeding/dying vs.
@@ -4336,6 +4445,9 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of net on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4366,6 +4478,9 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of net on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same
@@ -4422,6 +4537,9 @@ function of surviving insecticide content.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Usage of Indoor residual spraying (IRS) interventions, from 0 to 1.
 
@@ -4440,6 +4558,8 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** μg/cm²
+**Min:** 0
 
 The insecticide concentration of IRS (at time of spraying) is
 Gaussian distributed with mean "mu" and a standard deviation "sigma".
@@ -4480,6 +4600,7 @@ The standard deviation of variates.
   />
 ```
 #### Documentation (element)
+**Units:** none
 
 Decay curve for insecticide content of IRS. Documentation: see DecayFunction
 type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
@@ -4609,6 +4730,9 @@ base*(1-propActing) + intervention_factor*propActing.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4642,6 +4766,9 @@ insecticideScalingFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4672,6 +4799,9 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same
@@ -4726,6 +4856,9 @@ wanted, a separate component can be used for each action.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Usage of Generic vector interventions, from 0 to 1.
 
@@ -4876,6 +5009,9 @@ base*(1-propActing) + intervention_factor*propActing.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4898,6 +5034,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4922,6 +5061,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
 
 Effect of IRS on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same

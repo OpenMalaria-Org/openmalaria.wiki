@@ -451,6 +451,8 @@ scenario/diagnostics).
 </surveyTime>
 ```
 #### Documentation (element)
+**Units:** User defined (defaults to steps)
+**Min:** 0
 
 Time of a survey. A report will be made for those measures
 enabled under SurveyOptions. Reported data is either from the
@@ -778,6 +780,7 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
 
 List of age-specific probabilities of sequelae in inpatients,
 during a severe bout of malaria.
@@ -814,6 +817,7 @@ interpolate data points.
 </EIRDaily>
 ```
 #### Documentation (type)
+**Units:** Infectious bites per adult per day
 
 In the non-vector model, EIR is input as a sequence of daily values.
 There must be at least one years' worth of entries (365), and if there
@@ -1058,6 +1062,7 @@ IN THIS ORDER:
 *  [coeffic](#elt-coeffic)
 
 #### Documentation (element)
+**Units:** Infectious bites per adult per day
 
 Seasonality is reproduced from the exponential of a fourier
 series specified by the following coefficients. Note that
@@ -1137,6 +1142,7 @@ generate a smoothed list of daily values.
 </value>
 ```
 #### Documentation (element)
+**Units:** (see "seasonality input" parameter)
 
 Monthly value
 
@@ -1164,6 +1170,7 @@ List should contain 365 entries: 1st January to 31st December.
 </value>
 ```
 #### Documentation (element)
+**Units:** (see "seasonality input" parameter)
 
 Daily value
 
@@ -1219,6 +1226,7 @@ If less than this many mosquitoes remain infected, transmission is interrupted.
   />
 ```
 #### Documentation (element)
+**Units:** Days
 name:Duration of the resting period of the vector (days);
 ### Attributes
 #### Input parameter value
@@ -1234,6 +1242,7 @@ An integer value.
   />
 ```
 #### Documentation (element)
+**Units:** Days
 name:Extrinsic incubation period (days)
 ### Attributes
 #### Input parameter value
@@ -1249,6 +1258,7 @@ An integer value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 Proportion of mosquitoes host seeking on same day as ovipositing
 ### Attributes
 #### Input parameter value
@@ -1264,6 +1274,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Days
 Duration of the host-seeking period of the vector (days)
 ### Attributes
 #### Input parameter value
@@ -1279,6 +1290,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 Probability that the mosquito survives the feeding cycle
 ### Attributes
 #### Input parameter value
@@ -1425,6 +1437,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 The proportion of resting mosquitoes which fed on human blood during the last feed.
 ### Attributes
 #### Input parameter value
@@ -1593,6 +1606,7 @@ at the start of that stage).
   />
 ```
 #### Documentation (element)
+**Units:** Eggs per feeding cycle
 
 The total number of female eggs laid by a female
 mosquito at the conclusion to a feeding cycle.
@@ -1632,6 +1646,8 @@ parameters and with much simpler initialisation.
   />
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
 
 Duration from egg laying to emergence in days.
 
@@ -1649,6 +1665,9 @@ An integer value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
 
 Probability that mosquito survives from the egg being laid to emergence,
 given no resouce limitations (no density constraints).
@@ -1667,6 +1686,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Eggs per feeding cycle
 
 The total number of female eggs laid by a female
 mosquito at the conclusion to a feeding cycle.
@@ -1696,6 +1716,7 @@ IN ANY ORDER:
 *  [mosqProbResting](#elt-mosqProbResting-2)
 
 #### Documentation (element)
+**Min:** 0
 Non human host parameters, per type of host (must
 match up with non-species-specific parameters).
 ### Attributes
@@ -1712,6 +1733,7 @@ Identifier for this category of non-human hosts
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 
 Relative availability of non-human hosts of type i to other
 non-human hosts; the sum of this across all non-human hosts
@@ -1731,6 +1753,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 Probability of mosquito successfully biting host
 ### Attributes
 #### Input parameter value
@@ -1746,6 +1769,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 Probability that the mosquito escapes host and finds a resting place after biting
 ### Attributes
 #### Input parameter value
@@ -1761,6 +1785,7 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
 Probability of mosquito successfully resting after finding a resting site
 ### Attributes
 #### Input parameter value
@@ -2233,6 +2258,8 @@ phenotype, repeat the whole "restriction onLocus..." element.
 </max_killing_rate>
 ```
 #### Documentation (element)
+**Units:** 1/days
+**Min:** 0
 
 k1 — Maximal parasite killing rate.
 
@@ -2246,6 +2273,8 @@ k1 — Maximal parasite killing rate.
 </IC50>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
 
 Half maximal effect concentration. If sigma > 0, the IC50 is
 sampled for each infection from a log-normal distribution with mean
@@ -2270,6 +2299,7 @@ documentation of parent element.
 </slope>
 ```
 #### Documentation (element)
+**Units:** dimensionless
 
 n — Slope of the concentration effect curve
 
@@ -2309,6 +2339,8 @@ IN THIS ORDER:
 </negligible_concentration>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
 
 Concentration below which drug's effects are deemed negligible and can
 be removed from simulation.
@@ -2321,6 +2353,8 @@ be removed from simulation.
 </half_life>
 ```
 #### Documentation (element)
+**Units:** days
+**Min:** 0
 
 Used to calculate elimination rate λ, calculated as
 λ = ln(2) / half_life. The basic form of decay is
@@ -2339,6 +2373,8 @@ and m_exponent.
   />
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Constant used to calculate the elimination rate λ, which
 is calculated as λ = k / (body_mass ^ m_exponent), where
@@ -2393,6 +2429,8 @@ lnorm: log-normal distribution
 </m_exponent>
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Constant used to calculate the elimination rate λ, which
 is calculated as λ = k / (body_mass ^ m_exponent), where
@@ -2415,6 +2453,7 @@ to *both* the elimination and the conversion rates.
   />
 ```
 #### Documentation (element)
+**Min:** 0
 
 Absorption rate parameter. Not allowed for one compartment
 models, but required for two and three compartment models and
@@ -2564,6 +2603,8 @@ metabolite divided by molecular weight of the parent.
 </vol_dist>
 ```
 #### Documentation (element)
+**Units:** l/kg
+**Min:** 0
 
 Volume of Distribution
 
@@ -2605,6 +2646,8 @@ from- a second compartment.
   />
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Absorption rate from the central compartment to the
 first periphery compartment (2). The parameter
@@ -2656,6 +2699,8 @@ lnorm: log-normal distribution
   />
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Absorption rate from the first periphery compartment
 (2) to the central compartment. The parameter
@@ -2724,6 +2769,8 @@ from- a third compartment.
   />
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Absorption rate from the central compartment to the
 second periphery compartment (3). The parameter
@@ -2775,6 +2822,8 @@ lnorm: log-normal distribution
   />
 ```
 #### Documentation (element)
+**Units:** day^-1
+**Min:** 0
 
 Absorption rate from the second periphery compartment
 (3) to the central compartment. The parameter
@@ -3054,6 +3103,9 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
 
 Probability that a non-malaria fever occurs given that no concurrent
 malaria fever occurs.
@@ -3093,6 +3145,9 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0
+**Max:** 1
 
 Probability that a non-malarial fever requires treatment with
 antibiotics (assuming fever is not induced by malaria, although
@@ -3133,6 +3188,9 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0
+**Max:** 1
 
 Probability that a malaria fever needs treatment with
 antibiotics (assuming fever is induced by malaria, although
@@ -3192,6 +3250,9 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
 
 Availability of humans to mosquitoes relative to an adult, categorized by age group
 
@@ -3230,6 +3291,8 @@ IN THIS ORDER:
 *  [group](schema-36-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** kg
+**Min:** 0
 
 By age group data on human weight (mass).
 
