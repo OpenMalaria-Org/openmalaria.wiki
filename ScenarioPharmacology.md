@@ -47,8 +47,7 @@ and to carry out mass drug administration (in this example with drug AL) using a
       </component>
 ```
 
-For this to function, drug-specific [#treatment-schedules], [#dosage-tables], [PK](#PK models) and [PD](#PD models) parameterisations must be specified in the 
-the `<pharmacology>` element. This has the following structure:
+For this to function, drug-specific [treatment schedules](#treatment-schedules), [dosage tables] (#dosage-tables), [PK](#pk-models) and [PD](#pd-models) parameterisations must be specified in the `<pharmacology>` element. This has the following structure:
 
 ```xml
 <pharmacology>
