@@ -4,7 +4,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
   1. A simple success/failure model in which drug treatment either clears all infections in the host ([`treatSimple`](ScenarioHealthSystem#decisiontree5day-programmable-model) in health system / intervention component) or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards): 
+  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available]( )
   
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
@@ -47,7 +47,8 @@ and to carry out mass drug administration (in this example with drug AL) using a
       </component>
 ```
 
-For this to function, drug-specific [treatment schedules](#treatment-schedules), [dosage tables] (#dosage-tables), [PK](#pk-models) and [PD](#pd-models) parameterisations must be specified in the `<pharmacology>` element. This has the following structure:
+For this to function, drug-specific [treatment schedules](#treatment-schedules), [dosage tables] (#dosage-tables), [PK](#pk-models) and [PD](#pd-models) parameterisations must be specified in the 
+the `<pharmacology>` element. This has the following structure:
 
 ```xml
 <pharmacology>
@@ -145,7 +146,7 @@ The specific PK/PD drug description depends on the structural PK model for the d
 
 1. One-compartment PK model, assuming instantaneous absorption, linear elimination and multiple doses (without lag time) [Winter & Hastings (2011)](http://aac.asm.org/content/55/7/3380.full.pdf+html). 
 2. One-compartment absorption-conversion PK model as described in [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151). This allows for absorption of a drug from the gut at a user-defined rate, into the unconverted parent form in the serum where it is either eliminated (unconverted) or converted into an active metabolite form at a user-defined rate. The active metabolite is then eliminated at a user-defined rate.
-3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
+3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) as described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
 4. A two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
 XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/pharmacology) as follows:
@@ -155,13 +156,11 @@ XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available w
 |:-------------|:--------------- |:------------------------------- |:--------------- |:-------------------|
 |artemether    |(available)      | available and recommended       |                 |                    |
 |artesunate    |(available)      | available and recommended       |                 |                    |
-|DHA           |                 |                                 |                 |                    | 
-|chloroquine   |                 |                                 |                 |                    |
-|lumefantrine  |                 |                                 |                 |                    |
-|mefloquine    |                 |                                 |                 |                    | 
-|piperaquine   |                 |                                 |  recommended    | recommended        | 
-
-More documentation of the model parameterisation is given below and in the [automatically generated documentation](schema-36#elt-drug).
+|DHA           |available        |                                 |                 |                    | 
+|chloroquine   |available        |                                 |                 |                    |
+|lumefantrine  |available        |                                 |                 |                    |
+|mefloquine    |available        |                                 |                 |                    | 
+|piperaquine   |(available)      |                                 |  recommended    | recommended        | 
 
 In general, the PK parameters of a drug are specified within the <drug> element. Each <drug> element must contain one <PK> element.
 
@@ -182,7 +181,8 @@ IN THIS ORDER:
 </PK>
 ```
 
-The PK parameters differ depending on the PK model
+Some of these parameters are required for only a subset of the four different PK models. 
+More documentation is given below separately for each of the the models.  The [automatically generated documentation](schema-37#elt-drug) also provides additional details.
 
 #### One-compartment PK model 
 
@@ -205,28 +205,17 @@ A drug with a one-compartment PK model can be specified as follows:
 ```
 
 Where the PK parameters are:
-*  `negligible_concentration` Concentration below which drug's effects are deemed negligible and can be removed from simulation
-*  `half_life` Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
+*  `negligible_concentration` Concentration (mg/l) below which drug's effects are deemed negligible and can be removed from simulation
+*  `half_life` time (in days since dosing) at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life). Alternatively, elimination rate can be explicitly specified via k
 and m_exponent.
-*  `vol_dist` Volume of Distribution
-
-
 *  `k` Constant or distribution associated with elimination rate (k) used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
-the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t). If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
-*  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
-*  `k_a` Constant or distribution used for absorption rate. Not allowed for one compartment models, but required for two and three compartment models and one compartment with conversion model (for the parent drug
-only)
-*  `conversion` 
-
-*  `compartment2`
-*  `compartment3`
-
-
+the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t).  Where t is time in days. If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
+*  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.
+*  `vol_dist` Volume of Distribution in litres/kg
 
 #### One-compartment PK model with drug absorption and conversion ####
 
 Drug absorption and conversion (to an active metabolite) can be incorporated into the one-compartment model by including PK/PD estimates for both the parent drug and active metabolite.
-
 To model artemether (AR) with the active metabolite DHA, the PK element would have the following structure:
 
 ```xml
@@ -254,11 +243,28 @@ To model artemether (AR) with the active metabolite DHA, the PK element would ha
   </drug>
 ```
 
+The parameterisation of the conversion model requires:
+
+* the half-life or k defined as in the simple one compartment model. k may be set to zero for drugs with no direct elimination.
+* k_a the absorption rate; this may be large. This also required for two and three compartment models.
+* A `<conversion>` element for the parent drug.  This contains: 
+    	
+	* A `<metabolite>` element which gives the abbreviation of the metabolite (e.g. "DHA" or "DHA_AR").  The metabolite in turn needs to be specified as a separate drug.
+	The specification of the metabolite includes parameters for the half-life or k (elimination of metabolite) (as for the single compartment model), 
+	but not k_a (absorption rate). It is not possible for the metabolite to itself undergo conversion with the current models.
+	* `<rate>` is the rate of conversion of parent drug to metabolite. 
+	* `<molRatio>` is the ratio of the molecular weight of the metabolite to the molecular weight of the parent.
+
+
 #### Two or three-compartment PK models (v34 and later) ####
 
 To describe a two or three-compartment PK model the `<PK>`element needs to include estimates of the drugs elimination rate parameter _k_ (see below) and the [_m_exponent_] (schema-34#elt-m_exponent).
 
-Two new elements, `<compartment2>` and `<compartment3>`, are also required to describe the rate (per day) antimalarial drugs move between the PK compartments. They requires estimates of the exchange rate between the central and first peripheral compartment (_a12_ and _a21_) and/or between the central and second peripheral compartment (_a13_ and _a31_).
+Two new elements, `<compartment2>` and `<compartment3>`, are also required to describe the rate (per day) that the drugs move between the PK compartments. 
+* _a12_ from central to first peripheral compartment
+* _a21_ from first peripheral compartment to central compartment
+* _a13_ from central to second peripheral compartment
+* _a31_ from second peripheral compartment to central compartment
 
 For example, a two-compartment PK model requires:
 
@@ -289,11 +295,13 @@ while a three-compartment PK model also requires:
 </PK>
 ```
 
+#### Sampling PKPD parameters from log normal distributions (v34+) ####
+
 Note if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
 
 The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) includes PK parameters for piperaquine when described using a two or three-compartment PK model.
 
-#### Sampling parameters with an associated `sigma` parameter (v34+) ####
+
 In versions 34 and later of OpenMalaria parameter variability per-human can be added to certain PK parameters using the `sigma` (_σ_) parameter. 
 
 If `sigma` is present and greater than 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
@@ -344,46 +352,7 @@ this is slightly different from:
 (the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** 
 
 (in the case that drugs are medicated within the time step); in this case the derived factor is taken as the product
-of the factors for each duration.
-
-From the values for``fP(t)` and `fM(t)` it is evident that the metabolite's factor is usually dominant, however very early on the parent's factor is dominant.
-Some examples (t values taken from the integration and measured in days):
-
-    t: 0.5  fP: 9.20111e-16        fM: 6.45989e-09
-    t: 0.025446     fP: 27.6       fM: 27.6
-    t: 0.974554     fP: 2.75989e-41        fM: 9.48623e-30
-    t: 0.129234     fP: 27.5905    fM: 27.5999
-    t: 0.870766     fP: 1.05425e-35        fM: 3.55206e-25
-    t: 0.297077     fP: 7.54448e-05        fM: 2.82587
-    t: 0.702923     fP: 1.12215e-26        fM: 8.59868e-18
-    t: 0.00427231   fP: 27.6       fM: 27.5976
-    t: 0.995728     fP: 2.00495e-42        fM: 1.10585e-30
-    t: 0.0675678    fP: 27.6       fM: 27.6
-    t: 0.932432     fP: 5.08541e-39        fM: 6.81698e-28
-    t: 0.206956     fP: 4.4491     fM: 27.549
-    t: 0.793044     fP: 1.59612e-31        fM: 9.38058e-22
-    t: 0.396108     fP: 3.56035e-10        fM: 0.000199352
-    t: 0.603892     fP: 2.37787e-21        fM: 1.89258e-13
-    t: 0.25 fP: 0.0256563  fM: 25.1034
-    t: 0.012723     fP: 27.6       fM: 27.6
-    t: 0.487277     fP: 4.44757e-15        fM: 2.30648e-08
-    t: 0.0646172    fP: 27.6       fM: 27.6
-    
-    t: 0.0625       fP: 27.6       fM: 27.6
-    t: 0.00318076   fP: 27.6       fM: 27.5833
-    t: 0.121819     fP: 27.5962    fM: 27.6
-    t: 0.0161543    fP: 27.6       fM: 27.6
-    t: 0.108846     fP: 27.5992    fM: 27.6
-    t: 0.0371347    fP: 27.6       fM: 27.6
-    t: 0.0878653    fP: 27.5999    fM: 27.6
-    t: 0.000534039  fP: 27.6       fM: 0.0809831
-    t: 0.124466     fP: 27.5947    fM: 27.6
-    t: 0.00844597   fP: 27.6       fM: 27.6
-    t: 0.116554     fP: 27.598     fM: 27.6
-    t: 0.0258695    fP: 27.6       fM: 27.6
-    t: 0.0991305    fP: 27.5998    fM: 27.6
-    t: 0.0495134    fP: 27.6       fM: 27.6
-    t: 0.0754866    fP: 27.6       fM: 27.6
+of the factors for each duration. 
 
 #### Specification of PD parameters
 
