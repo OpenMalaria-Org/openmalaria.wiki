@@ -33,10 +33,14 @@ IN THIS ORDER:
 *  [timed](#elt-timed)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of interventions
 
 #### Documentation (type)
+**Units:** List of elements
+
 List of interventions
 ### Attributes
 #### name
@@ -44,6 +48,7 @@ List of interventions
 name=string
 ```
 **Units:** string
+
 
 Name of age specific intervention
 # <a name="elt-MDADescription"></a> MDADescription
@@ -57,6 +62,8 @@ IN THIS ORDER:
 *  [medicate](#elt-medicate)
 
 #### Documentation (element)
+**Units:** List of medicate elements
+
 
 Description of drug dose(s) used in a mass-drug-administration intervention.
 
@@ -76,12 +83,14 @@ name=string
 ```
 **Units:** string
 
+
 Abbreviated name of drug compound
 #### qty
 ```xml
 qty=double
 ```
 **Units:** mg
+
 
 Quantity of drug compound
 #### time
@@ -90,6 +99,7 @@ time=double
 ```
 **Units:** hours
 **Min:** 0
+
 
 Number of hours past start of timestep the drug is medicated at (usually 0).
 # <a name="elt-vaccineDescription"></a> vaccineDescription
@@ -115,6 +125,7 @@ vaccineType=int
 ```
 **Units:** Code
 
+
 Type of vaccine
 # <a name="elt-halfLifeYrs"></a> halfLifeYrs
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [vaccineDescription](#elt-vaccineDescription) → [halfLifeYrs](#elt-halfLifeYrs)
@@ -124,6 +135,10 @@ Type of vaccine
   />
 ```
 #### Documentation (element)
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
 
 Half life of drug effect
 
@@ -132,6 +147,7 @@ Half life of drug effect
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-efficacyB"></a> efficacyB
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [vaccineDescription](#elt-vaccineDescription) → [efficacyB](#elt-efficacyB)
@@ -141,6 +157,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Positive real
+**Min:** 0.001
+**Max:** 1.00E+06
+
 
 Measure of variation in vaccine efficacy
 
@@ -149,6 +169,7 @@ Measure of variation in vaccine efficacy
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-initialEfficacy"></a> initialEfficacy
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [vaccineDescription](#elt-vaccineDescription) → [initialEfficacy](#elt-initialEfficacy)
@@ -162,6 +183,7 @@ TODO
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-iptiDescription"></a> iptiDescription
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [iptiDescription](#elt-iptiDescription)
@@ -198,6 +220,7 @@ iptiEffect=int
 name=string
 ```
 **Units:** string
+
 
 Name of age specific intervention
 #### freq
@@ -264,6 +287,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of Insecticide Treated Net intervention
 # <a name="elt-deterrency"></a> deterrency
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [anopheles](#elt-anopheles) → [ITNDescription](#elt-ITNDescription) → [deterrency](#elt-deterrency)
@@ -275,6 +299,10 @@ Name of Insecticide Treated Net intervention
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the host's availability (before decay).
 
@@ -291,6 +319,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -299,12 +328,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-preprandialKillingEffect"></a> preprandialKillingEffect
@@ -317,6 +348,10 @@ The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the survival rate of mosquitoes attempting to bite a host.
 
@@ -333,6 +368,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -341,12 +377,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-postprandialKillingEffect"></a> postprandialKillingEffect
@@ -359,6 +397,10 @@ The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the survival rate of mosquitoes attempting to escape after biting a host.
 
@@ -375,6 +417,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -383,12 +426,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-IRSDescription"></a> IRSDescription
@@ -412,6 +457,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of Indoor Residual Spraying intervention
 # <a name="elt-deterrency-2"></a> deterrency
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [anopheles](#elt-anopheles) → [IRSDescription](#elt-IRSDescription) → [deterrency](#elt-deterrency-2)
@@ -423,6 +469,10 @@ Name of Indoor Residual Spraying intervention
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the host's availability.
 
@@ -439,6 +489,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -447,12 +498,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-killingEffect"></a> killingEffect
@@ -465,6 +518,10 @@ The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the survival rate of resting mosquitoes.
 
@@ -481,6 +538,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -489,12 +547,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-VADescription"></a> VADescription
@@ -516,6 +576,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of mosquito deterrency intervention
 # <a name="elt-deterrency-3"></a> deterrency
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [anopheles](#elt-anopheles) → [VADescription](#elt-VADescription) → [deterrency](#elt-deterrency-3)
@@ -527,6 +588,10 @@ Name of mosquito deterrency intervention
   />
 ```
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 One minus this multiplies the host's availability.
 
@@ -543,6 +608,7 @@ initial=double
 **Min:** 0
 **Max:** 1
 
+
 The value before any decay.
 #### halflife
 ```xml
@@ -551,12 +617,14 @@ halflife=double
 **Units:** Years
 **Min:** 0
 
+
 Half-life in years (more generally, halflife/ln(2) is lambda from the Weibull distribution).
 #### Weibullk
 ```xml
 Weibullk=double
 ```
 **Min:** 0
+
 
 The parameter k of the Weibull distribution. If missing, 1.0 is used (equivalent to exponential decay).
 # <a name="elt-continuous"></a> continuous
@@ -582,6 +650,8 @@ IN THIS ORDER:
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups for vaccination
 
@@ -594,6 +664,7 @@ targetAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Target age of intervention
 #### coverage
 ```xml
@@ -602,6 +673,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-ITN"></a> ITN
@@ -613,6 +685,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of ITN deployment in the community
 
@@ -625,6 +699,7 @@ targetAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Target age of intervention
 #### coverage
 ```xml
@@ -633,6 +708,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-ipti"></a> ipti
@@ -644,6 +720,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups for IPTi distribution
 
@@ -656,6 +734,7 @@ targetAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Target age of intervention
 #### coverage
 ```xml
@@ -664,6 +743,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-timed"></a> timed
@@ -677,10 +757,14 @@ IN THIS ORDER:
 *  [intervention](#elt-intervention)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of timed interventions
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of timed interventions
 
@@ -721,6 +805,7 @@ time=int
 **Min:** 1
 **Max:** 10000
 
+
 Time step of intervention
 # <a name="elt-changeHS"></a> changeHS
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [changeHS](#elt-changeHS)
@@ -738,6 +823,8 @@ IN THIS ORDER:
 *  [CFR](schema-17#elt-CFR)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Generic description of health system, used to specify the default or a
 replacement-as-intervention.
@@ -761,6 +848,8 @@ IN THIS ORDER:
 *  [CM_leaf](#elt-CM_leaf)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Partial description of the case management tree. The tree consists of:
 Probability branches: map an ID to another ID (the outcome) stochastically.
@@ -779,6 +868,7 @@ mask=int
 **Units:** None
 **Min:** 0
 **Max:** 0xFFFFFFFF
+
 
 Value used to mask decision ids before selecting a branch/leaf.
 # <a name="elt-CM_pBranchSet"></a> CM_pBranchSet
@@ -805,6 +895,7 @@ ID=int
 ```
 **Units:** ID
 
+
 Decision identifier.
 # <a name="elt-CM_pBranch"></a> CM_pBranch
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [EventScheduler](schema-17#elt-EventScheduler) → [CaseManagementTree](#elt-CaseManagementTree) → [CM_pBranchSet](#elt-CM_pBranchSet) → [CM_pBranch](#elt-CM_pBranch)
@@ -819,6 +910,7 @@ Decision identifier.
 ```xml
 outcome=int
 ```
+
 ID of next probability/test branch or leaf node.
 #### p
 ```xml
@@ -827,6 +919,7 @@ p=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Probability of this outcome
 # <a name="elt-CM_leaf"></a> CM_leaf
@@ -852,6 +945,7 @@ ID=int
 ```
 **Units:** ID
 
+
 Decision identifier.
 # <a name="elt-medicate-2"></a> medicate
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [EventScheduler](schema-17#elt-EventScheduler) → [CaseManagementTree](#elt-CaseManagementTree) → [CM_leaf](#elt-CM_leaf) → [medicate](#elt-medicate-2)
@@ -869,12 +963,14 @@ name=string
 ```
 **Units:** string
 
+
 Abbreviated name of drug compound
 #### qty
 ```xml
 qty=double
 ```
 **Units:** mg
+
 
 Quantity of drug compound
 #### time
@@ -883,6 +979,7 @@ time=double
 ```
 **Units:** hours
 **Min:** 0
+
 
 Number of hours past start of timestep the drug is medicated at (usually 0).
 # <a name="elt-ClinicalOutcomes"></a> ClinicalOutcomes
@@ -913,6 +1010,7 @@ severeMask=int
 **Min:** 0
 **Max:** 0xFFFFFFFF
 
+
 Value used to mask the final ID from the case-management tree before looking up values here.
 # <a name="elt-outcomes"></a> outcomes
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [EventScheduler](schema-17#elt-EventScheduler) → [ClinicalOutcomes](#elt-ClinicalOutcomes) → [outcomes](#elt-outcomes)
@@ -941,6 +1039,7 @@ pDeath=double
 **Min:** 0
 **Max:** 1
 
+
 The probability of death.
 This probability is applied once-only for each case, irrespective of the branch (thus
 entries with p=0 for UC cases are probably needed).
@@ -951,6 +1050,7 @@ hospitalizationDaysDeath=int
 **Units:** Days
 **Min:** 0
 
+
 The median length of stay in hospital, given the patient dies directly from this event.
 (Use median rather than a distribution because data should be more reliable and the effect
 of heterogeneity should be small.)
@@ -960,6 +1060,7 @@ hospitalizationDaysRecover=int
 ```
 **Units:** Days
 **Min:** 0
+
 
 The median length of stay in hospital, given the patient recovers from this event.
 (Use median rather than a distribution because data should be more reliable and the effect
@@ -974,6 +1075,8 @@ of heterogeneity should be small.)
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of drug regimen
 
@@ -984,6 +1087,7 @@ firstLine=string
 ```
 **Units:** Drug code
 
+
 Code for first line drug
 #### secondLine
 ```xml
@@ -991,12 +1095,14 @@ secondLine=string
 ```
 **Units:** Drug code
 
+
 Code for second line drug
 #### inpatient
 ```xml
 inpatient=string
 ```
 **Units:** Drug code
+
 
 Code for drug used for treating
 inpatients
@@ -1023,6 +1129,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Initial cure rate
 
@@ -1034,12 +1144,15 @@ Initial cure rate
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Chloroquine
 ### Attributes
 #### value
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-SP"></a> SP
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [SP](#elt-SP)
@@ -1049,6 +1162,8 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Sulphadoxine-pyrimethamine
 
@@ -1057,6 +1172,7 @@ Sulphadoxine-pyrimethamine
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-AQ"></a> AQ
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [AQ](#elt-AQ)
@@ -1066,12 +1182,15 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Amodiaquine
 ### Attributes
 #### value
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-SPAQ"></a> SPAQ
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [SPAQ](#elt-SPAQ)
@@ -1081,6 +1200,8 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Sulphadoxine-pyrimethamine/Amodiaquine
 
@@ -1089,6 +1210,7 @@ Sulphadoxine-pyrimethamine/Amodiaquine
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-ACT"></a> ACT
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [ACT](#elt-ACT)
@@ -1098,6 +1220,8 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Artemisinine combination therapy
 
@@ -1106,6 +1230,7 @@ Artemisinine combination therapy
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-QN"></a> QN
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [QN](#elt-QN)
@@ -1115,12 +1240,15 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Quinine
 ### Attributes
 #### value
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-selfTreatment"></a> selfTreatment
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [selfTreatment](#elt-selfTreatment)
@@ -1130,6 +1258,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability of self-treatment
 
@@ -1138,6 +1270,7 @@ Probability of self-treatment
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-compliance"></a> compliance
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [compliance](#elt-compliance)
@@ -1162,6 +1295,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Adherence to treatment
 
@@ -1188,6 +1325,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Effectiveness of treatment of non compliers
 
@@ -1199,6 +1340,10 @@ Effectiveness of treatment of non compliers
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -1208,6 +1353,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSelfTreatUncomplicated"></a> pSelfTreatUncomplicated
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated)
@@ -1217,6 +1363,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with uncomplicated
 disease self-treats
@@ -1226,6 +1376,7 @@ disease self-treats
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSeekOfficialCareUncomplicated2"></a> pSeekOfficialCareUncomplicated2
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2)
@@ -1235,6 +1386,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -1244,6 +1399,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSeekOfficialCareSevere"></a> pSeekOfficialCareSevere
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere)
@@ -1253,6 +1409,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with severe disease
 seeks official care
@@ -1262,6 +1422,7 @@ seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSequelaeInpatient"></a> pSequelaeInpatient
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [pSequelaeInpatient](#elt-pSequelaeInpatient)
@@ -1274,6 +1435,8 @@ IN THIS ORDER:
 *  [item](#elt-item)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age specific probabilities of sequelae
 in inpatients.
@@ -1298,6 +1461,7 @@ maxAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Upper bound of age group
 # <a name="elt-group-3"></a> group
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [CFR](schema-17#elt-CFR) → [group](#elt-group-3)
@@ -1316,6 +1480,7 @@ cfr=double
 **Min:** 0
 **Max:** 1
 
+
 Case fatality rate
 #### lowerbound
 ```xml
@@ -1324,6 +1489,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-changeEIR"></a> changeEIR
@@ -1345,6 +1511,7 @@ Parameters for the non-vector transmission model.
 ```xml
 eipDuration=int
 ```
+
 The duration of sporogony in days
 # <a name="elt-MDA"></a> MDA
 → [scenario](schema-17#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [MDA](#elt-MDA)
@@ -1356,6 +1523,8 @@ The duration of sporogony in days
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of mass drug deployment in the community.
 
@@ -1368,6 +1537,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1377,6 +1547,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1385,6 +1556,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-vaccinate"></a> vaccinate
@@ -1397,6 +1569,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of vaccine deployment in the
 community
@@ -1410,6 +1584,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1419,6 +1594,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1427,6 +1603,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-ITN-2"></a> ITN
@@ -1439,6 +1616,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of ITN deployment in the community
 
@@ -1451,6 +1630,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1460,6 +1640,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1468,6 +1649,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-IRS"></a> IRS
@@ -1480,6 +1662,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of IRS deployment in the community
 
@@ -1492,6 +1676,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1501,6 +1686,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1509,6 +1695,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-VectorAvailability"></a> VectorAvailability
@@ -1521,6 +1708,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of a mosquito detterent deployment in the community
 
@@ -1533,6 +1722,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1542,6 +1732,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1550,6 +1741,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-ipti-2"></a> ipti
@@ -1562,6 +1754,8 @@ Coverage of intervention
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups for IPTi distribution
 
@@ -1574,6 +1768,7 @@ maxAge=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of eligible individuals (defaults to 100)
 #### minAge
 ```xml
@@ -1583,6 +1778,7 @@ minAge=double
 **Min:** 0
 **Max:** 100
 
+
 Minimum age of eligible individuals (defaults to 0)
 #### coverage
 ```xml
@@ -1591,6 +1787,7 @@ coverage=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Coverage of intervention
 # <a name="elt-larviciding"></a> larviciding
@@ -1629,6 +1826,7 @@ effectiveness=double
 **Min:** 0
 **Max:** 1
 
+
 Proportion to reduce emergence rates by.
 #### duration
 ```xml
@@ -1637,5 +1835,6 @@ duration=int
 **Units:** days
 **Min:** 0
 **Max:** inf
+
 
 Number of days for which the intervention is active.

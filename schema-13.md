@@ -49,12 +49,15 @@ IN THIS ORDER:
 *  [parameters](#elt-parameters)
 
 #### Documentation (element)
+**Units:** List of elements
+
 Description of scenario
 ### Attributes
 #### schemaVersion
 ```xml
 schemaVersion=int
 ```
+
 Version of xml schema. If not equal to the current version
 an error is thrown. Use SchemaTranslator to update xml files.
 #### analysisNo
@@ -65,6 +68,7 @@ analysisNo=int
 **Min:** 1
 **Max:** 100000000
 
+
 Unique identifier of scenario
 #### maximumAgeYrs
 ```xml
@@ -74,12 +78,14 @@ maximumAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of simulated humans
 #### name
 ```xml
 name=string
 ```
 **Units:** string
+
 
 Name of intervention
 #### popSize
@@ -90,6 +96,7 @@ popSize=int
 **Min:** 1
 **Max:** 100000
 
+
 Population size
 #### wuID
 ```xml
@@ -99,6 +106,7 @@ wuID=int
 **Min:** 1
 **Max:** 100000000
 
+
 Work unit ID. Only used to validate
 checkpointing, to prevent checkpoint cheats.
 #### assimMode
@@ -106,6 +114,7 @@ checkpointing, to prevent checkpoint cheats.
 assimMode=("0" or "1")
 ```
 **Units:** Code
+
 
 Assimilator mode. Defines output of simulator as
 either complete (columns:
@@ -116,6 +125,7 @@ column: value)
 mode=("2" or "3" or "4")
 ```
 **Units:** Code
+
 
 Transmission simulation mode
 # <a name="elt-ModelOptions"></a> ModelOptions
@@ -148,12 +158,14 @@ include/util/ModelOptions.hpp and should also be in the wiki.
 ```xml
 name=string
 ```
+
 Option name. Must be one of a strictly defined set.
 Options are not required to be listed if their default value is desired.
 #### value
 ```xml
 value=boolean
 ```
+
 Option value (true/false). Each option has a default value (may
 be true or false) which is used if the option is not listed.
 # <a name="elt-demography"></a> demography
@@ -170,10 +182,14 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of demography
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of demography
 
@@ -184,6 +200,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of demography data
 #### growthRate
 ```xml
@@ -192,6 +209,7 @@ growthRate=double
 **Units:** Number
 **Min:** 0
 **Max:** 0
+
 
 Growth rate of human population.
 # <a name="elt-ageGroup"></a> ageGroup
@@ -207,10 +225,14 @@ IN THIS ORDER:
 *  [group](#elt-group)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in demography or surveys
 
@@ -222,6 +244,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group"></a> group
@@ -258,10 +281,14 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of surveys
 
 #### Documentation (type)
+**Units:** List of elements
+
 Description of surveys
 ### Attributes
 #### name
@@ -269,6 +296,7 @@ Description of surveys
 name=string
 ```
 **Units:** string
+
 
 Name of monitoring data
 # <a name="elt-SurveyOptions"></a> SurveyOptions
@@ -299,6 +327,8 @@ IN THIS ORDER:
 *  [surveyTime](#elt-surveyTime)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of survey times
 
@@ -311,6 +341,7 @@ detectionLimit=double
 **Min:** 0
 **Max:** 1000
 
+
 Detection limit for parasitemia
 # <a name="elt-surveyTime"></a> surveyTime
 → [scenario](#elt-scenario) → [monitoring](#elt-monitoring) → [surveys](#elt-surveys) → [surveyTime](#elt-surveyTime)
@@ -320,6 +351,9 @@ Detection limit for parasitemia
 </surveyTime>
 ```
 #### Documentation (element)
+**Units:** Number
+**Min:** 0
+
 
 Survey time; 0 means just before start of main sim and is a valid survey-point.
 Reported data is either from a point-time survey (immediate data) or is collected over the previous year (data from previous timesteps-per-year period).
@@ -338,11 +372,15 @@ IN THIS ORDER:
 *  [group](#elt-group-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography or
 surveys
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in surveys
 
@@ -354,6 +392,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group-2"></a> group
@@ -378,6 +417,8 @@ upperbound=double
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of drug regimen
 
@@ -388,6 +429,7 @@ firstLine=string
 ```
 **Units:** Drug code
 
+
 Code for first line drug
 #### secondLine
 ```xml
@@ -395,12 +437,14 @@ secondLine=string
 ```
 **Units:** Drug code
 
+
 Code for second line drug
 #### inpatient
 ```xml
 inpatient=string
 ```
 **Units:** Drug code
+
 
 Code for drug used for treating
 inpatients
@@ -427,6 +471,10 @@ IN THIS ORDER:
 *  [selfTreatment](schema-13-intervs#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Initial cure rate
 
@@ -453,6 +501,10 @@ IN THIS ORDER:
 *  [selfTreatment](schema-13-intervs#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Adherence to treatment
 
@@ -479,6 +531,10 @@ IN THIS ORDER:
 *  [selfTreatment](schema-13-intervs#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Effectiveness of treatment of non compliers
 
@@ -490,6 +546,10 @@ Effectiveness of treatment of non compliers
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -499,6 +559,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSelfTreatUncomplicated"></a> pSelfTreatUncomplicated
 → [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated)
@@ -508,6 +569,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with uncomplicated
 disease self-treats
@@ -517,6 +582,7 @@ disease self-treats
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSeekOfficialCareUncomplicated2"></a> pSeekOfficialCareUncomplicated2
 → [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2)
@@ -526,6 +592,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -535,6 +605,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSeekOfficialCareSevere"></a> pSeekOfficialCareSevere
 → [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere)
@@ -544,6 +615,10 @@ TODO
   />
 ```
 #### Documentation (element)
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
 
 Probability that a patient with severe disease
 seeks official care
@@ -553,6 +628,7 @@ seeks official care
 ```xml
 value=double
 ```
+
 TODO
 # <a name="elt-pSequelaeInpatient"></a> pSequelaeInpatient
 → [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem) → [pSequelaeInpatient](#elt-pSequelaeInpatient)
@@ -565,6 +641,8 @@ IN THIS ORDER:
 *  [item](schema-13-intervs#elt-item)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age specific probabilities of sequelae
 in inpatients
@@ -589,6 +667,8 @@ IN THIS ORDER:
 </EIRDaily>
 ```
 #### Documentation (type)
+**Units:** Innoculations per person per day
+
 Value of daily EIR; when multiple values are given for a single timestep they are averaged.
 ### Attributes
 #### origin
@@ -610,6 +690,8 @@ IN THIS ORDER:
 *  [ClinicalOutcomes](#elt-ClinicalOutcomes)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of case management and clinical events.
 
@@ -621,6 +703,7 @@ healthSystemMemory=int
 **Units:** Time steps
 **Min:** 1
 **Max:** 100
+
 
 Follow-up period during which a recurrence is
 considered to be a treatment failure
@@ -639,6 +722,8 @@ IN THIS ORDER:
 *  [CM_leaf](#elt-CM_leaf)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Partial description of the case management tree. The tree consists of:
 Probability branches: map an ID to another ID (the outcome) stochastically.
@@ -657,6 +742,7 @@ mask=int
 **Units:** None
 **Min:** 0
 **Max:** 0xFFFFFFFF
+
 
 Value used to mask decision ids before selecting a branch/leaf.
 # <a name="elt-CM_pBranchSet"></a> CM_pBranchSet
@@ -683,6 +769,7 @@ ID=int
 ```
 **Units:** ID
 
+
 Decision identifier.
 # <a name="elt-CM_pBranch"></a> CM_pBranch
 → [scenario](#elt-scenario) → [EventScheduler](#elt-EventScheduler) → [CaseManagementTree](#elt-CaseManagementTree) → [CM_pBranchSet](#elt-CM_pBranchSet) → [CM_pBranch](#elt-CM_pBranch)
@@ -697,6 +784,7 @@ Decision identifier.
 ```xml
 outcome=int
 ```
+
 ID of next probability/test branch or leaf node.
 #### p
 ```xml
@@ -705,6 +793,7 @@ p=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Probability of this outcome
 # <a name="elt-CM_leaf"></a> CM_leaf
@@ -730,6 +819,7 @@ ID=int
 ```
 **Units:** ID
 
+
 Decision identifier.
 # <a name="elt-medicate"></a> medicate
 → [scenario](#elt-scenario) → [EventScheduler](#elt-EventScheduler) → [CaseManagementTree](#elt-CaseManagementTree) → [CM_leaf](#elt-CM_leaf) → [medicate](#elt-medicate)
@@ -747,12 +837,14 @@ name=string
 ```
 **Units:** string
 
+
 Abbreviated name of drug compound
 #### qty
 ```xml
 qty=double
 ```
 **Units:** mg
+
 
 Quantity of drug compound
 #### time
@@ -761,6 +853,7 @@ time=int
 ```
 **Units:** Minutes
 **Min:** 0
+
 
 Number of minutes past start of timestep the drug is medicated at (usually 0).
 # <a name="elt-ClinicalOutcomes"></a> ClinicalOutcomes
@@ -791,6 +884,7 @@ severeMask=int
 **Min:** 0
 **Max:** 0xFFFFFFFF
 
+
 Value used to mask the final ID from the case-management tree before looking up values here.
 # <a name="elt-outcomes"></a> outcomes
 → [scenario](#elt-scenario) → [EventScheduler](#elt-EventScheduler) → [ClinicalOutcomes](#elt-ClinicalOutcomes) → [outcomes](#elt-outcomes)
@@ -819,6 +913,7 @@ pDeath=double
 **Min:** 0
 **Max:** 1
 
+
 The probability of death.
 This probability is applied once-only for each case, irrespective of the branch (thus
 entries with p=0 for UC cases are probably needed).
@@ -829,6 +924,7 @@ hospitalizationDaysDeath=int
 **Units:** Days
 **Min:** 0
 
+
 The median length of stay in hospital, given the patient dies directly from this event.
 (Use median rather than a distribution because data should be more reliable and the effect
 of heterogeneity should be small.)
@@ -838,6 +934,7 @@ hospitalizationDaysRecover=int
 ```
 **Units:** Days
 **Min:** 0
+
 
 The median length of stay in hospital, given the patient recovers from this event.
 (Use median rather than a distribution because data should be more reliable and the effect
@@ -874,10 +971,14 @@ IN THIS ORDER:
 *  [CFR](#elt-CFR)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of (old) health system model.
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of health system
 
@@ -888,6 +989,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of health system
 #### healthSystemMemory
 ```xml
@@ -896,6 +998,7 @@ healthSystemMemory=int
 **Units:** Time steps
 **Min:** 1
 **Max:** 100
+
 
 Follow-up period during which a recurrence is
 considered to be a treatment failure
@@ -915,10 +1018,14 @@ IN THIS ORDER:
 *  [vector](#elt-vector)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of entomological data
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Data for entomodel
 
@@ -928,6 +1035,7 @@ Data for entomodel
 name=string
 ```
 **Units:** string
+
 
 Name of entomology data
 # <a name="elt-nonVector"></a> nonVector
@@ -949,6 +1057,7 @@ Parameters for the non-vector transmission model.
 ```xml
 eipDuration=int
 ```
+
 The duration of sporogony in days
 # <a name="elt-vector"></a> vector
 → [scenario](#elt-scenario) → [entoData](#elt-entoData) → [vector](#elt-vector)
@@ -993,6 +1102,7 @@ propInfected=double
 **Min:** 0
 **Max:** 1
 
+
 Initial guess of the proportion of mosquitoes which are infected, o: O_v(t) = o*N_v(t). Only used as a starting value.
 #### propInfectious
 ```xml
@@ -1001,6 +1111,7 @@ propInfectious=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = s*N_v(t). Used as a starting value and then fit.
 # <a name="elt-eir"></a> eir
@@ -1016,6 +1127,8 @@ Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = 
   />
 ```
 #### Documentation (element)
+**Units:** Innoculations per person per day
+
 
 Description of target entomological inoculation rate, used to calculate the vector emergence rate. An EIR array is generated from the exponent of the inverse discrete fourier transform of these parameters.
 
@@ -1060,6 +1173,8 @@ EIRRotateAngle=double
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Vector species
 ### Attributes
 #### mosqRestDuration
@@ -1110,6 +1225,8 @@ mosqProbOvipositing=double
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Non human host parameters, per type of host (must match up with non-species-specific parameters).
 ### Attributes
 #### name
@@ -1145,6 +1262,8 @@ IN THIS ORDER:
 *  [drugs](#elt-drugs)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Drug model parameters
 
@@ -1378,10 +1497,14 @@ IN THIS ORDER:
 *  [parameter](#elt-parameter)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Parameters for mathematical model
 
 #### Documentation (type)
+**Units:** List of elements
+
 Parameter vector
 ### Attributes
 #### interval
@@ -1390,6 +1513,7 @@ interval=int
 ```
 **Units:** Days
 
+
 Simulation step
 #### iseed
 ```xml
@@ -1397,12 +1521,14 @@ iseed=int
 ```
 **Units:** Number
 
+
 Seed for RNG
 #### delta
 ```xml
 delta=double
 ```
 **Units:** ? Redundant
+
 
 this no longer seems to be used
 #### latentp
@@ -1412,6 +1538,7 @@ latentp=int
 **Units:** Time steps
 **Min:** 0
 **Max:** 20
+
 
 pre-erythrocytic latent period, in time steps
 # <a name="elt-parameter"></a> parameter
@@ -1431,6 +1558,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of parameter
 #### number
 ```xml
@@ -1440,6 +1568,7 @@ number=int
 **Min:** 1
 **Max:** 100
 
+
 Reference number of input parameter
 #### value
 ```xml
@@ -1447,6 +1576,7 @@ value=double
 ```
 **Units:** Number
 **Min:** 0
+
 
 Parameter value
 #### include
@@ -1456,6 +1586,7 @@ include=boolean
 **Units:** Number
 **Min:** 0
 **Max:** 1
+
 
 True if parameter is to be sampled in optimization
 runs. Not used in simulator app.

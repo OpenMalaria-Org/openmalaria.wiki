@@ -40,12 +40,15 @@ IN ANY ORDER:
 *  [model](#elt-model)
 
 #### Documentation (element)
+**Units:** List of elements
+
 Description of scenario
 ### Attributes
 #### Version of the xml schema
 ```xml
 schemaVersion=int
 ```
+
 Version of xml schema. If not equal to the current version
 an error is thrown. Use SchemaTranslator to update xml files.
 #### Reference number of the analysis
@@ -56,12 +59,14 @@ analysisNo=int
 **Min:** 1
 **Max:** 100000000
 
+
 Unique identifier of scenario
 #### Name of intervention
 ```xml
 name=string
 ```
 **Units:** string
+
 
 Name of intervention
 #### Work unit identifier
@@ -71,6 +76,7 @@ wuID=int
 **Units:** Number
 **Min:** 1
 **Max:** 100000000
+
 
 Work unit ID. Only used to validate
 checkpointing, to prevent checkpoint cheats.
@@ -90,6 +96,8 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of demography
 
@@ -100,6 +108,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of demography data
 #### Population size
 ```xml
@@ -108,6 +117,7 @@ popSize=int
 **Units:** Count
 **Min:** 1
 **Max:** 100000
+
 
 Population size
 #### Maximum age of simulated humans
@@ -118,6 +128,7 @@ maximumAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of simulated humans in years.
 #### Growth rate of human population
 ```xml
@@ -126,6 +137,7 @@ growthRate=double
 **Units:** Number
 **Min:** 0
 **Max:** 0
+
 
 Growth rate of human population.
 (we should be able to implement this with non-zero values)
@@ -142,10 +154,14 @@ IN THIS ORDER:
 *  [group](#elt-group)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in demography or surveys
 
@@ -157,6 +173,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group"></a> group
@@ -172,6 +189,7 @@ Lower bound of age group
 ```xml
 poppercent=double
 ```
+
 Percentage of human population in age group
 #### upper bound of age group
 ```xml
@@ -180,6 +198,7 @@ upperbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Upper bound of age group
 # <a name="elt-monitoring"></a> Measures to be reported
@@ -205,6 +224,8 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of surveys
 
@@ -215,11 +236,13 @@ name=string
 ```
 **Units:** string
 
+
 Name of monitoring data
 #### Survey only cohort
 ```xml
 cohortOnly=boolean
 ```
+
 If true, for many output measures, the output comes only from individuals
 in the cohort; otherwise output is from the entire population.
 Does not need to be specified if no cohort-selecting "interventions"
@@ -228,6 +251,7 @@ are present.
 ```xml
 firstBoutOnly=boolean
 ```
+
 If true, remove individuals from the cohort at the start of the first episode
 (start of a clinical bout) since they were recruited into the cohort.
 This is intended for cohort studies that intend to measure time to
@@ -236,6 +260,7 @@ first episode, using active case detection.
 ```xml
 firstTreatmentOnly=boolean
 ```
+
 If true, remove individuals from the cohort when they first seek
 treatment since they were recruited into the cohort. This is intended
 for cohort studies that intend to measure time to first episode,
@@ -244,6 +269,7 @@ using passive case detection.
 ```xml
 firstInfectionOnly=boolean
 ```
+
 If true, remove individuals from the cohort at completion of the first
 survey in which they present with a patent infection since they were
 recruited into the cohort. This intended for cohort studies that
@@ -270,6 +296,7 @@ period=int
 **Min:** 1
 **Max:** unbounded
 
+
 Number of timesteps between reports.
 #### During initialization
 ```xml
@@ -278,6 +305,7 @@ duringInit=boolean
 **Units:** Days
 **Min:** 1
 **Max:** unbounded
+
 
 Also output during initialization. By default this is
 disabled (only intervention-period data is output). This
@@ -299,6 +327,7 @@ continuous across the start of the intervention period.
 ```xml
 name=string
 ```
+
 Options define different model structures.
 Option name. Must be one of a strictly defined set.
 Options are not required to be listed if their default value is desired.
@@ -338,6 +367,8 @@ IN THIS ORDER:
 *  [surveyTime](#elt-surveyTime)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of survey times
 
@@ -349,6 +380,7 @@ detectionLimit=double
 **Units:** parasites/microlitre
 **Min:** 0
 
+
 Limit above which a human's infection is reported as patent.
 # <a name="elt-surveyTime"></a> Survey time
 → [scenario](#elt-scenario) → [monitoring](#elt-monitoring) → [surveys](#elt-surveys) → [surveyTime](#elt-surveyTime)
@@ -358,6 +390,9 @@ Limit above which a human's infection is reported as patent.
 </surveyTime>
 ```
 #### Documentation (element)
+**Units:** Number
+**Min:** 0
+
 
 Survey time; 0 means just before start of main sim and is a valid survey-point.
 Reported data is either from a point-time survey (immediate data) or is collected over the previous year (data from previous timesteps-per-year period).
@@ -376,10 +411,14 @@ IN THIS ORDER:
 *  [group](#elt-group-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography or surveys
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in surveys
 
@@ -391,6 +430,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group-2"></a> group
@@ -408,6 +448,7 @@ upperbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Upper bound of age group
 # <a name="elt-EventScheduler"></a> EventScheduler
@@ -453,6 +494,8 @@ IN THIS ORDER:
 *  [pSeekOfficialCareSevere](schema-29-intervs#elt-pSeekOfficialCareSevere)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of "immediate outcomes" health system:
 Tediosi et al case management model (Case management as
@@ -464,6 +507,7 @@ described in AJTMH 75 (suppl 2) pp90-103).
 name=string
 ```
 **Units:** string
+
 
 Name of health system
 # <a name="elt-CFR-2"></a> Case fatality rate in inpatients
@@ -479,6 +523,8 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Case fatality rate (probability of an inpatient fatality from a
 bout of severe malaria, per age-group).
@@ -489,6 +535,7 @@ bout of severe malaria, per age-group).
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -520,6 +567,8 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age specific probabilities of sequelae in inpatients,
 during a severe bout.
@@ -530,6 +579,7 @@ during a severe bout.
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -558,6 +608,8 @@ interpolate data points.
 </EIRDaily>
 ```
 #### Documentation (type)
+**Units:** Infectious bites per adult per day
+
 
 In the non-vector model, EIR is input as a sequence of daily values.
 There must be at least a years' worth of entries (365), and if there
@@ -570,6 +622,7 @@ etc.).
 ```xml
 origin=string
 ```
+
 # <a name="elt-healthSystem"></a> Health system description
 → [scenario](#elt-scenario) → [healthSystem](#elt-healthSystem)
 ```xml
@@ -588,10 +641,14 @@ IN THIS ORDER:
 *  [pSequelaeInpatient](#elt-pSequelaeInpatient)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of health system.
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of case management system, used to specify the initial model
 or a replacement (an intervention). Encompasses case management
@@ -619,6 +676,8 @@ IN THIS ORDER:
 *  [vector](#elt-vector)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of entomological data
 
@@ -629,12 +688,14 @@ name=string
 ```
 **Units:** string
 
+
 Name of entomology data
 #### Transmission simulation mode
 ```xml
 mode=("2" or "4")
 ```
 **Units:** Code
+
 
 Transmission simulation mode -- enter dynamic mode (4) or forced mode
 (2) at start of intervention period. Mode 3 (transient EIR from data
@@ -645,6 +706,7 @@ is no longer a valid value to specify here.
 annualEIR=double
 ```
 **Units:** Infectious bites per adult per year
+
 
 If set, overrides the annual EIR by scaling it to this level.
 If ommitted, EIR levels are as specified elsewhere.
@@ -661,6 +723,8 @@ IN THIS ORDER:
 *  [EIRDaily](#elt-EIRDaily)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of transmission setting for models without vector control interventions
 (included for backward compatibility)
@@ -670,6 +734,7 @@ Description of transmission setting for models without vector control interventi
 ```xml
 eipDuration=int
 ```
+
 The duration of sporogony in days
 # <a name="elt-vector"></a> Transmission setting (vector control enabled)
 → [scenario](#elt-scenario) → [entomology](#elt-entomology) → [vector](#elt-vector)
@@ -684,6 +749,8 @@ IN THIS ORDER:
 *  [nonHumanHosts](#elt-nonHumanHosts-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 Parameters of the transmission model.
 # <a name="elt-anopheles-2"></a> anopheles
 → [scenario](#elt-scenario) → [entomology](#elt-entomology) → [vector](#elt-vector) → [anopheles](#elt-anopheles-2)
@@ -715,6 +782,7 @@ to the ln of the EIR during the burn in period
 ```xml
 mosquito=string
 ```
+
 Identifier for this anopheles species
 #### Initial guess of proportion of mosquitoes infected (ρ_O)
 ```xml
@@ -724,6 +792,7 @@ propInfected=double
 **Min:** 0
 **Max:** 1
 
+
 Initial guess of the proportion of mosquitoes which are infected, o: O_v(t) = o*N_v(t). Only used as a starting value.
 #### Initial guess of proportion of mosquitoes infectious (ρ_S)
 ```xml
@@ -732,6 +801,7 @@ propInfectious=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = s*N_v(t). Used as a starting value and then fit.
 # <a name="elt-EIR"></a> Fourier approximation to pre-intervention EIR
@@ -747,6 +817,8 @@ Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = 
   />
 ```
 #### Documentation (element)
+**Units:** Infectious bites per adult per day
+
 
 Description of target entomological inoculation rate as a
 Fourier series. This is used to estimate a suitible vector
@@ -759,32 +831,38 @@ scaled to 365 days.
 ```xml
 a0=double
 ```
+
 a0 parameter of Fourier approximation to ln(EIR)
 #### a1 parameter of Fourier approximation to ln(EIR)
 ```xml
 a1=double
 ```
+
 a1 parameter of Fourier approximation to ln(EIR)
 #### b1 parameter of Fourier approximation to ln(EIR)
 ```xml
 b1=double
 ```
+
 b1 parameter of Fourier approximation to ln(EIR)
 #### a2 parameter of Fourier approximation to ln(EIR)
 ```xml
 a2=double
 ```
+
 a2 parameter of Fourier approximation to ln(EIR)
 #### b2 parameter of Fourier approximation to ln(EIR)
 ```xml
 b2=double
 ```
+
 b2 parameter of Fourier approximation to ln(EIR)
 #### Rotation angle defining the origin of the Fourier approximation to ln (EIR)
 ```xml
 EIRRotateAngle=double
 ```
 **Units:** radians
+
 
 Rotation angle defining the origin of the Fourier approximation to ln (EIR)
 # <a name="elt-monthlyEIR"></a> Monthly values for pre-intervention EIR
@@ -800,6 +878,8 @@ IN THIS ORDER:
 *  [item](#elt-item)
 
 #### Documentation (element)
+**Units:** Infectious bites per adult per month
+
 
 Description of target entomological inoculation rate as monthly
 values plus an annual override (monthly values are scaled to fit
@@ -816,6 +896,7 @@ annualEIR=double
 **Units:** Infectious bites per adult per year
 **Min:** 0
 
+
 Scales the monthly values to give this annual innoculation rate.
 # <a name="elt-item"></a> Monthly pre-intervention EIR
 → [scenario](#elt-scenario) → [entomology](#elt-entomology) → [vector](#elt-vector) → [anopheles](#elt-anopheles-2) → [monthlyEIR](#elt-monthlyEIR) → [item](#elt-item)
@@ -825,6 +906,8 @@ Scales the monthly values to give this annual innoculation rate.
 </item>
 ```
 #### Documentation (element)
+**Units:** Inoculations per person per month
+
 
 Inoculations per person per month
 
@@ -846,63 +929,76 @@ Inoculations per person per month
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Vector species
 ### Attributes
 #### Duration of the resting period of the vector (days)
 ```xml
 mosqRestDuration=int
 ```
+
 name:Duration of the resting period of the vector (days);
 #### Extrinsic incubation period (days)
 ```xml
 extrinsicIncubationPeriod=int
 ```
+
 name:Extrinsic incubation period (days)
 #### Proportion of mosquitoes host seeking on same day as ovipositing
 ```xml
 mosqLaidEggsSameDayProportion=double
 ```
+
 Proportion of mosquitoes host seeking on same day as ovipositing
 #### Duration of the host-seeking period of the vector (days)
 ```xml
 mosqSeekingDuration=double
 ```
+
 Duration of the host-seeking period of the vector (days)
 #### Probability that the mosquito survives the feeding cycle
 ```xml
 mosqSurvivalFeedingCycleProbability=double
 ```
+
 Probability that the mosquito survives the feeding cycle
 #### Probability that the mosquito succesfully bites chosen host
 ```xml
 mosqProbBiting=double
 ```
+
 Probability that the mosquito succesfully bites chosen host
 #### Probability that the mosquito escapes host and finds a resting place after biting
 ```xml
 mosqProbFindRestSite=double
 ```
+
 Probability that the mosquito escapes host and finds a resting place after biting
 #### Probability of mosquito successfully resting after finding a resting site
 ```xml
 mosqProbResting=double
 ```
+
 Probability of mosquito successfully resting after finding a resting site
 #### Probability of a mosquito successfully laying eggs given that it has rested
 ```xml
 mosqProbOvipositing=double
 ```
+
 Probability of a mosquito successfully laying eggs given that it has rested
 #### Human blood index
 ```xml
 mosqHumanBloodIndex=double
 ```
+
 The proportion of resting mosquitoes which fed on human blood during the last feed.
 #### Min infected threshold
 ```xml
 minInfectedThreshold=double
 ```
 **Min:** 0
+
 
 If less than this many mosquitoes remain infected, transmission is interrupted.
 # <a name="elt-nonHumanHosts"></a> nonHumanHosts
@@ -917,32 +1013,39 @@ If less than this many mosquitoes remain infected, transmission is interrupted.
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Non human host parameters, per type of host (must match up with non-species-specific parameters).
 ### Attributes
 #### Identifier for this category of non-human hosts
 ```xml
 name=string
 ```
+
 Identifier for this category of non-human hosts
 #### Relative availability of nonhuman hosts of type i (to other nonhuman hosts)
 ```xml
 mosqRelativeEntoAvailability=double
 ```
+
 Relative availability of nonhuman hosts of type i (to other nonhuman hosts)
 #### Probability of mosquito successfully biting host
 ```xml
 mosqProbBiting=double
 ```
+
 Probability of mosquito successfully biting host
 #### Probability that the mosquito escapes host and finds a resting place after biting
 ```xml
 mosqProbFindRestSite=double
 ```
+
 Probability that the mosquito escapes host and finds a resting place after biting
 #### Probability of mosquito successfully resting after finding a resting site
 ```xml
 mosqProbResting=double
 ```
+
 Probability of mosquito successfully resting after finding a resting site
 # <a name="elt-nonHumanHosts-2"></a> nonHumanHosts
 → [scenario](#elt-scenario) → [entomology](#elt-entomology) → [vector](#elt-vector) → [nonHumanHosts](#elt-nonHumanHosts-2)
@@ -958,6 +1061,7 @@ Probability of mosquito successfully resting after finding a resting site
 name=string
 ```
 **Units:** List of elements
+
 
 Name of this species of non human hosts (must match up with those described per anopheles section) 
 #### number
@@ -975,6 +1079,8 @@ IN THIS ORDER:
 *  [drug](#elt-drug)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Drug model parameters
 
@@ -1049,6 +1155,9 @@ name=string
 </initial_frequency>
 ```
 #### Documentation (element)
+**Units:** relative frequency
+**Min:** 0
+
 
 Frequency, relative to the total frequency of all alleles for this drug/locus.
 
@@ -1060,6 +1169,9 @@ Frequency, relative to the total frequency of all alleles for this drug/locus.
 </max_killing_rate>
 ```
 #### Documentation (element)
+**Units:** 1/days
+**Min:** 0
+
 
 k1 — Maximal parasite killing rate.
 
@@ -1071,6 +1183,9 @@ k1 — Maximal parasite killing rate.
 </IC50>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
+
 
 Half maximal effect concentration.
 
@@ -1082,6 +1197,8 @@ Half maximal effect concentration.
 </slope>
 ```
 #### Documentation (element)
+**Units:** no units
+
 
 n — Slope of the concentration effect curve
 
@@ -1107,6 +1224,9 @@ IN THIS ORDER:
 </negligible_concentration>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
+
 
 Concentration below which drug's effects are deemed negligible and can
 be removed from simulation.
@@ -1119,6 +1239,9 @@ be removed from simulation.
 </half_life>
 ```
 #### Documentation (element)
+**Units:** days
+**Min:** 0
+
 
 Used to calculate elimination rate (which is: ln(2) / half_life).
 
@@ -1130,6 +1253,9 @@ Used to calculate elimination rate (which is: ln(2) / half_life).
 </vol_dist>
 ```
 #### Documentation (element)
+**Units:** l/kg
+**Min:** 0
+
 
 Volume of Distribution
 
@@ -1150,6 +1276,8 @@ IN ANY ORDER:
 *  [parameters](#elt-parameters)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Encapsulation of all parameters which describe the model according
 to which fitting is done.
@@ -1165,6 +1293,8 @@ IN THIS ORDER:
 *  [option](#elt-option)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 All model options (bug fixes, choices between models, etc.).                    
 The list of recognised options can be found in the code at:
@@ -1183,6 +1313,8 @@ IN THIS ORDER:
 *  [NonMalariaFevers](#elt-NonMalariaFevers-2)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of clinical parameters.
 
@@ -1198,6 +1330,7 @@ healthSystemMemory=int
 **Units:** Time steps
 **Min:** 1
 **Max:** 100
+
 
 Follow-up period during which a recurrence is
 considered to be a treatment failure
@@ -1233,6 +1366,10 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** none
+**Min:** 0
+**Max:** 1
+
 
 Probability that a non-malaria fever occurs given that no concurrent
 malaria fever occurs.
@@ -1243,6 +1380,7 @@ malaria fever occurs.
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -1274,6 +1412,10 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** none
+**Min:** 0
+**Max:** 1
+
 
 Probability that a non-malaria fever needs treatment with
 antibiotics (assuming fever is not induced by malaria, although
@@ -1285,6 +1427,7 @@ concurrent parasites may be present).
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -1316,6 +1459,10 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** none
+**Min:** 0
+**Max:** 1
+
 
 Probability that a malaria fever needs treatment with
 antibiotics (assuming fever is induced by malaria, although
@@ -1330,6 +1477,7 @@ given malaria.
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -1377,6 +1525,10 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
 
 By age group data on availability of humans to mosquitoes relative
 to an adult.
@@ -1387,6 +1539,7 @@ to an adult.
 interpolation=("none" or "linear")
 ```
 **Units:** none
+
 
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
@@ -1418,6 +1571,9 @@ IN THIS ORDER:
 *  [group](schema-29-intervs#elt-group-3)
 
 #### Documentation (element)
+**Units:** kg
+**Min:** 0
+
 
 By age group data on human weight (mass).
 
@@ -1428,6 +1584,7 @@ multStdDev=double
 ```
 **Units:** None
 **Min:** 0
+
 
 Each human is assigned a weight multiplier from a normal distribution
 with mean 1 and this standard deviation at birth. His/her weight
@@ -1449,6 +1606,8 @@ IN THIS ORDER:
 *  [parameter](#elt-parameter)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Parameters of the epidemiological model
 
@@ -1459,12 +1618,14 @@ interval=int
 ```
 **Units:** Days
 
+
 Simulation step
 #### Random number seed
 ```xml
 iseed=int
 ```
 **Units:** Number
+
 
 Seed for RNG
 #### Pre-erythrocytic latent period
@@ -1474,6 +1635,7 @@ latentp=int
 **Units:** Time steps
 **Min:** 0
 **Max:** 20
+
 
 pre-erythrocytic latent period, in time steps
 # <a name="elt-parameter"></a> parameter
@@ -1493,6 +1655,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of parameter
 #### Parameter number
 ```xml
@@ -1502,6 +1665,7 @@ number=int
 **Min:** 1
 **Max:** 100
 
+
 Reference number of input parameter
 #### Parameter value
 ```xml
@@ -1509,6 +1673,7 @@ value=double
 ```
 **Units:** Number
 **Min:** 0
+
 
 Parameter value
 #### Sampling indicator
@@ -1518,6 +1683,7 @@ include=boolean
 **Units:** Number
 **Min:** 0
 **Max:** 1
+
 
 True if parameter is to be sampled in optimization
 runs. Not used in simulator app.

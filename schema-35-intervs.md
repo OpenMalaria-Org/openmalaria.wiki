@@ -46,6 +46,7 @@ reach a certain age.
 ```xml
 name=string
 ```
+
 Name of set of interventions
 # <a name="elt-changeHS"></a> Change health system
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [changeHS](#elt-changeHS)
@@ -68,6 +69,7 @@ Changes to the health system
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-timedDeployment"></a> timedDeployment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [changeHS](#elt-changeHS) → [timedDeployment](#elt-timedDeployment)
@@ -112,6 +114,7 @@ time=string
 ```
 **Units:** User defined (defauls to steps)
 **Min:** 0
+
 
 Time at which this replacement occurs. See doc on
 intervention period and on monitoring/startDate for
@@ -161,6 +164,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-multiple"></a> multiple
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple)
@@ -202,6 +206,7 @@ b) the 'noTreatment' and 'treatFailure' nodes are not allowed
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-caseType"></a> caseType
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [caseType](#elt-caseType)
@@ -229,6 +234,7 @@ For uncomplicated cases only.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-firstLine"></a> firstLine
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [caseType](#elt-caseType) → [firstLine](#elt-firstLine)
@@ -273,6 +279,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-caseType-2"></a> caseType
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [caseType](#elt-caseType-2)
@@ -300,6 +307,7 @@ For uncomplicated cases only.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-secondLine"></a> secondLine
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [caseType](#elt-caseType) → [secondLine](#elt-secondLine)
@@ -344,6 +352,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-diagnostic"></a> diagnostic
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [diagnostic](#elt-diagnostic)
@@ -370,12 +379,14 @@ of some type of diagnostic.
 ```xml
 diagnostic=string
 ```
+
 Should match the name of some parameterised diagnostic (see
 scenario/diagnostics).
 #### Name
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-positive"></a> positive
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [diagnostic](#elt-diagnostic-2) → [positive](#elt-positive)
@@ -420,6 +431,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-random"></a> random
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [random](#elt-random)
@@ -445,6 +457,7 @@ probabilities must equal 1.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-outcome"></a> outcome
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [random](#elt-random-2) → [outcome](#elt-outcome)
@@ -493,6 +506,7 @@ p=double
 **Min:** 0
 **Max:** 1
 
+
 Probability of selecting this outcome. The sum of
 probabilities across all outcomes must be 1.
 # <a name="elt-age"></a> age
@@ -523,6 +537,7 @@ inclusive); the last category has no upper bound.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-age-2"></a> Age range
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [age](#elt-age-3) → [age](#elt-age-2)
@@ -572,6 +587,7 @@ the tree, for example the number of diagnostics used.
 lb=double
 ```
 **Min:** 0
+
 # <a name="elt-noTreatment"></a> noTreatment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [noTreatment](#elt-noTreatment)
 ```xml
@@ -590,6 +606,7 @@ incomplete.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-treatFailure"></a> treatFailure
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [treatFailure](#elt-treatFailure)
@@ -608,6 +625,7 @@ status. This allows correct labelling of second-line cases.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-treatPKPD"></a> treatPKPD
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [treatPKPD](#elt-treatPKPD)
@@ -628,11 +646,13 @@ dosage table, optionally with a delay.
 ```xml
 schedule=string
 ```
+
 The name of a schedule to use for treatment.
 #### Name of dosage table
 ```xml
 dosage=string
 ```
+
 The name of a dosage table to use for treatment.
 #### Delay (hours)
 ```xml
@@ -671,6 +691,7 @@ durationLiver=string
 ```
 **Units:** User defined
 
+
 Controls action on liver-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
 32 (which removed infections retrospectively), 1 step or any duration
@@ -687,6 +708,7 @@ Can be specified in steps (e.g. 1t, -1t) or days (e.g. 5d).
 durationBlood=string
 ```
 **Units:** User defined
+
 
 Controls action on blood-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
@@ -715,6 +737,7 @@ Deploy one or more intervention components.
 ```xml
 component=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-negative"></a> negative
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [diagnostic](#elt-diagnostic-2) → [negative](#elt-negative)
@@ -759,6 +782,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-diagnostic-2"></a> diagnostic
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [diagnostic](#elt-diagnostic-2)
@@ -785,12 +809,14 @@ of some type of diagnostic.
 ```xml
 diagnostic=string
 ```
+
 Should match the name of some parameterised diagnostic (see
 scenario/diagnostics).
 #### Name
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-random-2"></a> random
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [random](#elt-random-2)
@@ -816,6 +842,7 @@ probabilities must equal 1.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-age-3"></a> age
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [age](#elt-age-3)
@@ -845,6 +872,7 @@ inclusive); the last category has no upper bound.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-treatPKPD-2"></a> treatPKPD
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [treatPKPD](#elt-treatPKPD-2)
@@ -865,11 +893,13 @@ dosage table, optionally with a delay.
 ```xml
 schedule=string
 ```
+
 The name of a schedule to use for treatment.
 #### Name of dosage table
 ```xml
 dosage=string
 ```
+
 The name of a dosage table to use for treatment.
 #### Delay (hours)
 ```xml
@@ -908,6 +938,7 @@ durationLiver=string
 ```
 **Units:** User defined
 
+
 Controls action on liver-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
 32 (which removed infections retrospectively), 1 step or any duration
@@ -924,6 +955,7 @@ Can be specified in steps (e.g. 1t, -1t) or days (e.g. 5d).
 durationBlood=string
 ```
 **Units:** User defined
+
 
 Controls action on blood-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
@@ -952,6 +984,7 @@ Deploy one or more intervention components.
 ```xml
 component=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-complicated"></a> complicated
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [EventScheduler](schema-35#elt-EventScheduler) → [complicated](#elt-complicated)
@@ -996,6 +1029,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-ClinicalOutcomes"></a> ClinicalOutcomes
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [EventScheduler](schema-35#elt-EventScheduler) → [ClinicalOutcomes](#elt-ClinicalOutcomes)
@@ -1027,6 +1061,10 @@ Description of base parameters of the clinical model.
 </maxUCSeekingMemory>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 0
+**Max:** unbounded
+
 
 Maximum number of timesteps (including first day of case) that an individual with an uncomplicated case of
 malaria will remember he/she was sick before resetting. 
@@ -1039,6 +1077,10 @@ malaria will remember he/she was sick before resetting.
 </uncomplicatedCaseDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
+
 
 Fixed length of an uncomplicated case of malarial or non-malarial
 sickness (from treatment seeking until return to life-as-usual).
@@ -1052,6 +1094,10 @@ Usually 3.
 </complicatedCaseDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
+
 
 Fixed length of a complicated or severe case of malaria
 (from treatment seeking until return to life-as-usual).
@@ -1064,6 +1110,10 @@ Fixed length of a complicated or severe case of malaria
 </complicatedRiskDuration>
 ```
 #### Documentation (element)
+**Units:** Days
+**Min:** 1
+**Max:** unbounded
+
 
 Number of days for which humans are at risk of death during a severe
 or complicated case of malaria. Cannot be greater than the duration
@@ -1077,6 +1127,10 @@ of a complicated case or less than 1 day.
 </dailyPrImmUCTS>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 It is sometimes desirable to model delays to treatment-seeking in
 uncomplicated cases. While treatment of drugs can be delayed within
@@ -1142,6 +1196,10 @@ respectively).
 </prTreatment>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability of a non-malaria fever being treated with an antibiotic
 given that no malaria diagnostic was used but independent of need.
@@ -1209,6 +1267,10 @@ IN THIS ORDER:
 *  [group](#elt-group-3)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Base case fatality rate for non-malaria fevers (probability of
 death from a fever requiring antibiotic treatment given that no
@@ -1219,6 +1281,7 @@ antibiotic treatment is received, per age-group).
 ```xml
 interpolation=("none" or "linear")
 ```
+
 Interpolation algorithm. Normally it is desirable for age-based
 values to be continuous w.r.t. age. By default linear interpolation
 is used.
@@ -1260,6 +1323,7 @@ lowerbound=double
 **Min:** 0
 **Max:** 100
 
+
 Lower bound of age group
 # <a name="elt-TreatmentEfficacy"></a> Treatment efficacy
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [EventScheduler](schema-35#elt-EventScheduler) → [NonMalariaFevers](#elt-NonMalariaFevers) → [TreatmentEfficacy](#elt-TreatmentEfficacy)
@@ -1269,6 +1333,10 @@ Lower bound of age group
 </TreatmentEfficacy>
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that treatment would prevent a death (i.e. CFR is
 multiplied by one minus this when treatment occurs).
@@ -1293,6 +1361,7 @@ firstLine=string
 ```
 **Units:** Drug code
 
+
 Code for first line drug
 #### Second line drug
 ```xml
@@ -1300,12 +1369,14 @@ secondLine=string
 ```
 **Units:** Drug code
 
+
 Code for second line drug
 #### Drug use for treating inpatients
 ```xml
 inpatient=string
 ```
 **Units:** Drug code
+
 
 Code for drug used for treating
 inpatients
@@ -1332,6 +1403,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Initial cure rate
 
@@ -1349,6 +1424,7 @@ Chloroquine
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-SP"></a> Sulphadoxine-pyrimethamine
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [SP](#elt-SP)
@@ -1366,6 +1442,7 @@ Sulphadoxine-pyrimethamine
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-AQ"></a> Amodiaquine
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [AQ](#elt-AQ)
@@ -1381,6 +1458,7 @@ Amodiaquine
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-SPAQ"></a> Sulphadoxine-pyrimethamine/Amodiaquine
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [SPAQ](#elt-SPAQ)
@@ -1398,6 +1476,7 @@ Sulphadoxine-pyrimethamine/Amodiaquine
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-ACT"></a> Artemisinine based combination therapy
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [ACT](#elt-ACT)
@@ -1415,6 +1494,7 @@ Artemisinine combination therapy
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-QN"></a> Quinine
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [QN](#elt-QN)
@@ -1430,6 +1510,7 @@ Quinine
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-selfTreatment"></a> selfTreatment
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [initialACR](#elt-initialACR) → [selfTreatment](#elt-selfTreatment)
@@ -1439,6 +1520,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0
+**Max:** 1name:P(self-treat)
+
 
 Probability of self-treatment
 
@@ -1447,6 +1532,7 @@ Probability of self-treatment
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-compliance"></a> Adherence to treatment
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [compliance](#elt-compliance)
@@ -1471,6 +1557,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Adherence to treatment
 
@@ -1497,6 +1587,10 @@ IN THIS ORDER:
 *  [selfTreatment](#elt-selfTreatment)
 
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Effectiveness of treatment for non-compliant patients
 
@@ -1556,6 +1650,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-deploy-3"></a> deploy
@@ -1580,6 +1675,7 @@ maxAge=double
 **Units:** Years
 **Min:** 0
 
+
 Maximum age of eligible humans (defaults to no limit).
 Input is rounded to the nearest time step.
 #### Minimum age of eligible humans
@@ -1588,6 +1684,7 @@ minAge=double
 ```
 **Units:** Years
 **Min:** 0
+
 **Default value:** 0
 
 Minimum age of eligible humans (defaults to 0).
@@ -1599,6 +1696,7 @@ p=double
 **Units:** dimensionless
 **Min:** 0
 **Max:** 1
+
 **Default value:** 1
 
 Probability of this list of components being deployed, given
@@ -1619,6 +1717,7 @@ The list of components deployed to eligible humans.
 ```xml
 id=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-clearInfections"></a> Prophylactic treatment
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [treatmentSevere](#elt-treatmentSevere) → [clearInfections](#elt-clearInfections)
@@ -1654,6 +1753,7 @@ timesteps=string
 ```
 **Units:** User defined (defaults to steps)
 
+
 The number of timesteps during which this action remains
 in effect (e.g. 2 means clear infections during the next
 two timestep updates). Full clearance of the targeted stages
@@ -1686,6 +1786,7 @@ Can be specified in steps (e.g. 1t, -1t) or days (e.g. 5d).
 ```xml
 stage=("liver" or "blood" or "both")
 ```
+
 Controls whether liver-stage or blood-stage infections
 are cleared, or both.
 Infections are considered liver-stage for one 5-day timestep,
@@ -1734,6 +1835,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-AQ-2"></a> AQ
@@ -1772,6 +1874,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-SPAQ-2"></a> SPAQ
@@ -1810,6 +1913,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-ACT-2"></a> ACT
@@ -1848,6 +1952,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-QN-2"></a> QN
@@ -1886,6 +1991,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-pSeekOfficialCareUncomplicated1"></a> Probability that a patient with uncomplicated disease seeks official care immediately.
@@ -1896,6 +2002,10 @@ Describes what this compliance option represents (e.g.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -1905,6 +2015,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSelfTreatUncomplicated"></a> Probability that a patient with uncomplicated disease will self-treat.
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated)
@@ -1914,6 +2025,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with uncomplicated disease without
 recent history of disease (i.e. first line) will self-treat.
@@ -1925,6 +2040,7 @@ Note that in second line cases there is no probability of self-treatment.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSeekOfficialCareUncomplicated2"></a> Probability that a recurring patient seeks official care
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2)
@@ -1934,6 +2050,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -1943,6 +2063,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSeekOfficialCareSevere"></a> Probability that a patient with severe disease obtains appropriate care
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere)
@@ -1952,6 +2073,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with severe disease
 obtains appropriate care
@@ -1961,6 +2086,7 @@ obtains appropriate care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-liverStageDrug"></a> liverStageDrug
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug)
@@ -1994,6 +2120,10 @@ effectivenessOnUse=1.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
+
 
 Chance that a human is determined to be unable to receive liver-stage drug
 treatment. Treatment is neither reported or given for such humans.
@@ -2005,6 +2135,7 @@ This is sampled once per human at birth.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-ignoreCannotReceive"></a> Ignore liver-stage drug treatment incompatibility
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [ignoreCannotReceive](#elt-ignoreCannotReceive)
@@ -2027,6 +2158,7 @@ changeHS interventions, but this property can be.
 ```xml
 value=boolean
 ```
+
 A boolean value.
 # <a name="elt-pUseUncomplicated"></a> Prob use in UC case
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [pUseUncomplicated](#elt-pUseUncomplicated)
@@ -2036,6 +2168,10 @@ A boolean value.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
+
 
 This feature is deprecated; it is suggested to use the "simple
 treatment" feature configured to clear liver-stage parasites,
@@ -2049,6 +2185,7 @@ uncomplicated case.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-effectivenessOnUse"></a> Effectiveness
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [ImmediateOutcomes](schema-35#elt-ImmediateOutcomes) → [liverStageDrug](#elt-liverStageDrug) → [effectivenessOnUse](#elt-effectivenessOnUse)
@@ -2058,6 +2195,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Probability
+**Min:** 0
+**Max:** 1
+
 
 Chance that liver-stage drug treatment is effective.
 
@@ -2072,6 +2213,7 @@ time step (prophylactic effect), this sample still only happens once
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSeekOfficialCareUncomplicated1-2"></a> Probability that a patient with uncomplicated disease seeks official care immediately.
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [pSeekOfficialCareUncomplicated1](#elt-pSeekOfficialCareUncomplicated1-2)
@@ -2081,6 +2223,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with newly incident
 uncomplicated disease seeks official care
@@ -2090,6 +2236,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSelfTreatUncomplicated-2"></a> Probability that a patient with uncomplicated disease will self-treat.
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [pSelfTreatUncomplicated](#elt-pSelfTreatUncomplicated-2)
@@ -2099,6 +2246,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with uncomplicated disease without
 recent history of disease (i.e. first line) will self-treat.
@@ -2110,6 +2261,7 @@ Note that in second line cases there is no probability of self-treatment.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSeekOfficialCareUncomplicated2-2"></a> Probability that a recurring patient seeks official care
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [pSeekOfficialCareUncomplicated2](#elt-pSeekOfficialCareUncomplicated2-2)
@@ -2119,6 +2271,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with recurrence of
 uncomplicated disease seeks official care
@@ -2128,6 +2284,7 @@ uncomplicated disease seeks official care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-pSeekOfficialCareSevere-2"></a> Probability that a patient with severe disease obtains appropriate care
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [pSeekOfficialCareSevere](#elt-pSeekOfficialCareSevere-2)
@@ -2137,6 +2294,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Dimensionless
+**Min:** 0.0
+**Max:** 1.0
+
 
 Probability that a patient with severe disease
 obtains appropriate care
@@ -2146,6 +2307,7 @@ obtains appropriate care
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-liverStageDrug-2"></a> liverStageDrug
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [liverStageDrug](#elt-liverStageDrug-2)
@@ -2214,6 +2376,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-treeUCSelfTreat"></a> treeUCSelfTreat
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [treeUCSelfTreat](#elt-treeUCSelfTreat)
@@ -2258,6 +2421,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-cureRateSevere"></a> Cure rate (severe cases)
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [cureRateSevere](#elt-cureRateSevere)
@@ -2267,6 +2431,9 @@ An optional piece of documentation attached to this node.
   />
 ```
 #### Documentation (element)
+**Min:** 0
+**Max:** 1
+
 
 The probability of clearing parasites given access to
 appropriate (hospital) care, for a severe case.
@@ -2276,6 +2443,7 @@ appropriate (hospital) care, for a severe case.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-treatmentSevere"></a> treatmentSevere
 → [scenario](schema-35#elt-scenario) → [healthSystem](schema-35#elt-healthSystem) → [DecisionTree5Day](schema-35#elt-DecisionTree5Day) → [treatmentSevere](#elt-treatmentSevere)
@@ -2313,6 +2481,7 @@ a positive outcome is positive.
 ```xml
 name=string
 ```
+
 Describes what this compliance option represents (e.g.
 "good compliance", "poor compliance with good drugs", ...).
 # <a name="elt-changeEIR"></a> Change transmission levels
@@ -2340,6 +2509,7 @@ data must last until end of simulation.
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-timedDeployment-2"></a> timedDeployment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [changeEIR](#elt-changeEIR) → [timedDeployment](#elt-timedDeployment-2)
@@ -2366,6 +2536,7 @@ time=string
 ```
 **Units:** User defined (defauls to steps)
 **Min:** 0
+
 
 Time at which this replacement occurs. See doc on
 intervention period and on monitoring/startDate for
@@ -2395,6 +2566,7 @@ EIR being imported.
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-timed"></a> Rate of importation
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [importedInfections](#elt-importedInfections) → [timed](#elt-timed)
@@ -2420,6 +2592,7 @@ period=string
 ```
 **Units:** User defined (default: steps)
 **Min:** 0
+
 **Default value:** 0
 
 If period is 0 (or effectively infinite), the last specified
@@ -2436,6 +2609,8 @@ Can be specified in steps (e.g. 1t) or days (e.g. 365d).
   />
 ```
 #### Documentation (type)
+**Units:** Imported cases per thousand people per year
+
 A time-rate pair.
 ### Attributes
 #### Time of start
@@ -2444,6 +2619,7 @@ time=string
 ```
 **Units:** User defined (defauls to steps)
 **Min:** 0
+
 
 Time at which this importation rate becomes active.
 See doc on intervention period and on monitoring/startDate for
@@ -2477,6 +2653,7 @@ and will not reinfected himself.
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-timedDeployment-3"></a> timedDeployment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [insertR_0Case](#elt-insertR_0Case) → [timedDeployment](#elt-timedDeployment-3)
@@ -2492,6 +2669,7 @@ time=string
 ```
 **Units:** User defined (defauls to steps)
 **Min:** 0
+
 
 Time at which this intervention occurs.
 See doc on intervention period and on monitoring/startDate for
@@ -2510,6 +2688,8 @@ IN THIS ORDER:
 *  [timedDeployment](#elt-timedDeployment-4)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Removes all infections from mosquitoes -- resulting in zero EIR to
 humans, until such time that mosquitoes are re-infected and become
@@ -2525,6 +2705,7 @@ equilibrium of exposure.
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-timedDeployment-4"></a> timedDeployment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [uninfectVectors](#elt-uninfectVectors) → [timedDeployment](#elt-timedDeployment-4)
@@ -2541,6 +2722,7 @@ time=string
 **Units:** User defined (defauls to steps)
 **Min:** 0
 
+
 Time at which this intervention occurs.
 See doc on intervention period and on monitoring/startDate for
 details of how times work. Can be specified in steps, days,
@@ -2556,6 +2738,8 @@ IN THIS ORDER:
 *  [intervention](#elt-intervention)
 
 #### Documentation (element)
+**Units:** List of elements
+
 A list of parameterisations of generic vector host-inspecific interventions.
 # <a name="elt-intervention"></a> intervention
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention)
@@ -2572,6 +2756,8 @@ IN THIS ORDER:
 *  [timed](#elt-timed-2)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 An intervention which may have various effects on the vector populations as a whole. (Not host specific.)
 
@@ -2586,6 +2772,7 @@ instance are not independent (only the latest deployment has any effect).
 ```xml
 name=string
 ```
+
 Name of intervention (e.g. larviciding, sugar bait).
 # <a name="elt-description"></a> description
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description)
@@ -2614,6 +2801,10 @@ IN ANY ORDER:
 *  [emergenceReduction](#elt-emergenceReduction)
 
 #### Documentation (type)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Descriptions of the effects of vector interventions with per-species effects.
 
@@ -2622,6 +2813,7 @@ Descriptions of the effects of vector interventions with per-species effects.
 ```xml
 mosquito=string
 ```
+
 Name of the species/subspecies/variant.
 # <a name="elt-seekingDeathRateIncrease"></a> Proportional increase in deaths while host searching
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [seekingDeathRateIncrease](#elt-seekingDeathRateIncrease)
@@ -2636,6 +2828,8 @@ IN THIS ORDER:
 *  [decay](#elt-decay)
 
 #### Documentation (element)
+**Units:** dimensionless
+
 
 Describe an effect on the increase in the death rate while host
 seeking (mu_vA) due to this intervention.
@@ -2652,6 +2846,7 @@ initial=double
 **Units:** dimensionless
 **Min:** -1
 **Max:** inf
+
 # <a name="elt-decay"></a> decay
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [seekingDeathRateIncrease](#elt-seekingDeathRateIncrease) → [decay](#elt-decay)
 ```xml
@@ -2676,6 +2871,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -2692,6 +2888,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -2707,6 +2904,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -2716,6 +2914,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -2735,6 +2934,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -2755,6 +2955,8 @@ IN THIS ORDER:
 *  [decay](#elt-decay-2)
 
 #### Documentation (element)
+**Units:** dimensionless
+
 
 Describe an effect of increased mortality while ovipositing
 due to this intervention. Enter the probability of dying due to
@@ -2768,6 +2970,7 @@ initial=double
 **Units:** dimensionless
 **Min:** 0
 **Max:** 1
+
 # <a name="elt-decay-2"></a> decay
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [probDeathOvipositing](#elt-probDeathOvipositing) → [decay](#elt-decay-2)
 ```xml
@@ -2792,6 +2995,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -2808,6 +3012,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -2823,6 +3028,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -2832,6 +3038,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -2851,6 +3058,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -2871,6 +3079,8 @@ IN THIS ORDER:
 *  [decay](#elt-decay-3)
 
 #### Documentation (element)
+**Units:** dimensionless
+
 
 Describe an effect on emergence of pupa into adults: this value is the
 proportion of emerging pupa which are killed by this intervention.
@@ -2888,6 +3098,7 @@ initial=double
 **Units:** dimensionless
 **Min:** -inf
 **Max:** 1
+
 # <a name="elt-decay-3"></a> decay
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [vectorPop](#elt-vectorPop) → [intervention](#elt-intervention) → [description](#elt-description) → [anopheles](#elt-anopheles) → [emergenceReduction](#elt-emergenceReduction) → [decay](#elt-decay-3)
 ```xml
@@ -2912,6 +3123,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -2928,6 +3140,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -2943,6 +3156,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -2952,6 +3166,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -2971,6 +3186,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3006,6 +3222,7 @@ time=string
 ```
 **Units:** User defined (defauls to steps)
 **Min:** 0
+
 
 Time at which this deployment occurs.
 See doc on intervention period and on monitoring/startDate for
@@ -3099,6 +3316,7 @@ parameters).
 ```xml
 id=string
 ```
+
 A short name or code identifying the intervention component
 (used to refer to this component when describing an intervention).
 Also the id of the sub-population defined as those hosts who have
@@ -3108,6 +3326,7 @@ from the sub-population.
 ```xml
 name=string
 ```
+
 An informal name/description for the component
 # <a name="elt-screen"></a> screen
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [screen](#elt-screen)
@@ -3142,6 +3361,7 @@ be reported, however.
 ```xml
 diagnostic=string
 ```
+
 Name of a parameterised diagnostic (see scenario/diagnostics).
 # <a name="elt-positive-2"></a> positive
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [screen](#elt-screen) → [positive](#elt-positive-2)
@@ -3159,6 +3379,7 @@ The list of components deployed to eligible humans.
 ```xml
 id=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-negative-2"></a> negative
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [screen](#elt-screen) → [negative](#elt-negative-2)
@@ -3176,6 +3397,7 @@ The list of components deployed to eligible humans.
 ```xml
 id=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-treatSimple-3"></a> treatSimple
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [treatSimple](#elt-treatSimple-3)
@@ -3204,6 +3426,7 @@ durationLiver=string
 ```
 **Units:** User defined
 
+
 Controls action on liver-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
 32 (which removed infections retrospectively), 1 step or any duration
@@ -3220,6 +3443,7 @@ Can be specified in steps (e.g. 1t, -1t) or days (e.g. 5d).
 durationBlood=string
 ```
 **Units:** User defined
+
 
 Controls action on blood-stage infections. 0 means no action, -1 step
 is a compatibility option to act like treatment before schema version
@@ -3251,11 +3475,13 @@ dosage table, optionally with a delay.
 ```xml
 schedule=string
 ```
+
 The name of a schedule to use for treatment.
 #### Name of dosage table
 ```xml
 dosage=string
 ```
+
 The name of a dosage table to use for treatment.
 #### Delay (hours)
 ```xml
@@ -3310,6 +3536,7 @@ the tree, for example the number of diagnostics used.
 ```xml
 name=string
 ```
+
 An optional piece of documentation attached to this node.
 # <a name="elt-PEV"></a> Vaccines
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV)
@@ -3361,6 +3588,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -3377,6 +3605,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -3392,6 +3621,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -3401,6 +3631,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3420,6 +3651,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3435,6 +3667,10 @@ half-life is divided by it).
   />
 ```
 #### Documentation (element)
+**Units:** Positive real
+**Min:** 0.001
+**Max:** 1.00E+06
+
 
 Measure of variation in vaccine efficacy: efficacy is sampled from
 a beta distribution with efficacyB its beta parameter and its alpha
@@ -3445,6 +3681,7 @@ parameter fixed such that the mean is that given by initialEfficacy.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-initialEfficacy"></a> Initial mean efficacy
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [PEV](#elt-PEV) → [initialEfficacy](#elt-initialEfficacy)
@@ -3454,6 +3691,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Mean efficacy values before decay (see efficacyB and decay parameter
 descriptions for sampling and decay). The i-th value in this list
@@ -3466,6 +3707,7 @@ value is repeated.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-BSV"></a> Vaccines
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [BSV](#elt-BSV)
@@ -3545,6 +3787,10 @@ Description of bed-net interventions (ITNs, LLINs).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Usage of nets by humans, from 0 to 1.
 
@@ -3559,6 +3805,7 @@ See also "propActing" (proportion of bits for which net acts).
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-holeRate"></a> Rate at which holes are made
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [holeRate](#elt-holeRate)
@@ -3569,6 +3816,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** Holes per annum
+**Min:** 0
+
 
 The rate at which new holes are made in nets.
 
@@ -3593,11 +3843,13 @@ mean=double
 ```
 **Units:** (same as base units)
 
+
 The mean of the lognormal distribution.
 #### sigma
 ```xml
 sigma=double
 ```
+
 Sigma parameter of the lognormal distribution; sigma squared is the
 variance of the log of samples.
 # <a name="elt-ripRate"></a> Rate at which holes are enlarged
@@ -3609,6 +3861,9 @@ variance of the log of samples.
   />
 ```
 #### Documentation (element)
+**Units:** Rips per existing hole per annum
+**Min:** 0
+
 
 Each existing hole has a probability of being ripped bigger according
 to a Poisson process with this rate as (only) parameter.
@@ -3635,11 +3890,13 @@ mean=double
 ```
 **Units:** (same as base units)
 
+
 The mean of the lognormal distribution.
 #### sigma
 ```xml
 sigma=double
 ```
+
 Sigma parameter of the lognormal distribution; sigma squared is the
 variance of the log of samples.
 # <a name="elt-ripFactor"></a> Rip factor
@@ -3650,6 +3907,9 @@ variance of the log of samples.
   />
 ```
 #### Documentation (element)
+**Units:** none
+**Min:** 0
+
 
 This factor expresses how important rips are in increasing the hole.
 
@@ -3661,6 +3921,7 @@ of holes and rips respectively and F is the rip factor.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-initialInsecticide"></a> Initial insecticide
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [initialInsecticide](#elt-initialInsecticide)
@@ -3671,6 +3932,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** mg/m²
+**Min:** 0
+
 
 The insecticide concentration of new nets is Gaussian distributed with
 mean "mu" and a standard deviation "sigma". The standard deviation
@@ -3690,12 +3954,14 @@ mu=double
 ```
 **Units:** (same as base units)
 
+
 The mean of the normal distribution.
 #### sigma
 ```xml
 sigma=double
 ```
 **Units:** (same as base units)
+
 
 The standard deviation of variates.
 # <a name="elt-insecticideDecay"></a> Decay of insecticide
@@ -3710,6 +3976,8 @@ The standard deviation of variates.
   />
 ```
 #### Documentation (element)
+**Units:** none
+
 
 Decay curve for insecticide content of nets. Documentation: see DecayFunction
 type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
@@ -3736,6 +4004,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -3752,6 +4021,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -3767,6 +4037,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -3776,6 +4047,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3795,6 +4067,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3814,6 +4087,8 @@ half-life is divided by it).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+
 
 Specifies the rate at which nets are disposed of over time.
 Documentation: see DecayFunction type or
@@ -3843,6 +4118,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -3859,6 +4135,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -3874,6 +4151,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -3883,6 +4161,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3902,6 +4181,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -3934,6 +4214,7 @@ IN THIS ORDER:
 ```xml
 mosquito=string
 ```
+
 Name of the affected anopheles-mosquito species.
 #### Proportion of bites for which net acts
 ```xml
@@ -3942,6 +4223,7 @@ propActive=double
 **Units:** dimensionless
 **Min:** 0
 **Max:** 1
+
 **Default value:** 1
 
 The proportion of bites, when nets are in use, for which the net
@@ -3960,6 +4242,10 @@ See also "usage" (proportion of time nets are used by humans).
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of net on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -3979,6 +4265,7 @@ holeFactor=double
 **Units:** none
 **Max:** 1
 
+
 Value expected to be at least 0. Negative values are not
 necessarily invalid, but allow nets to increase transmission.
 #### Interaction factor
@@ -3987,6 +4274,7 @@ interactionFactor=double
 ```
 **Units:** none
 **Max:** 1
+
 
 holeFactor + insecticideFactor + interactionFactor must not be greater
 than 1, and is expected to be at least 0. A negative value is not
@@ -3997,6 +4285,7 @@ holeScalingFactor=double
 ```
 **Units:** none
 **Min:** 0
+
 # <a name="elt-twoStageDeterrency"></a> Relative attractiveness
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [twoStageDeterrency](#elt-twoStageDeterrency)
 ```xml
@@ -4010,6 +4299,8 @@ IN ANY ORDER:
 *  [attacking](#elt-attacking)
 
 #### Documentation (element)
+**Units:** dimensionless
+
 
 Effect of net on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4028,6 +4319,8 @@ pEnt×pAtt divided by a base factor to normalise the output to
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+
 
 pEnt represents the relative probability of entering due to
 ITNs: pEnt = exp(log(P)×p) where P is the insecticide
@@ -4042,6 +4335,7 @@ insecticideFactor=double
 **Units:** none
 **Max:** 1
 
+
 Value expected to be at least 0. Negative values are not
 necessarily invalid, but allow nets to increase transmission.
 #### Insecticide scaling factor
@@ -4050,6 +4344,7 @@ insecticideScalingFactor=double
 ```
 **Units:** none
 **Min:** 0
+
 # <a name="elt-attacking"></a> RA (attacking)
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [twoStageDeterrency](#elt-twoStageDeterrency) → [attacking](#elt-attacking)
 ```xml
@@ -4058,6 +4353,8 @@ insecticideScalingFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+
 
 pAtt represents the relative probability of attacking a human
 after entering a house due to ITNs (i.e. of feeding/dying vs.
@@ -4073,6 +4370,7 @@ p=1−exp(-insecticideContent×insecticideScalingFactor).
 baseFactor=double
 ```
 **Units:** dimensionless
+
 # <a name="elt-preprandialKillingEffect"></a> Pre-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [preprandialKillingEffect](#elt-preprandialKillingEffect)
 ```xml
@@ -4081,6 +4379,10 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of net on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4103,6 +4405,7 @@ B+H+P+I ≤ 1, H ≥ 0, P ≥ 0 and H+P+I ≥ 0.
 baseFactor=double
 ```
 **Units:** dimensionless
+
 # <a name="elt-postprandialKillingEffect"></a> Post-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [postprandialKillingEffect](#elt-postprandialKillingEffect)
 ```xml
@@ -4111,6 +4414,10 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of net on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same
@@ -4133,6 +4440,7 @@ B+H+P+I ≤ 1, H ≥ 0, P ≥ 0 and H+P+I ≥ 0.
 baseFactor=double
 ```
 **Units:** dimensionless
+
 # <a name="elt-IRS"></a> Indoor residual spraying
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS)
 ```xml
@@ -4167,6 +4475,10 @@ function of surviving insecticide content.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Usage of Indoor residual spraying (IRS) interventions, from 0 to 1.
 
@@ -4175,6 +4487,7 @@ Usage of Indoor residual spraying (IRS) interventions, from 0 to 1.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-initialInsecticide-2"></a> Initial insecticide
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [initialInsecticide](#elt-initialInsecticide-2)
@@ -4185,6 +4498,9 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** μg/cm²
+**Min:** 0
+
 
 The insecticide concentration of IRS (at time of spraying) is
 Gaussian distributed with mean "mu" and a standard deviation "sigma".
@@ -4205,12 +4521,14 @@ mu=double
 ```
 **Units:** (same as base units)
 
+
 The mean of the normal distribution.
 #### sigma
 ```xml
 sigma=double
 ```
 **Units:** (same as base units)
+
 
 The standard deviation of variates.
 # <a name="elt-insecticideDecay-2"></a> Decay of insecticide
@@ -4225,6 +4543,8 @@ The standard deviation of variates.
   />
 ```
 #### Documentation (element)
+**Units:** none
+
 
 Decay curve for insecticide content of IRS. Documentation: see DecayFunction
 type or https://github.com/SwissTPH/openmalaria/wiki/ModelDecayFunctions
@@ -4242,6 +4562,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -4258,6 +4579,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -4273,6 +4595,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -4282,6 +4605,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -4301,6 +4625,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -4330,6 +4655,7 @@ IN THIS ORDER:
 ```xml
 mosquito=string
 ```
+
 Name of the affected anopheles-mosquito species.
 #### Proportion of bites for which IRS acts
 ```xml
@@ -4338,6 +4664,7 @@ propActive=double
 **Units:** dimensionless
 **Min:** 0
 **Max:** 1
+
 **Default value:** 1
 
 The proportion of bites for which the IRS
@@ -4354,6 +4681,10 @@ base*(1-propActing) + intervention_factor*propActing.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4371,6 +4702,7 @@ insecticideFactor=double
 **Units:** none
 **Max:** 1
 
+
 Value expected to be at least 0. Negative values are not
 necessarily invalid, but allow nets to increase transmission.
 #### Insecticide scaling factor
@@ -4379,6 +4711,7 @@ insecticideScalingFactor=double
 ```
 **Units:** none
 **Min:** 0
+
 # <a name="elt-preprandialKillingEffect-2"></a> Pre-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [anophelesParams](#elt-anophelesParams-2) → [preprandialKillingEffect](#elt-preprandialKillingEffect-2)
 ```xml
@@ -4387,6 +4720,10 @@ insecticideScalingFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4409,6 +4746,7 @@ To keep this in the range [0,1], we require that B+P ≤ 1 and P ≥ 0.
 baseFactor=double
 ```
 **Units:** dimensionless
+
 # <a name="elt-postprandialKillingEffect-2"></a> Post-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [anophelesParams](#elt-anophelesParams-2) → [postprandialKillingEffect](#elt-postprandialKillingEffect-2)
 ```xml
@@ -4417,6 +4755,10 @@ baseFactor=double
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same
@@ -4437,6 +4779,7 @@ To keep this in the range [0,1], we require that B+P ≤ 1 and P ≥ 0.
 baseFactor=double
 ```
 **Units:** dimensionless
+
 # <a name="elt-GVI"></a> Generic vector intervention
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI)
 ```xml
@@ -4471,6 +4814,10 @@ wanted, a separate component can be used for each action.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Usage of Generic vector interventions, from 0 to 1.
 
@@ -4479,6 +4826,7 @@ Usage of Generic vector interventions, from 0 to 1.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-decay-5"></a> Decay
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [decay](#elt-decay-5)
@@ -4510,6 +4858,7 @@ function=("constant" or "step" or "linear" or "exponential" or "weibull" or "hil
 **Min:** 0
 **Max:** 1
 
+
 Determines which decay function to use. Available decay functions,
 for age t in years:
 constant: 1
@@ -4526,6 +4875,7 @@ L=string
 **Units:** User-defined (defaults to years)
 **Min:** 0
 
+
 (Time) scale parameter of distribution: this is either the age of
 complete decay (smooth-compact, step and linear functions) or the age
 at which the parameter has decayed to half its original value
@@ -4541,6 +4891,7 @@ k=double
 ```
 **Units:** none
 **Min:** 0
+
 **Default value:** 1.0
 
 Shape parameter of distribution. If not specified, default value of
@@ -4550,6 +4901,7 @@ Shape parameter of distribution. If not specified, default value of
 mu=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -4569,6 +4921,7 @@ L.
 sigma=double
 ```
 **Min:** 0
+
 **Default value:** 0
 
 If sigma is non-zero, heterogeneity of decay is introduced via a random
@@ -4598,6 +4951,7 @@ IN THIS ORDER:
 ```xml
 mosquito=string
 ```
+
 Name of the affected anopheles-mosquito species.
 #### Proportion of bites for which IRS acts
 ```xml
@@ -4606,6 +4960,7 @@ propActive=double
 **Units:** dimensionless
 **Min:** 0
 **Max:** 1
+
 **Default value:** 1
 
 The proportion of bites for which the IRS
@@ -4621,6 +4976,10 @@ base*(1-propActing) + intervention_factor*propActing.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on attractiveness of humans to mosquitoes relative to
 an unprotected adult human. Parameterisations should take into
@@ -4634,6 +4993,7 @@ survival of effect.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-preprandialKillingEffect-3"></a> Pre-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [anophelesParams](#elt-anophelesParams-3) → [preprandialKillingEffect](#elt-preprandialKillingEffect-3)
@@ -4643,6 +5003,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on survival mosquitoes as they seek to bite a human
 after choosing that human, relative to the same person not
@@ -4658,6 +5022,7 @@ Killing proportion is this factor multiplied by survival of effect.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-postprandialKillingEffect-3"></a> Post-prandial killing effect
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [GVI](#elt-GVI) → [anophelesParams](#elt-anophelesParams-3) → [postprandialKillingEffect](#elt-postprandialKillingEffect-3)
@@ -4667,6 +5032,10 @@ A double-precision floating-point value.
   />
 ```
 #### Documentation (element)
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
 
 Effect of IRS on survival mosquitoes as they seek to escape from
 a human host and rest after a blood meal, relative to the same
@@ -4680,6 +5049,7 @@ Killing proportion is this factor multiplied by survival of effect.
 ```xml
 value=double
 ```
+
 A double-precision floating-point value.
 # <a name="elt-recruitmentOnly"></a> Recruitment only
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [recruitmentOnly](#elt-recruitmentOnly)
@@ -4799,6 +5169,7 @@ afterYears=double
 **Units:** Years
 **Min:** 0
 
+
 If given, membership to the sub-population of humans who have
 received this intervention component expires after the given number of
 years. Note that future deployments renew membership (e.g. if this
@@ -4853,6 +5224,7 @@ and then gives each recipient all components of the intervention).
 ```xml
 name=string
 ```
+
 Name of intervention
 # <a name="elt-component-3"></a> component
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [component](#elt-component-3)
@@ -4870,6 +5242,7 @@ The list of components deployed to eligible humans.
 ```xml
 id=string
 ```
+
 The identifier (short name) of a component.
 # <a name="elt-condition"></a> Condition
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [condition](#elt-condition)
@@ -4899,23 +5272,27 @@ This affects all types of deployment.
 ```xml
 measure=string
 ```
+
 The monitoring measure to test. Not all measures are available for use.
 #### Minimum value
 ```xml
 minValue=double
 ```
+
 Minimum value. If specified, the measured variable must be greater than this
 value for the condition to be satisfied.
 #### Maximum value
 ```xml
 maxValue=double
 ```
+
 Maximum value. If specified, the measured variable must be less than this
 value for the condition to be satisfied.
 #### Initial state
 ```xml
 initialState=boolean
 ```
+
 Whether this condition is considered true or false before updated by a survey.
 # <a name="elt-continuous-2"></a> Age-based (continuous) deployment
 → [scenario](schema-35#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [continuous](#elt-continuous-2)
@@ -4957,6 +5334,7 @@ apply.
 ```xml
 id=string
 ```
+
 The identifier (short name) of the sub-population (i.e. the "id" of
 some intervention component). Also see the "complement" attribute.
 #### Complement
@@ -4988,6 +5366,7 @@ targetAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Target age of intervention.
 Input is rounded to the nearest time step.
 #### First time active
@@ -4995,6 +5374,7 @@ Input is rounded to the nearest time step.
 begin=string
 ```
 **Units:** User defined (defauls to steps)
+
 
 First time at which this deployment is active. If not specified,
 deployment starts at the beginning of the intervention period.
@@ -5006,6 +5386,7 @@ years, or as a date (examples: 15t, 75d, 0.2y, 2000-03-16).
 end=string
 ```
 **Units:** User defined (defauls to steps)
+
 
 End of the period during which the intervention is active (to be
 exact, the first step of the intervention period at which the
@@ -5058,6 +5439,7 @@ apply.
 ```xml
 id=string
 ```
+
 The identifier (short name) of the sub-population (i.e. the "id" of
 some intervention component). Also see the "complement" attribute.
 #### Complement
@@ -5105,6 +5487,7 @@ by this intervention, although that is the intended use case.
 ```xml
 component=string
 ```
+
 The identifier (short name) of the component used when
 selecting people.
 # <a name="elt-deploy-6"></a> deploy
@@ -5126,6 +5509,7 @@ time=string
 **Units:** User defined (defauls to steps)
 **Min:** 0
 
+
 Time at which this deployment occurs.
 See doc on intervention period and on monitoring/startDate for
 details of how times work. Can be specified in steps, days,
@@ -5137,6 +5521,7 @@ maxAge=double
 **Units:** Years
 **Min:** 0
 
+
 Maximum age of eligible individuals (defaults to no limit).
 Input is rounded to the nearest time step.
 #### Minimum age of eligible individuals
@@ -5145,6 +5530,7 @@ minAge=double
 ```
 **Units:** Years
 **Min:** 0
+
 **Default value:** 0
 
 Minimum age of eligible individuals (defaults to 0).
@@ -5155,12 +5541,14 @@ repeatStep=string
 ```
 **Units:** User defined
 
+
 See repeatEnd's documentation.
 #### End of repetition (exclusive)
 ```xml
 repeatEnd=string
 ```
 **Units:** User defined
+
 
 Either both repeatStep and repeatEnd should be present
 or neither. If present, the deployment is repeated every

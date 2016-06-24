@@ -44,12 +44,15 @@ IN THIS ORDER:
 *  [model](#elt-model)
 
 #### Documentation (element)
+**Units:** List of elements
+
 Description of scenario
 ### Attributes
 #### schemaVersion
 ```xml
 schemaVersion=int
 ```
+
 Version of xml schema. If not equal to the current version
 an error is thrown. Use SchemaTranslator to update xml files.
 #### analysisNo
@@ -60,6 +63,7 @@ analysisNo=int
 **Min:** 1
 **Max:** 100000000
 
+
 Unique identifier of scenario
 #### maximumAgeYrs
 ```xml
@@ -69,12 +73,14 @@ maximumAgeYrs=double
 **Min:** 0
 **Max:** 100
 
+
 Maximum age of simulated humans
 #### name
 ```xml
 name=string
 ```
 **Units:** string
+
 
 Name of intervention
 #### popSize
@@ -85,6 +91,7 @@ popSize=int
 **Min:** 1
 **Max:** 100000
 
+
 Population size
 #### wuID
 ```xml
@@ -94,6 +101,7 @@ wuID=int
 **Min:** 1
 **Max:** 100000000
 
+
 Work unit ID. Only used to validate
 checkpointing, to prevent checkpoint cheats.
 #### assimMode
@@ -101,6 +109,7 @@ checkpointing, to prevent checkpoint cheats.
 assimMode=("0" or "1")
 ```
 **Units:** Code
+
 
 Assimilator mode. Defines output of simulator as
 either complete (columns:
@@ -111,6 +120,7 @@ column: value)
 mode=("2" or "3" or "4")
 ```
 **Units:** Code
+
 
 Transmission simulation mode
 # <a name="elt-demography"></a> demography
@@ -127,10 +137,14 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of demography
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of demography
 
@@ -141,6 +155,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of demography data
 #### growthRate
 ```xml
@@ -149,6 +164,7 @@ growthRate=double
 **Units:** Number
 **Min:** 0
 **Max:** 0
+
 
 Growth rate of human population.
 # <a name="elt-ageGroup"></a> ageGroup
@@ -164,10 +180,14 @@ IN THIS ORDER:
 *  [group](#elt-group)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in demography or surveys
 
@@ -179,6 +199,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group"></a> group
@@ -215,10 +236,14 @@ IN THIS ORDER:
 *  [ageGroup](#elt-ageGroup-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of surveys
 
 #### Documentation (type)
+**Units:** List of elements
+
 Description of surveys
 ### Attributes
 #### name
@@ -226,6 +251,7 @@ Description of surveys
 name=string
 ```
 **Units:** string
+
 
 Name of monitoring data
 # <a name="elt-SurveyOptions"></a> SurveyOptions
@@ -256,12 +282,14 @@ supported outputs. Should also be on the wiki.
 ```xml
 name=string
 ```
+
 Option name. Must be one of a strictly defined set.
 Options are not required to be listed if their default value is desired.
 #### value
 ```xml
 value=boolean
 ```
+
 Option value (true/false). Each option has a default value (may
 be true or false) which is used if the option is not listed.
 # <a name="elt-surveys"></a> surveys
@@ -277,6 +305,8 @@ IN THIS ORDER:
 *  [surveyTime](#elt-surveyTime)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of survey times
 
@@ -289,6 +319,7 @@ detectionLimit=double
 **Min:** 0
 **Max:** 1000
 
+
 Detection limit for parasitemia
 # <a name="elt-surveyTime"></a> surveyTime
 → [scenario](#elt-scenario) → [monitoring](#elt-monitoring) → [surveys](#elt-surveys) → [surveyTime](#elt-surveyTime)
@@ -298,6 +329,9 @@ Detection limit for parasitemia
 </surveyTime>
 ```
 #### Documentation (element)
+**Units:** Number
+**Min:** 0
+
 
 Survey time; 0 means just before start of main sim and is a valid survey-point.
 Reported data is either from a point-time survey (immediate data) or is collected over the previous year (data from previous timesteps-per-year period).
@@ -316,11 +350,15 @@ IN THIS ORDER:
 *  [group](#elt-group-2)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 List of age groups included in demography or
 surveys
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 List of age groups included in surveys
 
@@ -332,6 +370,7 @@ lowerbound=double
 **Units:** Years
 **Min:** 0
 **Max:** 100
+
 
 Lower bound of age group
 # <a name="elt-group-2"></a> group
@@ -387,6 +426,8 @@ IN THIS ORDER:
 *  [pSequelaeInpatient](schema-16-intervs#elt-pSequelaeInpatient)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of "immediate outcomes" health system:
 Tediosi et al case management model (Case management as
@@ -398,6 +439,7 @@ described in AJTMH 75 (suppl 2) pp90-103).
 name=string
 ```
 **Units:** string
+
 
 Name of health system
 # <a name="elt-CFR"></a> CFR
@@ -420,6 +462,8 @@ IN THIS ORDER:
 </EIRDaily>
 ```
 #### Documentation (type)
+**Units:** Innoculations per person per day
+
 Value of daily EIR; when multiple values are given for a single timestep they are averaged.
 ### Attributes
 #### origin
@@ -442,6 +486,8 @@ IN THIS ORDER:
 *  [CFR](#elt-CFR)
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Generic description of health system, used to specify the default or a
 replacement-as-intervention.
@@ -466,10 +512,14 @@ IN THIS ORDER:
 *  [vector](#elt-vector)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Description of entomological data
 
 #### Documentation (type)
+**Units:** List of elements
+
 
 Data for entomodel
 
@@ -479,6 +529,7 @@ Data for entomodel
 name=string
 ```
 **Units:** string
+
 
 Name of entomology data
 # <a name="elt-nonVector"></a> nonVector
@@ -500,6 +551,7 @@ Parameters for the non-vector transmission model.
 ```xml
 eipDuration=int
 ```
+
 The duration of sporogony in days
 # <a name="elt-vector"></a> vector
 → [scenario](#elt-scenario) → [entoData](#elt-entoData) → [vector](#elt-vector)
@@ -544,6 +596,7 @@ propInfected=double
 **Min:** 0
 **Max:** 1
 
+
 Initial guess of the proportion of mosquitoes which are infected, o: O_v(t) = o*N_v(t). Only used as a starting value.
 #### propInfectious
 ```xml
@@ -552,6 +605,7 @@ propInfectious=double
 **Units:** Proportion
 **Min:** 0
 **Max:** 1
+
 
 Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = s*N_v(t). Used as a starting value and then fit.
 # <a name="elt-eir"></a> eir
@@ -567,6 +621,8 @@ Initial guess of the proportion of mosquitoes which are infectious, s: S_v(t) = 
   />
 ```
 #### Documentation (element)
+**Units:** Innoculations per person per day
+
 
 Description of target entomological inoculation rate, used to calculate the vector emergence rate. An EIR array is generated from the exponent of the inverse discrete fourier transform of these parameters.
 
@@ -611,6 +667,8 @@ EIRRotateAngle=double
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Vector species
 ### Attributes
 #### mosqRestDuration
@@ -661,6 +719,8 @@ mosqProbOvipositing=double
   />
 ```
 #### Documentation (element)
+**Units:** List of elements
+
 Non human host parameters, per type of host (must match up with non-species-specific parameters).
 ### Attributes
 #### name
@@ -694,6 +754,8 @@ IN THIS ORDER:
 *  [drug](#elt-drug)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Drug model parameters
 
@@ -768,6 +830,9 @@ name=string
 </initial_frequency>
 ```
 #### Documentation (element)
+**Units:** relative frequency
+**Min:** 0
+
 
 Frequency, relative to the total frequency of all alleles for this drug/locus.
 
@@ -779,6 +844,9 @@ Frequency, relative to the total frequency of all alleles for this drug/locus.
 </max_killing_rate>
 ```
 #### Documentation (element)
+**Units:** 1/days
+**Min:** 0
+
 
 k1 — Maximal parasite killing rate.
 
@@ -790,6 +858,9 @@ k1 — Maximal parasite killing rate.
 </IC50>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
+
 
 Half maximal effect concentration.
 
@@ -801,6 +872,8 @@ Half maximal effect concentration.
 </slope>
 ```
 #### Documentation (element)
+**Units:** no units
+
 
 n — Slope of the concentration effect curve
 
@@ -826,6 +899,9 @@ IN THIS ORDER:
 </negligible_concentration>
 ```
 #### Documentation (element)
+**Units:** mg/l
+**Min:** 0
+
 
 Concentration below which drug's effects are deemed negligible and can
 be removed from simulation.
@@ -838,6 +914,9 @@ be removed from simulation.
 </half_life>
 ```
 #### Documentation (element)
+**Units:** days
+**Min:** 0
+
 
 Used to calculate elimintation rate (which is: ln(2) / half_life).
 
@@ -849,6 +928,9 @@ Used to calculate elimintation rate (which is: ln(2) / half_life).
 </vol_dist>
 ```
 #### Documentation (element)
+**Units:** l/kg
+**Min:** 0
+
 
 Volume of Distribution
 
@@ -896,6 +978,8 @@ include/util/ModelOptions.hpp and should also be in the wiki.
   />
 ```
 #### Documentation (type)
+**Units:** List of elements
+
 
 Description of clinical parameters.
 
@@ -911,6 +995,7 @@ healthSystemMemory=int
 **Units:** Time steps
 **Min:** 1
 **Max:** 100
+
 
 Follow-up period during which a recurrence is
 considered to be a treatment failure
@@ -930,10 +1015,14 @@ IN THIS ORDER:
 *  [parameter](#elt-parameter)
 
 #### Documentation (element)
+**Units:** List of elements
+
 
 Parameters for mathematical model
 
 #### Documentation (type)
+**Units:** List of elements
+
 Parameter vector
 ### Attributes
 #### interval
@@ -942,6 +1031,7 @@ interval=int
 ```
 **Units:** Days
 
+
 Simulation step
 #### iseed
 ```xml
@@ -949,12 +1039,14 @@ iseed=int
 ```
 **Units:** Number
 
+
 Seed for RNG
 #### delta
 ```xml
 delta=double
 ```
 **Units:** ? Redundant
+
 
 this no longer seems to be used
 #### latentp
@@ -964,6 +1056,7 @@ latentp=int
 **Units:** Time steps
 **Min:** 0
 **Max:** 20
+
 
 pre-erythrocytic latent period, in time steps
 # <a name="elt-parameter"></a> parameter
@@ -983,6 +1076,7 @@ name=string
 ```
 **Units:** string
 
+
 Name of parameter
 #### number
 ```xml
@@ -992,6 +1086,7 @@ number=int
 **Min:** 1
 **Max:** 100
 
+
 Reference number of input parameter
 #### value
 ```xml
@@ -999,6 +1094,7 @@ value=double
 ```
 **Units:** Number
 **Min:** 0
+
 
 Parameter value
 #### include
@@ -1008,6 +1104,7 @@ include=boolean
 **Units:** Number
 **Min:** 0
 **Max:** 1
+
 
 True if parameter is to be sampled in optimization
 runs. Not used in simulator app.
