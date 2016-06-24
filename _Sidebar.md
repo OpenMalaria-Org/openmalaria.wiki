@@ -14,8 +14,7 @@
 ### Simulating Interventions ###
 - [Preventive Interventions](ModelInterventions)
 - [Case management](ScenarioHealthSystem)
-- [Pharmacology data](ScenarioPharmacology)
-- [Drug (PKPD) action](ModelDrug)
+- [Pharmacology and PKPD](ScenarioPharmacology)
 - [Drug resistance](DrugResistanceGenotypes)
 - [Diagnostics](Diagnostics)
 - [Decay of intervention effects](ModelDecayFunctions)
