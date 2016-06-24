@@ -3,7 +3,7 @@
 There are three different ways of modelling antimalarial drug action in OpenMalaria:
 
   1. A simple success/failure model in which drug treatment either clears all infections in the host ([`treatSimple`](ScenarioHealthSystem#decisiontree5day-programmable-model) in health system / intervention component) or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
-  2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelIntervHuman#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
+  2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
   3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards): 
   
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
@@ -149,7 +149,20 @@ The specific PK/PD drug description depends on the structural PK model for the d
 3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) was described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
 4. A two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
-#### General specification of PK parameters
+XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/pharmacology) as follows:
+
+
+|  Drug        | One compartment | One Comp. absorption-conversion | Two compartment | Three compartment  | 
+|:-------------|:--------------- |:------------------------------- |:--------------- |:-------------------|
+|artemether    |(available)      | available and recommended       |                 |                    |
+|artesunate    |(available)      | available and recommended       |                 |                    |
+|DHA           |                 |                                 |                 |                    | 
+|chloroquine   |                 |                                 |                 |                    |
+|lumefantrine  |                 |                                 |                 |                    |
+|mefloquine    |                 |                                 |                 |                    | 
+|piperaquine   |                 |                                 |  recommended    | recommended        | 
+
+More documentation of the model parameterisation is given below and in the [automatically generated documentation](schema-36#elt-drug).
 
 In general, the PK parameters of a drug are specified within the <drug> element. Each <drug> element must contain one <PK> element.
 
@@ -170,25 +183,9 @@ IN THIS ORDER:
 </PK>
 ```
 
-where the PK parameters are:
+The PK parameters differ depending on the PK model
 
-*  `negligible_concentration` Concentration below which drug's effects are deemed negligible and can be removed from simulation
-*  `half_life` Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
-and m_exponent.
-*  `k` Constant or distribution associated with elimination rate (k) used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
-the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t). If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
-*  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
-*  `k_a` Constant or distribution used for absorption rate. Not allowed for one compartment models, but required for two and three compartment models and one compartment with conversion model (for the parent drug
-only)
-*  `conversion` 
-*  `vol_dist` Volume of Distribution
-*  `compartment2`
-*  `compartment3`
-
-Pharmacokinetic/pharmacodynamic (PK/PD) parameter values for specific drugs can be found in the pharmacology library. 
-For more documentation of these parameters is given below and in the [automatically generated documentation](schema-36#elt-drug).
-
-#### One-compartment PK model ####
+#### One-compartment PK model 
 
 A drug with a one-compartment PK model can be specified as follows:
 ```xml
@@ -207,11 +204,25 @@ A drug with a one-compartment PK model can be specified as follows:
   </PK>
 </drug>
 ```
-For more information on individual parameters see the following [reference](schema-34#-pk).
 
-The OpenMalaria [snippets library](https://github.com/SwissTPH/openmalaria.snippets/blob/b786952e652bb9cdbabb46e11ff5e773828ff0e6/v34/pkpd.xml) for one-compartment drugs includes parameters for artemether, artesunate, DHA, chloroquine, lumefrantrine, mefloquine and piperaquine.
+Where the PK parameters are:
+*  `negligible_concentration` Concentration below which drug's effects are deemed negligible and can be removed from simulation
+*  `half_life` Time point at which half the initial concentration remains. Used to calculate elimination rate (which is: ln(2) / half_life).Alternatively, elimination rate can be specified via k
+and m_exponent.
+*  `vol_dist` Volume of Distribution
 
-Note, if using version 34 or later, artemether and artesunate should be simulated using the absorption-conversion PK model and piperaquine PK should be described using either a two or three-compartment PK model (details below).
+
+*  `k` Constant or distribution associated with elimination rate (k) used to calculate the elimination rate λ, which is calculated as λ = k / (body_mass ^ m_exponent), where body_mass is the patient's weight in kg and m_exponent is
+the next parameter. The basic form of decay is C(t) = C0 * exp(-λ*t). If sigma > 0, k is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2). Alternatively, elimination rate can be specified via half_life.
+*  `m_exponent` Constant used to calculate the elimination rate λ. In the case of a conversion model, this is applied to *both* the elimination and the conversion rates.|   |
+*  `k_a` Constant or distribution used for absorption rate. Not allowed for one compartment models, but required for two and three compartment models and one compartment with conversion model (for the parent drug
+only)
+*  `conversion` 
+
+*  `compartment2`
+*  `compartment3`
+
+
 
 #### One-compartment PK model with drug absorption and conversion ####
 
