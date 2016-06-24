@@ -160,7 +160,7 @@ XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available w
 |chloroquine   |available        |                                 |                 |                    |
 |lumefantrine  |available        |                                 |                 |                    |
 |mefloquine    |available        |                                 |                 |                    | 
-|piperaquine   |(available)      |                                 |  recommended    | recommended        | 
+|piperaquine   |(available)      |                                 | available and recommended| available and recommended| 
 
 In general, the PK parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one `<PK>` element.
 
