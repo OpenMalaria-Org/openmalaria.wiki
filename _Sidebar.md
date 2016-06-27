@@ -4,15 +4,15 @@
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
 	- [Sub Populations and cohorts](SubPopulations)
-- [Levels of Transmission](ScenarioTransmission)
-- [Parasite Dynamics within humans](ModelWithinHost)
+- [Levels of transmission](ScenarioTransmission)
+- [Parasite dynamics within humans](ModelWithinHost)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
 - [Time in the models](ModelTimeUpdates)
 
 ### Simulating Interventions ###
-- [Preventive Interventions](ModelInterventions)
+- [Preventive interventions](ModelInterventions)
 - [Case management](ScenarioHealthSystem)
 - [Pharmacology and PKPD](ScenarioPharmacology)
 - [Drug resistance](DrugResistanceGenotypes)
