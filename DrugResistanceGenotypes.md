@@ -1,6 +1,6 @@
 ### Interaction with other models
 
-Transmission must be described by the vector model, and the model must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
+Transmission must be described by the [vector model variant](ScenarioTransmission#levels-of-transmission), and the simulation must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
 
 New infections are assigned genotypes randomly based on the initial frequencies chosen for this model until the end of the warm-up/initialisation phase. During the intervention period, genotypes are sampled according to the model outlined below (assuming `samplingMode="tracking"`; if `samplingMode="initial"` then initial frequencies are still used).
 
