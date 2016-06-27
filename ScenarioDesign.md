@@ -33,9 +33,9 @@ The XML file has several sections corresponding to specific model blocks. The pr
 |`<entomology .../>`| The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission)| Setting specific details including seasonality and vector characteristics|
 |`<healthSystem .../>`| The assumptions about [case management](ScenarioHealthSystem)| i.e.treatment seeking, coverage etc.|
 |`<interventions .../>`| The assumptions about [Interventions](ModelInterventions)| (e.g. administering vaccines, deploying bed nets or changing the health system)|
-|`<parasiteGenetics .../>`||Option in v33+ only |
-|`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option in v33+ only |
-|`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ModelDrug)| Option in v33+ only |
+|`<parasiteGenetics .../>`||Option from v33+ only |
+|`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option from v33+ only |
+|`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ModelDrug)| Option from v33+ only |
 |`<monitoring .../>`|The required [outputs from the simulation](Monitoring) |what data is returned, how it is categorised.|
 
 In addition, the [automatically generated schema documentation](schema-Index) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
@@ -140,7 +140,7 @@ The `ageGroup` element contains a list of `group` sub-elements, each of which ha
 
 ## Drug parameters: `drug` ##
 
-This describes PK and PD parameters of drugs. In the future initial levels of resistance need to be described (in fact, these are to some extent now, but the schema for entering this data may change). For now, just copy this section from another scenario which describes the desired drugs.
+[PK and PD parameters of drugs](ScenarioPharmacology#antimalarial-drug-modelling) can be specified.
 
 ## Model parameters: `model` ##
 
