@@ -91,6 +91,8 @@ Before schema 24, this function was hard coded; since then, the data for them ha
   </weight>
 </human>
 ```
+(Note that the repetition of the last value is required by the interpolation algorithm).
+
 The `weight` data is only required for 1-day timestep models (it is used by the drug model); the `availabilityToMosquitoes` data is needed for all models. Graphs of the availability and weight data with interpolations (linear interpolations, shown by the blue lines, are enabled by default):
 
 <a href='Hidden comment: 

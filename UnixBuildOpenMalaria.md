@@ -4,36 +4,61 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 
 ## Dependencies ##
 
-**OpenMalaria** has the usual dependencies. Most of these packages are distributed with your linux distribution and only need to be installed.
+**OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager, so a line like one of the following should suffice:
+
+    # Newer Fedora releases; for older ones substitute 'dnf' for 'yum'
+    sudo dnf install gcc python2 cmake gsl-devel boost xerces-c-devel xsd
+    
+    # Debian, Ubuntu etc.
+    sudo apt-get install gcc python2 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx
+
+#### Details
 
   * Python 2.6 or 2.7 (not 3.x)
-
   * C++ compiler (GCC or Clang). We use the older C++98 standard to maintain compatibility with older compilers.
-
   * CMake (recommended: the Qt-based cmake-gui or ccmake)
-
-  * Java - you'll need Java to run the experiment builder tool and schema translator; both [OpenJDK](http://openjdk.java.net/) and [Sun/Oracle Java](http://java.com/en/) should work
-
+  * Java - you'll need Java to run the experiment builder tool and schema translator but not for OpenMalaria itself; both [OpenJDK](http://openjdk.java.net/) and [Sun/Oracle Java](http://java.com/en/) should work.
   * gsl − If not included in your linux distribution, install from [libgsl0-dev](http://packages.debian.org/search?keywords=libgsl0-dev). For older linux distributions, please check that you are using gsl version >= 13, otherwise some black box tests might fail.
-
   * libboost1.42 or later
-
   * [UnixBuildXercesC](UnixBuildXercesC) [libxerces-c2-dev](http://packages.debian.org/search?keywords=libxerces-c2-dev)
-
   * XSD (from Code Synthesis; often called xsdcxx) − Install the [xsdcxx](http://packages.debian.org/search?keywords=xsdcxx) package or manually compile and install from: http://codesynthesis.com/products/xsd/download.xhtml
-
   * [zlib1g-dev](http://packages.debian.org/search?keywords=zlib1g-dev)
 
-If you would like to donate your otherwise dormant cpu cycles to the project via BOINC, also add
+OpenMalaria can be built to run as a Volunteer computing application using the [BOINC middleware] (http://boinc.berkeley.edu/). Build instructions for this special case can be found here [UnixBuildBoinc](UnixBuildBoinc). The BOINC developement libraries are only needed when building an OpenMalaria for BOINC: 
 
-  * [UnixBuildBoinc](UnixBuildBoinc) [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev)
-
-The OpenMalaria source code is stored in a source-safed repository that is managed with [subversion](http://subversion.apache.org/packages.html). Technically, you don't need to have subversion installed to check out the source code, but it makes things simpler if you do. In any case, the code repository can be access via several command line or GUI or IDE tools.
+  * [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev)
 
 ## Download OpenMalaria source code ##
+
 Once the dependencies are installed, you are ready to download the source code. For this and the following steps, we assume you have set up a working directory (e.g. /home/yourname/workspace). We will refer to this as WORKSPACE from now.
 
-First, [check out the source code from the repository](http://code.google.com/p/openmalaria/source/checkout) and `cd` to the checkout directory, which should be WORKSPACE/openmalaria/.
+#### Releases
+
+Source code can be downloaded as a zip or tar-ball for each [release](https://github.com/SwissTPH/openmalaria/releases/).
+
+#### Git (repository)
+
+You can the code directly from the development tree ("bleeding edge" or any release).
+
+First, `cd` to your WORKSPACE directory and clone the repository.
+
+```
+cd WORKSPACE
+git clone https://github.com/SwissTPH/openmalaria.git
+cd openmalaria
+```
+
+(You can update it with `git pull`.) By default, this will check out the "master" branch, which tracks the latest release. To use something else,
+
+```
+git checkout develop   # the development version — this might not be ready for use!
+git tag --list   # show tags
+git checkout schema-34.0   # use release 34
+git branch -a    # show branches
+git checkout master   # go back to the latest stable version
+```
+
+## Building
 
 To keep the generated files out of the way of the source code, its best to create a separate build directory under the source code directory:
 
@@ -42,7 +67,7 @@ mkdir build
 cd build
 ```
 
-The build directory (WORKSPACE/openmalaria/build/ ) will initially be empty - the next task is to **configure** the makefiles that will be used to compile and link the source code and libraries. Configuration is a two step process.
+The build directory (`WORKSPACE/openmalaria/build/`) will initially be empty - the next task is to **configure** the makefiles that will be used to compile and link the source code and libraries. Configuration is a two step process.
 
 ## Configure the build environment ##
 
@@ -54,21 +79,28 @@ cmake-gui ..
 # You can use *ccmake* or just *cmake* instead of *cmake-gui*
 ```
 
-The configured makefiles will appear in the build directory.  Now, you can select or adjust options and then rerun the configuration step. Most options were already listed in the main [build page](BuildSystem), however a brief reminder:
-Options you may want to change (e.g., to create a version to deploy as a BOINC binary):
+This will let you tweak a few things if need be. Normally you don't need to change anything except `CMAKE_BUILD_TYPE` unless dependencies are not installed in standard locations in which case you may need to change those. Additionally:
 
 | option | |
-|:-------|:|
-| CMAKE\_BUILD\_TYPE | You probably should change this;  RelWithDebInfo works well |
-| BOINC\_INTEGRATION | Enables BOINC. Defaults to off. |
-| STATICALLY\_LINK | Try linking everything statically instead of dynamically. Don't use unless you know you want it. |
-| CMAKE\_VERBOSE\_MAKEFILE | If you're having trouble building and want to tweak the linker command, you'll need more detail in the makefile |
+| ------- | --- |
+| `CMAKE_BUILD_TYPE` | If you leave this blank or as `Debug`, the compiled code will be slow. If you use `Release`, compiled code will run simulations much faster. If you use `RelWithDebInfo` you get a compromise which can still be used for debugging. |
+| `OM_BOINC_INTEGRATION` | Enables BOINC. You do not want this unless deploying a new version on malariacontrol.net. |
+| `OM_CXXTEST_ENABLE` | This is normally on, but can be turned off (if so most tests don't get run). |
+| `OM_CXXTEST_USE_PYTHON` | This uses Python instead of Perl. Sometimes turning it on helps. |
+| `OM_STATICALLY_LINK` | This can be useful if you wish to share the compiled code but can cause build problems. I recommend not using it. |
+| `CMAKE_VERBOSE_MAKEFILE` | If you're having trouble building and want to tweak the linker command, you'll need more detail in the makefile |
 
-Now you should be ready to build.
+You can re-run cmake if necessary or proceed to compiling.
 
 ## Compile OpenMalaria ##
 
-> Depending on which build-tool you've selected (cmake will ask which tool when configuring on an empty build directory), you can run `make`, or you can open the project/solution file generated by cmake in the build directory. If you are using the cmake-gui, you can simply hit the generate button to create the executable binary.
+On Windows cmake can provide a VisualStudio project file for you to use, but on Unix it usually provides `Makefile`s.
+
+```
+# from WORKSPACE/openmalaria/build ...
+make -j4    # build on 4 CPU cores
+ctest -j4   # run the tests, in parallel
+```
 
 ### Static build [developer specifications ]() ###
 

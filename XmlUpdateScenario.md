@@ -1,3 +1,13 @@
+# From schema-version 32 on #
+
+Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
+
+_Instructions will be added soon, if not please mention me in issue [#64](https://github.com/SwissTPH/openmalaria/issues/64) (@tph-thuering)_
+
+# Before schema-version 32 #
+
+__Note: The following instruction are outdated__
+
 # Automatic schema version update #
 
 If you use some scenarios working with an older schema version, these can be updated with the schema translator. The translation may not work for all scenarios, but it will point out the area where it detects an  ambiguous situation, by either asking you to specify the value of a certain flag and then rerun the translator, or by pointing out where a manual edit in the scenario is required.

@@ -1,6 +1,6 @@
 # Introduction #
 
-The following instructions are  _only_ necessary for building a release for malariacontrol.net. For development of OpenMalaria itself,  boinc-integration can be disabled. For participating in the volunteer computing, go to [malariacontrol.net] or install [boinc](http://boinc.berkeley.edu/wiki/System_requirements) from your distribution's packages.
+The following instructions are  _only_ necessary for building a release for malariacontrol.net. For development of OpenMalaria itself,  boinc-integration can be disabled. For participating in the volunteer computing, go to [malariacontrol.net](http://malariacontrol.net/) or install [boinc](http://boinc.berkeley.edu/wiki/System_requirements) from your distribution's packages.
 
 You may just be able to use the [boinc-dev](http://packages.debian.org/search?keywords=boinc-dev) package. Otherwise, read on...
 
@@ -9,7 +9,7 @@ You may just be able to use the [boinc-dev](http://packages.debian.org/search?ke
 
 Check out a copy of boinc. Normally you can use the latest stable version:
 ```
-svn co http://boinc.berkeley.edu/svn/branches/server_stable boinc
+git clone https://github.com/BOINC/boinc
 cd boinc
 ```
 For older systems, this may not work. For ubuntu 6.06:

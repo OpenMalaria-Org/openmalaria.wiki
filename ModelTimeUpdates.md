@@ -4,9 +4,40 @@
 
   * time steps are one or five days long (or both: the vector model and certain within host models use a one day time step internally even when the main simulation uses a five day step)
   * a year is exactly 365 (= 5 × 73) days; leap years are not modeled
-  * time 0 usually corresponds to 1st January, though up to version 32 this is neither explicitly set nor required
-  * the maximum human age is constant, defined in the scenario XML document (`maximumAgeYrs` attribute of the scenario's `<demography>` element)
   * there are two measures of time in the simulator: time since the start of the simulation (used internally but not seen in scenario XML or outputs) and time since the start of the "intervention period"
+  * [intervention] time 0 usually corresponds to 1st January; up to version 32 this is neither explicitly set nor required while from version 33 dates can optionally be assigned
+
+Regarding humans:
+
+  * the maximum human age is constant, defined in the scenario XML document (`maximumAgeYrs` attribute of the scenario's `<demography>` element)
+  * the age at which a human is considered adult is defined as the lowest age at which human availability to mosquitoes reaches its maximum value, and extracted from the input data ([see here](ModelTransmission#host-weight-and-availability-to-mosquitoes))
+
+# Specifying times #
+
+Up to version 32, all durations and times are specified in relative terms, often in units of time steps. In the case of intervention deployment and survey times, the time is relative to the start of the intervention period.
+
+From version 33, the unit of a time duration may be specified:
+
+| 0 | zero-length duration (unit not required) |
+|:--|:-----------------------------------------|
+| 1t | one time step (i.e. 1 or 5 days) |
+| 15d | fifteen days (i.e. 3 or 15 steps) |
+| 1.2y | one plus one fifth years (i.e. 1.2 × 365 days, rounded to the nearest step) |
+| 2002-08-17 | 17th Aug 2002; dates are only valid if `startDate` is specified |
+
+Intervention deployment and survey times may instead be specified via dates. This is done by defining the date of the start of the intervention period:
+
+```xml
+<monitoring name="..." startDate="2000-01-01">
+```
+
+and then the deployment date (again in the format `yyyy-m-d`). For example:
+
+```xml
+<deploy time="2000-4-11"/>
+```
+
+corresponds to a relative deployment time of 100 days or 20 steps (31 + 28 + 31 + 11 - 1 = 100). Note that February always has 28 days in OpenMalaria.
 
 
 # Simulation phases #
@@ -80,33 +111,6 @@ This function updates a single human:
   * Humans who reach the end of the human life span (see calculation of **`tWL`** above) die at the end of the timestep (after continuous and discrete survey measures are taken)
 
 Note that in five-day step models parasite density, ensuing disease, treatment seeking and most outcomes are all simulated as happening during the same step. [This may hide high parasite densities from the monitoring system by treating or killing the host before monitoring happens, at the end of the step.](ScenarioHealthSystem#treatment_actions)
-
-# Specifying times #
-
-Up to version 32, all durations and times are specified in relative terms, often in units of time steps. In the case of intervention deployment and survey times, the time is relative to the start of the intervention period.
-
-From version 33, the unit of a time duration may be specified:
-
-| 0 | zero-length duration (unit not required) |
-|:--|:-----------------------------------------|
-| 1t | one time step (i.e. 1 or 5 days) |
-| 15d | fifteen days (i.e. 3 or 15 steps) |
-| 1.2y | one plus one fifth years (i.e. 1.2 × 365 days, rounded to the nearest step) |
-
-Intervention deployment and survey times may instead be specified via dates. This is done by defining the date of the start of the intervention period:
-
-```xml
-<monitoring name="..." startDate="2000-01-01">
-```
-
-and then the deployment date (again in the format `yyyy-m-d`). For example:
-
-```xml
-<deploy time="2000-4-11"/>
-```
-
-corresponds to a relative deployment time of 100 days or 20 steps (31 + 28 + 31 + 11 - 1 = 100). Note that February always has 28 days in OpenMalaria.
-
 
 # Terminology #
 

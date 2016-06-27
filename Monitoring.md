@@ -33,32 +33,59 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
 
+##### Categorisation
+
+Survey measures can be modified to disable some categorisation and to change the output code. For example, if multiple cohorts are used but per-cohort outputs are not needed for all outputs, one can do:
+
+```xml
+  <option name="nHost"/> <!-- implicitly, byCohort="true" where available -->
+  <option name="nInfect" byCohort="false"/>
+```
+
+Several other modifications can be made. The full list of options is:
+
+```xml
+  <option name="nInfect"
+    outputNumber="1"
+    byAge="true"
+    byCohort="true"
+    bySpecies="false"
+    byGenotype="false"
+    byDrugType="false" />
+```
+
+Restrictions: the same output number cannot be used by multiple active measures, and categorisation options cannot be enabled where they default to disabled for the measure. The same measure may be used multiple times so long as the `outputNumber` is always different.
+
+##### Only new episodes (only at risk)
+
+From Version 36 the option `<SurveyOptions onlyNewEpisode="true">` is available. If set, some statistics exclude humans who have been treated in the recent past (precisely, when the time of last treatment was before the current step and no more than health-system-memory days/steps ago). This is a rough replacement for the `REPORT_ONLY_AT_RISK` option, with one difference: the maximum age of treatment for `REPORT_ONLY_AT_RISK` was fixed at 20 days. The affected measures are those with the following `ID` values[in the table of survey measures](XmlMonitoring#survey-measures): 0-6,8,10,62,68-73.
+
 ### Survey time points ###
 
 Surveys can take place at any time point, starting from the beginning of the intervention period. Surveys only report events which happened from the beginning of the time-step of the last survey until the end of the time-step _before_ the current survey time-step, and measures of the current state (such as the number of patent hosts) from the _beginning_ of the survey time-step.
 
-The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero.
+The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero. [Times may be specified in various units.](ModelTimeUpdates#specifying-times)
 
 ```xml
 <surveys diagnostic="RDT">
-  <surveyTime>18</surveyTime>
-  <surveyTime>37</surveyTime>
-  <surveyTime>55</surveyTime>
-  <surveyTime>73</surveyTime>
+  <surveyTime>90d</surveyTime>
+  <surveyTime>185d</surveyTime>
+  <surveyTime>275d</surveyTime>
+  <surveyTime>365d</surveyTime>
 </surveys>
 ```
 
-This example describes four quarterly surveys (assuming a 5-day time-step); these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element and which is used to determine the criteria  for deciding if a human is counted as having a patent infection.)
+This example describes four quarterly surveys; these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element. [More on diagnostics.](ScenarioHealthSystem#diagnostics))
 
-Timestep 0 always corresponds to the first of January (up to 5th Jan with a 5-day timestep), except that, prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset. Years are always modelled as 365 days long, hence (n **365 / days\_per\_timestep) is always the beginning of the n-th year of the intervention period (excepting above offset).**
+By convention, timestep 0 corresponds to the first of January (up to 5th Jan with a 5-day timestep). Years are always modelled as 365 days long. [Caveat: prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset relative to transmission seasonality.]
 
 A report is made for those measures enabled under `SurveyOptions`. Reported data is either from the moment the survey is done (immediate data) or is collected over the time since the previous survey, or in some cases over a fixed time span (usually one year).
 
-Times can be specified in time steps, starting from 0, or as a date (see `monitoring/startDate`), or in days (e.g. 15d) or years (e.g. 1y). Relative times mean the time since the start of the intervention period, and must be non-negative (zero is valid, but some measures, e.g. nUncomp, will be zero).
-
 The simulation ends immediately after the last survey is taken.
 
-Where a large number of surveys are carried out at a regular interval, the following syntax is availability.
+#### Regular repetition of surveys
+
+Where a large number of surveys are carried out at a regular interval, the following syntax is available.
 
 ```xml
 <surveys diagnostic="RDT">
@@ -69,6 +96,14 @@ Where a large number of surveys are carried out at a regular interval, the follo
 ```
 
 The lower time (in this case 8y) refers to the time of the first survey.
+
+#### Unreported surveys
+
+Surveys may be "non-reporting". This means that "condition" variables are updated but no outputs are written. Adding unreported surveys should not have any effect on output (besides the updating of condition variables) except that, when diagnostics are stochastic, random number generation will be affected.
+
+```xml
+<surveyTime reported="false">20d</surveyTime>
+```
 
 ### Survey age groups ###
 

@@ -7,57 +7,103 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
-Schema version 34 (pre-release)
+Schema version 36
+==========
+
+[Schema 36 code — released April 2016](https://github.com/SwissTPH/openmalaria/tree/schema-36.0).
+
+Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/SwissTPH/openmalaria/wiki/Monitoring#categorisation)
+
+[`onlyNewEpisode` monitoring option](Monitoring#only-new-episodes-only-at-risk) replaces `REPORT_ONLY_AT_RISK` model option. Both affect many measures simultaneously.
+
+Vector traps intervention.
+
+
+Schema version 35
+=========
+
+[Schema 35 code — released February 2016](https://github.com/SwissTPH/openmalaria/tree/schema-35.0).
+
+#### Expected deaths / severe cases
+
+The goal of this change is to allow simulations to be run with smaller population sizes while still getting useful data on rare events (deaths, severe cases and sequelae). Extra outputs allow the expected number of cases to be calculated. Formulae for doing this have not yet been derived or experimentally proved. See [ticket 151](https://github.com/SwissTPH/openmalaria/issues/151).
+
+[Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#added-in-schema-35)
+
+#### Triggered interventions
+
+Triggered interventions allow deployments to be enabled (or disabled) by specific conditions. [Documentation](InterventionConditions). Related features:
+
+*   [Conditions of deployment](ModelInterventions#human-allocated-interventions)
+*   [Unreported surveys](Monitoring#unreported-surveys)
+*   Regular deployments ([link; see down a few paragraphs](ModelInterventions#deployment-programmes))
+
+Schema version 34
 ====
+
+[Schema 34 code — released September 2015](https://github.com/SwissTPH/openmalaria/tree/schema-34.0).
+
+For details about related work packages have a look at milestone [Schema-34](https://github.com/SwissTPH/openmalaria/issues?q=milestone%3A%22Schema+34%22+is%3Aclosed).
 
 __Schema changes requiring updates to scenario XMLs__
 ----
 
-Pharmacokinetics ([PK](GeneratedSchema34Doc#-pk)):
-----
+#### Pharmacokinetics ([PK](schema-34#-pk)): ####
 
-[`<medicate>`](GeneratedSchema34Doc#-medicate):
+[`<medicate>`](schema-34#-medicate):
 
-* Removed [`<duration>` (link to schema-33 doc)](GeneratedSchema33Doc#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
+* Removed [`<duration>` (link to schema-33 doc)](schema-33#duration-of-administration) attribute for IV administration. Code regarding intravenous drug administration has been removed as well.
 
-* New drug decay constants (as alternative to [drug half-life](GeneratedSchema34Doc#-drug-half-life)):
-	* elimination rate ([`<k>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](GeneratedSchema34Doc#-constant-associated-with-elimination-rate-m_exponent))
+#### Vivax: ####
+
+* `<hypnozoiteReleaseDelayDays>` has been renamed to `<hypnozoiteRelease>` and has a new structure, which has an option to specify multiple release distributions of liverstage parasites (for simulation of delayed hypnozoite-releases).
+* `<primaquine>` has been renamed to `<liverStageDrug>`
+* Monitoring option nPQTreatments has been renamed to nLiverStageTreatments
+
 
 __Backwards-compatible schema changes__
 ----
 
-New PK models:
------
+#### New PK models: ####
+
 * Drug Three compartment model
 	* uses absorption rates for compartments 2 and 3:
-		* [`<compartment2>`](GeneratedSchema34Doc#-second-compartment-parameters), `<a12>`, `<a21>`
-		* [`<compartment3>`](GeneratedSchema34Doc#-third-compartment-parameters), `<a13>`, `<a31>`
-		* Absorption rate constant ([`<k_a>`](GeneratedSchema34Doc#-absorption-rate-constant-k_a))
-* Drug conversion model (TODO, not yet finished see [#53](https://github.com/SwissTPH/openmalaria/issues/53))
-	* [Conversion parameters](GeneratedSchema34Doc#-conversion-parameters-parent-drug)
-		* `<metabolite>`: Metabolite drug (abbreviation)
-		* `<rate>`: Rate of conversion
-		* `<molRatio>`: Molecular weight ratio
+		* [`<compartment2>`](schema-34#-second-compartment-parameters), `<a12>`, `<a21>`
+		* [`<compartment3>`](schema-34#-third-compartment-parameters), `<a13>`, `<a31>`
+		* Absorption rate constant ([`<k_a>`](schema-34#-absorption-rate-constant-k_a))
+* _Drug conversion model (experimental)_
+	* _[Conversion parameters](schema-34#-conversion-parameters-parent-drug)_
+		* _`<metabolite>`: Metabolite drug (abbreviation)_
+		* _`<rate>`: Rate of conversion_
+		* _`<molRatio>`: Molecular weight ratio_
+        *  Details: see [#53](https://github.com/SwissTPH/openmalaria/issues/53) and [#134](https://github.com/SwissTPH/openmalaria/issues/134). Will be patched in a follow up release of schema-34 (see [Schema-34.1](https://github.com/SwissTPH/openmalaria/milestones/Schema-34.1) Milestone)_
 
-PKPD:
-----
+#### PKPD: ####
 
-[Dosages](GeneratedSchema34Doc#-dosages):
+[Dosages](schema-34#-dosages):
 
-New [`<multiply>`](GeneratedSchema34Doc#-multiply) child element for `<dosages>`
-which multiplies the dose [`<by>`](GeneratedSchema34Doc#by-what) some quantity -
+* New [`<multiply>`](schema-34#-multiply) child element for `<dosages>`
+which multiplies the dose [`<by>`](schema-34#by-what) some quantity -
 such as patient weight.
+* New drug decay constants (as alternative to [drug half-life](schema-34#-drug-half-life)):
+	* elimination rate ([`<k>`](schema-34#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](schema-34#-constant-associated-with-elimination-rate-m_exponent))
 
-Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56):
-----
 
-* [`<GVI>`](GeneratedSchema34Doc#-generic-vector-intervention) and [`<IRS>`](GeneratedSchema34Doc#-indoor-residual-spraying) now have an optional `<usage>` element.
-* `<ITN>`'s [`<usage>`](GeneratedSchema34Doc#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
+#### Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56): ####
+
+* [`<GVI>`](schema-34#-generic-vector-intervention) and [`<IRS>`](schema-34#-indoor-residual-spraying) now have an optional `<usage>` element.
+* `<ITN>`'s [`<usage>`](schema-34#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
 
 It is assumed that when no `<usage>` element is given
 the usage modifier is 1 (100%)
 (proportion of use for a given intervention which modifies the protectional effect).
 
+Schema version 33.1
+====
+
+[Schema 33.1 code — released July 2015](https://github.com/SwissTPH/openmalaria/tree/ffb0219f3a1d71a1304f4c7d90def52ddcf4a8f0)
+
+Includes new semantic versioning: [Schema-33.1](https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1)
 
 
 Schema version 33

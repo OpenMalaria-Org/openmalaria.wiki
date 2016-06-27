@@ -21,9 +21,12 @@ The file types you're likely to encounter with OpenMalaria are:
 
 ## Text editors ##
 
-Windows comes with 2: notepad and wordpad. However neither are very good for editing code (XML or other types) and notepad cannot understand unix line-endings.  A better text editor on windows is [Notepad++](http://notepad-plus.sourceforge.net) which can be installed from ([here](http://sourceforge.net/projects/notepad-plus/files/)) and run it.
+Windows comes with 2: notepad and wordpad. However neither are very good for editing code (XML or other types) and notepad cannot understand unix line-endings.  Two good alternatives are:
 
-By default Notepad++ won't register itself with any files (meaning if you double-click on XML, txt, files, etc., they will open in some other program, not notepad++). Instead, you can right-click on a file and choose "open with Notepad++" (or "edit with ..."). (It may be necessary to close and re-open file browsers or restart to see this; don't remember exactly.) If you also want to make some types of file open in notepad++ when double-clicked on, you can do so by going to notepad++'s settings menu and adjusting the "associate/register with file types" item, for whichever file types you want (e.g. .txt and .xml).
+*   [Notepad++](https://notepad-plus-plus.org/)
+    
+    By default Notepad++ won't register itself with any files (meaning if you double-click on XML, txt, files, etc., they will open in some other program, not notepad++). Instead, you can right-click on a file and choose "open with Notepad++" (or "edit with ..."). (It may be necessary to close and re-open file browsers or restart to see this; don't remember exactly.) If you also want to make some types of file open in notepad++ when double-clicked on, you can do so by going to notepad++'s settings menu and adjusting the "associate/register with file types" item, for whichever file types you want (e.g. .txt and .xml).
+*   [Sublime](http://www.sublimetext.com/)
 
 ## Notepad++ as XML Editor for scenario files (XML schema validation) ##
 

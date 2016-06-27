@@ -1,6 +1,6 @@
 # Running your own simulations #
 
-  * If you would like to run your own simulations, you can run them directly from the command line. To do this you should first install pre-built executables of **OpenMalaria** as described on the [Binaries](Binaries) page.
+  * If you would like to run your own simulations, you can run them directly from the command line. To do this you should first install pre-built executables of **OpenMalaria** as described on the [Installation](Installation) page.
 You then follow the instructions on the [UtilsRunning](UtilsRunning) page.  
 
   * An alternative (under development) is to run **OpenMalaria** within the [VecNet Transmission Simulator] (https://ci.vecnet.org/ts/). You will need VecNet login credentials for this.
@@ -24,11 +24,6 @@ Schema (XSD) files are also available. Files with names like `scenario_32.xsd` a
   * [Schema v30](https://github.com/SwissTPH/openmalaria/tree/schema-30.4/schema)
   * [Schema v32](https://github.com/SwissTPH/openmalaria/tree/schema-32/schema)
   * [Schema latest code (development version)](https://github.com/SwissTPH/openmalaria/tree/develop/schema)
-
-REVIEW {
-### Schema translator ### 
-
-A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)}
 
 REVIEW {
 ### Experiment creator ###

@@ -15,7 +15,7 @@ From Version 33 onwards, the primary distinction in the description of intervent
   * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
   * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#
-change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-EIR), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
+change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
 
 ```xml
 <interventions name="example of intervention descriptions">
@@ -42,20 +42,20 @@ The following table lists interventions which have been implemented in **OpenMal
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-health-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-health-system)  |  yes  |  no  |  yes  | yes | 
-| Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines-deprecated) | yes  | yes |  yes  | yes |
+| Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines) | yes  | yes |  yes  | yes |
 | Mass drug administration  | `<human>` | [`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
 |Intermittent Preventive Treatment |`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
 |Test and Treat|`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-drug-administration), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
-|Insecticide Treated Nets (ITNs) |`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
-|Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|`<ITN>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
-|Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](deprecatedInterventions#irs-(deprecated))| yes | from version 32 | yes |no|
+|Insecticide Treated Nets (ITNs) |`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
+|Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
+|Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](InterventionsDeprecated#irs)| yes | from version 32 | yes |no|
 |Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Zoo-prophylaxis|`<vectorPop>`| [see host independent vector control](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
 |Insecticidal baits|`<vectorPop>`| [`<seekingDeathRateIncrease>`](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
-|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
-|Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelInterventions#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
+|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
+|Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no|yes|
 
 An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
 
@@ -70,6 +70,8 @@ From schema 32, human-targeting interventions are described in terms of "compone
   * A "component" is defined either as an intervention (e.g. LLIN), an effect of Intervention (that might be achieved in any of several ways, e.g. the blood-stage effect of a vaccine), or a pseudo-intervention (e.g. recruitment into a cohort).  The `<component>` XML element specifies the effect of the intervention, the decay of the effect over time, and meta-data such as the sub-population name and coverage status, 
 
   * A "deployment programme" describes how one or more components are deployed; each `<deployment>` element specifies one or more components that are deployed simultaneously, for instance as a package of interventions that might be given to children at a specific age, or to some proportion of the population at a timed household visit. Mass treatment, test and treat, and intermittent preventive therapy are thus simulated by assembling components comprising distinct treating and if necessary screening interventions. 
+
+  * From schema 35, [conditions of deployment](InterventionConditions) may be specified. This allows reactive interventions, e.g. mass screen and treat when a certain number of cases are detected, as well as any other type of conditional deployment. (The reactive deployment actually works by conditionally deploying very frequently.)
 
 Multiple `<component>` elements corresponding to the same intervention (e.g. multiple vaccines of the same type) can be specified by using different `id` values, and the same `<component>` (e.g. a specific vaccine) can be deployed to different population groups (e.g. via continuous distribution with catch-up visits).
 
@@ -155,11 +157,20 @@ Deployment times and coverage details are described by the `continuous` and `tim
   <restrictToSubPop id="subpop2"/> <!-- optional -->
   <cumulativeCoverage .../> <!-- optional -->
   <deploy time="0" coverage="0.6"/>
-  <deploy time="73" coverage="0.6"/>
+  <deploy time="1y" coverage="0.6"/>
 </timed>
 ```
 
-**Timed** (mass-deployment) campaigns: at each time given (units: time steps from start of intervention period), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
+**Timed** (mass-deployment) campaigns: at each time given ([days, steps or dates; see link](ModelTimeUpdates#specifying-times)), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
+
+**Regular deployments** (from schema 35) allow many evenly-spaced deployments to be specified more easily. Example:
+
+```xml
+        <timed>
+          <deploy coverage="0.8" time="19t" repeatStep="1y" repeatEnd="20.027y"/>
+          <deploy coverage="0.8" time="37t" repeatStep="1y" repeatEnd="20.027y"/>
+        </timed>
+```
 
 The target population is normally the entire simulated population, but attributes of the `deploy` elements and the `restrictToSubPop` element can change this. [`restrictToSubPop`](ModelIntervMisc#recruitment-only) allows deployment to be restricted to a previously specified sub-population. [`cumulativeDeployment`](ModelInterventions#target-coverage-level) is used to target individuals who do not already have the intervention. Note that both apply to all `deploy` times/ages within the `continuous`/`timed` list in which they appear, but that multiple `continuous` and `timed` lists may be used.  Further attributes allowed in `deploy` elements are:
 
@@ -186,9 +197,9 @@ The target population is normally the entire simulated population, but attribute
   <timed>
     <cumulativeCoverage component="LLIN"/><!-- calculate coverage by membership in the LLIN sub-pop -->
     <deploy time="0" coverage="0.8"/>
-    <deploy time="73" coverage="0.8"/>
-    <deploy time="146" coverage="0.8"/>
-    <deploy time="219" coverage="0.8"/>
+    <deploy time="1y" coverage="0.8"/>
+    <deploy time="2y" coverage="0.8"/>
+    <deploy time="3y" coverage="0.8"/>
   </timed>
 </deployment>
 ```
@@ -263,12 +274,12 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
         <deploy coverage="0.95" targetAgeYrs="0.25" vaccMaxCumDoses="3" vaccMinPrevDoses="2"/>
       </continuous>
       <timed>
-        <deploy coverage="0.95" time="1" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="7" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="13" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="366" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="731" vaccMaxCumDoses="3"/>
-        <deploy coverage="0.95" time="1096" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="1t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="7t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="13t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="366t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="731t" vaccMaxCumDoses="3"/>
+        <deploy coverage="0.95" time="1096t" vaccMaxCumDoses="3"/>
       </timed>
     </deployment>
     ...
@@ -379,7 +390,7 @@ As the `pSelection` parameter hints, multiple options can be used with different
 
 ## Test-and-Treat ##
 
-Mass screen and treat, requires deployment of diagnostics as well as treatments. The diagnostic used for screening is declared as part of the [`<diagnostics>` element](ScenarioHealthSystem#diagnostics).
+Mass screen and treat, requires deployment of diagnostics as well as treatments. The diagnostic used for screening is declared as part of the [`<diagnostics>` element](Diagnostics#diagnostics).
 Deployment of interventions conditional on the results of the tests can be specified using either `<screen>` or `<decisionTree>` sub-elements:  
 
 #### screen ####

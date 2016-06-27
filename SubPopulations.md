@@ -39,16 +39,18 @@ Of the above membership expiry rules, only the attrition rule is active by defau
 
 Following the intervention model parameters (in this case, `PEV`, but the same applies to all intervention models), the `<subPopRemoval>` element can appear with configuration applying to this component `id`. Any of the attributes (`afterYears`, `onFirst...`) can be omitted. If present (and "true" in the case of the latter attributes), the have the following effects:
 
-  * _After x years:_ remove individuals from the sub-population when the time since the last deployment of this cohort to this human exceeds x years.
-  * _First bout only:_ remove individuals from the sub-population at the start of the first episode (start of a clinical bout) since they were recruited into the sub-population. This is intended for cohort studies that intend to measure time to first episode, using active case detection.
-  * _First treatment only:_ remove individuals from the sub-population when they first seek treatment since they were recruited into the sub-population. This is intended for cohort studies that intend to measure time to first episode, using passive case detection.
-  * _First infection only:_ remove individuals from the sub-population at completion of the first survey in which they present with a patent infection since they were recruited into the sub-population. This intended for cohort studies that intend to measure time to first infection, using active case detection.
+| Option | Functionality | Purpose |
+|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
+| _After x years_  | remove individuals from the sub-population when the time since the last deployment of this cohort to this human exceeds x years.| Intended for simulating trials with fixed duration of follow-up |
+| _First bout only_ | remove individuals from the sub-population at the start of the first episode (start of a clinical bout) since they were recruited into the sub-population. | Intended for measuring time to first episode with active case detection |
+| _First treatment only_  | remove individuals from the sub-population when they first seek treatment after recruitment into the sub-population| Intended for measuring time to first episode with passive case detection |
+| _First infection only_  | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection after recruitment into the sub-population | Intended for measuring time to first infection, using active case detection |
 
-None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
+These are enabled via the `afterYears`, `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership). None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
 
 ### Restriction of intervention deployment ###
 
-`restrictToSubPop` can be used to restrict deployment to a sub-population. Example:
+`restrictToSubPop` can be used to restrict deployment to a sub-Population, for instance to simulate deployment of repeated rounds of vaccine or drug treatment to the same group of individuals who received the first dose. Example:
 
 ```xml
 <continuous>
@@ -60,20 +62,3 @@ None of these options prevent re-recruitment in the case that recruitment settin
 ```
 Here, only members of `subpop1` will receive the intervention, with coverage specified relative to the sub-population (i.e. only 80% or 70% of the members of the sub-population in this example). **Negation**: in this case `complement="false"` and deployment is to members of the `subpop1` sub-population (it is the same if `complement` is not specified); if instead `complement="true"` is specified, then deployment is to the complement of `subpop1` (i.e. all humans who are not members).
 
-## Time to first event ##
-
-Prior to Version 32 three options exist to allow measuring _time-to-first-event_:
-
-| firstBoutOnly | Remove individuals from the cohort at the start of their first episode (clinical bout) | Intended for measuring time to first episode with active case detection |
-|:--------------|:---------------------------------------------------------------------------------------|:------------------------------------------------------------------------|
-| firstTreatmentOnly | Remove individuals from the cohort when they first seek treatment | Intended for measuring time to first episode with passive case detection |
-| firstInfectionOnly | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection | Intended for measuring time to first infection, using active case detection |
-
-These are enabled by adding an attribute to the `monitoring` element, for example (here also enabling `cohortOnly`):
-
-```xml
-<monitoring name="..." cohortOnly="true" firstBoutOnly="true">
-  ...
-</monitoring>
-```
-From Version 33, the same functionality can be achieved via the `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership).

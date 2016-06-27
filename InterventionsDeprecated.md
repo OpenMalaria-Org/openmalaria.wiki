@@ -321,3 +321,51 @@ an alternative parameterisation was also available:
 ```
 The preprandialKillingEffect is only available as of schema 30, the other two previously (but the XML has a slightly different structure).
 
+## Deployment of interventions: `interventions` ##
+
+The `interventions` element is organized informally into three sections, first descriptions of interventions (without associating times), second continuous interventions, and third timed interventions.
+
+### Descriptions ###
+
+Intervention descriptions are, at this time, all direct sub-elements of `interventions` and not some other element.
+
+The `MDADescription` element is only required when using _Mass Drug Administration_ interventions on a one-day timestep. It can then take a `schedule` sub-element describing a treatment dose or schedule taken by individuals covered by the administration campaign. There are currently no adherence/dose size/quality effects varying this; i.e. individuals either are not covered by the campaign and receive nothing or are and receive the full schedule.
+
+The `vaccineDescription` element describes vaccines.
+
+The `iptiDescription` describes _Intermittent Preventive Treatment for Infants_ . One important point: including this element also enables the IPT drug/within-host model, which adds a protective effect to every treatment. (This behaviour could be changed in the future to use a separate model-option switch.)
+
+The `anopheles` element, if used, should be listed for each mosquito species (using the `mosquito` attribute to associate with one of the mosquito species specified in entomological data). Each may contain descriptions for _Insecticide Treated Net_ (`ITNDescription`), _Indoor Residual Spraying_ (`IRSDescription`) and a mosquito repellant (`VADescription` — _Vector Availability_) intervention. Theses have sub-elements describing a parameter as a Weibull decay curve. All three have a `deterrency` parameter; additionally `ITNDescription` has `preprandialKillingEffect` and `postprandialKillingEffect` (chance of killing a mosquito before or after feeding) and `IRSDescription` has `killingEffect` (chance of killing mosquito while resting) parameters.
+
+### Continuous: `continuous` ###
+
+Interventions with continuous deployment are described by a `continuous` element. This accepts sub-elements `vaccine`, `ITN` and `ipti` (see descriptions above); these may occur more than once. (They must be listed in order of type; that is all `vaccine` elements before any `ITN` elements, etc.) Each has the same type with the following attributes:
+
+| `targetAgeYrs` | Intervention has a chance of being given to the human at this exact point of age. |
+|:---------------|:----------------------------------------------------------------------------------|
+| `coverage` | Chance of human recieving intervention at given point of age. |
+| `begin` | First timestep at which this item becomes active (defaults to 0, the start of the intervention period). |
+| `end` | First timestep at which this item becomes deactive (defaults to the maximum value for an int, 2<sup>31</sup>-1). |
+
+Multiple elements may be used for each intervention, e.g. to administer at several time points or make the intervention active for multiple independant time periods (if end-time = begin-time for two items, they meet with no overlap).
+
+### Timed: `timed` ###
+
+Timed interventions correspond to mass deployment at a specific time point. The `timed` element accepts a list of `intervention` sub-elements, each of which describes interventions occuring at a time specified by its `time` attribute. The following interventions may occur (and should be listed in this order within each `intervention`):
+
+| `changeHS` | Replaces the current health-system description with a new one. Must be a complete description of the health system (contain an `ImmediateOutcomes` or `EventScheduler` element, and a `CFR` element, as with the usual `healthSystem` element) |
+|:-----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `changeEIR` | Replaces EIR data with new, daily, data described here. Data must be sufficient to last until the end of the simulation. |
+| `importedInfectionsPerThousandHosts` | Not an intervention, but deployed the same way: a floating-point number describing the chance each individual recieves an infection (hence number introduced is unlikely to be exactly the number specified) |
+| `MDA` | Mass drug administration (clears infections directly for models with a 5-day timestep and administers drugs for models with a 1-day timestep) |
+| `vaccinate` | Mass vaccination campaign |
+| `ITN` | Mass ITN-deployment |
+| `IRS` | IRS spray round |
+| `VectorAvailability` (VectorDeterrent) | Mass mosquito-repellent deployment (e.g. house spraying) |
+| `ipti` | Mass IPTi campaign |
+| `larviciding` | Mosquito emergence-rate reduction intervention. Has an `anopheles` sub-element for each mosquito sub-species, containing the attributes: `mosquito` (name of sub-species), `effectiveness` (proportional reduction in mosquito emergence), `duration` (number of days the intervention is effective for). |
+
+The `MDA` through to `ipti` interventions above are all mass deployment. Each has its deployment described by the following attributes: `maxAge` and `minAge` describe the age-range applicable in years (optional; they default to 100 and 0 respectively), and `coverage` specifies the chance that each individual receives the intervention.
+
+
+

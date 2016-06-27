@@ -1,29 +1,20 @@
 ([Back to scenario file description.](XmlScenario))
 
-
-
 # Monitoring options #
 
-The monitoring system is described [here](Monitoring) and within the [scenario configuration reference](XmlScenario#Monitoring_element:_monitoring).
+[The monitoring system is described here](Monitoring).
 
 ## Survey measures ##
 
-Survey measures are output at specified time points in the simulation, with the timing of the Surveys as described in the `surveys` element of the xml, which is a sub-element of the [Monitoring element](XmlScenario#Monitoring_element:_monitoring). The effect of including a measure in the xml is that this output will appear in the main text file output: `output.txt` (see also the description of [outputs](OutputFiles))
+See here [for a description of survey measures](Monitoring#survey-measures). 
+Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.h).
 
-The following table lists the available measures that can be monitored at any given Survey.  ## Survey measures ##
-
-The `SurveyOptions` element controls which survey measures are [output](OutputFiles#measures). Omitting an option has the same effect as listing it with value "false". The "measure" in the table should be input into the XML to enable an output, which will appear in the `output.txt` with a numeric "id" (also below). Configuration example:
-```xml
-<SurveyOptions>
-  <option name="nHost" value="true"/>
-  <option name="nPatent" value="true"/>
-</SurveyOptions>
-```
-
-These tables document the values used in the code. These are defined in [model/mon/OutputMeasures.h](https://github.com/SwissTPH/openmalaria/blob/develop/model/mon/OutputMeasures.h) in recent versions of OpenMalaria (from schema 33) and [include/Monitoring/SurveyMeasure.h](https://github.com/SwissTPH/openmalaria/blob/schema-32/include/Monitoring/SurveyMeasure.h) in older versions.
-
+Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
+| [0-29](XmlMonitoring#0-29) | [30-55](XmlMonitoring#30-55) | [56-64](XmlMonitoring#56-64) | [65-73](XmlMonitoring#65-73) | [74-78](XmlMonitoring#74-78) |
+
+### <a name="0-29"/> Measures 0 - 29
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -38,9 +29,9 @@ The "second column" column indicates the meaning of the contents of the second c
 | 8 | totalPatentInf  | age group |y | The sum of all detectable infections (where blood stage parasite density is above the detection limit) across all human hosts.  Includes super-infections.|
 | 9 |  |  |  | (removed) |
 | 10 | sumPyrogenThresh  | age group |y |  Sum of the pyrogenic threshold |
-| 11 | nTreatments1  | age group |24| number of treatments (1st line) (added to 1-day model in 24.1) |
-| 12 | nTreatments2  | age group |24| number of treatments (2nd line) (added to 1-day model in 24.1) |
-| 13 | nTreatments3  | age group |24| number of treatments (inpatient) (added to 1-day model in 24.1) |
+| 11 | nTreatments1  | age group |24| number of treatments (1st line) [see notes](XmlMonitoring#treatments) |
+| 12 | nTreatments2  | age group |24| number of treatments (2nd line) [see notes](XmlMonitoring#treatments) |
+| 13 | nTreatments3  | age group |24| number of treatments (inpatient) [see notes](XmlMonitoring#treatments) |
 | 14 | nUncomp  | age group |24|  number of episodes (uncomplicated) An episode of uncomplicated malaria is a period during which an individual has symptoms caused by malaria parasites present at the time of illness, where the symptoms do not qualifying as severe malaria.  The maximum length of the period of an episode is referred to as the health system memory and is generally set to 30 days: illness recurring within this period counts as the same episode.  Illness recurring over a longer duration than this is counted as more than one episode.   An illness caused by a pathogen other than malaria does not count as a malaria episode even if there is incidental parasitemia |
 | 15 | nSevere  | age group |24|  number of episodes (severe) Severe malaria is a potentially life-threatening  disease, diagnosable by clinical or laboratory evidence of vital organ dysfunction, requiring in-patient care. An episode of severe malaria is a period during which an individual has symptoms, qualifying as severe malaria, caused by malaria parasites present at the time of illness.  As with uncomplicated malaria, the maximum duration of an episode is set to the health system memory: illness recurring over a longer duration than this is counted as more than one episode.   |
 | 16 | nSeq  | age group |24|  recovered cases with sequelae |
@@ -58,9 +49,11 @@ The "second column" column indicates the meaning of the contents of the second c
 | 28 |  |  |  | (removed) |
 | 29 |  |  |  | (removed) |
 
+### <a name="30-55"/> Measures 30 - 55
+
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
-| 30 | innoculationsPerAgeGroup | age group |n | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) |
+| 30 | innoculationsPerAgeGroup | age group |y | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) Output per-cohort only from v33. |
 | 31 | Vector\_Nv0 | vector species | n | Number of emerging mosquitoes that survive to the first feeding search per day at this time-step (mosquito emergence rate). |
 | 32 | Vector\_Nv  | vector species | n |  Host seeking mosquito population size at this time step. |
 | 33 | Vector\_Ov  | vector species | n |  Number of infected host seeking mosquitoes at this time step. |
@@ -87,7 +80,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 54 | nAntibioticTreatments | age group | y | Report number of antibiotic treatments administered |
 | 55 | nMassScreenings | age group | y | Report number of screenings used by MDA/MSAT when deployed via timed deployment |
 
-#### Added in schema 32 ####
+### <a name="56-64"/> Measures 56 - 64 (added in schema 32)
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -98,10 +91,10 @@ The "second column" column indicates the meaning of the contents of the second c
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |
-| 63 | nPQTreatments | age group | y | Number of treatments given with primaquine (P. vivax model only). |
+| 63 | nLiverStageTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlMonitoring#treatments) |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
 
-#### Added in schema 33 ####
+### <a name="65-73"/> Measures 65 - 73 (added in schema 33)
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
@@ -114,6 +107,31 @@ The "second column" column indicates the meaning of the contents of the second c
 | 71 | logDensByGenotype | age group | y | For each infection genotype, sum across humans the natural log of parasite density (like sumlogDens but per genotype). |
 | 72 | nHostDrugConcNonZero | age group | y | For each drug type in the pharmacology section of the XML, report the number of humans with non-zero concentration of this drug in their blood. |
 | 73 | sumLogDrugConcNonZero| age group | y | For each drug type in the pharmacology section of the XML, report the sum of the natural logarithm of the drug concentration in hosts with non-zero concentration. |
+
+### <a name="74-78"/> Measures 74 - 78 (added in schema 35)
+
+These add expected counts of deaths and cases of severe disease, calculated by adding up the probabilities of events occurring across all relevant humans.  These measures are included in order to enable prediction of relatively rare events in small simulations, and are an alternative to measure 16-19 which output counts of discrete events. 
+
+Expected direct deaths (74, 75) and sequelae (77) are calculated from the sum over all steps in the reporting period of
+the sum over humans with severe malaria of the probability of direct death/sequelae, where 75 is the sub-set who are also in hospital. There may be a selection bias in the expected number of deaths computed in this way because unlike deaths counted by measures 17 and 19, the computation of expected deaths does not result in selective removal of susceptible individuals from the population.
+
+##### Expected number of indirect deaths
+
+This is calculated as the sum over all steps in the reporting period of the sum over humans with a malaria bout (severe or not) of the probability of indirect death due to malaria, assuming that they do not die of another cause in the mean-time.
+
+Indirect death is only possible in the simulation when the individual is sick, so the expected number of such events can be used to estimate the case fatality rate (using sick humans as the denominator), or the mortality rate (using all humans as the denominator).  There is a small bias in the expected number of indirect deaths computed this way, because the probability of indirect death is calculated ahead of the actual death and individuals may be removed from the population at risk earlier than the specified date of death (e.g. owing to direct deaths, or outmigration). Humans already 'doomed' to die as an 'indirect mortality' are excluded from the computation of expected rates of indirect mortality.  There may also be a selection bias in the expected number of indirect deaths computed in this way because unlike indirect deaths counted by measure 18, the computation of expected deaths does not result in selective removal of susceptible individuals from the population.
+
+##### Expected number of bouts of severe malaria.
+
+This is calculated as the sum over all steps in the reporting period and over all malaria bouts (severe or not) of the bout becoming severe. For 5-day time-steps this is calculated once per bout (which lasts one time-step). For other time-steps exact behaviour is not yet defined. This includes both severe malaria resulting from hyperparasitaemia or from complications due to coinfection (as with the `nSevere` output).  There may also be a selection bias in the expected number of bouts of severe malaria computed in this way because unlike severe episodes counted by measure 15, the computation of expected bouts does not result in selective treatment of susceptible individuals.
+
+| id | measure | second column | cohort | description |
+|:---|:--------|:--------------|:-------|:------------|
+| 74 | expectedDirectDeaths | age group | y | Expected number of direct malaria deaths, from those with severe disease. |
+| 75 | expectedHospitalDeaths | age group | y | Subset of measure 74 which occur in hospital. |
+| 76 | expectedIndirectDeaths | age group | y | Expected number of indirect malaria deaths (see notes above). |
+| 77 | expectedSequelae | age group | y | Expected number of sequelae, from those with severe disease. |
+| 78 | expectedSevere | age group | y | Expected number of severe bouts of malaria (see notes above). |
 
 ## Continuous measures ##
 
@@ -166,7 +184,17 @@ The following table lists the measures that can be monitored in this way. The 'v
 | resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
 | requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
 
-There's no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- it's first argument should correspond to the output identifier in the table above.
+There is no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- with an initial argument corresponding to the output identifier in the table above.
+
+## Notes ##
+
+### Treatments ###
+
+Reporting of treatments was added to the 1-day models in version 24.1.
+
+As of OpenMalaria version 34, `nTreatments1`/`2`/`3` are used to count the number of blood-stage treatments used and do not count liver-stage treatments, with the following exceptions: (1) the `ImmediateOutcomes` model reports a treatment whenever cure rate and compliance probabilities indicate that one should be given; however it is possible that the health-system could have treatment actions configured to do nothing or administer liver-stage treatments only, (2) any PK/PD model treatments given are counted even if no blood-stage drugs are used, (3) if a decision tree deploys an intervention this is counted as a treatment, (4) the decision tree node "treatment failure" is counted.
+
+`nLiverStageTreatments` reports usage of any liver-stage treatments (from version 34.x as above) and thus is not Primaquine-specific (renamed from `nPQTreatments`).
 
 ### Missing values ###
 
