@@ -324,10 +324,7 @@ this is slightly different from:
 
     exp( -max( intg[fP(t)], intg[fM(t)] ) )
 
-(the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** 
-
-(in the case that drugs are medicated within the time step); in this case the derived factor is taken as the product
-of the factors for each duration. 
+(the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** (in the case that dosing occurs during the time step); in this case the overall survival factor is the product of the factors for each interval making up the whole time-step. 
 
 #### Specification of PD parameters
 
