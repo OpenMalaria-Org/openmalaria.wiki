@@ -149,7 +149,7 @@ The specific PK/PD drug description depends on the structural PK model for the d
 3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) as described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
 4. A two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
-The [equations used and their derivations](docs/absorption_conversion_PKPD equations.pdf) are available in .pdf  format. XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/pharmacology) as follows:
+The [equations used and their derivations](docs/absorptionconversionPKPDequations.pdf) are available in .pdf  format. XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/pharmacology) as follows:
 
 
 |  Drug        | One compartment | One Comp. absorption-conversion | Two compartment | Three compartment  | 
