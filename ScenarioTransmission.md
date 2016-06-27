@@ -2,7 +2,7 @@
 
 **OpenMalaria** simulations of malaria transmission require specification of:
 
-- The [level and seasonality of exposure](ScenarioTransmission#initial-level-and-seasonality-of-eir) (measured by the Entomological Inoculation Rate, EIR) to malaria at the start of the simulation
+- The level and seasonality of exposure (measured by the Entomological Inoculation Rate, EIR) to malaria at the start of the simulation
 - The model for transmission from mosquitoes to humans and the dynamics of [malaria parasite cycle within humans](ModelWithinHost). 
 - The model for malaria transmission from [humans to mosquitoes](ModelTransmission)
 - The entomological model. There are two different variants of the entomological model:
