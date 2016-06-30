@@ -28,7 +28,7 @@ Schema version 35
 
 The goal of this change is to allow simulations to be run with smaller population sizes while still getting useful data on rare events (deaths, severe cases and sequelae). Extra outputs allow the expected number of cases to be calculated. Formulae for doing this have not yet been derived or experimentally proved. See [ticket 151](https://github.com/SwissTPH/openmalaria/issues/151).
 
-[Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#added-in-schema-35)
+[Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#-measures-74---78-added-in-schema-35)
 
 #### Triggered interventions
 
