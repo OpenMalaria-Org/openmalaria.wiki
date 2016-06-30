@@ -166,7 +166,7 @@ To enable continuous reporting, add a `continuous` sub-element to the `monitorin
 ```
 The `period` attribute specifies the number of time-steps between reports. `duringInit` is mostly used for debugging and can be omitted entirely; if set to true it enables reporting during the warm-up period and an extra column in the output (simulation time, the time-step counting from the beginning of the simulation rather than the beginning of the intervention period).
 
-A list of available continuous outputs is [here](XmlMonitoring#continuous_measures).
+A list of available continuous outputs is [here](XmlMonitoring#continuous-measures).
 
 ## Monitoring of sub-populations and cohorts ##
 
