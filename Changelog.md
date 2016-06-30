@@ -10,6 +10,16 @@ Current development
 Schema version 36
 ==========
 
+### Version 36.1 release
+
+This fixes bugs #134, #155 and #169.
+
+In particular, the PK & PD convergence models have been fixed to generate the correct values for Artemether-DHA and Artesunate-DHA drugs (at least, the values from both models now match those produced from an independent implementation in R).
+
+There are no changes to the XML / XSD in this release (except that PK/PD parameters for these models are now included in the snippet library).
+
+### Version 36.0 release
+
 [Schema 36 code — released April 2016](https://github.com/SwissTPH/openmalaria/tree/schema-36.0).
 
 Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/SwissTPH/openmalaria/wiki/Monitoring#categorisation)
