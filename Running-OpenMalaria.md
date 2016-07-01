@@ -1,6 +1,6 @@
 # Running **OpenMalaria** #
 
-Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML). 
+Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML) (an example input file is [here](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml)).
 
  * If you would like to run your own simulations, you can run them directly from the command line. To do this you should first install pre-built executables of **OpenMalaria** as described on the [Installation](Installation) page.
 
