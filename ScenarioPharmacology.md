@@ -12,7 +12,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
 A dynamic model of the course of parasite densities during an infection is required for explicit PK/PD modeling. This is possible only for a limited set of model and health system options as follows:
 
-Within the `<model>` element the following options must be used (as well as [appropriate parameter values](develop/test/scenarioKK_20150612.xml) from a functioning xml file):  
+Within the `<model>` element the following options must be used (as well as [appropriate parameter values](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml) from a functioning xml file):  
   
 ```xml  
     <ModelOptions>
