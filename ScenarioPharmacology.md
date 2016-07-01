@@ -4,7 +4,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
   1. [A simple success/failure model](ScenarioHealthSystem#immediateoutcomes-case-management-model) in which drug treatment either clears all infections in the host or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](blob/develop/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
+  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](/blob/master/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
   
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
@@ -12,7 +12,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
 A dynamic model of the course of parasite densities during an infection is required for explicit PK/PD modeling. This is possible only for a limited set of model and health system options as follows:
 
-Within the `<model>` element the following options must be used (as well as [appropriate parameter values](blob/develop/test/scenarioKK_20150612.xml) from a functioning xml file):  
+Within the `<model>` element the following options must be used (as well as [appropriate parameter values](develop/test/scenarioKK_20150612.xml) from a functioning xml file):  
   
 ```xml  
     <ModelOptions>
