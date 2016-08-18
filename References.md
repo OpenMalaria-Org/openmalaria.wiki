@@ -18,12 +18,14 @@
 [Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria]
 (http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
+[Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287)
+
+
 ## Models for malaria in mosquitoes ##
 [A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population](http://tandfprod.literatumonline.com/doi/abs/10.1080/17513750701769857)
 
 [A Periodically-Forced Mathematical Model for the Seasonal Dynamics of Malaria in Mosquitoes](http://www.springerlink.com/content/80n87323r7450183/)
-
-[Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287) 
+ 
 
 
 ## Applications ##
@@ -62,6 +64,10 @@
 
 [Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria.](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
+[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
+(http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
+
+
 ### _Vector control_ ###
 
 [Comparing the Effectiveness of Malaria Vector-Control Interventions Through a Mathematical Model](http://www.ajtmh.org/content/83/2/230.long)
@@ -91,8 +97,5 @@
 [Seasonally Dependent Relationships between Indicators of Malaria Transmission and Disease Provided by Mathematical Model Simulations](http://www.ploscompbiol.org/article/info%3Adoi%2F10.1371%2Fjournal.pcbi.1003812)
 
 [Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
-
-[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
-(http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
 
 
