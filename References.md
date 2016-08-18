@@ -20,6 +20,7 @@
 
 [Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287)
 
+[Interpreting malaria age-prevalence and incidence curves: a simulation study of the effects of different types of heterogeneity.] (http://www.malariajournal.com/content/9/1/132) 
 
 ## Models for malaria in mosquitoes ##
 [A mathematical model for the dynamics of malaria in mosquitoes feeding on a heterogeneous host population](http://tandfprod.literatumonline.com/doi/abs/10.1080/17513750701769857)
