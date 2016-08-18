@@ -62,8 +62,6 @@
 [Report from the WHO expert review group on mass drug administration: background paper on MDA modelling]
 (http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
 
-[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria.](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
-
 [Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
 (http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
 
