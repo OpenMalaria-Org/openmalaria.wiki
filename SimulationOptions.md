@@ -2,7 +2,7 @@ There are several methods of using **OpenMalaria**, aside from the stand-alone p
 
 ## Interfaces to databases of **OpenMalaria** simulation results  
 
-  * the [SPECTRUM](http://www.avenirhealth.org/software-spectrum.php) suite of policy models contains (from 2017 on) a module for simulating malaria interventions based on analysis of predictions made by **OpenMalaria**.
+  * the [SPECTRUM](http://www.avenirhealth.org/software-spectrum.php) suite of policy models contains (from 2017 on) a module for simulating malaria interventions based on analysis of predictions made by **OpenMalaria**.  The approach used is described [here](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9).
 
   * the [Malaria Vaccine Model (MVM)](http://bmcinfectdis.biomedcentral.com/articles/10.1186/1471-2334-13-295) of the [Malaria Vaccine Initiative](http://www.malariavaccine.org/) includes a proprietary interface to the results of a large set of **OpenMalaria** simulations of malaria vaccines with different characteristics. 
 
