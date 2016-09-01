@@ -81,7 +81,9 @@
 
 [Effects of changing mosquito host searching behaviour on the cost effectiveness of a mass distribution of long-lasting, insecticidal nets: a modelling study](http://www.malariajournal.com/content/pdf/1475-2875-12-215.pdf)
 
-### _Site specific simulation of integrated strategies_ ###
+### _Simulation of integrated strategies_ ###
+
+[Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling] (http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
 
 [Simulation of malaria epidemiology and control in the highlands of western Kenya](http://www.malariajournal.com/content/11/1/357)
 
