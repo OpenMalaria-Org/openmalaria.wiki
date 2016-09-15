@@ -103,13 +103,7 @@ Dosage tables are also specified by name in the `<pharmacology>` element. For ex
       <medicate drug="CQ" hour="48" mg="5"/>
     </schedule>
     <dosages name="CQ">
-      <!-- contrived multipliers by DH to give roughly a 1-per-kg multiplier,
-      rounding up -->
-      <bodymass lowerbound="0" dose_mult="5"/>
-      <bodymass lowerbound="5" dose_mult="10"/>
-      <bodymass lowerbound="10" dose_mult="20"/>
-      <bodymass lowerbound="20" dose_mult="40"/>
-      <bodymass lowerbound="40" dose_mult="70"/>
+      <multiply by="kg"/>
     </dosages>
   </treatments>
   <drugs>
