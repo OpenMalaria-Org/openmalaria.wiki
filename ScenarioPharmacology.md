@@ -6,7 +6,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
   3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
 
-## Simple treatment
+## Simple treatment model
 
 This is compatible with all within-host models and can be used simultaneously with PK/PD modelled treatment.
 
@@ -15,6 +15,7 @@ Where treatment is possible (e.g. [health system decision tree](https://github.c
 ```xml
 <treatSimple durationLiver="0" durationBlood="1t" />
 ```
+More documentation can be found [in the schema docs](https://github.com/SwissTPH/openmalaria/wiki/schema-36-intervs#elt-treatSimple).
 
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
@@ -30,6 +31,8 @@ Within the `<model>` element the following options must be used (as well as [app
       <option name="INCLUDES_PK_PD" value="true"/>
     </ModelOptions>  
 ```
+
+### Treatment specification
 
 Within the health system / intervention component a `treatPKPD` option must be set e.g. to ensure routine treatment uses a dynamic PKPD model (in this example with drug CQ): 
 
@@ -64,6 +67,8 @@ and to carry out mass drug administration (in this example with drug AL) using a
         </decisionTree>
       </component>
 ```
+
+### Pharmacology data
 
 For this to function, drug-specific [treatment schedules](#treatment-schedules), [dosage tables] (#dosage-tables), [PK](#pk-models) and [PD](#pd-models) parameterisations must be specified in the 
 the `<pharmacology>` element. This has the following structure:
