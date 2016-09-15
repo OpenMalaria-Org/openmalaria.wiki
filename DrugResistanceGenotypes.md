@@ -18,7 +18,7 @@ With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (
 
 #### Declaration of multiple parasite genotypes ####
 
-Genotypes are specified in the [parasiteGenetics element](schema-34#elt-parasiteGenetics), which in turn is part of the [drug element](schema-34#elt-drug).
+Genotypes are specified in the [parasiteGenetics element](schema-34#elt-parasiteGenetics) (if multiple genotypes are not required, this element may be omitted from the XML).
 
 An example:
 
