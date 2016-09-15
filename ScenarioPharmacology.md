@@ -24,17 +24,23 @@ Within the `<model>` element the following options must be used (as well as [app
 Within the health system / intervention component a `treatPKPD` option must be set e.g. to ensure routine treatment uses a dynamic PKPD model (in this example with drug CQ): 
 
 ```xml
-<healthSystem>
-          <DecisionTree5Day name="example">
-              <pSeekOfficialCareUncomplicated1 value="0.0006"/>
-              <pSelfTreatUncomplicated value="0"/>
-              <pSeekOfficialCareUncomplicated2 value="0.0006"/>
-              <pSeekOfficialCareSevere value="0.48"/>
-              <treeUCOfficial>
-               <treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
-              </treeUCOfficial>
-          </DecisionTree5Day>
-<healthSystem>
+  <healthSystem>
+    <DecisionTree5Day name="example">
+      <pSeekOfficialCareUncomplicated1 value="0.0006"/>
+      <pSelfTreatUncomplicated value="0"/>
+      <pSeekOfficialCareUncomplicated2 value="0.0006"/>
+      <pSeekOfficialCareSevere value="0.48"/>
+      <treeUCOfficial>
+        <!-- treatment description -->
+        <treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
+      </treeUCOfficial>
+      <!-- optionally, also for unofficial treatment:
+      <treeUCSelfTreat>
+        <treatPKPD ... />
+      </treeUCSelfTreat>
+      -->
+    </DecisionTree5Day>
+  <healthSystem>
 ```
 
 and to carry out mass drug administration (in this example with drug AL) using a dynamic PKPD model the following intervention component is required: 
