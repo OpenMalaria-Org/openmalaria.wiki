@@ -345,24 +345,23 @@ this is slightly different from:
 
 #### Specification of PD parameters
 
-The PD parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one `<PD>` element, which in turn specifies one or more `<phenotype>` elements. In the simple case where spread of drug resistance is not being simulated, only a single `<phenotype>` element is needed.
-(When spread of drug resistance is simulated the parasite locus involved in resistance must be indicated and there must be multiple phenotypes identifed by name with different PD parameters. `<restriction>` elements are then required to link the specific PD parameter set to the associated allele.) 
+The PD parameters of a drug are specified within the `<drug>` element, for example:
 
 ```xml
-<PD [ locus=string ] >
-<phenotype
-  [ name=string ]
-  >
-IN THIS ORDER:
-| ( <restriction ... /> )*
-|   <max_killing_rate ... /> 
-|   <IC50 ... /> 
-|   <slope ... /> 
-</phenotype>
-</PD>
+      <drug abbrev="PPQ">
+        <PD>
+          <phenotype name="sensitive">
+            <max_killing_rate>3.45</max_killing_rate>
+            <IC50>0.020831339</IC50>
+            <slope>6</slope>
+          </phenotype>
+        </PD>
+        <PK ... />
+      </drug>
 ```
 
-The other PD parameters, which are required, are:
+Multiple *phenotypes* can be used to model resistance ([see Genotypes page](DrugResistanceGenotypes)), but if this is not required, a single phenotype is sufficient.
+The required PD parameters (for each phenotype) are:
 
 |  XML element | Symbol | Name          |  Units | Description   | 
 |:-------------|:-------|:------------- |:------ |:------------- |
@@ -370,7 +369,7 @@ The other PD parameters, which are required, are:
 | `<IC50>` | IC50  | IC50  | mg/l  | Drug concentration at which half the maximum killing rate is achieved. The IC50 can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)). |
 | `<slope>` | n  | slope |  | Slope of effect curve   |   |
 
-## Sampling PKPD parameters from log normal distributions (v34+) ##
+## Sampling PK/PD parameters from log normal distributions (v34+) ##
 
 In versions 34 and later of OpenMalaria parameter variability per-human can be added to the following PKPD parameters:
 
