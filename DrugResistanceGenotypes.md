@@ -1,4 +1,4 @@
-This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/SwissTPH/openmalaria/wiki/ScenarioPharmacology).
+This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/SwissTPH/openmalaria/wiki/ScenarioPharmacology). It is not required for single-genotype PK/PD treatment.
 
 ### Interaction with other models
 
