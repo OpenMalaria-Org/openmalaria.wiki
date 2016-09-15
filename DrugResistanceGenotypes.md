@@ -1,3 +1,5 @@
+This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/SwissTPH/openmalaria/wiki/ScenarioPharmacology).
+
 ### Interaction with other models
 
 Transmission must be described by the [vector model variant](ScenarioTransmission#levels-of-transmission), and the simulation must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
