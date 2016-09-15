@@ -32,6 +32,8 @@ Within the health system / intervention component a `treatPKPD` option must be s
       <pSeekOfficialCareSevere value="0.48"/>
       <treeUCOfficial>
         <!-- treatment description -->
+        <!-- If needed, a decision tree can be used here: -->
+        <!-- https://github.com/SwissTPH/openmalaria/wiki/schema-36-intervs#elt-treeUCOfficial -->
         <treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
       </treeUCOfficial>
       <!-- optionally, also for unofficial treatment:
