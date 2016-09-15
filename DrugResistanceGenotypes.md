@@ -31,8 +31,8 @@ An example:
     </locus>
   </parasiteGenetics>
 ```
-The "initialFrequency" values must sum to one (if they don't, an error message is displayed requesting the sum of the initial probabilities of alleles equals 1).
-The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (can the fitness of sensitives be >1)?   
+The "initialFrequency" values must sum to one (or the simulation will stop with an error explaining this).
+The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (fitness < 1 slows reproduction, fitness > 1 speeds it up). [Schema documentation is here](https://github.com/SwissTPH/openmalaria/wiki/schema-36#elt-allele).
 
 #### Assignment of drug resistance phenotypes ####
 
