@@ -19,7 +19,7 @@ All active blood stages are patent. The host is patent if any brood has a patent
 
 ## Transmission
 
-If the host is patent, a fixed probability of transmission-to-mosquitoes applies. Otherwise the chance of transmission is zero.
+If the host is patent, a fixed probability of transmission-to-mosquitoes applies (affected only by transmission-blocking vaccines). Otherwise the chance of transmission is zero.
 
 ## Treatment
 
