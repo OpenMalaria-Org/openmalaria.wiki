@@ -5,7 +5,18 @@ There are three different ways of modelling antimalarial drug action in OpenMala
   1. [A simple success/failure model](ScenarioHealthSystem#immediateoutcomes-case-management-model) in which drug treatment either clears all infections in the host or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
   3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
-  
+
+## Simple treatment model
+
+This is compatible with all within-host models and can be used simultaneously with PK/PD modelled treatment.
+
+Where treatment is possible (e.g. [health system decision tree](https://github.com/SwissTPH/openmalaria/wiki/schema-36-intervs#elt-treeUCOfficial) or [human intervention components](https://github.com/SwissTPH/openmalaria/wiki/schema-36-intervs#elt-component-2)), use the `treatSimple` element:
+
+```xml
+<treatSimple durationLiver="0" durationBlood="1t" />
+```
+More documentation can be found [in the schema docs](https://github.com/SwissTPH/openmalaria/wiki/schema-36-intervs#elt-treatSimple).
+
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
 ### Required parasite dynamics and health system options ###
@@ -20,6 +31,8 @@ Within the `<model>` element the following options must be used (as well as [app
       <option name="INCLUDES_PK_PD" value="true"/>
     </ModelOptions>  
 ```
+
+### Treatment specification
 
 Within the health system / intervention component a `treatPKPD` option must be set e.g. to ensure routine treatment uses a dynamic PKPD model (in this example with drug CQ): 
 
@@ -54,6 +67,8 @@ and to carry out mass drug administration (in this example with drug AL) using a
         </decisionTree>
       </component>
 ```
+
+### Pharmacology data
 
 For this to function, drug-specific [treatment schedules](#treatment-schedules), [dosage tables] (#dosage-tables), [PK](#pk-models) and [PD](#pd-models) parameterisations must be specified in the 
 the `<pharmacology>` element. This has the following structure:
@@ -103,13 +118,7 @@ Dosage tables are also specified by name in the `<pharmacology>` element. For ex
       <medicate drug="CQ" hour="48" mg="5"/>
     </schedule>
     <dosages name="CQ">
-      <!-- contrived multipliers by DH to give roughly a 1-per-kg multiplier,
-      rounding up -->
-      <bodymass lowerbound="0" dose_mult="5"/>
-      <bodymass lowerbound="5" dose_mult="10"/>
-      <bodymass lowerbound="10" dose_mult="20"/>
-      <bodymass lowerbound="20" dose_mult="40"/>
-      <bodymass lowerbound="40" dose_mult="70"/>
+      <multiply by="kg"/>
     </dosages>
   </treatments>
   <drugs>
@@ -162,13 +171,13 @@ XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available w
 
 |  Drug        | One compartment | One Comp. absorption-conversion | Two compartment | Three compartment  | 
 |:-------------|:--------------- |:------------------------------- |:--------------- |:-------------------|
-|artemether    |(available)      | available and recommended       |                 |                    |
-|artesunate    |(available)      | available and recommended       |                 |                    |
-|DHA           |available        |                                 |                 |                    | 
-|chloroquine   |available        |                                 |                 |                    |
-|lumefantrine  |available        |                                 |                 |                    |
-|mefloquine    |available        |                                 |                 |                    | 
-|piperaquine   |(available)      |                                 | available and recommended| available and recommended| 
+|artemether    |(available: AR1) | available and recommended: AR   |                 |                    |
+|artesunate    |(available: AS1) | available and recommended: AS   |                 |                    |
+|DHA           |available: DHA   |                                 |                 |                    | 
+|chloroquine   |available: CQ    |                                 |                 |                    |
+|lumefantrine  |available: LF    |                                 |                 |                    |
+|mefloquine    |available: MQ    |                                 |                 |                    | 
+|piperaquine   |(available: PPQ1)|                                 | available and recommended: PPQ | available and recommended: PPQ3 | 
 
 In general, the PK parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one `<PK>` element.
 
@@ -336,24 +345,23 @@ this is slightly different from:
 
 #### Specification of PD parameters
 
-The PD parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one `<PD>` element, which in turn specifies one or more `<phenotype>` elements. In the simple case where spread of drug resistance is not being simulated, only a single `<phenotype>` element is needed.
-(When spread of drug resistance is simulated the parasite locus involved in resistance must be indicated and there must be multiple phenotypes identifed by name with different PD parameters. `<restriction>` elements are then required to link the specific PD parameter set to the associated allele.) 
+The PD parameters of a drug are specified within the `<drug>` element, for example:
 
 ```xml
-<PD [ locus=string ] >
-<phenotype
-  [ name=string ]
-  >
-IN THIS ORDER:
-| ( <restriction ... /> )*
-|   <max_killing_rate ... /> 
-|   <IC50 ... /> 
-|   <slope ... /> 
-</phenotype>
-</PD>
+      <drug abbrev="PPQ">
+        <PD>
+          <phenotype name="sensitive">
+            <max_killing_rate>3.45</max_killing_rate>
+            <IC50>0.020831339</IC50>
+            <slope>6</slope>
+          </phenotype>
+        </PD>
+        <PK ... />
+      </drug>
 ```
 
-The other PD parameters, which are required, are:
+Multiple *phenotypes* can be used to model resistance ([see Genotypes page](DrugResistanceGenotypes)), but if this is not required, a single phenotype is sufficient.
+The required PD parameters (for each phenotype) are:
 
 |  XML element | Symbol | Name          |  Units | Description   | 
 |:-------------|:-------|:------------- |:------ |:------------- |
@@ -361,7 +369,7 @@ The other PD parameters, which are required, are:
 | `<IC50>` | IC50  | IC50  | mg/l  | Drug concentration at which half the maximum killing rate is achieved. The IC50 can be sampled per-human from a log-normal distribution by specifying an additional parameter, `sigma` (see [below](#sampling-pkpd-parameters-from-log-normal-distributions-v34)). |
 | `<slope>` | n  | slope |  | Slope of effect curve   |   |
 
-## Sampling PKPD parameters from log normal distributions (v34+) ##
+## Sampling PK/PD parameters from log normal distributions (v34+) ##
 
 In versions 34 and later of OpenMalaria parameter variability per-human can be added to the following PKPD parameters:
 

@@ -1,3 +1,5 @@
+This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/SwissTPH/openmalaria/wiki/ScenarioPharmacology). It is not required for single-genotype PK/PD treatment.
+
 ### Interaction with other models
 
 Transmission must be described by the [vector model variant](ScenarioTransmission#levels-of-transmission), and the simulation must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
@@ -16,7 +18,7 @@ With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (
 
 #### Declaration of multiple parasite genotypes ####
 
-Genotypes are specified in the [parasiteGenetics element](schema-34#elt-parasiteGenetics), which in turn is part of the [drug element](schema-34#elt-drug).
+Genotypes are specified in the [parasiteGenetics element](schema-34#elt-parasiteGenetics) (if multiple genotypes are not required, this element may be omitted from the XML).
 
 An example:
 
@@ -29,8 +31,8 @@ An example:
     </locus>
   </parasiteGenetics>
 ```
-The "initialFrequency" values must sum to one (if they don't, an error message is displayed requesting the sum of the initial probabilities of alleles equals 1).
-The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (can the fitness of sensitives be >1)?   
+The "initialFrequency" values must sum to one (or the simulation will stop with an error explaining this).
+The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (fitness < 1 slows reproduction, fitness > 1 speeds it up). [Schema documentation is here](https://github.com/SwissTPH/openmalaria/wiki/schema-36#elt-allele).
 
 #### Assignment of drug resistance phenotypes ####
 
