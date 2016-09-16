@@ -524,16 +524,17 @@ The `EventScheduler` element also has a `ClinicalOutcomes` element, describing:
 
 ### Non-malaria fevers ###
 
-By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARIA_FEVERS` is enabled, incidence is modelled; NMFs only occur if no malaria fever is present and are handled as uncomplicated cases (no chance of morbidity), using the same decision trees as uncomplicated malaria cases (except that prevalence diagnostics are more likely to be negative), and reporting as non-malaria cases. Note that comorbidity (UC malaria + coinfection) modelling is not affected by this non-malaria fever option.
+By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARIA_FEVERS` is enabled, incidence is modelled; NMFs only occur if no malaria fever is present and are handled as uncomplicated cases (no chance of morbidity). Note that comorbidity (UC malaria + coinfection) modelling is not affected by this non-malaria fever option.
 
-In the case of 1-day time-steps using the "event scheduler" health system model, antibiotic usage and non-malaria fever deaths are also modelled. The extra outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
+In the case of 1-day time-steps using the `EventScheduler` health system model, antibiotic usage and non-malaria fever deaths are also modelled. Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated. The extra outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
 
-Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated.
-
-Incidence of NMF and the probability that the NMF requires treatment are described within the [["model" element|ScenarioDesign#model-of-natural-history]]:
+Incidence of NMF (all health systems) and the probability that the NMF requires treatment (EventScheduler only) are described within the ["model" element](ScenarioDesign#model-of-natural-history):
 ```xml
 <model>
-  <clinical healthSystemMemory="14">
+  <ModelOptions>
+    <option name="NON_MALARIA_FEVERS"/>
+  </ModelOptions>
+  <clinical healthSystemMemory="15d">
     <NonMalariaFevers>
 <!-- rate of incidence of clinical fever per person per year by age -->
       <incidence>
@@ -547,16 +548,14 @@ Incidence of NMF and the probability that the NMF requires treatment are describ
       </prNeedTreatment>
     </NonMalariaFevers>
   </clinical>
-  <ModelOptions>
-    <option name="NON_MALARIA_FEVERS"/>
-  </ModelOptions>
   ...
 </model>
 ```
 
 Treatment and outcomes of NMFs are described as part of the health-system model. The uncomplicated decision tree is followed as for uncomplicated malaria, the only difference being that malaria diagnostics are likely to give a negative result unless the patient also carries malaria parasites.
 
-Two additional decisions are made for NMFs: whether antibiotics are administered and whether the fever is fatal. (Antibiotics are never administered for malaria fevers.) These decisions are described by the parameters below. (TODO: describe parameters — model.)
+When using the EventScheduler, two additional decisions are made for NMFs: whether antibiotics are administered and whether the fever is fatal. (Antibiotics are never administered for malaria fevers.) These decisions are described by the parameters below. [Link to schema doc.](schema-36-intervs#elt-NonMalariaFevers)
+
 ```xml
 <healthSystem>
   <EventScheduler>
