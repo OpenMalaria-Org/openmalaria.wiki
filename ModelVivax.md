@@ -1,7 +1,9 @@
 # Vivax model
 
-The Vivax models replaces Falciparum-specific wihtin-host models.
+The Vivax models replaces Falciparum-specific within-host models.
 [As of version 36] parasite densities are not modelled. 
+
+[Link to schema documentation](schema-36#elt-vivax)
 
 ## Vivax broods
 
