@@ -150,16 +150,16 @@ The following table lists the measures that can be monitored in this way. The 'v
 
 | output | versions | description |
 |:-------|:---------|:------------|
-| N\_v0 | 30 - 32 | The number of mosquitoes that emerge and survive to first host seeking, per day (mosquito emergence rate) |
-| N\_v | 30 - 32 | The total number of host seeking mosquitoes |
-| O\_v | 30 - 32 | The number of infected host seeking mosquitoes |
-| S\_v | 30 - 32 | The number of infectious host seeking mosquitoes |
-| P\_A | 30 - 32 | The probability that a mosquito doesn't find a host and doesn't die on given night |
-| P\_df | 30 - 32 | The probablity that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
-| P\_dif | 30 - 32 | The probability that a mosquito finds a host on a given night, feeds, gets infected with _P. falciparum_ and survives to return to the host-seeking population |
-| alpha | 30.1 - 32 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
-| P\_B | 30.1 - 32 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
-| P\_C\*P\_D | 30.1 - 32 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
+| N\_v0 | from 30 | The number of mosquitoes that emerge and survive to first host seeking, per day (mosquito emergence rate) |
+| N\_v | from 30 | The total number of host seeking mosquitoes |
+| O\_v | from 30 | The number of infected host seeking mosquitoes |
+| S\_v | from 30 | The number of infectious host seeking mosquitoes |
+| P\_A | from 30 | The probability that a mosquito doesn't find a host and doesn't die on given night |
+| P\_df | from 30 | The probablity that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
+| P\_dif | from 30 | The probability that a mosquito finds a host on a given night, feeds, gets infected with _P. falciparum_ and survives to return to the host-seeking population |
+| alpha | from 30.1 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
+| P\_B | from 30.1 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
+| P\_C\*P\_D | from 30.1 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
 | input EIR | 30 - 32 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
 | simulated EIR | 30 - 32 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
 | hosts | 30 - 32 | Total number of human hosts (fixed) |
