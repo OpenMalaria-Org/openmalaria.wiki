@@ -171,13 +171,13 @@ XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available w
 
 |  Drug        | One compartment | One Comp. absorption-conversion | Two compartment | Three compartment  | 
 |:-------------|:--------------- |:------------------------------- |:--------------- |:-------------------|
-|artemether    |(available)      | available and recommended       |                 |                    |
-|artesunate    |(available)      | available and recommended       |                 |                    |
-|DHA           |available        |                                 |                 |                    | 
-|chloroquine   |available        |                                 |                 |                    |
-|lumefantrine  |available        |                                 |                 |                    |
-|mefloquine    |available        |                                 |                 |                    | 
-|piperaquine   |(available)      |                                 | available and recommended| available and recommended| 
+|artemether    |(available: AR1) | available and recommended: AR   |                 |                    |
+|artesunate    |(available: AS1) | available and recommended: AS   |                 |                    |
+|DHA           |available: DHA   |                                 |                 |                    | 
+|chloroquine   |available: CQ    |                                 |                 |                    |
+|lumefantrine  |available: LF    |                                 |                 |                    |
+|mefloquine    |available: MQ    |                                 |                 |                    | 
+|piperaquine   |(available: PPQ1)|                                 | available and recommended: PPQ | available and recommended: PPQ3 | 
 
 In general, the PK parameters of a drug are specified within the `<drug>` element. Each `<drug>` element must contain one `<PK>` element.
 
