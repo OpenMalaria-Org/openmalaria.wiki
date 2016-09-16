@@ -524,7 +524,9 @@ The `EventScheduler` element also has a `ClinicalOutcomes` element, describing:
 
 ### Non-malaria fevers ###
 
-By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARIA_FEVERS` is enabled (1-day time-step model only), incidence, treatment and outcomes of non-malaria fevers are modelled. The only outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
+By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARIA_FEVERS` is enabled, incidence is modelled; NMFs only occur if no malaria fever is present and are handled as uncomplicated cases (no chance of morbidity), using the same decision trees as uncomplicated malaria cases (except that prevalence diagnostics are more likely to be negative), and reporting as non-malaria cases. Note that comorbidity (UC malaria + coinfection) modelling is not affected by this non-malaria fever option.
+
+In the case of 1-day time-steps using the "event scheduler" health system model, antibiotic usage and non-malaria fever deaths are also modelled. The extra outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
 
 Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated.
 
