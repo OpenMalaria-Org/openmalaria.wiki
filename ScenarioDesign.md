@@ -148,7 +148,7 @@ Finally, `scenario` contains a `model` element, grouping some of the data descri
 
 ### `ModelOptions` ###
 
-The `ModelOptions` sub-element is a list of binary options, in the same format as `SurveyOptions` (except here, bug-fix options default to true if not specified, while the rest still default to false). The available options are:
+The `ModelOptions` sub-element is a list of binary options, in the same format as `SurveyOptions` (except here, bug-fix options default to true if not specified, while the rest still default to false). [A list of available options can be found on the WithinHost page.](ModelWithinHost#specification-of-model-variants)
 
 ### `clinical` ###
 
