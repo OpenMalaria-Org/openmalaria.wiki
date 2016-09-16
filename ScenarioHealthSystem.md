@@ -528,7 +528,7 @@ By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARI
 
 In the case of 1-day time-steps using the `EventScheduler` health system model, antibiotic usage and non-malaria fever deaths are also modelled. Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated. The extra outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
 
-Incidence of NMF (all health systems) and the probability that the NMF requires treatment (EventScheduler only) are described within the ["model" element](ScenarioDesign#model-of-natural-history):
+Incidence of NMF (all health systems) and the probability that the NMF requires treatment (EventScheduler only) are described like below. [Link to schema doc.](schema-36#elt-NonMalariaFevers-2)
 ```xml
 <model>
   <ModelOptions>
