@@ -3490,7 +3490,7 @@ with mean 1 and this standard deviation at birth. His/her weight
 is this multiplier times the mean from age distribution.
 A standard deviation of zero for no heterogeneity is valid; a rough
 value from Tanzanian data is 0.14.
-# <a name="elt-vivax"></a> vivax
+# <a name="elt-vivax"></a> Vivax model parameters
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax)
 ```xml
 <vivax>
@@ -3508,13 +3508,27 @@ IN ANY ORDER:
 *  [bloodStageLengthDays](#elt-bloodStageLengthDays)
 *  [clinicalEvents](#elt-clinicalEvents)
 
-# <a name="elt-probBloodStageInfectiousToMosq"></a> probBloodStageInfectiousToMosq
+#### Documentation (element)
+
+This describes Vivax model parameters, and is required when using the
+VIVAX_SIMPLE_MODEL model option.
+
+# <a name="elt-probBloodStageInfectiousToMosq"></a> Probability of mosquito infection
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [probBloodStageInfectiousToMosq](#elt-probBloodStageInfectiousToMosq)
 ```xml
 <probBloodStageInfectiousToMosq
     value=double
   />
 ```
+#### Documentation (element)
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+The chance of a feeding mosquito becoming infected, given that the
+host is patent. (This may be adjusted by transmission-blocking vaccines.)
+
 ### Attributes
 #### Input parameter value
 ```xml
@@ -3522,7 +3536,7 @@ value=double
 ```
 
 A double-precision floating-point value.
-# <a name="elt-hypnozoiteRelease"></a> hypnozoiteRelease
+# <a name="elt-hypnozoiteRelease"></a> Hypnozoite releases
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease)
 ```xml
 <hypnozoiteRelease
@@ -3537,6 +3551,10 @@ IN ANY ORDER:
 *  [numberHypnozoites](#elt-numberHypnozoites)
 *  [firstRelease](#elt-firstRelease)
 *  [secondRelease](#elt-secondRelease)
+
+#### Documentation (element)
+
+Describes the number and times of hypnozoite releases.
 
 #### Documentation (type)
 
@@ -3627,13 +3645,23 @@ latentRelapseDays=int
 ```
 
 Usually 15 days or 10 days (3 or 2 5-day timesteps).
-# <a name="elt-bloodStageProtectionLatency"></a> bloodStageProtectionLatency
+# <a name="elt-bloodStageProtectionLatency"></a> Blood stage protection latency
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [bloodStageProtectionLatency](#elt-bloodStageProtectionLatency)
 ```xml
 <bloodStageProtectionLatency
     value=double
   />
 ```
+#### Documentation (element)
+**Min:** 0
+
+
+The length of time after expiry of a blood-stage infection during
+which relapses from the same brood are supressed by the immune
+system.
+
+This is rounded to the nearest time-step.
+
 ### Attributes
 #### Input parameter value
 ```xml
@@ -3641,7 +3669,7 @@ value=double
 ```
 
 A double-precision floating-point value.
-# <a name="elt-bloodStageLengthDays"></a> bloodStageLengthDays
+# <a name="elt-bloodStageLengthDays"></a> Blood stage length
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [bloodStageLengthDays](#elt-bloodStageLengthDays)
 ```xml
 <bloodStageLengthDays
@@ -3649,6 +3677,13 @@ A double-precision floating-point value.
     weibullShape=double
   />
 ```
+#### Documentation (element)
+**Units:** Days
+
+
+Parameters used to sample the length of blood-stage infections from
+a Weibull distribution (scale parameter lambda, shape parameter k).
+
 ### Attributes
 #### weibullScale
 ```xml
