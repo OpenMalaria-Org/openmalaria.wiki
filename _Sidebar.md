@@ -6,7 +6,7 @@
 	- [Sub Populations and cohorts](SubPopulations)
 - [Levels of transmission](ScenarioTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
-- [P vivax dynamics](ModelVivax)
+- [<i> P vivax </i> dynamics](ModelVivax)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Clinical (illness) models](ModelClinical)
