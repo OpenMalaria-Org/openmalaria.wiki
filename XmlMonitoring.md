@@ -160,29 +160,29 @@ The following table lists the measures that can be monitored in this way. The 'v
 | alpha | from 30.1 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
 | P\_B | from 30.1 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
 | P\_C\*P\_D | from 30.1 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
-| input EIR | 30 - 32 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
-| simulated EIR | 30 - 32 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
-| hosts | 30 - 32 | Total number of human hosts (fixed) |
-| host demography | 30 - 32 | Number of humans less than 1, 5, 10, 15, and 25 years of age respectively |
-| recent births | 30 - 32 | Number of new humans since last report |
-| patent hosts | 30 - 32 | Number of humans with detectible parasite density |
-| human infectiousness | 30 - 32 | Infectiousness of humans to mosquitoes, also known as kappa. This is the probability that a mosquito becomes infected at any single feed on a human. |
-| human age availability | 30 - 32 | Mean age-based availability of humans to mosquitoes relative to a human adult (doesn't include any other availability factors, such as vector-model rate or intervention protections). |
-| immunity h | 30 - 32 | Average of `_cumulativeh` parameter across humans, which is the cumulative number of infections received since birth |
-| immunity Y | 30 - 32 | Average (mean) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
-| median immunity Y | 30 - 32 | Average (median) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
-| new infections | 30 - 32 | Number of new infections since last report, including super infections as with survey measure 43. |
-| num transmitting humans | 30 - 32 | Number of humans who are infectious to mosquitoes |
+| input EIR | from 30 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
+| simulated EIR | from 30 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
+| hosts | from 30 | Total number of human hosts (fixed) |
+| host demography | from 30 | Number of humans less than 1, 5, 10, 15, and 25 years of age respectively |
+| recent births | from 30 | Number of new humans since last report |
+| patent hosts | from 30 | Number of humans with detectible parasite density |
+| human infectiousness | from 30 | Infectiousness of humans to mosquitoes, also known as kappa. This is the probability that a mosquito becomes infected at any single feed on a human. |
+| human age availability | from 30 | Mean age-based availability of humans to mosquitoes relative to a human adult (doesn't include any other availability factors, such as vector-model rate or intervention protections). |
+| immunity h | from 30 | Average of `_cumulativeh` parameter across humans, which is the cumulative number of infections received since birth |
+| immunity Y | from 30 | Average (mean) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
+| median immunity Y | from 30 | Average (median) of `_cumulativeY` parameter across humans, which is the cumulative parasite density since birth |
+| new infections | from 30 | Number of new infections since last report, including super infections as with survey measure 43. |
+| num transmitting humans | from 30 | Number of humans who are infectious to mosquitoes |
 | nets owned | 30 - 31 | Number of people owning a bed net. Note that people cannot own more than one of a single type of net, so this is usually also the number of nets owned. For version 32, use ITN coverage instead. |
-| ITN coverage | 32 | The number of people owning any type of net divided by the population size. This does not count nets parameterised with the "GVI" model, only those using the "ITN" model. |
-| IRS coverage | 32 | The number of people currently protected by any type of IRS divided by the population size. It does not count IRS configured with the "GVI" model. |
-| GVI coverage | 32 | The number of people currently protected by any GVI (generic vector intervention) divided by the population size. Note that even if "GVI" is used to model two very different interventions (e.g. deterrents and nets), this is the coverage by "at least one of" these interventions, not separate coverage levels. This includes nets, IRS and other interventions modelled using the "GVI" intervention model but not those using the separate "ITN" or "IRS" models. |
+| ITN coverage | from 32 | The number of people owning any type of net divided by the population size. This does not count nets parameterised with the "GVI" model, only those using the "ITN" model. |
+| IRS coverage | from 32 | The number of people currently protected by any type of IRS divided by the population size. It does not count IRS configured with the "GVI" model. |
+| GVI coverage | from 32 | The number of people currently protected by any GVI (generic vector intervention) divided by the population size. Note that even if "GVI" is used to model two very different interventions (e.g. deterrents and nets), this is the coverage by "at least one of" these interventions, not separate coverage levels. This includes nets, IRS and other interventions modelled using the "GVI" intervention model but not those using the separate "ITN" or "IRS" models. |
 | mean hole index | 30 - 31 | Average hole-index of all nets (will be not-a-number when no nets are owned) |
 | mean insecticide content | 30 - 31 | Average insecticide content of all nets in mg/m² (will be not-a-number when no nets are owned) |
 | IRS insecticide content | 30.1 - 31 | Average insecticide content of hut walls over all houses ([new IRS model](ModelIntervVector#newer-model) version 2 only); added in schema 30 |
 | IRS effects | 30.1 - 31 | Average effect of IRS on the following three factors: availablity to mosquitoes, preprandial killing, postprandial killing; mean across all humans; both [IRS models](ModelIntervVector#indoor-residual-spraying) version 1 and 2; added in schema 30 |
-| resource availability | 30.3 - 32 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
-| requirements availability | 30.3 - 32 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
+| resource availability | from 30.3 | Mean larval resources over a time-step (1/γ for [these models](ModelMosqPopDynamics)) |
+| requirements availability | from 30.3 | Only for an as-yet unavailable [mosquito population dynamics model](ModelMosqPopDynamics) |
 
 There is no central list of these outputs in the code; instead search for calls to `Continuous::registerCallback` -- with an initial argument corresponding to the output identifier in the table above.
 
