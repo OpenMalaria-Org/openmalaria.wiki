@@ -9,7 +9,7 @@ Current development
 - Some schema documentation improvements
 - SimTime.h became sim.h
 - Human population and transmission class objects became directly-accessible globals to save passing
-- Non-human-host fixes (little effect on output, assuming number of NHHs was 1 for each type)
+- Non-human-host fix (no effect on output, assuming number of NHHs was 1 for each type)
 - Some work to limit uses of human population in transmission code to small regions
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
