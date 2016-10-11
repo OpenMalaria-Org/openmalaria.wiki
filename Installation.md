@@ -113,6 +113,7 @@ Linux
 *   [Ubuntu](Installation#ubuntu)
 *   [Build from source](UnixBuildOpenMalaria)
 *   [CentOS](Installation#centos)
+*   [SciCORE](Installation#scicore) (actually CentOS)
 
 Ubuntu
 ----
