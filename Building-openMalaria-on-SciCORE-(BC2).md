@@ -22,7 +22,7 @@ Use the script provided at `/scicore/home/smith/GROUP/build/build-bc2-release.sh
 This script will download openmalaria and build it.
 It will even package all files together which are needed to be used.
 
-> TODO: In the future this should build a loadable module, so one can use it with `module load openmalaria`
+> TODO: In the future this should build a loadable module, so one can use it with `module load openmalaria` on the cluster, without having to deal with copying files around
 
 Example usage:
 ```bash
