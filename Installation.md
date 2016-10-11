@@ -126,17 +126,22 @@ Install dependencies (Ubuntu)
 
 CentOS
 ----
-CentOS is used on the [Uni Basel's SciCore cluster (Maia/BC2)](http://scicore.unibas.ch/) which is used by most of SwissTPH's [openmalaria team](https://github.com/orgs/SwissTPH/teams/openmalaria).
-
 You might need to install the following dependencies to build it:
 `yum i boost-devel cmake git gcc-c++ glibc-devel gsl-devel xerces-c-devel zlib-devel`
 
-> TODO @tph-thuering: Update the maia/bc2 build-script and make it more usable. 
-> Instruction on module usage will follow. If you need this information please let me know by creating an [new issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Please%20update%20instructions%20for%20scicore%20installation)
+SciCore
+----
+CentOS is used on the [Uni Basel's SciCore cluster (Maia/BC2)](http://scicore.unibas.ch/) which is used by most of SwissTPH's [openmalaria team](https://github.com/orgs/SwissTPH/teams/openmalaria).
 
-Try this script to build: [build-maia-release.sh](https://gist.github.com/tph-thuering/305caed46a8da92d2026#file-build-maia-release-sh) on a compute node on maia.
+You can find major releases in `/scicore/home/smith/GROUP/CODE/OpenMalaria/`.
 
-Or if you know **docker** try this [Dockerfile](https://gist.github.com/tph-thuering/35223bc14543eb6772ad#file-openmalaria-maia-build-docker).
+For the latest version a symlink is used to point to the latest version provided in that folder.
+`/scicore/home/smith/GROUP/CODE/OpenMalaria/latest`
+
+Instruction on how to build openmalaria on SciCORE systems instructions can be found [here](Building-openMalaria-on-SciCORE-(BC2))
+
+> TODO: Make openmalaria available as a module e.g. `module load openmalaria`, this requires #164
+
 
 Installation (Linux)
 ----
