@@ -1,6 +1,6 @@
 # Mosquito lifecycle and behaviour #
 
-Per-species mosquito parameters describing the lifecycle and behaviour (except non-human-host interaction) are described in the `mosq` element within the `anopheles` sub-element of the `vector` element. (These parameters cannot be specified and are not relevant with the `nonVector` model). The specification of the initial transmission level in this model is described [here](ScenarioTransmission#specifying-transmission-in-the-vector-model)
+Per-species mosquito parameters describing the lifecycle and behaviour (except non-human-host interaction) are described in the `mosq` element within the `anopheles` sub-element of the `vector` element. (These parameters cannot be specified and are not relevant with the `nonVector` model). The specification of the initial transmission level in this model is described [here](ScenarioTransmission#specifying-transmission-in-the-vector-model).  Suggested values for the parameters for the main African vectors can be found [here](https://github.com/SwissTPH/openmalaria/files/541418/ParameterValues-EntomologicalModel.pdf)
 
 The `mosq` element has the following attributes:
 
