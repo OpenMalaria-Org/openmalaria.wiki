@@ -341,8 +341,9 @@ The `anopheles` element, if used, should be listed for each mosquito species (us
 
 Interventions with continuous deployment are described by a `continuous` element. This accepts sub-elements `vaccine`, `ITN` and `ipti` (see descriptions above); these may occur more than once. (They must be listed in order of type; that is all `vaccine` elements before any `ITN` elements, etc.) Each has the same type with the following attributes:
 
-| `targetAgeYrs` | Intervention has a chance of being given to the human at this exact point of age. |
+| Element | Action |
 |:---------------|:----------------------------------------------------------------------------------|
+| `targetAgeYrs` | Intervention has a chance of being given to the human at this exact point of age. |
 | `coverage` | Chance of human recieving intervention at given point of age. |
 | `begin` | First timestep at which this item becomes active (defaults to 0, the start of the intervention period). |
 | `end` | First timestep at which this item becomes deactive (defaults to the maximum value for an int, 2<sup>31</sup>-1). |
@@ -353,8 +354,9 @@ Multiple elements may be used for each intervention, e.g. to administer at sever
 
 Timed interventions correspond to mass deployment at a specific time point. The `timed` element accepts a list of `intervention` sub-elements, each of which describes interventions occuring at a time specified by its `time` attribute. The following interventions may occur (and should be listed in this order within each `intervention`):
 
-| `changeHS` | Replaces the current health-system description with a new one. Must be a complete description of the health system (contain an `ImmediateOutcomes` or `EventScheduler` element, and a `CFR` element, as with the usual `healthSystem` element) |
+| Element | Action |
 |:-----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `changeHS` | Replaces the current health-system description with a new one. Must be a complete description of the health system (contain an `ImmediateOutcomes` or `EventScheduler` element, and a `CFR` element, as with the usual `healthSystem` element) |
 | `changeEIR` | Replaces EIR data with new, daily, data described here. Data must be sufficient to last until the end of the simulation. |
 | `importedInfectionsPerThousandHosts` | Not an intervention, but deployed the same way: a floating-point number describing the chance each individual recieves an infection (hence number introduced is unlikely to be exactly the number specified) |
 | `MDA` | Mass drug administration (clears infections directly for models with a 5-day timestep and administers drugs for models with a 1-day timestep) |
