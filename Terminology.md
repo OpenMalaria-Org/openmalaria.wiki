@@ -81,7 +81,7 @@ A test used to determine whether a person is infected [with a *Plasmodium* paras
 
 ##### EIR
 
-**Entomological Infection Rate** — measured as the number of infectious mosquito bytes received by a typical unprotected adult human in one year. See [specifying transmission](ScenarioTransmission#specifying-transmission-in-the-vector-model).
+**Entomological Inoculation Rate** — measured as the number of infectious mosquito bytes received by a typical unprotected adult human in one year. See [specifying transmission](ScenarioTransmission#specifying-transmission-in-the-vector-model).
 
 ##### Entomology
 
