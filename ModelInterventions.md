@@ -306,7 +306,7 @@ There are several ways of simulating mass drug administration regimens;
 </component>
 ```
 
-The duration parameters are described [[here|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different). In addition, [uninfect vectors](ModelInterventions#uninfect-vectors) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes, and [PEV](ModelInterventions#pev) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
+The duration parameters are described [[here|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different). In addition, transmission blocking vaccine  [TBV](ModelInterventions#tbv) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes (note that humans can harbour gametocytes up to 20 days following "parasite clearance"), and [PEV](ModelInterventions#pev) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
 
 ```xml
  <!--  MDA with AQ-SP combination assuming 7% resistance rate -->
