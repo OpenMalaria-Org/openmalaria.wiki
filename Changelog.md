@@ -16,6 +16,10 @@ Current development
 
 Schema version 36
 ==========
+### Version 36.1.1 release
+
+*Bugfix* release for example scenario, _example_scenario.xml_ now uses `schema_36`.
+This new version introduces testing for the _example_scenario.xml_ we distribute each release.
 
 ### Version 36.1 release
 
