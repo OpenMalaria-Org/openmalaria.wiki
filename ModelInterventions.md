@@ -161,7 +161,7 @@ Deployment times and coverage details are described by the `continuous` and `tim
 </timed>
 ```
 
-**Timed** (mass-deployment) campaigns: at each time given ([days, steps or dates; see link](ModelTimeUpdates#specifying-times)), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](ModelIntervHuman#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
+**Timed** (mass-deployment) campaigns: at each time given ([days, steps or dates; see link](ModelTimeUpdates#specifying-times)), humans are selected from the target population with probability `coverage`. Age-based **continuous** deployment: from the start of the intervention period, humans are selected from the target population at exact age `targetAgeYrs` (years, converted to timesteps, rounding down (i.e. 0.5 years becomes 36 timesteps)) with probability `coverage`. Selected humans are then deployed all effects listed (with one exception: [vaccine schedules may block deployment of vaccines](#doses-and-schedules), though not of other effects deployed by the intervention). Note that at each time step timed deployments happen before continuous deployments, and that it is technically possible for a single human to be selected and receive deployments two or more times in a single timestep.
 
 **Regular deployments** (from schema 35) allow many evenly-spaced deployments to be specified more easily. Example:
 
@@ -180,8 +180,8 @@ The target population is normally the entire simulated population, but attribute
 | `end` |  timestep (integer) | Time from the beginning of the intervention period at which deployment stops, plus 1 (previous timestep is the last on which deployment occurs) | continuous |
 | minAge | years (floating-point) | Minimum age (inclusive) at which humans are considered eligible in years | timed |
 | maxAge | years (floating-point) | Maximum age (exclusive) at which humans are considered eligible in years | timed |
-| vaccMinPrevDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
-| vaccMaxCumDoses | doses (integer) | See [vaccine schedules](ModelIntervHuman#doses-and-schedules); only affects vaccines | both |
+| vaccMinPrevDoses | doses (integer) | See [vaccine schedules](#doses-and-schedules); only affects vaccines | both |
+| vaccMaxCumDoses | doses (integer) | See [vaccine schedules](#doses-and-schedules); only affects vaccines | both |
 
 #### Target coverage level ####
 
