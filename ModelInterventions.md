@@ -238,7 +238,7 @@ From schema 32, both mass and continuous deployments act, by default, like any o
 
 ### Description in XML (from version 32) ###
 
-For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]).
+For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]). The '<initialEfficacy>' element(s) specify the simulated efficacy immediately after receipt of each dose (i.e. the first such element corresponds to 1st dose, the 2nd to 2nd dose etc...).
 
 Vaccines need to be configured per-scenario. From schema 32, each vaccine effect is described separately, then deployed within one or more interventions:
 
