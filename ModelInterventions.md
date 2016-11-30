@@ -292,8 +292,8 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment and [Mass Screen and Treat and other Test-and-Treat](ModelInterventions#test-and-treat)  strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, (with or without Screening) via `<component>` sub-elements of the `<human>` element of the XML.  
 
 There are several ways of simulating mass drug administration regimens;
-1. [treatSimple](ModelIntervHuman#treatsimple) elements: this is the most straightforward approach.
-1. [treatPKPD](ModelIntervHuman#treatPKPD) elements.  These should be used for analysis of pharmacodynamics and or selection of drug resistance.  This is compatible only with specific within-host models.
+1. [treatSimple](#treatsimple) elements: this is the most straightforward approach.
+1. [treatPKPD](#treatPKPD) elements.  These should be used for analysis of pharmacodynamics and or selection of drug resistance.  This is compatible only with specific within-host models.
 1. (from schema 32) [configurable treatment](ModelInterventions#configurable-treatment), making use of either of the above.
 
 #### treatSimple ####
