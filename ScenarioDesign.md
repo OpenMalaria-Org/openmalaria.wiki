@@ -154,6 +154,6 @@ The `ModelOptions` sub-element is a list of binary options, in the same format a
 
 The `clinical` element currently simply has a `healthSystemMemory` attribute: if, when a sickness bout occurs, the previous episode was less than or equal to this many time-steps ago, the new bout is considered a second case (second-line treatment may be used and the two bouts will likely be reported as a single episode). The `healthSystemMemory` is defined in time steps. In the 5 day model, a value of 6 corresponds to 35 days (_not the 30 days previously claimed_).
 
-(The main description of case management is within the '<healthSystem>' element [above]().)
+(The main description of case management is within the ['<healthSystem>' element](#ScenarioHealthSystem).)
 
 
