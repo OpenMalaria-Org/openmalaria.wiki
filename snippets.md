@@ -1,6 +1,6 @@
-# Snippet library #
+# Model parameterisations and xml snippets #
 
-To ease configuration of OpenMalaria scenarios, a library of parameterised "snippets" of XML is available in a separate github-repository.
+To ease configuration of OpenMalaria scenarios, a library of complete XML files and parameterised "snippets" of XML is available in a separate github-repository.
 
   * You can browse the library here: [https://github.com/SwissTPH/openmalaria.snippets](https://github.com/SwissTPH/openmalaria.snippets)
 
