@@ -104,7 +104,7 @@ one of the most important aspects here. The effects of interventions are not sho
 
 ## Scope of documentation ##
 
-This documentation is intended to aid individuals modifying existing scenario files, either by hand or with the scenario editor currently under development.
+This documentation is intended to aid individuals modifying existing scenario files:
 
 ## Demography element: `demography` ##
 
