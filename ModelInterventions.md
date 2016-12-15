@@ -309,13 +309,13 @@ There are several ways of simulating mass drug administration regimens;
 The duration parameters are described [[here|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different). In addition, transmission blocking vaccine  [TBV](ModelInterventions#tbv) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes (note that humans can harbour gametocytes up to 20 days following "parasite clearance"), and [PEV](ModelInterventions#pev) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
 
 ```xml
-      <component id="AQ-SP-PEV">
+<component id="AQ-SP-PEV">
 	<PEV>
           <decay L="0.175496011811728" function="weibull" k="3.30019114668797"/>
            <efficacyB value="1"/>
           <initialEfficacy value="1.0"/>
         </PEV>
-      </component>
+</component>
 ```
 
 #### treatPKPD ####
