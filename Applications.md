@@ -16,7 +16,7 @@ Prediction of epidemiological impacts of interventions is used to:
 
   * analyze the effects of different deployment strategies for existing interventions
 
-  * analysis the potential effects for new interventions or planned malaria control programs.
+  * analysis the potential effects for new interventions or [planned malaria control programs] (http://www3.nd.edu/~swarm06/SwarmFest2014/Stuckey_SwarmFest_2014.pdf).
 
 ## Economic (cost-effectiveness) analyses ##
 
