@@ -2,15 +2,19 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
-Current development
+Schema 37 release
 ====
 
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/184)
+
+- Add "logit" parameterisation for ITNs
 - Fix for genotype sampling given zero transmission (imported cases?).
 - Some schema documentation improvements
 - SimTime.h became sim.h
 - Human population and transmission class objects became directly-accessible globals to save passing
 - Non-human-host fix (no effect on output, assuming number of NHHs was 1 for each type)
 - Some work to limit uses of human population in transmission code to small regions
+- ?
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
