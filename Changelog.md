@@ -2,6 +2,12 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
+Current development
+=====
+
+[Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
+
+
 Schema 37 release
 ====
 
@@ -16,7 +22,7 @@ Schema 37 release
 - Some work to limit uses of human population in transmission code to small regions
 - ?
 
-[Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
+[Version 36 code — released Jan 2017](https://github.com/SwissTPH/openmalaria/tree/schema-37.0).
 
 Schema version 36
 ==========
