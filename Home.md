@@ -12,7 +12,7 @@ This wiki details the model components required to capture the transmission of m
 [**OpenMalaria How-To**](OpenMalaria How-To) - An easy guide to downloading and installing OpenMalaria, and running your first scenario.
 
 
-###Additional information###
+### Additional information ###
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
