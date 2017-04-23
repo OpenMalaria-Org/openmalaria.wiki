@@ -44,4 +44,4 @@ The line
 ```
 specifies that deployment is *conditional* on measure `nTreatments1` having value at least `20` (`minValue=...`). It is also possible to specify `maxValue=...` (with or without the min value).  minValue and maxValue define _closed_ intervals for intervention triggering (if the measure is greater than _or equal to_ minValue and less than _or equal to_ maxValue).
 
-Conditions are only updated when a survey completes. The `initialState="true"` part above indicates whether deployment should occur at any time before the first survey completes. To allow conditions to be updated without reporting a full survey, [unreported surveys](Monitoring#unreported-surveys) can be used.
+Conditions are only updated when a survey completes. The `initialState` specifies the state of the condition before the first survey in the simulation completes. When `initialState="true"`, deployment occurs if the (start) time is before the first survey. To allow conditions to be updated without reporting a full survey, [unreported surveys](Monitoring#unreported-surveys) can be used.
