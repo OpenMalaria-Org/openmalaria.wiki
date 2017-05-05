@@ -562,8 +562,6 @@ The XML description looks like:
 </component>
 ```
 
-TODO: existing parameterisations?
-
 Description of parameters:
 
 | Parameter | Unit/type | description |
@@ -642,6 +640,77 @@ The minimum targetAgeYrs has to be > timestep/365 in order to correspond to time
       <timed coverage="0.785258112" maxAge="5" minAge="0" time="364"/>
      </ITN>
 ```
+
+The XML description from schema 30 may include a "twoStageDeterrency" parameterization of each of the effects. This may be mixed with the classic parameterization. For example:
+
+```xml
+<component id="LifeNet_propActive1" name="LifeNet on An. fluviatilis classic">
+	<usage value="1.0"/>
+	<holeRate mean="3.25" sigma="0.7"/>
+	<ripRate mean="20" sigma="0.7"/>
+	<ripFactor value="1"/>
+	<initialInsecticide mu="8.5" sigma="0.2125"/>
+	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
+	<attritionOfNets L="18.176" function="smooth-compact" k="18"/>
+		<anophelesParams mosquito="fluviatilis" propActive="1.0">
+			<twoStageDeterrency>
+				<entering insecticideFactor="0.1553273" insecticideScalingFactor="0.2722518"/>
+				<attacking baseFactor="0.9847168" holeFactor="-0.6102794" holeScalingFactor="0.01165491" insecticideFactor="-0.01033009" insecticideScalingFactor="0.2410076" interactionFactor="0.6358927"/>
+			</twoStageDeterrency>
+			<preprandialKillingEffect baseFactor="0.0" holeFactor="0.1058579" holeScalingFactor="0.001743896" insecticideFactor="0.2364187" insecticideScalingFactor="0.3" interactionFactor="0.6577234"/>
+			<postprandialKillingEffect baseFactor="0.01838159" holeFactor="0" holeScalingFactor="0" insecticideFactor="0.9816149" insecticideScalingFactor="0.4068023" interactionFactor="0"/>
+		</anophelesParams>
+		<anophelesParams mosquito="stephensi" propActive="1.0">
+			...
+		</anophelesParams>
+		</ITN>
+</component>
+```
+
+The proportion `entering` is multiplied with the proportion 'attacking' to obtain the complement of deterrency.
+
+```xml
+				<entering insecticideFactor="0.1553273" insecticideScalingFactor="0.2722518"/>
+```
+`The relative proportion entering a hut with an ITN =exp(log(insecticideFactor * (1-exp(-InsecticideConcentration * insecticideScalingFactor)))`
+
+```xml
+				<attacking baseFactor="0.9847168" holeFactor="-0.6102794" holeScalingFactor="0.01165491" insecticideFactor="-0.01033009" insecticideScalingFactor="0.2410076" interactionFactor="0.6358927"/>
+```
+`The relative proportion of attacking mosquitoes out of mosquitoes that have entered a hut with an ITN
+=(baseFactor+insecticideFactor * (1-exp(-InsecticideConcentration * insecticideScalingFactor))	  +holeFactor * exp(-HoleIndex.holeScalingFactor)+interactionFactor * exp(-HoleIndex * holeScalingFactor) * (1-exp(-InsecticideConcentration * insecticideScalingFactor)))/baseFactor`
+
+
+The XML description from schema 37 may include a "logit" parameterization of each of the effects. This may be mixed with the classic parameterization, as is done inside the `twoStageDeterrency` element in the example below:
+
+```xml
+<component id="LifeNet_logit_propActive1" name="LifeNet on An. fluviatilis logit">
+	<ITN>
+	<usage value="1.0"/>
+	<holeRate mean="3.25" sigma="0.7"/>
+	<ripRate mean="20" sigma="0.7"/>
+	<ripFactor value="1"/>
+	<initialInsecticide mu="8.5" sigma="0.2125"/>
+	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
+	<attritionOfNets L="18.176" function="smooth-compact" k="18"/>
+		<anophelesParams mosquito="fluviatilis" propActive="1.0">
+			<holeIndexMax value="145200"/>
+			<twoStageDeterrency>
+				<entering insecticideFactor="0.1553273" insecticideScalingFactor="0.2722518"/>				
+				<attackingLogit baseFactor="-0.75405" holeFactor="0.47219" insecticideFactor="1.47636" interactionFactor="-0.17521"/>
+			</twoStageDeterrency>
+			<preprandialKillingEffectLogit baseFactor="-3.00830" holeFactor="-0.34248" insecticideFactor="3.44955" interactionFactor="-0.08499"/>
+			<postprandialKillingEffectLogit baseFactor="-3.800727" holeFactor="-0.011861" insecticideFactor="3.231888" interactionFactor="0.008622"/>
+		</anophelesParams>
+		<anophelesParams mosquito="stephensi" propActive="1.0">
+			...
+		</anophelesParams>		
+	</ITN>
+</component>
+```
+
+The logit parameter values can be calculated by fitting a generelized linear model with logit link-function that assumes that the effect probability has logit-linear relationships with the log of the insecticide concentration (augmented with 1 to avoid taking the log of zero), and with the log of the holed surface area (also augmented with 1 to avoid taking the log of zero). The `baseFactor` is the intercept, the `holeFactor` is the coefficient of the log of the holed surface area, the `insecticideFactor` is the coefficient of the log of the insecticide concentration, and `interactionFactor` is the interaction term between the two.
+The `holeIndexMax` is required to define the maximum holed surface area, typically the surface area of an ITN.
 
 
 ### Indoor residual spraying (IRS) ###
