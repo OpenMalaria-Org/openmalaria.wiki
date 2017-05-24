@@ -38,7 +38,7 @@ As describe before the experiment creator takes a description of sweeps and arms
 
 _Figure 1 : Experiment Folder structure_
 
-![](https://cloud.githubusercontent.com/assets/8237612/26414297/06124b64-40af-11e7-93e3-9e022b5e0dcc.JPG)
+![](https://cloud.githubusercontent.com/assets/8237612/26419927/7c71c8cc-40c1-11e7-85d4-f2e6e2fba0d8.JPG)
 
 The "description" sub-directory should contain:
 
