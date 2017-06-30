@@ -3,7 +3,7 @@
   * If you would like to run your own simulations, you can run them directly from the command line. To do this you should first install pre-built executables of **OpenMalaria** as described on the [Installation](Installation) page.
 You then follow the instructions on the [UtilsRunning](UtilsRunning) page.  
 
-  * An alternative (under development) is to run **OpenMalaria** within the [VecNet Transmission Simulator] (https://ci.vecnet.org/ts/). You will need VecNet login credentials for this.
+  * An alternative (under development) is to run **OpenMalaria** within the [VecNet Transmission Simulator](https://ci.vecnet.org/ts/). You will need VecNet login credentials for this.
 
   * A further alternative for Windows or Linux users may be to install the compiled tool and the GUI [OpenMalariaTools](openmalariaTools). **However this is not being maintained and we cannot guarantee that it will work**.  This includes facilities for updating configuration files and running small simulation experiments comprising multiple scenarios.  The [UtilsRunning](UtilsRunning) page also explains how to continue once you have installed **OpenMalaria** and to test small numbers of scenarios via the GUI. 
 
