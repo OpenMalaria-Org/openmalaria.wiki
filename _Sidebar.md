@@ -43,8 +43,7 @@
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
 - [Current schema documentation (36)](schema-36)
-- [XML syntax] (generated-documentation)
-(https://github.com/SwissTPH/openmalaria/wiki/schema-index)
+- [XML syntax (generated-documentation)](https://github.com/SwissTPH/openmalaria/wiki/schema-index)
 - [XML snippets](snippets)
 
 ### Code development ###
