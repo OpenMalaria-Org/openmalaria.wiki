@@ -26,7 +26,7 @@ Three introductory PowerPoint presentations providing an idea of some of the cap
 
 [Download OpenMalaria](https://github.com/SwissTPH/openmalaria/releases/latest)
 
-[Detailed Instructions for Running OpenMalaria](Running OpenMalaria)
+[Detailed Instructions for Running OpenMalaria](Running-OpenMalaria)
 
 
 ## Team ##
