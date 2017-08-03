@@ -80,7 +80,7 @@
 
 ### _Simulation of integrated strategies_ ###
 
-[Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling] (http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
+[Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
 
 [Simulation of malaria epidemiology and control in the highlands of western Kenya](http://www.malariajournal.com/content/11/1/357)
 
