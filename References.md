@@ -2,7 +2,7 @@
 
 ## Overall summary of the project ##
 
-[Mathematical modeling of the impact of malaria Vaccines on the clinical epidemiology and natural history of Plasmodium falciparum malaria: Overview] (http://www.ajtmh.org/content/75/2_suppl/1.full)
+[Mathematical modeling of the impact of malaria Vaccines on the clinical epidemiology and natural history of Plasmodium falciparum malaria: Overview](http://www.ajtmh.org/content/journals/14761645/75/2_suppl)
 
 [Towards a comprehensive simulation model of malaria epidemiology and control](http://journals.cambridge.org/action/displayAbstract?fromPage=online&aid=2657312)
 
