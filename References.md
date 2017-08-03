@@ -59,11 +59,9 @@
 
 [Modelling the cost-effectiveness of mass screening and treatment for reducing P. falciparum malaria burden](http://www.malariajournal.com/content/12/1/4)
 
-[Report from the WHO expert review group on mass drug administration: background paper on MDA modelling]
-(http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
+[Report from the WHO expert review group on mass drug administration: background paper on MDA modelling](http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
 
-[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies]
-(http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
+[Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies](http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
 
 
 ### _Vector control_ ###
