@@ -10,7 +10,7 @@ There are several methods of using **OpenMalaria**, aside from the stand-alone p
 
 GUI-driven simulation designer and job submission systems, capable of deploying simulations to different computer resources are at varying stages of development. These may require login credentials.
 
-  * the [OpenMalaria Basic User Interface](https://ci.vecnet.org/ts_om/) (on the [Vector-Borne Disease Network (VecNet)](https://www.vecnet.org/) website) includes a Graphical User Interface (GUI) for running OpenMalaria.
+  * the [OpenMalaria Portal](https://om.vecnet.org/) (on the [Vector-Borne Disease Network (VecNet)](https://www.vecnet.org/) website) includes a Graphical User Interface (GUI) for running OpenMalaria.
 
   * [OpenMalariaTools](openmalariaTools) provides a GUI for running OpenMalaria in a Windows or Linux environment. **However this is not being maintained and we cannot guarantee that it will work**.  This includes facilities for updating configuration files and running small simulation experiments comprising multiple scenarios.  The [UtilsRunning](UtilsRunning) page explains how to continue once you have installed **OpenMalaria** and to test small numbers of scenarios via the GUI. 
 
