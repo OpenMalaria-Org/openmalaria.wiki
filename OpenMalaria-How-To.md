@@ -112,9 +112,7 @@ If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. Time to run an example scenario!
 
-4. 
-
-##Linux##
+## linux
 **There are no automated builds yet for other linux versions than Ubuntu**
      *This means: If you want to run openMalaria on another Linux distribution than Ubuntu, you probably have to build it yourself (or let the build-scripts [here](Installation#install-dependencies-ubuntu) do it for you).
 
