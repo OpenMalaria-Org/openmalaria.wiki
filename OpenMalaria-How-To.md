@@ -66,7 +66,7 @@ If it does, congratulations! You have successfully installed OpenMalaria. You ca
 ***
 
 
-##os-x##
+## os-x
 1. Download the latest build (version) of OpenMalaria, openMalaria-osx.zip [here](https://github.com/SwissTPH/openmalaria/releases/latest).
 
 1. Unpack them in the folder (from now on called "ExperimentFolder") from which you want to run OpenMalaria.
