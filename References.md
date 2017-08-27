@@ -14,8 +14,7 @@
 
 [Ensemble modeling of the likely public health impact of a pre-erythrocytic malaria vaccine](http://www.plosmedicine.org/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1001157)
 
-[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria]
-(http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
+[Defining the relationship between infection prevalence and clinical incidence of Plasmodium falciparum malaria](http://www.nature.com/ncomms/2015/150907/ncomms9170/full/ncomms9170.html)
 
 [Age-shifting in malaria incidence as a result of induced immunological deficit: a simulation study.](http://www.malariajournal.com/content/14/1/287)
 
