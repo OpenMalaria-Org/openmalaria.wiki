@@ -1420,10 +1420,34 @@ name=string
 → [scenario](#elt-scenario) → [drugDescription](#elt-drugDescription) → [drugs](#elt-drugs) → [compound](#elt-compound) → [pk](#elt-pk) → [ageGroup](#elt-ageGroup-3)
 ```xml
 <ageGroup
+    F=integer
+    Vd=double
+    t12=integer
   [ minAge=double ]
   />
 ```
 ### Attributes
+#### F
+```xml
+F=integer
+```
+
+Bioavailability (unsure of the units we will be
+using)
+#### Vd
+```xml
+Vd=double
+```
+
+Volume of Distribution (l/kg)
+#### t12
+```xml
+t12=integer
+```
+**Units:** Number
+
+
+Half-life (days)
 #### minAge
 ```xml
 minAge=double
@@ -1473,10 +1497,35 @@ pos=integer
 → [scenario](#elt-scenario) → [drugDescription](#elt-drugDescription) → [drugs](#elt-drugs) → [compound](#elt-compound) → [pd](#elt-pd) → [genomeRule](#elt-genomeRule) → [ageGroup](#elt-ageGroup-4)
 ```xml
 <ageGroup
+    c50=integer
+    k1=double
+    n=integer
   [ minAge=double ]
   />
 ```
 ### Attributes
+#### c50
+```xml
+c50=integer
+```
+
+Half maximal effect concentration (mg/l)
+#### k1
+```xml
+k1=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Maximal parasite killing rate (per day)
+#### n
+```xml
+n=integer
+```
+
+Slope of the concentration effect curve (no units)
 #### minAge
 ```xml
 minAge=double

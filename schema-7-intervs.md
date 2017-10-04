@@ -892,10 +892,17 @@ TODO
 → [scenario](schema-7#elt-scenario) → [healthSystem](schema-7#elt-healthSystem) → [pSequelaeInpatient](schema-7#elt-pSequelaeInpatient) → [item](#elt-item)
 ```xml
 <item
+    value=double
     maxAgeYrs=double
   />
 ```
 ### Attributes
+#### value
+```xml
+value=double
+```
+
+TODO
 #### maxAgeYrs
 ```xml
 maxAgeYrs=double

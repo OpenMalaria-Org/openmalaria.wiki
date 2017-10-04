@@ -706,6 +706,9 @@ IN THIS ORDER:
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [descriptions](#elt-descriptions) → [anopheles](#elt-anopheles) → [ITNDescription](#elt-ITNDescription) → [deterrency](#elt-deterrency)
 ```xml
 <deterrency
+    function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+    L=double
+  [ k=double ] DEFAULT VALUE 1.0
     initial=double
   />
 ```
@@ -726,6 +729,48 @@ Specification of decay or survival of a parameter along with initial value.
 Specification of decay or survival of a parameter.
 
 ### Attributes
+#### function
+```xml
+function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+```
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+Determines which decay function to use. Available decay functions,
+for age t in years:
+constant: initial
+linear: initial * (1 - t/L)
+exponential: initial * exp( - t/L * log(2) )
+weibull: initial * exp( -(t/L)^k * log(2) )
+hill: initial / (1 + (t/L)^k)
+chitnis: initial * exp( k - k / (1 - (t/L)^2) ) for t less than L,
+0 for t greater than or equal to L.
+#### L
+```xml
+L=double
+```
+**Units:** Years
+**Min:** 0
+
+
+Scale parameter of distribution. With Chintnis' function, this is the
+age at which the parameter has decayed to 0; with the other three
+functions, this is the age at which the parameter has decayed to half
+its original value. Not used for constant decay (though must be
+specified anyway).
+#### k
+```xml
+k=double
+```
+**Units:** none
+**Min:** 0
+
+**Default value:** 1.0
+
+Shape parameter of distribution. If not specified, default value of
+1 is used. Meaning depends on function; not used in some cases.
 #### Initial proportion
 ```xml
 initial=double
@@ -740,6 +785,9 @@ The value before any decay.
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [descriptions](#elt-descriptions) → [anopheles](#elt-anopheles) → [ITNDescription](#elt-ITNDescription) → [preprandialKillingEffect](#elt-preprandialKillingEffect)
 ```xml
 <preprandialKillingEffect
+    function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+    L=double
+  [ k=double ] DEFAULT VALUE 1.0
     initial=double
   />
 ```
@@ -760,6 +808,48 @@ Specification of decay or survival of a parameter along with initial value.
 Specification of decay or survival of a parameter.
 
 ### Attributes
+#### function
+```xml
+function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+```
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+Determines which decay function to use. Available decay functions,
+for age t in years:
+constant: initial
+linear: initial * (1 - t/L)
+exponential: initial * exp( - t/L * log(2) )
+weibull: initial * exp( -(t/L)^k * log(2) )
+hill: initial / (1 + (t/L)^k)
+chitnis: initial * exp( k - k / (1 - (t/L)^2) ) for t less than L,
+0 for t greater than or equal to L.
+#### L
+```xml
+L=double
+```
+**Units:** Years
+**Min:** 0
+
+
+Scale parameter of distribution. With Chintnis' function, this is the
+age at which the parameter has decayed to 0; with the other three
+functions, this is the age at which the parameter has decayed to half
+its original value. Not used for constant decay (though must be
+specified anyway).
+#### k
+```xml
+k=double
+```
+**Units:** none
+**Min:** 0
+
+**Default value:** 1.0
+
+Shape parameter of distribution. If not specified, default value of
+1 is used. Meaning depends on function; not used in some cases.
 #### Initial proportion
 ```xml
 initial=double
@@ -774,6 +864,9 @@ The value before any decay.
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [descriptions](#elt-descriptions) → [anopheles](#elt-anopheles) → [ITNDescription](#elt-ITNDescription) → [postprandialKillingEffect](#elt-postprandialKillingEffect)
 ```xml
 <postprandialKillingEffect
+    function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+    L=double
+  [ k=double ] DEFAULT VALUE 1.0
     initial=double
   />
 ```
@@ -794,6 +887,48 @@ Specification of decay or survival of a parameter along with initial value.
 Specification of decay or survival of a parameter.
 
 ### Attributes
+#### function
+```xml
+function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+```
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+Determines which decay function to use. Available decay functions,
+for age t in years:
+constant: initial
+linear: initial * (1 - t/L)
+exponential: initial * exp( - t/L * log(2) )
+weibull: initial * exp( -(t/L)^k * log(2) )
+hill: initial / (1 + (t/L)^k)
+chitnis: initial * exp( k - k / (1 - (t/L)^2) ) for t less than L,
+0 for t greater than or equal to L.
+#### L
+```xml
+L=double
+```
+**Units:** Years
+**Min:** 0
+
+
+Scale parameter of distribution. With Chintnis' function, this is the
+age at which the parameter has decayed to 0; with the other three
+functions, this is the age at which the parameter has decayed to half
+its original value. Not used for constant decay (though must be
+specified anyway).
+#### k
+```xml
+k=double
+```
+**Units:** none
+**Min:** 0
+
+**Default value:** 1.0
+
+Shape parameter of distribution. If not specified, default value of
+1 is used. Meaning depends on function; not used in some cases.
 #### Initial proportion
 ```xml
 initial=double
@@ -819,6 +954,9 @@ IN THIS ORDER:
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [descriptions](#elt-descriptions) → [anopheles](#elt-anopheles) → [IRSDescription](#elt-IRSDescription) → [killingEffect](#elt-killingEffect)
 ```xml
 <killingEffect
+    function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+    L=double
+  [ k=double ] DEFAULT VALUE 1.0
     initial=double
   />
 ```
@@ -839,6 +977,48 @@ Specification of decay or survival of a parameter along with initial value.
 Specification of decay or survival of a parameter.
 
 ### Attributes
+#### function
+```xml
+function=("constant" or "linear" or "exponential" or "weibull" or "hill" or "chitnis")
+```
+**Units:** None
+**Min:** 0
+**Max:** 1
+
+
+Determines which decay function to use. Available decay functions,
+for age t in years:
+constant: initial
+linear: initial * (1 - t/L)
+exponential: initial * exp( - t/L * log(2) )
+weibull: initial * exp( -(t/L)^k * log(2) )
+hill: initial / (1 + (t/L)^k)
+chitnis: initial * exp( k - k / (1 - (t/L)^2) ) for t less than L,
+0 for t greater than or equal to L.
+#### L
+```xml
+L=double
+```
+**Units:** Years
+**Min:** 0
+
+
+Scale parameter of distribution. With Chintnis' function, this is the
+age at which the parameter has decayed to 0; with the other three
+functions, this is the age at which the parameter has decayed to half
+its original value. Not used for constant decay (though must be
+specified anyway).
+#### k
+```xml
+k=double
+```
+**Units:** none
+**Min:** 0
+
+**Default value:** 1.0
+
+Shape parameter of distribution. If not specified, default value of
+1 is used. Meaning depends on function; not used in some cases.
 #### Initial proportion
 ```xml
 initial=double
@@ -1582,6 +1762,7 @@ interpolate data points.
 → [scenario](schema-25#elt-scenario) → [healthSystem](schema-25#elt-healthSystem) → [CFR](schema-25#elt-CFR-2) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
@@ -1594,6 +1775,12 @@ age group. At least one age group is required. Normally these are
 interpolated by a continuous function (see interpolation attribute).
 
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double
@@ -2084,6 +2271,10 @@ Restrict distribution to chosen cohort.
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [vaccinate](#elt-vaccinate)
 ```xml
 <vaccinate
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2095,6 +2286,49 @@ Description of vaccine deployment in the
 community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2115,6 +2349,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [ITN](#elt-ITN-2)
 ```xml
 <ITN
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2125,6 +2363,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of ITN deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2145,6 +2426,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [IRS](#elt-IRS)
 ```xml
 <IRS
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2155,6 +2440,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of IRS deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2175,6 +2503,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [VectorAvailability](#elt-VectorAvailability)
 ```xml
 <VectorAvailability
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2185,6 +2517,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of a mosquito deterrent deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2205,6 +2580,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [ipti](#elt-ipti-2)
 ```xml
 <ipti
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2215,6 +2594,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 List of age groups for IPTi distribution
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2385,6 +2807,10 @@ Number of days for which the intervention is active.
 → [scenario](schema-25#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [cohort](#elt-cohort-2)
 ```xml
 <cohort
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2395,6 +2821,49 @@ Number of days for which the intervention is active.
 Description of mass cohort selection.
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double

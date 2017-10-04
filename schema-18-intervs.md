@@ -1767,10 +1767,17 @@ bounds 5 and 99 respectively.
 → [scenario](schema-18#elt-scenario) → [healthSystem](schema-18#elt-healthSystem) → [ImmediateOutcomes](schema-18#elt-ImmediateOutcomes) → [pSequelaeInpatient](#elt-pSequelaeInpatient) → [item](#elt-item)
 ```xml
 <item
+    value=double
     maxAgeYrs=double
   />
 ```
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Upper bound
 ```xml
 maxAgeYrs=double

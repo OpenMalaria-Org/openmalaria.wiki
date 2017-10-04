@@ -1449,10 +1449,17 @@ bounds 5 and 99 respectively.
 → [scenario](schema-17#elt-scenario) → [healthSystem](schema-17#elt-healthSystem) → [ImmediateOutcomes](schema-17#elt-ImmediateOutcomes) → [pSequelaeInpatient](#elt-pSequelaeInpatient) → [item](#elt-item)
 ```xml
 <item
+    value=double
     maxAgeYrs=double
   />
 ```
 ### Attributes
+#### value
+```xml
+value=double
+```
+
+TODO
 #### maxAgeYrs
 ```xml
 maxAgeYrs=double

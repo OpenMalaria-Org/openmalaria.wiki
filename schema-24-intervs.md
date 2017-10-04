@@ -1937,6 +1937,7 @@ A double-precision floating-point value.
 → [scenario](schema-24#elt-scenario) → [healthSystem](schema-24#elt-healthSystem) → [CFR](schema-24#elt-CFR) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
@@ -1949,6 +1950,12 @@ age group. At least one age group is required. Normally these are
 interpolated by a continuous function (see interpolation attribute).
 
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double

@@ -363,6 +363,8 @@ sumLogDrugConcNonZero (73).
 → [scenario](#elt-scenario) → [monitoring](#elt-monitoring) → [SurveyOptions](#elt-SurveyOptions) → [option](#elt-option-2)
 ```xml
 <option
+    name=string
+  [ value=boolean ] DEFAULT VALUE true
   [ outputNumber=int ]
   [ byAge=boolean ]
   [ byCohort=boolean ]
@@ -372,6 +374,23 @@ sumLogDrugConcNonZero (73).
   />
 ```
 ### Attributes
+#### Option name
+```xml
+name=string
+```
+
+Name of an option (monitoring measure or model option).
+#### Indicator of whether option is required
+```xml
+value=boolean
+```
+**Default value:** true
+
+Option on/off switch (true/false). Specifying value="true" is
+the same as not specifying a value; specifying value="false"
+explicitly turns the option off. If an option is not mentioned
+at all, it is left at its default value (normally off, but
+in a few cases, such as some bug-fix options, on).
 #### Number identifying measure in output
 ```xml
 outputNumber=int
@@ -3466,6 +3485,7 @@ interpolate data points.
 → [scenario](#elt-scenario) → [model](#elt-model) → [human](#elt-human-2) → [weight](#elt-weight)
 ```xml
 <weight
+  [ interpolation=("none" or "linear") ]
     multStdDev=double
   >
 IN THIS ORDER:
@@ -3482,6 +3502,28 @@ IN THIS ORDER:
 By age group data on human weight (mass).
 
 ### Attributes
+#### interpolation
+```xml
+interpolation=("none" or "linear")
+```
+
+Interpolation algorithm. Normally it is desirable for age-based
+values to be continuous w.r.t. age. By default linear interpolation
+is used.
+With all algorithms except "none", the age groups are converted to a
+set of points centred within each age range. Extra
+points are added at each end (zero and infinity) to keep value
+constant at both ends of the function. A zero-length age group may
+be used as a kind of barrier to adjust the distribution; e.g. with
+age group boundaries at 15, 20 and 25 years, a (linear) spline would
+be drawn between ages 17.5 and 22.5, whereas with boundaries at
+15, 20 and 20 years, a spline would be drawn between ages 17.5 and 20
+years (may be desired if individuals are assumed to reach adult size
+at 20).
+Algorithms:
+1. none: input values are used directly
+2. linear: straight lines (on an age vs. value graph) are used to
+interpolate data points.
 #### Standard deviation
 ```xml
 multStdDev=double
@@ -3614,6 +3656,8 @@ base=double
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease) → [firstRelease](#elt-firstRelease)
 ```xml
 <firstRelease
+    mu=double
+    sigma=double
     latentRelapseDays=int
   />
 ```
@@ -3624,6 +3668,22 @@ Parameters of a normal distribution.
 Variates are sampled as: X ~ N( mu, sigma² ).
 
 ### Attributes
+#### mu
+```xml
+mu=double
+```
+**Units:** (same as base units)
+
+
+The mean of the normal distribution.
+#### sigma
+```xml
+sigma=double
+```
+**Units:** (same as base units)
+
+
+The standard deviation of variates.
 #### latent relapse days
 ```xml
 latentRelapseDays=int
@@ -3634,6 +3694,8 @@ Usually 15 days or 10 days (3 or 2 5-day timesteps).
 → [scenario](#elt-scenario) → [model](#elt-model) → [vivax](#elt-vivax) → [hypnozoiteRelease](#elt-hypnozoiteRelease) → [secondRelease](#elt-secondRelease)
 ```xml
 <secondRelease
+    mu=double
+    sigma=double
     latentRelapseDays=int
   />
 ```
@@ -3644,6 +3706,22 @@ Parameters of a normal distribution.
 Variates are sampled as: X ~ N( mu, sigma² ).
 
 ### Attributes
+#### mu
+```xml
+mu=double
+```
+**Units:** (same as base units)
+
+
+The mean of the normal distribution.
+#### sigma
+```xml
+sigma=double
+```
+**Units:** (same as base units)
+
+
+The standard deviation of variates.
 #### latent relapse days
 ```xml
 latentRelapseDays=int

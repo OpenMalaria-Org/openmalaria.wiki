@@ -561,10 +561,17 @@ TODO
 → [scenario](schema-5#elt-scenario) → [healthSystem](schema-5#elt-healthSystem) → [pSequelaeInpatient](schema-5#elt-pSequelaeInpatient) → [item](#elt-item)
 ```xml
 <item
+    value=double
     maxAgeYrs=double
   />
 ```
 ### Attributes
+#### value
+```xml
+value=double
+```
+
+TODO
 #### maxAgeYrs
 ```xml
 maxAgeYrs=double

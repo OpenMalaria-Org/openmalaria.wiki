@@ -463,6 +463,7 @@ An optional piece of documentation attached to this node.
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [random](#elt-random-2) → [outcome](#elt-outcome)
 ```xml
 <outcome
+  [ name=string ]
     p=double
   >
 EXACTLY ONE OF:
@@ -498,6 +499,12 @@ Quantities may also be reported as a side effect of decisions made in
 the tree, for example the number of diagnostics used.
 
 ### Attributes
+#### Name
+```xml
+name=string
+```
+
+An optional piece of documentation attached to this node.
 #### Probability
 ```xml
 p=double
@@ -543,6 +550,7 @@ An optional piece of documentation attached to this node.
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [decisionTree](#elt-decisionTree) → [multiple](#elt-multiple) → [age](#elt-age-3) → [age](#elt-age-2)
 ```xml
 <age
+  [ name=string ]
     lb=double
   >
 EXACTLY ONE OF:
@@ -582,6 +590,12 @@ Quantities may also be reported as a side effect of decisions made in
 the tree, for example the number of diagnostics used.
 
 ### Attributes
+#### Name
+```xml
+name=string
+```
+
+An optional piece of documentation attached to this node.
 #### Lower bound (inclusive)
 ```xml
 lb=double
@@ -1303,6 +1317,7 @@ interpolate data points.
 → [scenario](schema-33#elt-scenario) → [healthSystem](schema-33#elt-healthSystem) → [CFR](schema-33#elt-CFR-2) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
@@ -1315,6 +1330,12 @@ age group. At least one age group is required. Normally these are
 interpolated by a continuous function (see interpolation attribute).
 
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double
@@ -2434,6 +2455,7 @@ Name of intervention
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [changeEIR](#elt-changeEIR) → [timedDeployment](#elt-timedDeployment-2)
 ```xml
 <timedDeployment
+    eipDuration=int
     time=string
   >
 IN THIS ORDER:
@@ -2449,6 +2471,14 @@ human infectiousness to mosquitoes on further mosquito
 to human transmission. Must last until end of simulation.
 
 ### Attributes
+#### Duration of sporogony
+```xml
+eipDuration=int
+```
+**Units:** Days
+
+
+The duration of sporogony in days
 #### Time
 ```xml
 time=string
@@ -2524,6 +2554,7 @@ Can be specified in steps (e.g. 1t) or days (e.g. 365d).
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [importedInfections](#elt-importedInfections) → [timed](#elt-timed) → [rate](#elt-rate)
 ```xml
 <rate
+    value=double
     time=string
   />
 ```
@@ -2532,6 +2563,12 @@ Can be specified in steps (e.g. 1t) or days (e.g. 365d).
 
 A time-rate pair.
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Time of start
 ```xml
 time=string
@@ -4151,6 +4188,8 @@ See also "usage" (proportion of time nets are used by humans).
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [deterrency](#elt-deterrency)
 ```xml
 <deterrency
+    insecticideFactor=double
+    insecticideScalingFactor=double
     holeFactor=double
     interactionFactor=double
     holeScalingFactor=double
@@ -4173,6 +4212,23 @@ respectively, h=exp(-holeIndex×holeScalingFactor) and
 p=1−exp(-insecticideContent×insecticideScalingFactor).
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Hole factor
 ```xml
 holeFactor=double
@@ -4264,6 +4320,11 @@ insecticideScalingFactor=double
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [twoStageDeterrency](#elt-twoStageDeterrency) → [attacking](#elt-attacking)
 ```xml
 <attacking
+    insecticideFactor=double
+    insecticideScalingFactor=double
+    holeFactor=double
+    interactionFactor=double
+    holeScalingFactor=double
     baseFactor=double
   />
 ```
@@ -4280,6 +4341,51 @@ respectively, h=exp(-holeIndex×holeScalingFactor) and
 p=1−exp(-insecticideContent×insecticideScalingFactor).
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
+#### Hole factor
+```xml
+holeFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Interaction factor
+```xml
+interactionFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+holeFactor + insecticideFactor + interactionFactor must not be greater
+than 1, and is expected to be at least 0. A negative value is not
+necessarily invalid, but allows nets to increase transmission.
+#### Hole scaling factor
+```xml
+holeScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Probability of mosquito death without intervention
 ```xml
 baseFactor=double
@@ -4290,6 +4396,11 @@ baseFactor=double
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [preprandialKillingEffect](#elt-preprandialKillingEffect)
 ```xml
 <preprandialKillingEffect
+    insecticideFactor=double
+    insecticideScalingFactor=double
+    holeFactor=double
+    interactionFactor=double
+    holeScalingFactor=double
     baseFactor=double
   />
 ```
@@ -4315,6 +4426,51 @@ To keep this in the range [0,1], we require that B+H ≤ 1, B+P ≤ 1,
 B+H+P+I ≤ 1, H ≥ 0, P ≥ 0 and H+P+I ≥ 0.
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
+#### Hole factor
+```xml
+holeFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Interaction factor
+```xml
+interactionFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+holeFactor + insecticideFactor + interactionFactor must not be greater
+than 1, and is expected to be at least 0. A negative value is not
+necessarily invalid, but allows nets to increase transmission.
+#### Hole scaling factor
+```xml
+holeScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Probability of mosquito death without intervention
 ```xml
 baseFactor=double
@@ -4325,6 +4481,11 @@ baseFactor=double
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [ITN](#elt-ITN) → [anophelesParams](#elt-anophelesParams) → [postprandialKillingEffect](#elt-postprandialKillingEffect)
 ```xml
 <postprandialKillingEffect
+    insecticideFactor=double
+    insecticideScalingFactor=double
+    holeFactor=double
+    interactionFactor=double
+    holeScalingFactor=double
     baseFactor=double
   />
 ```
@@ -4350,6 +4511,51 @@ To keep this in the range [0,1], we require that B+H ≤ 1, B+P ≤ 1,
 B+H+P+I ≤ 1, H ≥ 0, P ≥ 0 and H+P+I ≥ 0.
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
+#### Hole factor
+```xml
+holeFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Interaction factor
+```xml
+interactionFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+holeFactor + insecticideFactor + interactionFactor must not be greater
+than 1, and is expected to be at least 0. A negative value is not
+necessarily invalid, but allows nets to increase transmission.
+#### Hole scaling factor
+```xml
+holeScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Probability of mosquito death without intervention
 ```xml
 baseFactor=double
@@ -4607,6 +4813,8 @@ insecticideScalingFactor=double
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [anophelesParams](#elt-anophelesParams-2) → [preprandialKillingEffect](#elt-preprandialKillingEffect-2)
 ```xml
 <preprandialKillingEffect
+    insecticideFactor=double
+    insecticideScalingFactor=double
     baseFactor=double
   />
 ```
@@ -4632,6 +4840,23 @@ Survival of mosquitoes is adjusted via multiplication by (1−K) / (1−B).
 To keep this in the range [0,1], we require that B+P ≤ 1 and P ≥ 0.
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Probability of mosquito death without intervention
 ```xml
 baseFactor=double
@@ -4642,6 +4867,8 @@ baseFactor=double
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [component](#elt-component-2) → [IRS](#elt-IRS) → [anophelesParams](#elt-anophelesParams-2) → [postprandialKillingEffect](#elt-postprandialKillingEffect-2)
 ```xml
 <postprandialKillingEffect
+    insecticideFactor=double
+    insecticideScalingFactor=double
     baseFactor=double
   />
 ```
@@ -4665,6 +4892,23 @@ Survival of mosquitoes is adjusted via multiplication by (1−K) / (1−B).
 To keep this in the range [0,1], we require that B+P ≤ 1 and P ≥ 0.
 
 ### Attributes
+#### Insecticide factor
+```xml
+insecticideFactor=double
+```
+**Units:** none
+**Max:** 1
+
+
+Value expected to be at least 0. Negative values are not
+necessarily invalid, but allow nets to increase transmission.
+#### Insecticide scaling factor
+```xml
+insecticideScalingFactor=double
+```
+**Units:** none
+**Min:** 0
+
 #### Probability of mosquito death without intervention
 ```xml
 baseFactor=double
@@ -5167,12 +5411,51 @@ those
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [continuous](#elt-continuous-2) → [deploy](#elt-deploy-5)
 ```xml
 <deploy
+    coverage=double
+  [ vaccMinPrevDoses=int ]
+  [ vaccMaxCumDoses=int ]
     targetAgeYrs=double
   [ begin=string ]
   [ end=string ]
   />
 ```
 ### Attributes
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
+
+Proportion of otherwise eligible individuals who will receive this
+deployment.
+#### Vaccine min previous doses
+```xml
+vaccMinPrevDoses=int
+```
+**Units:** inoculations
+**Min:** 0
+
+
+Applies to vaccines only: vaccine doses are only deployed by this
+deployment if the previous number of doses (for the component
+deployed) is at least this number.
+For example, if this is the second deployment opportunity for this
+vaccine and this value is 1, then this deployment cannot deploy the
+vaccine to individuals who did not receive the first deployment.
+#### Vaccine max cumulative doses
+```xml
+vaccMaxCumDoses=int
+```
+**Units:** inoculations
+**Min:** 0
+
+
+Applies to vaccines only: vaccine doses are only deployed by this
+deployment if the previous number of doses (for the component
+deployed) is less than this number.
 #### Target age
 ```xml
 targetAgeYrs=double
@@ -5309,12 +5592,51 @@ selecting people.
 → [scenario](schema-33#elt-scenario) → [interventions](#elt-interventions) → [human](#elt-human) → [deployment](#elt-deployment) → [timed](#elt-timed-3) → [deploy](#elt-deploy-6)
 ```xml
 <deploy
+    coverage=double
+  [ vaccMinPrevDoses=int ]
+  [ vaccMaxCumDoses=int ]
     time=string
   [ maxAge=double ]
   [ minAge=double ] DEFAULT VALUE 0
   />
 ```
 ### Attributes
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** dimensionless
+**Min:** 0
+**Max:** 1
+
+
+Proportion of otherwise eligible individuals who will receive this
+deployment.
+#### Vaccine min previous doses
+```xml
+vaccMinPrevDoses=int
+```
+**Units:** inoculations
+**Min:** 0
+
+
+Applies to vaccines only: vaccine doses are only deployed by this
+deployment if the previous number of doses (for the component
+deployed) is at least this number.
+For example, if this is the second deployment opportunity for this
+vaccine and this value is 1, then this deployment cannot deploy the
+vaccine to individuals who did not receive the first deployment.
+#### Vaccine max cumulative doses
+```xml
+vaccMaxCumDoses=int
+```
+**Units:** inoculations
+**Min:** 0
+
+
+Applies to vaccines only: vaccine doses are only deployed by this
+deployment if the previous number of doses (for the component
+deployed) is less than this number.
 #### Time
 ```xml
 time=string

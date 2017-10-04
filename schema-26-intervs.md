@@ -1816,6 +1816,7 @@ interpolate data points.
 → [scenario](schema-26#elt-scenario) → [healthSystem](schema-26#elt-healthSystem) → [CFR](schema-26#elt-CFR-2) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
@@ -1828,6 +1829,12 @@ age group. At least one age group is required. Normally these are
 interpolated by a continuous function (see interpolation attribute).
 
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double
@@ -2318,6 +2325,10 @@ Restrict distribution to chosen cohort.
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [vaccinate](#elt-vaccinate)
 ```xml
 <vaccinate
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2329,6 +2340,49 @@ Description of vaccine deployment in the
 community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2349,6 +2403,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [ITN](#elt-ITN-2)
 ```xml
 <ITN
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2359,6 +2417,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of ITN deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2379,6 +2480,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [IRS](#elt-IRS)
 ```xml
 <IRS
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2389,6 +2494,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of IRS deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2409,6 +2557,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [VectorAvailability](#elt-VectorAvailability)
 ```xml
 <VectorAvailability
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2419,6 +2571,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 Description of a mosquito deterrent deployment in the community
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2439,6 +2634,10 @@ timeLastDeployment+maximumAge>currentTimeStep).
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [ipti](#elt-ipti-2)
 ```xml
 <ipti
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2449,6 +2648,49 @@ timeLastDeployment+maximumAge>currentTimeStep).
 List of age groups for IPTi distribution
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2621,6 +2863,10 @@ Number of days for which the intervention is active.
 → [scenario](schema-26#elt-scenario) → [interventions](#elt-interventions) → [timed](#elt-timed) → [intervention](#elt-intervention) → [cohort](#elt-cohort-2)
 ```xml
 <cohort
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2631,6 +2877,49 @@ Number of days for which the intervention is active.
 Description of mass cohort selection.
 
 ### Attributes
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double

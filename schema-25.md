@@ -1460,6 +1460,7 @@ interpolate data points.
 → [scenario](#elt-scenario) → [model](#elt-model) → [human](#elt-human) → [weight](#elt-weight)
 ```xml
 <weight
+  [ interpolation=("none" or "linear") ] DEFAULT VALUE linear
     multStdDev=double
   >
 IN THIS ORDER:
@@ -1476,6 +1477,31 @@ IN THIS ORDER:
 By age group data on human weight (mass).
 
 ### Attributes
+#### interpolation
+```xml
+interpolation=("none" or "linear")
+```
+**Units:** none
+
+**Default value:** linear
+
+Interpolation algorithm. Normally it is desirable for age-based
+values to be continuous w.r.t. age. By default linear interpolation
+is used.
+With all algorithms except "none", the age groups are converted to a
+set of points centred within each age range. Extra
+points are added at each end (zero and infinity) to keep value
+constant at both ends of the function. A zero-length age group may
+be used as a kind of barrier to adjust the distribution; e.g. with
+age group boundaries at 15, 20 and 25 years, a (linear) spline would
+be drawn between ages 17.5 and 22.5, whereas with boundaries at
+15, 20 and 20 years, a spline would be drawn between ages 17.5 and 20
+years (may be desired if individuals are assumed to reach adult size
+at 20).
+Algorithms:
+1. none: input values are used directly
+2. linear: straight lines (on an age vs. value graph) are used to
+interpolate data points.
 #### Standard deviation
 ```xml
 multStdDev=double

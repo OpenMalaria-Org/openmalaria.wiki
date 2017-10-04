@@ -851,6 +851,7 @@ interpolate data points.
 → [scenario](schema-28#elt-scenario) → [healthSystem](schema-28#elt-healthSystem) → [CFR](schema-28#elt-CFR-2) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
@@ -863,6 +864,12 @@ age group. At least one age group is required. Normally these are
 interpolated by a continuous function (see interpolation attribute).
 
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double
@@ -1281,6 +1288,7 @@ Name of intervention
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [changeEIR](#elt-changeEIR) → [timed](#elt-timed-2)
 ```xml
 <timed
+    eipDuration=int
     time=int
   >
 IN THIS ORDER:
@@ -1296,6 +1304,12 @@ human infectiousness to mosquitoes on further mosquito
 to human transmission. Must last until end of simulation.
 
 ### Attributes
+#### Duration of sporogony (days)
+```xml
+eipDuration=int
+```
+
+The duration of sporogony in days
 #### Time
 ```xml
 time=int
@@ -1693,6 +1707,11 @@ becomes inactive). Defaults to 2147483647.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [vaccine](#elt-vaccine) → [timed](#elt-timed-4)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -1701,6 +1720,59 @@ becomes inactive). Defaults to 2147483647.
 List of timed mass vaccinations in the community
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -1903,6 +1975,11 @@ becomes inactive). Defaults to 2147483647.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [IPT](#elt-IPT) → [timed](#elt-timed-5)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -1911,6 +1988,59 @@ becomes inactive). Defaults to 2147483647.
 List of timed IPTi/IPTc distribution
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2201,6 +2331,11 @@ becomes inactive). Defaults to 2147483647.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [ITN](#elt-ITN) → [timed](#elt-timed-6)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2209,6 +2344,59 @@ becomes inactive). Defaults to 2147483647.
 List of timed ITN deployment in the community
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2381,6 +2569,11 @@ A double-precision floating-point value.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [IRS](#elt-IRS) → [timed](#elt-timed-7)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2389,6 +2582,59 @@ A double-precision floating-point value.
 List of timed IRS deployment in the community
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2538,6 +2784,11 @@ Name of the affected anopheles-mosquito species.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [vectorDeterrent](#elt-vectorDeterrent) → [timed](#elt-timed-8)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2546,6 +2797,59 @@ Name of the affected anopheles-mosquito species.
 List of timed mosquito deterrent deployment in the community
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2664,6 +2968,11 @@ becomes inactive). Defaults to 2147483647.
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [cohort](#elt-cohort) → [timed](#elt-timed-9)
 ```xml
 <timed
+    time=int
+  [ maxAge=double ] DEFAULT VALUE 100
+  [ minAge=double ] DEFAULT VALUE 0
+    coverage=double
+  [ cohort=boolean ] DEFAULT VALUE false
   [ cumulativeWithMaxAge=double ]
   />
 ```
@@ -2671,6 +2980,59 @@ becomes inactive). Defaults to 2147483647.
 List of times of mass cohort selection.
 
 ### Attributes
+#### Time
+```xml
+time=int
+```
+**Units:** time-steps
+**Min:** 0
+
+
+Time-step at which this intervention occurs, starting
+from 0, the first intervention-period time-step.
+#### Maximum age of eligible individuals
+```xml
+maxAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 100
+
+Maximum age of eligible individuals (defaults to 100)
+#### Minimum age of eligible individuals
+```xml
+minAge=double
+```
+**Units:** Years
+**Min:** 0
+**Max:** 100
+
+**Default value:** 0
+
+Minimum age of eligible individuals (defaults to 0)
+#### Coverage
+```xml
+coverage=double
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+
+Coverage of intervention
+#### Cohort only
+```xml
+cohort=boolean
+```
+**Units:** Proportion
+**Min:** 0
+**Max:** 1
+
+**Default value:** false
+
+Restrict distribution to chosen cohort.
 #### Cumulative deployment: maximum age
 ```xml
 cumulativeWithMaxAge=double
@@ -2750,6 +3112,7 @@ as timestep 2, etc.).
 → [scenario](schema-28#elt-scenario) → [interventions](#elt-interventions) → [importedInfections](#elt-importedInfections) → [timed](#elt-timed-10) → [rate](#elt-rate)
 ```xml
 <rate
+    value=double
     time=int
   />
 ```
@@ -2758,6 +3121,12 @@ as timestep 2, etc.).
 
 A time-rate pair.
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Time
 ```xml
 time=int

@@ -1926,10 +1926,17 @@ A double-precision floating-point value.
 → [scenario](schema-21#elt-scenario) → [healthSystem](schema-21#elt-healthSystem) → [CFR](schema-21#elt-CFR) → [group](#elt-group-3)
 ```xml
 <group
+    value=double
     lowerbound=double
   />
 ```
 ### Attributes
+#### Input parameter value
+```xml
+value=double
+```
+
+A double-precision floating-point value.
 #### Lower bound
 ```xml
 lowerbound=double
