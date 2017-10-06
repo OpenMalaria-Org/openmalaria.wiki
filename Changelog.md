@@ -8,6 +8,16 @@ Current development
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
 
+Schema 38 release
+====
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/198)
+
+- Add mosquito fecundity modifier for non-human hosts
+- Allow human-vector interventions to affect mosquito fecundity
+
+[Version 38 code — released Oct 2017](https://github.com/SwissTPH/openmalaria/tree/schema-38.0).
+
 Schema 37 release
 ====
 
@@ -22,7 +32,7 @@ Schema 37 release
 - Some work to limit uses of human population in transmission code to small regions
 - ?
 
-[Version 36 code — released Jan 2017](https://github.com/SwissTPH/openmalaria/tree/schema-37.0).
+[Version 37 code — released Jan 2017](https://github.com/SwissTPH/openmalaria/tree/schema-37.0).
 
 Schema version 36
 ==========
