@@ -534,6 +534,8 @@ All effects decay to zero as described by the [decay function](ModelDecayFunctio
 
 From schema 30 onwards, the `<propActive>` option indicates the proportion of bites for which the intervention has any action whatsoever on the mosquito. This is helpful for accounting for preferential biting times and location (indoors vs outdoors) (see also under ITNs). However, recent testing (Schema 37) revealed that intervention effects do not behave as expected. Therefore, it best to set the `<propActive >` value to "1", and to factor in any reduction in the proportion of mosquito-human contacts potentially affected by the intervention directly into the effect parameterizations.
 
+Since Schema 38, it is possible to model effect of GVI on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#gvi).
+
 ### Insecticide treated nets (ITNs) ###
 
 ITNs act via the [three factors described above](ModelInterventions#generic-vector-intervention-GVI), and can therefore be specified as a generic vector intervention (GVI).  Alternatively, there is a dedicated ITN specification available within the [`<human>`](ModelInterventions#human-targeting-interventions) element from schema v32 onwards.
@@ -680,6 +682,7 @@ The proportion `entering` is multiplied with the proportion 'attacking' to obtai
 `The relative proportion of attacking mosquitoes out of mosquitoes that have entered a hut with an ITN
 =(baseFactor+insecticideFactor * (1-exp(-InsecticideConcentration * insecticideScalingFactor))	  +holeFactor * exp(-HoleIndex.holeScalingFactor)+interactionFactor * exp(-HoleIndex * holeScalingFactor) * (1-exp(-InsecticideConcentration * insecticideScalingFactor)))/baseFactor`
 
+Since Schema 38, it is possible to model effect of ITNs on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#itn-classic-specification).
 
 The XML description from schema 37 may include a "logit" parameterization of each of the effects. This may be mixed with the classic parameterization, as is done inside the `twoStageDeterrency` element in the example below:
 
