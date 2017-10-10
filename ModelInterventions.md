@@ -742,7 +742,7 @@ Insecticide content decays according to the decay function given. Effects are a 
 
 Deployment has the same options as with the other human allocated interventions
 
-Since Schema 38, it is possible to model effect of IRS on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide]Fecundity#irs
+Since Schema 38, it is possible to model effect of IRS on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#irs)
 
 ## Host-independent vector interventions ##
 
