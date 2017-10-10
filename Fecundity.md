@@ -12,7 +12,7 @@ https://github.com/SwissTPH/openmalaria/wiki/docs/MosquitoLifeCycleSimplePer.pdf
 From Schema 38 onward, it is possible to simulate fecundity-reducing effects of insect growth regulators (e.g. pyriproxyfen) applied on bed nets (module: ITN) and as used in IRS (module: Generalized Vector Intervention (GVI)) and module: IRS. 
 For ITNs, this can be done both via the classic specification, and via the logit specification. In Schema 38, a single insecticide is simulated in IRS and ITNs, and it is not (yet) possible to specify differential decay curves of e.g. pyriproxyfen and a pyrethroid, and the lethal effect of insecticide has to be scaled to the concentration of growth regulator, or vice versa.
 
-ITN, classic specification
+# ITN, classic specification #
 
 The element fecundityReduction models the effect of an (insecticide treated) net on fertility of mosquitoes who survive feeding on a protected human, relative to an unprotected human, via the classic ITN model. Fertility (number of eggs laid) is multiplied by (1-K) / (1-B), similar to killing effects. This is not allowed to be greater than 1.
 
@@ -30,7 +30,7 @@ Schema documentation:
 https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#elt-fecundityReduction
 → scenario → interventions → human → component → ITN → anophelesParams → fecundityReduction
 
-ITN, logit specification
+# ITN, logit specification #
 
 The element fecundityReductionLogit models the effect of an (insecticide treated) net on fertility of mosquitoes who survive feeding on a protected human, relative to an unprotected human, via a logit model.
 Fertility (number of eggs laid) is multiplied by (1-K) / (1-K0), similar to killing effects. This is not allowed to be greater than 1.
@@ -46,7 +46,7 @@ https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#elt-fecundityRedu
 → scenario → interventions → human → component → ITN → anophelesParams → fecundityReductionLogit
 
 
-IRS
+# IRS #
 
 The IRS element fecundityReduction models the effect of IRS on fertility mosquitoes after successfully feeding on a human host, relative to an unproteced human. Parameterisations should take into account that mosquitoes do not always bite indoors.
 First, we calculate K = B + P×p where B is the base (without protection) probability of death, and P is the insecticide factor, p=1−exp(-insecticideContent×insecticideScalingFactor).
@@ -60,7 +60,7 @@ Schema documentation:
 https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#-fecundity-reduction-1
 → scenario → interventions → human → component → IRS → anophelesParams → fecundityReduction
 
-GVI
+# GVI #
 
 fecundityReduction
 Effect of intervention on fertility mosquitoes after successfully feeding on a human host, relative to an unproteced human. Parameterisations should take into account that mosquitoes do not always bite indoors.
@@ -71,7 +71,7 @@ https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#-fecundity-reduct
 → scenario → interventions → human → component → GVI → anophelesParams → fecundityReduction
 
 
-Blood source effect on fecundity
+# Blood source effect on fecundity #
 
 This functionality also allows the modeling of reduced fecundity after biting hosts with less suitable blood (see e.g. : http://scialert.net/fulltext/?doi=je.2011.459.467&org=10).
 From Schema 38 onward, it is possible to simulate such differential fecundity of mosquitoes depending on the blood-host. This can be specified for each non-human host with the element 'hostFecundityFactor', which is a multiplicative factor for the number of fertile eggs laid by a mosquito after biting this type of host, relative to an unprotected human.
