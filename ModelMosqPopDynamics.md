@@ -38,4 +38,4 @@ The following parameters must be specified for each vector species:
   * `developmentSurvival`, or _ρ_, is the probability of an egg surviving to emerge as an adult in the absense of density/resource restrictions.
   * `femaleEggsLaidByOviposit`, or _b_, is the mean number of female eggs laid by an adult per feeding-ovipositing-cycle.
 
-Since Schema 38, it is possible to adjust the fecundity of mosquitoes depending on the host. See [Effects on fecundity of bloodmeal source and insecticide](Effects on fecundity of bloodmeal source and insecticide#).
+Since Schema 38, it is possible to adjust the fecundity of mosquitoes depending on the host. See [Effects on fecundity of bloodmeal source and insecticide](Effects on fecundity of bloodmealsource and insecticide#).
