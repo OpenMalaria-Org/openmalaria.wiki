@@ -712,6 +712,8 @@ The XML description from schema 37 may include a "logit" parameterization of eac
 The logit parameter values can be calculated by fitting a generelized linear model with logit link-function that assumes that the effect probability has logit-linear relationships with the log of the insecticide concentration (augmented with 1 to avoid taking the log of zero), and with the log of the holed surface area (also augmented with 1 to avoid taking the log of zero). The `baseFactor` is the intercept, the `holeFactor` is the coefficient of the log of the holed surface area, the `insecticideFactor` is the coefficient of the log of the insecticide concentration, and `interactionFactor` is the interaction term between the two.
 The `holeIndexMax` is required to define the maximum holed surface area, typically the surface area of an ITN.
 
+Since Schema 38, it is possible to model effect of ITNs on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#itn-logit-specification).
+
 
 ### Indoor residual spraying (IRS) ###
 
