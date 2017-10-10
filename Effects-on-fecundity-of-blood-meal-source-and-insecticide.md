@@ -31,4 +31,4 @@ https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#elt-fecundityRedu
 → scenario → interventions → human → component → ITN → anophelesParams → fecundityReductionLogit
 
 
-Specifying the fecundity affecting elements above only has effects on model simulations if the model deploys mosquito density dependence (e.g. simple MPD).
+Specifying the fecundity affecting elements above only has effects on model simulations if the model deploys mosquito density dependence (e.g. simple MPD). ## Simple Mosquito Population Dynamics Model ##
