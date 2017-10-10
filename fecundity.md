@@ -1,3 +1,6 @@
+Effects on fecundity of bloodmeal source and insecticide
+
+
 New combination long-lasting insecticidal nets are being developed that are treated with a pyrethroid and pyriproxyfen, an insect growth regulator that disrupts the maturation of oocytes in mosquitoes exposed to the net. Resistant mosquitoes don't die but take a blood meal, yet have a reduced number of viable eggs.
 This can be modeled, assuming that the effect lasts only for the duration of the present gonotrophic cycle, by introducing PFi, the probability of eggs being fertile after biting host i.
 Then Pdff = Sum(PAi*PBi*PCi*PDi*PEi*PFi) is the Probability of finding a host and surviving the feeding cycle and producing fertile eggs. (Analogous to Pdf= Sum(PAi*PBi*PCi*PDi*PEi)).
