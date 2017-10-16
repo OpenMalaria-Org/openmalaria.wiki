@@ -12,9 +12,9 @@ The following table lists these pseudo-interventions and the deployment methods 
 
 ## Import Infections ##
 
-This pseudo-intervention provides a way to model infections being imported into the simulated population. It is based on an importation rate, x(t), and forcibly importing cases according to the Bernoulli distribution (that is, assuming an importation rate of r cases per person per time-step, for each simulated human and for each time-step the probability of that person receiving an imported infection is r).
+This pseudo-intervention provides a way to model infections being imported into the simulated population. It is based on an importation rate, x(t), and forcibly importing infections according to the Bernoulli distribution (that is, assuming an importation rate of r infections per person per time-step, for each simulated human and for each time-step the probability of that person receiving an imported infection is r).
 
-The importation rate is actually specified with units of imported cases per 1000 people per year. In the following example, 5 cases per 1000 people per year are imported for the first 10 years, after which the importation rate doubles:
+The importation rate is actually specified with units of imported infections per 1000 people per year. In simulations with a change in importation rate, the initial importation rate (at time=0) should be specified, even if this is 0. In the following example, 5 infections per 1000 people per year are imported for the first 10 years, after which the importation rate doubles:
 
 ```xml
 <interventions>
@@ -27,7 +27,7 @@ The importation rate is actually specified with units of imported cases per 1000
 </interventions>
 ```
 
-If you only need a constant case-importation rate, only include one `<rate>` element with time 0. Periodically varying importation rates can also be specified, for example using three different rates depending on the time of year (this example using the one day timestep):
+If you only need a constant infection-importation rate, only include one `<rate>` element with time 0. Periodically varying importation rates can also be specified, for example using three different rates depending on the time of year (this example using the one day timestep):
 ```xml
 <importedInfections>
   <timed name="annually varying rates" period="365">
