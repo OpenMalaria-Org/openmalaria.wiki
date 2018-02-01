@@ -27,11 +27,11 @@ The `InfectionIncidenceModel` translates the EIR at each time step into simulate
 In all cases, the number of infections introduced at each time step is sampled from a Poisson Distribution. Different model variants, specified as described [below](ModelWithinHost#specification-of-model-variants) may
 differ in how exposure (measured by the Entomological Inoculation Rate) is translated into the expected number of new infections. 
 
-All the model variables allow for variation between hosts in availability to mosquitoes. In the default variant the susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection) follows Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/content/journals/10.4269/ajtmh.2006.75.2_suppl.0750001).
+All the model variables allow for variation between hosts in availability to mosquitoes. In the default variant the susceptibility of humans (proportion of bites from sporozoite positive mosquitoes resulting in infection) follows Equation (7) of [Smith et al, 2006](http://www.ajtmh.org/content/journals/10.4269/ajtmh.2006.75.2_suppl.0750011).
 In 'Mass Action' model variants the expected number of infections in any one host is proportional to that host's exposure.  The corresponds to tixing the susceptibility of humans at a constant value, by default 0.702; this is computed as 0.19 (the value S from a neg bin mass action model fitted to Saradidi data, divided by 0.302 (the ratio of body surface area in a 0.5-6 year old child (as per Saradidi) to adult).
  
 Implemented variants of the models for human susceptibility are therefore:
-  * The default model variant as described in [Smith et al, (2006)](http://www.ajtmh.org/content/journals/10.4269/ajtmh.2006.75.2_suppl.0750001)
+  * The default model variant as described in [Smith et al, (2006)](http://www.ajtmh.org/content/journals/10.4269/ajtmh.2006.75.2_suppl.0750011)
   * NEGATIVE_BINOMIAL_MASS_ACTION: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution (see below).
   * LOGNORMAL_MASS_ACTION: Infections introduced by mass action with log normal variation in human availability.
 
