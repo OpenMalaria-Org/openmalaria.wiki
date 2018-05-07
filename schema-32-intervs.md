@@ -2657,7 +2657,7 @@ or mass screen-and-treat (MSAT) intervention. For historical reasons
 this is called "MDA" in the XML, not "treatment".
 
 For the 1-day timestep models, a more detailed model of drug action and
-more flexible model of deployment decisions are available; see MDA1D.
+more flexible model of deployment decisions are available; see [MDA1D](#elt-MDA1D).
 
 The model of action of this intervention is to select one option from a
 list of treatment options (randomly when multiple are available) then
