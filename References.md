@@ -77,7 +77,9 @@
 
 [Effects of changing mosquito host searching behaviour on the cost effectiveness of a mass distribution of long-lasting, insecticidal nets: a modelling study](http://www.malariajournal.com/content/pdf/1475-2875-12-215.pdf)
 
-### _Simulation of integrated strategies_ ###
+[Modelling the implications of stopping vector control for malaria control and elimination.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-017-2051-1)
+
+### _Simulation of integrated strategies and national programs_ ###
 
 [Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
 
@@ -86,6 +88,14 @@
 [Modeling the cost effectiveness of malaria control interventions in the highlands of Western Kenya](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0107700)
 
 [Operational strategies of anti-malarial drug campaigns for malaria elimination in Zambia’s southern province: a simulation study](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1202-0)
+
+[Spectrum-Malaria: a user-friendly projection tool for health impact assessment and strategic planning by malaria control programmes in sub-Saharan Africa.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-017-1705-3) 
+
+[Impact of malaria interventions on child health in endemic African settings: Comparison and alignment between LiST and Spectrum-Malaria model.](https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-017-4739-0)
+
+[Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
+
+
 
 ### _Transmission estimation_ ###
 
