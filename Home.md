@@ -2,10 +2,10 @@
 
 Welcome to the **OpenMalaria** wiki on GitHub.
 
-This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
-
 **OpenMalaria** is an open source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  It is based on microsimulations of _Plasmodium falciparum_ malaria in humans, originally developed for simulating malaria vaccines and described
 [here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations.  **OpenMalaria** can be run as a stand-alone program or via various interfaces as described [here](SimulationOptions).
+
+This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
 # Getting Started #
 
