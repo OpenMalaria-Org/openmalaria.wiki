@@ -7,10 +7,10 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 **OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager, so a line like one of the following should suffice:
 
     # Newer Fedora releases; for older ones substitute 'dnf' for 'yum'
-    sudo dnf install gcc python2 cmake gsl-devel boost xerces-c-devel xsd
+    sudo dnf install gcc python2.7 cmake gsl-devel boost xerces-c-devel xsd
     
     # Debian, Ubuntu etc.
-    sudo apt-get install gcc python2 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx
+    sudo apt-get install gcc python2.7 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx zlib1g-dev
 
 #### Details
 
@@ -76,7 +76,8 @@ First run the configuration program to create the makefiles; then re-run the con
 Run cmake, passing the path of the **OpenMalaria** directory you checked out:
 ```
 cmake-gui ..
-# You can use *ccmake* or just *cmake* instead of *cmake-gui*
+# To run cmake in the terminal, you can use *ccmake* or just *cmake* instead of *cmake-gui*:
+cmake .. -DCMAKE_BUILD_TYPE=RELEASE
 ```
 
 This will let you tweak a few things if need be. Normally you don't need to change anything except `CMAKE_BUILD_TYPE` unless dependencies are not installed in standard locations in which case you may need to change those. Additionally:
