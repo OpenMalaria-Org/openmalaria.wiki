@@ -31,7 +31,7 @@ What you want to simulate (Step #2) will determine which model(s) to use from th
 
 -Interventions (human stage, mosquito stage, and/or “special” interventions)
 
-Full descriptions of each model and how they work can be found by following links from [here](ModelsOverview).
+Full descriptions of each model and how they work can be found by following links from [here](ModelWithinHost).
 
 ## 4.	Design your scenario ##
 
