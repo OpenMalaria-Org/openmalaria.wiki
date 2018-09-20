@@ -1,3 +1,4 @@
+# Running OpenMalaria with Singularity #
 
 You can run OpenMalaria via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run OpenMalaria independently with almost the same command syntax.
 
