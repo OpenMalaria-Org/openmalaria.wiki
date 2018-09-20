@@ -1,5 +1,5 @@
 
-You can run openMalaria via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run openMalaria independently with almost the same command syntax.
+You can run OpenMalaria via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run OpenMalaria independently with almost the same command syntax.
 
 ## Installing Singularity ##
 
@@ -17,9 +17,9 @@ NOTE: For the Basel sciCORE cluster, you can load Singularity with the command
 module load Singularity
 ```
 
-## Pulling the container from the SingularityHub and running openMalaria ##
+## Pulling the container from the SingularityHub and running OpenMalaria ##
 
-Once Singularity is installed, in a workspace folder of your choice, you can download the openMalaria container from the SingularityHub with the following command:
+Once Singularity is installed, in a workspace folder of your choice, you can download the OpenMalaria container from the SingularityHub with the following command:
 ```
 singularity pull -n openMalaria_v38.simg shub://Monica-Golumbeanu/openmalaria.containers:latest
 ```
@@ -32,15 +32,15 @@ singularity exec openMalaria_v38.simg cp /usr/local/bin/scenario_current.xsd ~/O
 
 You can copy an example scenario file from https://github.com/SwissTPH/openmalaria.containers/tree/openmalaria.containers.singularityHub[here] and save it to the workspace folder.
 
-Finally, you can run openMalaria on the example scenario with the command:
+Finally, you can run OpenMalaria on the example scenario with the command:
 ```
 singularity run openMalaria_v38.simg --scenario example_scenario_38.xml
 ```
 Two output files ```output.txt``` and ```ctsout.txt``` should be produced in your workspace folder when the run ends successfully.
 
-## Running older versions of openMalaria with Singularity ##
+## Running older versions of OpenMalaria with Singularity ##
 
-You can run older versions of openMalaria using Singularity. For example, to run version 33, download the corresponding Singularity container with the command:
+You can run older versions of OpenMalaria using Singularity. For example, to run version 33, download the corresponding Singularity container with the command:
 ```
 singularity pull -n openMalaria_v33.simg shub://Monica-Golumbeanu/openmalaria.containers:33
 ```
