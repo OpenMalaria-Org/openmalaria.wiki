@@ -1,0 +1,47 @@
+
+You can run openMalaria via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run openMalaria independently with almost the same command syntax.
+
+## Installing Singularity ##
+
+First, you need to install Singularity or ask your cluster admin to install it on the cluster:
+
+https://singularity.lbl.gov/install-linux[https://singularity.lbl.gov/install-linux]
+
+You can test if singularity is successfully installed with the command:
+```
+singularity --version
+```
+
+NOTE: For the Basel sciCORE cluster, you can load Singularity with the command
+```
+module load Singularity
+```
+
+## Pulling the container from the SingularityHub and running openMalaria ##
+
+Once Singularity is installed, in a workspace folder of your choice, you can download the openMalaria container from the SingularityHub with the following command:
+```
+singularity pull -n openMalaria_v38.simg shub://Monica-Golumbeanu/openmalaria.containers:latest
+```
+
+A couple of resource files need to be copied to the workspace as well:
+```
+singularity exec openMalaria_v38.simg cp /usr/local/bin/densities.csv ~/OM_runs/
+singularity exec openMalaria_v38.simg cp /usr/local/bin/scenario_current.xsd ~/OM_runs/
+```
+
+You can copy an example scenario file from https://github.com/SwissTPH/openmalaria.containers/tree/openmalaria.containers.singularityHub[here] and save it to the workspace folder.
+
+Finally, you can run openMalaria on the example scenario with the command:
+```
+singularity run openMalaria_v38.simg --scenario example_scenario_38.xml
+```
+Two output files ```output.txt``` and ```ctsout.txt``` should be produced in your workspace folder when the run ends successfully.
+
+## Running older versions of openMalaria with Singularity ##
+
+You can run older versions of openMalaria using Singularity. For example, to run version 33, download the corresponding Singularity container with the command:
+```
+singularity pull -n openMalaria_v33.simg shub://Monica-Golumbeanu/openmalaria.containers:33
+```
+
