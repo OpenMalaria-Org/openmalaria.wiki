@@ -1,6 +1,6 @@
 # Running OpenMalaria with Singularity #
 
-You can run OpenMalaria via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run OpenMalaria independently with almost the same command syntax.
+You can run OpenMalaria from the command line via https://www.sylabs.io/[Singularity] without having to install any dependencies or compiling the code and without administrator rights on your computer or a HPC cluster. A Singularity container encompasses the environment necessary to run OpenMalaria independently with almost the same command syntax.
 
 ## Installing Singularity ##
 
@@ -48,4 +48,7 @@ You can run older versions of OpenMalaria using Singularity. For example, to run
 ```
 singularity pull -n openMalaria_v33.simg shub://Monica-Golumbeanu/openmalaria.containers:33
 ```
+
+## Operating systems ##
+The above instructions show how to run the Singularity container on Linux systems. It is possible to run the container on other operating systems as well by using the https://www.vagrantup.com/[Vagrant] environment as described https://singularity.lbl.gov/install-mac[here]. 
 
