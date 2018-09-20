@@ -38,6 +38,7 @@ singularity run openMalaria_v38.simg --scenario example_scenario_38.xml
 ```
 Two output files ```output.txt``` and ```ctsout.txt``` should be produced in your workspace folder when the run ends successfully.
 
+
 NOTE: To ensure a clean working environment, the scenario files as well as the outputs should be stored in a separate location from the container image (.simg) and resource files. All the input and output processing should be done outside the workspace folder. 
 
 ## Running older versions of OpenMalaria with Singularity ##
