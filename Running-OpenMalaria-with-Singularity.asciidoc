@@ -12,7 +12,7 @@ You can test if singularity is successfully installed with the command:
 singularity --version
 ```
 
-NOTE: For the Basel sciCORE cluster, you can load Singularity with the command
+NOTE: On the Basel sciCORE cluster, you can load Singularity with the command
 ```
 module load Singularity
 ```
