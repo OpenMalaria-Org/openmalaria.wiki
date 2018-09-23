@@ -33,6 +33,8 @@ singularity exec openMalaria_v38.simg cp /usr/local/bin/scenario_current.xsd .
 
 You can copy an example scenario file from https://github.com/SwissTPH/openmalaria.containers/tree/openmalaria.containers.singularityHub[here] and save it to the workspace folder.
 
+NOTE: You only need to pull the container image and copy the resource files once to your workspace. The above commands will save the container and files to your machine or home directory.
+
 Finally, you can run OpenMalaria on the example scenario with the command:
 ```
 singularity run openMalaria_v38.simg --scenario example_scenario_38.xml
