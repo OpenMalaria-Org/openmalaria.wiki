@@ -50,6 +50,8 @@ You can run older versions of OpenMalaria using Singularity. For example, to run
 ```
 singularity pull -n openMalaria_v33.simg shub://Monica-Golumbeanu/openmalaria.containers:33
 ```
+To see all the available OpenMalaria versions check the following link:
+https://singularity-hub.org/collections/1675[https://singularity-hub.org/collections/1675]
 
 ## Operating systems ##
 The above instructions show how to run the Singularity container on Linux systems. It is possible to run the container on other operating systems as well by using the https://www.vagrantup.com/[Vagrant] environment as described https://singularity.lbl.gov/install-mac[here]. 
