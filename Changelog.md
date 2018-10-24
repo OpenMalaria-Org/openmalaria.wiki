@@ -7,6 +7,19 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema 39 release
+====
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/212): Update version number
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/208): Update to C++11
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/202): Fix reading the checkpoint time as a command line option
+
+[Pull request](https://github.com/SwissTPH/openmalaria/pull/199): Name cleanup
+
 
 Schema 38 release
 ====
