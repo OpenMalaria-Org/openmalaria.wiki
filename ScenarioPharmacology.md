@@ -336,7 +336,7 @@ parent drug and `M` the metabolite,
 
 OpenMalaria calculates the drug survival factor for some duration as:
 
-    exp( -intg[ max(fP(t), fM(t)) ] )
+    exp( -\int[ max(fP(t), fM(t)) ] )
 
 this is slightly different from:
 
