@@ -314,8 +314,18 @@ while a three-compartment PK model also requires:
 
 ### PD models ###
 
-The pharmacodynamic (PD) effects of drugs are captured by calculating drug killing factors (1 - parasite survival), which are applied at each time-step to determine how the parasite density at the next step depends on the drug concentration determined from the PK model.
-In general, immunity impedes parasite growth via an immunity model external to the parasite growth model, and the survival factor calculated from the immunological model is multiplied by the drug survival factor to give an overall impact on parasite survival at each time step.
+The pharmacodynamic (PD) effects of drugs are captured by calculating drug killing factors (1 - parasite survival), which are applied at each time-step to determine how the parasite density at the next step depends on the drug concentration determined from the PK model. In general, immunity impedes parasite growth via an immunity model external to the parasite growth model, and the survival factor calculated from the immunological model is multiplied by the drug survival factor to give an overall impact on parasite survival at each time step.
+
+OpenMalaria calculates the drug survival factor for some duration as:
+
+    exp( -intg[ max(fP(t), fM(t)) ] )
+
+this is slightly different from:
+
+    exp( -max( intg[fP(t)], intg[fM(t)] ) )
+
+(the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** (in the case that dosing occurs during the time step); in this case the overall survival factor is the product of the factors for each interval making up the whole time-step. 
+
 
 #### Combining drug factors from independent drugs ####
 
@@ -333,19 +343,11 @@ parent drug and `M` the metabolite,
 
 (where V is the max killing rate, c(t) the concentration and `Kn = IC50^n`).
 
-OpenMalaria calculates the survival factor for some duration as:
-
-    exp( -intg[ max(fP(t), fM(t)) ] )
-
-this is slightly different from:
-
-    exp( -max( intg[fP(t)], intg[fM(t)] ) )
-
-(the version used by [Kay & Hastings (2013)](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003151) but leads to very similar results and is presumably more computationally efficient because only one numerical integration is required. The duration over which this is calculated may be less than the length of a time step in **OpenMalaria** (in the case that dosing occurs during the time step); in this case the overall survival factor is the product of the factors for each interval making up the whole time-step. 
-
 #### Specification of PD parameters
 
-Drug action is simulated by reducing the parasite multiplication rate within the within host model (this is why a  [dynamic within host model](ModelWithinHost#asexual-infection-models) is required). The PD parameters of a drug are specified within the `<drug>` element, for example:
+Drug action is simulated by reducing the parasite multiplication rate in within-host model (this is why a  [dynamic within host model](ModelWithinHost#asexual-infection-models) is required). The parasite multiplication rate (per cycle) is multiplied by the proportion ..... where ..... is the killing rate (per day). 
+
+The PD parameters of a drug are specified within the `<drug>` element, for example:
 
 ```xml
       <drug abbrev="PPQ">
