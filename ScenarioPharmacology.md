@@ -21,7 +21,7 @@ More documentation can be found [in the schema docs](https://github.com/SwissTPH
 
 ### Required parasite dynamics and health system options ###
 
-A dynamic model of the course of parasite densities during an infection is required for explicit PK/PD modeling. This is possible only for a limited set of model and health system options as follows:
+A dynamic model of the course of parasite densities during an infection is required for explicit PK/PD modeling. This is possible only for a limited set of model and health system options.  Currently the [Molineaux et al (2001)](http://journals.cambridge.org/action/displayAbstract?aid=76599) (implemented in the `MolineauxInfection` class) is the only such model that has been parameterised for these purposes. 
 
 Within the `<model>` element the following options must be used (as well as [appropriate parameter values](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml) from a functioning xml file):  
   
@@ -345,7 +345,7 @@ this is slightly different from:
 
 #### Specification of PD parameters
 
-The PD parameters of a drug are specified within the `<drug>` element, for example:
+Drug action is simulated by reducing the parasite multiplication rate within the within host model (this is why a  [dynamic within host model](ModelWithinHost#asexual-infection-models) is required). The PD parameters of a drug are specified within the `<drug>` element, for example:
 
 ```xml
       <drug abbrev="PPQ">
