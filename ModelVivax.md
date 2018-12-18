@@ -3,7 +3,6 @@
 The vivax model contains components for primary infection and relapse, blood-stage clearance, clinical illness and infectiousness to mosquitoes. It dovetails with the vector model, and chemotherapy, including liver-stage drugs, and other interventions in OpenMalaria. 
 
  The Vivax models replaces Falciparum-specific within-host models.
- This model is currently under development, and the version in the OpenMalaria code is out-of-date with the core model development. For further information, please contact Amanda Ross.
  [As of version 36] parasite densities are not modelled. 
  
  [Link to schema documentation](schema-36#elt-vivax)
