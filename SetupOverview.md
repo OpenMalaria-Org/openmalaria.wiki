@@ -25,7 +25,6 @@ Schema (XSD) files are also available. Files with names like `scenario_32.xsd` a
   * [Schema v32](https://github.com/SwissTPH/openmalaria/tree/schema-32/schema)
   * [Schema latest code (development version)](https://github.com/SwissTPH/openmalaria/tree/develop/schema)
 
-REVIEW {
 ### Experiment creator ###
 
 The experiment creator tool is designed to produce a full set of XML files for an experiment from a set of sweeps (factors) each with one or more arms (values). [more ... ](ExperimentDesign)}
