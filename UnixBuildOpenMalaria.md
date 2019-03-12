@@ -10,7 +10,7 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
     sudo dnf install gcc python2.7 cmake gsl-devel boost xerces-c-devel xsd
     
     # Debian, Ubuntu etc.
-    sudo apt-get install gcc python2.7 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx zlib1g-dev
+    sudo apt-get install gcc g++ python2.7 cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx zlib1g-dev
 
 #### Details
 
