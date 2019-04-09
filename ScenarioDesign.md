@@ -35,7 +35,7 @@ The XML file has several sections corresponding to specific model blocks. The pr
 |`<interventions .../>`| The assumptions about [Interventions](ModelInterventions)| (e.g. administering vaccines, deploying bed nets or changing the health system)|
 |`<parasiteGenetics .../>`||Option from v33+ only |
 |`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option from v33+ only |
-|`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ModelDrug)| Option from v33+ only |
+|`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ScenarioPharmacology)| Option from v33+ only |
 |`<monitoring .../>`|The required [outputs from the simulation](Monitoring) |what data is returned, how it is categorised.|
 
 In addition, the [automatically generated schema documentation](schema-Index) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
