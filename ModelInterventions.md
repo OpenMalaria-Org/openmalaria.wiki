@@ -551,8 +551,8 @@ The XML description looks like:
     <holeRate mean="0.9" CV="0.95" distr="lognormal"/>
     <ripRate mean="0.7" CV="0.95" distr="lognormal"/>
     <ripFactor value="0.4"/>
-    <initialInsecticide mu="70" sigma="20"/>
-    <insecticideDecay L="2.2" function="exponential" mu="-0.32" sigma="0.8"/>
+    <initialInsecticide mean="70" SD="20" distr="normal"/>
+    <insecticideDecay L="2.2y" function="exponential" CV="0.95"/>
     <attritionOfNets L="12" function="smooth-compact" k="2"/>
     <anophelesParams mosquito="gambiae_ss" propActive="1">
       <deterrency holeFactor="0.5" holeScalingFactor="0.1" insecticideFactor="0.67" insecticideScalingFactor="0.1" interactionFactor="1.492537"/>
@@ -651,8 +651,8 @@ The XML description from schema 30 may include a "twoStageDeterrency" parameteri
         <holeRate mean="3.25" CV="0.8" distr="lognormal"/>
         <ripRate mean="20" CV="0.8" distr="lognormal"/>
 	<ripFactor value="1"/>
-	<initialInsecticide mu="8.5" sigma="0.2125"/>
-	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
+	<initialInsecticide mean="8.5" SD="0.2125" distr="normal"/>
+        <insecticideDecay L="2y" function="exponential" CV="0.95"/>
 	<attritionOfNets L="18.176" function="smooth-compact" k="18"/>
 		<anophelesParams mosquito="fluviatilis" propActive="1.0">
 			<twoStageDeterrency>
@@ -693,8 +693,8 @@ The XML description from schema 37 may include a "logit" parameterization of eac
         <holeRate mean="3.25" CV="0.8" distr="lognormal"/>
         <ripRate mean="20" CV="0.8" distr="lognormal"/>
 	<ripFactor value="1"/>
-	<initialInsecticide mu="8.5" sigma="0.2125"/>
-	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
+	<initialInsecticide mean="8.5" SD="0.2125" distr="normal"/>
+        <insecticideDecay L="2y" function="exponential" CV="0.95"/>
 	<attritionOfNets L="18.176" function="smooth-compact" k="18"/>
 		<anophelesParams mosquito="fluviatilis" propActive="1.0">
 			<holeIndexMax value="145200"/>
@@ -729,7 +729,7 @@ The description is as follows:
       <component id="IRS" name="new param">
         <IRS>
           <!-- Initial insecticide: units are μg/cm²; no variance here -->
-          <initialInsecticide mu="118" sigma="0"/>
+          <initialInsecticide mean="118"/>
           <insecticideDecay L="0.15" function="exponential"/>
           <anophelesParams mosquito="gambiae_ss">
             <deterrency insecticideFactor="0.12" insecticideScalingFactor="0.05"/>
