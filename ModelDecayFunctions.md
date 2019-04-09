@@ -31,7 +31,7 @@ For certain interventions, the decay of efficacy is described by an XML element 
 ```xml
 <eltName L="10.0" function="exponential"/>
 <eltName L="3d" function="weibull" k="1.5"/>
-<eltName L="3d" function="weibull" k="1.5" mu="1" sigma="0.1"/>
+<eltName L="3d" function="weibull" k="1.5" CV="0.1"/>
 ```
 
 The `function`, `L` and `k` attributes act as described above, with `k` optional (defaults to `1` if not specified). Note: `L` must be specified even when `function="constant"`, but is ignored in this case (so stick in any value to make OpenMalaria happy).
@@ -40,4 +40,8 @@ The `function`, `L` and `k` attributes act as described above, with `k` optional
 
 Starting with version 26 of **OpenMalaria**, variations can be introduced into decay rate: a random variate x is sampled from the log-normal distribution, and t in the above formulas is replaced by t/x.
 
-The attributes `mu` and `sigma` can be specified as part of the decay-function description element. Both take value 0 if not specified. If sigma this is non-zero, x is sampled from the log-normal: `x ~ lnN(mu,sigma²)`.
+As of version 40, one simply specifies the attribute `CV="..."`. (The mean of the log-normal sample is fixed to 1.)
+
+Prior to version 40, the attributes `mu` and `sigma` must be specified. Both take value 0 if not specified (arguably a bug, so be sure to specify `mu` if using heterogeneity). If sigma this is non-zero, x is sampled from the log-normal: `x ~ lnN(mu,sigma²)`.
+
+If these attributes are not specified, there will be no heterogeneity (effectively `x=1`).
