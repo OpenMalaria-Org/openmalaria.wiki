@@ -209,14 +209,14 @@ A drug with a one-compartment PK model can be specified as follows:
   <PD>
     <phenotype>
       <max_killing_rate>3.45</max_killing_rate>
-      <IC50>0.5</IC50>
+    <IC50 mean="0.027"/>
       <slope>5</slope>
     </phenotype>
   </PD>
   <PK>
     <negligible_concentration>0.005</negligible_concentration>
     <half_life>13.078</half_life>
-    <vol_dist>20.8</vol_dist>
+    <vol_dist mean="20.8"/>
   </PK>
 </drug>
 ```
@@ -241,7 +241,7 @@ To model artemether (AR) with the active metabolite DHA, the PK element would ha
     <PK>
       <k>44.15</k>
       <m_exponent>0.0</m_exponent>
-      <vol_dist>15</vol_dist>
+      <vol_dist mean="15"/>
     </PK>
   </drug>
   <drug abbrev="AR">
@@ -255,7 +255,7 @@ To model artemether (AR) with the active metabolite DHA, the PK element would ha
         <rate>11.98</rate> <!-- conversion rate -->
         <molRatio>0.9547587</molRatio> <!-- mol. weight ratio -->
       </conversion>
-      <vol_dist>46.6</vol_dist>
+      <vol_dist mean="46.6" />
     </PK>
   </drug>
 ```
@@ -294,8 +294,8 @@ For example, a two-compartment PK model requires:
     <m_exponent>0.25</m_exponent>
     <vol_dist>173</vol_dist>
     <compartment2>
-      <a12 mean="8.46242774566474" sigma="0"/>
-      <a21 mean="3.3058064516129035" sigma="0"/>
+      <k12 mean="8.46242774566474"/>
+      <k21 mean="3.3058064516129035"/>
     </compartment2>
   </PK>
 </drug>
@@ -306,8 +306,8 @@ while a three-compartment PK model also requires:
 ```xml
 <PK>
   <compartment3>
-    <a13 mean="43.36156351791531" sigma="0"/>
-    <a31 mean="3.8155414012738853" sigma="0"/>
+    <k13 mean="43.36156351791531"/>
+    <k31 mean="3.8155414012738853"/>
   </compartment3>
 </PK>
 ```
@@ -374,27 +374,31 @@ The required PD parameters (for each phenotype) are:
 
 In versions 34 and later of OpenMalaria parameter variability per-human can be added to the following PKPD parameters:
 
-`IC50, k, vol_dist, a12, a21, a13, a31`.
+`IC50, k, vol_dist, k12, k21, k13, k31`.
 
-This is achieved using the `sigma` (_σ_) parameter. if the _sigma_ parameter is > 0, the parameter is sampled per-human from the log-normal distribution: ln N( ln(mean) - σ^2 / 2, σ^2).
-For the parameters `k, a12, a21, a13` and `a31` the syntax is as follows:
+Since version 40, covariance of IC50 for metabolites is possible, and the syntax has been adjusted.
+This newer version is documented here.
 
-```xml
-<k mean="0.053" sigma="0.1"/>
-```
-where, `mean` is the untransformed mean and `sigma` is the standard deviation passed to the log-normal sampler. 
-For the parameters `IC50` and `vol_dist` specification of log-normal sampling requires only the addition of the `sigma` parameter, e.g.
+Variation is achieved via two attributes: `distr="lognormal"` and `CV="..."` (where mean and CV
+are the linear mean and coefficient of variation of the distribution). For example, for `k`:
 
 ```xml
-<IC50="0.2" sigma="0.3"/>
+<k mean="1.2345" CV="6789" distr="lognormal"/>
 ```
 
-To get an equivalent sample for `k` in R:
-```
-mean <- 0.053
-sigma <- 0.1
-mu <- log(mean) - sigma*sigma / 2
-hist(rlnorm(10000, mu, sigma), breaks=300)
+To enable correlation of IC50 values in the conversion model, add the `<IC50_log_correlation>`
+parameter as follows. This accepts a real value between 0 and 1, where 0 implies no correlation
+and 1 implies full correlation (usage of the same z-score). Values between 0 and 1 are possible.
+Correlation is measured on the log-scale, thus for samples `x` and `y`, the correlation is
+`cor(log(x), log(y))`.
+
+```xml
+      <conversion>
+        <metabolite>DHA_AR</metabolite>
+        <rate>11.98</rate> <!-- conversion rate -->
+        <molRatio>0.9547587</molRatio> <!-- mol. weight ratio -->
+        <IC50_log_correlation>0.5</IC50_log_correlation>
+      </conversion>
 ```
 
 ## Drug resistance ##
