@@ -257,7 +257,7 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
     </component>
     <component id="some_PEV">
       <PEV>
-        <decay L="10.0" function="exponential" mu="0" sigma="0.2"/>
+        <decay L="10.0" function="exponential" CV="0.2"/>
         <efficacyB value="10"/>
         <initialEfficacy value="0.512"/>
         <initialEfficacy value="0.64"/>
@@ -548,8 +548,8 @@ The XML description looks like:
 <component id="ITN" name="Extended ITNs">
   <ITN>
     <usage value="0.8"/>
-    <holeRate mean=".9" sigma=".8"/>
-    <ripRate mean=".7" sigma=".8"/>
+    <holeRate mean="0.9" CV="0.95" distr="lognormal"/>
+    <ripRate mean="0.7" CV="0.95" distr="lognormal"/>
     <ripFactor value="0.4"/>
     <initialInsecticide mu="70" sigma="20"/>
     <insecticideDecay L="2.2" function="exponential" mu="-0.32" sigma="0.8"/>
@@ -648,8 +648,8 @@ The XML description from schema 30 may include a "twoStageDeterrency" parameteri
 ```xml
 <component id="LifeNet_propActive1" name="LifeNet on An. fluviatilis classic">
 	<usage value="1.0"/>
-	<holeRate mean="3.25" sigma="0.7"/>
-	<ripRate mean="20" sigma="0.7"/>
+        <holeRate mean="3.25" CV="0.8" distr="lognormal"/>
+        <ripRate mean="20" CV="0.8" distr="lognormal"/>
 	<ripFactor value="1"/>
 	<initialInsecticide mu="8.5" sigma="0.2125"/>
 	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
@@ -690,8 +690,8 @@ The XML description from schema 37 may include a "logit" parameterization of eac
 <component id="LifeNet_logit_propActive1" name="LifeNet on An. fluviatilis logit">
 	<ITN>
 	<usage value="1.0"/>
-	<holeRate mean="3.25" sigma="0.7"/>
-	<ripRate mean="20" sigma="0.7"/>
+        <holeRate mean="3.25" CV="0.8" distr="lognormal"/>
+        <ripRate mean="20" CV="0.8" distr="lognormal"/>
 	<ripFactor value="1"/>
 	<initialInsecticide mu="8.5" sigma="0.2125"/>
 	<insecticideDecay L="2.0" function="exponential" mu="-0.32" sigma="0.8"/>
