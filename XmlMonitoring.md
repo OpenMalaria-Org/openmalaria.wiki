@@ -139,7 +139,7 @@ Added in `schema-40.3`:
 
 | id | measure | second column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
-| 74 | innoculationsPerVector | | vector species | n | Inoculations per vector (same as output 30 but by species). |
+| 79 | innoculationsPerVector | | vector species | n | Inoculations per vector (same as output 30 but by species). |
 
 ## Continuous measures ##
 
