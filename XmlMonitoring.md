@@ -133,6 +133,14 @@ This is calculated as the sum over all steps in the reporting period and over al
 | 77 | expectedSequelae | age group | y | Expected number of sequelae, from those with severe disease. |
 | 78 | expectedSevere | age group | y | Expected number of severe bouts of malaria (see notes above). |
 
+##### EIR per species
+
+Added in `schema-40.3`:
+
+| id | measure | second column | cohort | description |
+|:---|:--------|:--------------|:-------|:------------|
+| 74 | innoculationsPerVector | | vector species | n | Inoculations per vector (same as output 30 but by species). |
+
 ## Continuous measures ##
 
 Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continous output is enabled by adding a sub-element to `continuous`.
