@@ -90,9 +90,6 @@ Linux
 
 **Automated builds are currently broken** (#224). The [pre-built releases](https://github.com/SwissTPH/openmalaria/releases/latest) are compiled for Ubuntu 16.04 and are unlikely to work on other distributions due to linking issues.
 
-
-**There are no automated builds yet for other linux versions than Ubuntu.** This means that if you want to run openMalaria on a different Linux distribution you will probably have to build it yourself (or let the build-scripts do it for you). Normally this is not difficult so long as you have a semi-modern system which provides the needed dependencies.
-
 *   [Build from source](Installation#source)
 *   [CentOS](Installation#centos)
 *   [SciCORE](Installation#scicore) (actually CentOS)
