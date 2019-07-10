@@ -2,6 +2,8 @@
 
 This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linux machine. This has been tested on Ubuntu 12.04, you may have to adapt specific steps (e.g. installing dependencies) depending on your distribution.
 
+For a shorter, more up-to-date guide, [see here](Installation#linux).
+
 ## Dependencies ##
 
 **OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager, so a line like one of the following should suffice:
