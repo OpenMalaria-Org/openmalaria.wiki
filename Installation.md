@@ -97,7 +97,9 @@ Linux
 Source
 ----
 
-Luckily, this is usually quite easy. (A longer guide is [here](https://github.com/SwissTPH/openmalaria/wiki/UnixBuildOpenMalaria) but you probably won't need it. Send an email or open an issue if you get stuck.)
+Luckily, this is usually quite easy.
+
+(A longer guide is [here](https://github.com/SwissTPH/openmalaria/wiki/UnixBuildOpenMalaria) but you probably won't need it. Send an email or open an issue if you get stuck.)
 
 ### Install dependencies
 
