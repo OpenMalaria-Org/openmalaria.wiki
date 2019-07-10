@@ -19,13 +19,6 @@ Platform specific installation instructions:
 
 Windows
 ====
-There are 2 possible installation routes.
-
-1. [Easy Installation](#easy-installation-windows)
-1. [Advanced Installation](#advanced-installation-windows)
-
-Easy Installation (Windows)
-----
 
 If you don't want to install additional libraries on your computer,
 we provide a download which includes all needed library files in one zip-file.
@@ -37,17 +30,6 @@ __Do the following:__
 
 You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
 
-Advanced Installation (Windows)
-----
-
-If you have admin rights and want to install additional libraries on your computer, do the following:
-
-1. Download `openMalaria-windows-no-libs.zip` from the [latest stable version](https://github.com/SwissTPH/openmalaria/releases/latest)
-1. Unpack `openMalaria-windows-no-libs.zip` to your folder where you want to run openMalaria
-1. [Install Dependencies](#install-dependencies-windows)
-
-You can now [test if openMalaria is installed correctly (and at the same time check your version)](#test-and-check-your-version).
-
 > [Troubleshooting](#troubleshooting)
 
 Install Dependencies (Windows)
@@ -55,12 +37,10 @@ Install Dependencies (Windows)
 * [Visual C++ Redistributable](#visual-c++-redistributable)
 * [XSD & xerces-c for using XML Schema](#xsd-windows)
 
-Visual C++ Redistributable
-----
+### Visual C++ Redistributable
 * download it from Microsoft and __be sure to use the x86 (32bit) version__ [here](https://www.microsoft.com/en-US/download/details.aspx?id=48145).
 
-XSD (Windows)
-----
+### XSD (Windows)
 * Install [xsd](http://www.codesynthesis.com/download/xsd/4.0/windows/i686/xsd-4.0.msi) via installer (requires admin rights)
 
 OS X
@@ -108,22 +88,53 @@ You can now [test if openMalaria works (and check your version)](#test-and-check
 Linux
 ====
 
+**Automated builds are currently broken** (#224). The [pre-built releases](https://github.com/SwissTPH/openmalaria/releases/latest) are compiled for Ubuntu 16.04 and are unlikely to work on other distributions due to linking issues.
+
+
 **There are no automated builds yet for other linux versions than Ubuntu.** This means that if you want to run openMalaria on a different Linux distribution you will probably have to build it yourself (or let the build-scripts do it for you). Normally this is not difficult so long as you have a semi-modern system which provides the needed dependencies.
 
-*   [Ubuntu](Installation#ubuntu)
-*   [Build from source](UnixBuildOpenMalaria)
+*   [Build from source](Installation#source)
 *   [CentOS](Installation#centos)
 *   [SciCORE](Installation#scicore) (actually CentOS)
 
-Ubuntu
+Source
 ----
 
-1. [Install dependencies](Installation#install-dependencies-ubuntu)
-1. [Installation of openMalaria](Installation#installation-linux)
+Luckily, this is usually quite easy.
 
-Install dependencies (Ubuntu)
-----
-`sudo apt-get install libxerces-c3.1 xsdcxx zlib1g`
+### Install dependencies
+
+You will need Python 3.x (test: `python3 -V`), a C++ compiler (GCC or Clang), a tool called `xsd` (or `xsdcxx` on Debian), and a few libraries:
+```
+# Debian, Ubuntu etc.
+sudo apt-get install gcc g++ cmake-curses-gui libgsl0-dev libboost-all-dev libxerces-c-dev xsdcxx zlib1g-dev
+
+# Newer Fedora releases; for older ones substitute 'dnf' for 'yum'
+sudo dnf install gcc cmake gsl-devel boost xerces-c-devel xsd
+```
+
+### Get source code
+
+Option 1: download and extract the [latest release](https://github.com/SwissTPH/openmalaria/releases/) (source code, not Linux binary).
+
+Option 2: use git:
+```
+# optional: make a workspace for all OpenMalaria stuff
+mkdir om && cd om
+git clone https://github.com/SwissTPH/openmalaria.git
+cd openmalaria
+```
+
+### Build
+First step is to configure via CMake. We opt for a `Release` build since it makes OpenMalaria a *lot* faster (you can also use `RelWithDevInfo` if you need debug symbols).
+```
+mkdir build && cd build
+cmake -v -DCMAKE_BUILD_TYPE=Release ..
+```
+Now, lets build `openMalaria` and test it:
+```
+make -j8 && ctest -j8
+```
 
 CentOS
 ----
