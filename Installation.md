@@ -125,7 +125,7 @@ cd openmalaria
 ```
 
 ### Build
-First step is to configure via CMake. We opt for a `Release` build since it makes OpenMalaria a *lot* faster (you can also use `RelWithDevInfo` if you need debug symbols).
+First step is to configure via CMake. We opt for a `Release` build since it makes OpenMalaria a *lot* faster (you can also use `RelWithDebInfo` if you need debug symbols).
 ```
 mkdir build && cd build
 cmake -v -DCMAKE_BUILD_TYPE=Release ..
