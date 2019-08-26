@@ -62,6 +62,7 @@
 
 [Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies](http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
 
+[Modelling reactive case detection strategies for interrupting transmission of Plasmodium falciparum malaria](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-019-2893-9)
 
 ### _Vector control_ ###
 
