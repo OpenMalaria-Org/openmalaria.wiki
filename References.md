@@ -80,6 +80,8 @@
 
 [Modelling the implications of stopping vector control for malaria control and elimination.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-017-2051-1)
 
+[Models of effectiveness of interventions against malaria transmitted by Anopheles albimanus](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-019-2899-3)
+
 ### _Simulation of integrated strategies and national programs_ ###
 
 [Malaria intervention scale-up in Africa: effectiveness predictions for health programme planning tools, based on dynamic transmission modelling](http://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1461-9)
