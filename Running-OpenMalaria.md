@@ -8,7 +8,7 @@ Other methods of running **OpenMalaria** can be found [here](SimulationOptions).
 
 ## Running scenarios ##
 
-If you have downloaded a valid **OpenMalaria** binary from the [release page] (https://github.com/SwissTPH/openmalaria/releases/latest) or, for older releases, the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) and want to run simulations then you should copy the following files to a folder on your Windows computer: 
+If you have downloaded a valid **OpenMalaria** binary from the [release page](https://github.com/SwissTPH/openmalaria/releases/latest) or, for older releases, the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) and want to run simulations then you should copy the following files to a folder on your Windows computer: 
 
 ```
 densities.csv
