@@ -89,16 +89,17 @@ and thus the diagnostic test’s output can be modeled as Bernoulli (f(Y)).
 
 ### HRP2 deletions ###
 
-Since [unreleased version], OpenMalaria diagnostics may be affected by HRP2 deletions (PR #248). By default, diagnostics are unaffected by HRP2 deletions; to model this two changes are needed.
+Most rapid diagnostic tests for malaria depend on detection of the HRP2 molecule. Deletions of the HRP2 gene result in parasites becoming undetectable in these tests. Since [unreleased version], OpenMalaria diagnostics may be affected by HRP2 deletions (PR #248). By default, diagnostics are unaffected by HRP2 deletions; to model this:
 
-(1) The diagnostic(s) used for case management and/or MSAT should include `mechanism="HRP2"` as follows. Note that the diagnostic used for monitoring *cannot* be HRP2-dependent.
+(1) The diagnostic(s) used for case management and/or MSAT should include `mechanism="HRP2"` as follows: 
 ```xml
     <diagnostic name="RDT" mechanism="HRP2">
       <stochastic dens_50="50" specificity=".942"/>
     </diagnostic>
 ```
+Note that the diagnostic used for monitoring *cannot* be HRP2-dependent.
 
-(2) A HRP2-deficient allele must be added to the simulation. `samplingMode` may be `initial` or `tracking`; see the section on [drug resistance](DrugResistanceGenotypes) for more information (noting that parasite genetics modeling may be enabled for both 5- and 1-day models, while drug modeling is limited to 1-day models).
+(2) A HRP2-deficient allele must be added to the simulation via a `parasiteGenetics` element. `samplingMode` may be `initial` or `tracking`; see the section on [drug resistance](DrugResistanceGenotypes) for more information (noting that parasite genetics modeling may be enabled for both 5- and 1-day models, while drug modeling is limited to 1-day models).
 ```xml
   <parasiteGenetics samplingMode="tracking">
     <locus name="hrp2">
