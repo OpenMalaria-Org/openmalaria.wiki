@@ -7,6 +7,28 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema 40 release
+====
+
+### Version 40.0
+
+This version includes breaking changes to the XML schema:
+
+- Entomology section: `<availabilityVariance value="0"/>` replaced with `<availability/>`
+- Pharmacology section: `<IC50>0.02</IC50>` replaced with `<IC50 mean="0.02"/>`
+- Pharmacology section: `<vol_dist>300</vol_dist>` replaced with `<vol_dist mean="300"/>`
+- ITN description: `<initialInsecticide mu="70" sigma="20"/>` replaced with `<initialInsecticide mean="70" SD="20" distr="normal"/>`
+- ITN description: `<insecticideDecay L="2.2" function="exponential" mu="-0.32" sigma="0.8"/>` replaced with `<insecticideDecay L="2.2y" function="exponential" CV="0.946826741968"/>`
+- ITN description: `<holeRate mean="0.9" sigma="0.8"/>` replaced with `<holeRate mean="0.9" CV="0.946826741968" distr="lognormal"/>`
+- ITN description: `<ripRate mean="0.7" sigma="0.8"/>` replaced with `<ripRate mean="0.7" CV="0.946826741968" distr="lognormal"/>`
+
+TODO: formula for conversion. Note that CV attribute can be omitted if zero.
+
+- Adjustments to 3-compartment PK/PD model: [#227](https://github.com/SwissTPH/openmalaria/pull/227)
+- Code improvements enabled by C++11: [#228](https://github.com/SwissTPH/openmalaria/pull/228)
+- PK/PD conversion model: allow covariance of IC50 samples [#229](https://github.com/SwissTPH/openmalaria/pull/229)
+- Consistent specification of log-normal samples: [#230](https://github.com/SwissTPH/openmalaria/pull/230)
+
 Schema 39 release
 ====
 
