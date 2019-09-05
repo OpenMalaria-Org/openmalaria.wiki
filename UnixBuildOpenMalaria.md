@@ -4,6 +4,8 @@ This page gives a brief idea of how to compile **OpenMalaria** on a Unix or Linu
 
 For a shorter, more up-to-date guide, [see here](Installation#linux).
 
+For building OpenMalaria for use with clusters (e.g. the University of Basel Scicore cluster) we recommend using a [container](OpenMalariaContainer)
+
 ## Dependencies ##
 
 **OpenMalaria** has the following dependencies. Most of these packages are distributed with your linux distribution and only need to be installed using a package manager, so a line like one of the following should suffice:
