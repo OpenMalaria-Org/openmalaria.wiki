@@ -7,6 +7,17 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema 41 release
+====
+
+TODO: release
+
+- Switch to PCG random number generator: [#242](https://github.com/SwissTPH/openmalaria/pull/242)
+- Update Python scripts to Python 3.x: [#245](https://github.com/SwissTPH/openmalaria/pull/245)
+- Automatic build of schema docs: [#239](https://github.com/SwissTPH/openmalaria/pull/239)
+- More adjustments to build scripts: [#240](https://github.com/SwissTPH/openmalaria/pull/240), [#241](https://github.com/SwissTPH/openmalaria/pull/241), [#243](https://github.com/SwissTPH/openmalaria/pull/243), [#244](https://github.com/SwissTPH/openmalaria/pull/244)
+- Code quality improvements: [#246](https://github.com/SwissTPH/openmalaria/pull/246), [#247](https://github.com/SwissTPH/openmalaria/pull/247)
+
 Schema 40 release
 ====
 
