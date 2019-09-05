@@ -10,6 +10,20 @@ Current development
 Schema 40 release
 ====
 
+### Version 40.3
+
+- Add `innoculationsPerVector` output: [#238](https://github.com/SwissTPH/openmalaria/pull/238)
+
+### Version 40.2
+
+- Adjustments to random number generation support code: [#235](https://github.com/SwissTPH/openmalaria/pull/235)
+- Add `--compress-output` option; remove BOINC code: [#236](https://github.com/SwissTPH/openmalaria/pull/236)
+- Misc. fixes to build and code documentation: [#237](https://github.com/SwissTPH/openmalaria/pull/237)
+
+### Version 40.1
+
+- Fix numerical integration used in PK/PD model: [#234](https://github.com/SwissTPH/openmalaria/pull/234)
+
 ### Version 40.0
 
 This version includes breaking changes to the XML schema; see [schema update guide](https://github.com/SwissTPH/openmalaria/wiki/XmlUpdateScenario#version-40).
