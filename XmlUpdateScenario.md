@@ -4,7 +4,16 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 
 ## Version 40 ##
 
-This version introduced backwards-incompatible changes to the PK/PD parametrisations. Since LSTM have been testing and updating their parametrisations over the same time period, we recommend updating to the more recent version of the pharmacology snippet [not yet published].
+This version introduced backwards-incompatible changes to the PK/PD parametrisations and to specification of normal and log-normal distributions.
+
+Since LSTM have been testing and updating their parametrisations over the same time period, we recommend updating to the more recent version of the pharmacology snippet [not yet published].
+
+The following table gives examples of how XML elements may need to be updated:
+
+| Location | old version | new version | notes |
+|----------|-------------|-------------|-------|
+| Entomology section | `<availabilityVariance value="0"/>` | `<availability/>` | TODO |
+| Pharmacology section | `<IC50>0.02</IC50>` | `<IC50 mean="0.02"/>` | |
 
 # From schema-version 32 on #
 
