@@ -10,7 +10,7 @@ Current development
 Schema 41 release
 ====
 
-TODO: release
+[Downloads](https://github.com/SwissTPH/openmalaria/releases/tag/schema-41.0)
 
 - Enable [modeling of HRP2 deletions](https://github.com/SwissTPH/openmalaria/wiki/Diagnostics#hrp2-deletions): [#248](https://github.com/SwissTPH/openmalaria/pull/248)
 - Switch to PCG random number generator: [#242](https://github.com/SwissTPH/openmalaria/pull/242)
