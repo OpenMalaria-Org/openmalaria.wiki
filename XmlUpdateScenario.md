@@ -13,15 +13,20 @@ The following table gives examples of how XML elements may need to be updated. I
 | Location | old version | new version | notes |
 |----------|-------------|-------------|-------|
 | Entomology | `<availabilityVariance value="0"/>` | `<availability/>` | Special case: `mean` is not used. In this example there is no variance. |
-| Pharmacology / PD | `<IC50>0.02</IC50>` | `<IC50 mean="0.02"/>` | |
-| Pharmacology / PD | `<vol_dist>300</vol_dist>` | `<vol_dist mean="300"/>` | |
 | ITN description | `<initialInsecticide mu="70" sigma="20"/>` | `<initialInsecticide mean="70" SD="20" distr="normal"/>` | |
 | ITN description | `<insecticideDecay L="2.2" function="exponential" mu="-0.32" sigma="0.8"/>` | `<insecticideDecay L="2.2y" function="exponential" CV="0.946826741968"/>` | |
 | ITN description | `<holeRate mean="0.9" sigma="0.8"/>` | `<holeRate mean="0.9" CV="0.946826741968" distr="lognormal"/>` | |
 | ITN description | `<ripRate mean="0.7" sigma="0.8"/>` | `<ripRate mean="0.7" CV="0.946826741968" distr="lognormal"/>` | |
+| Pharmacology / PD | `<IC50>0.02</IC50>` | `<IC50 mean="0.02"/>` | |
+| Pharmacology / PD | `<vol_dist>300</vol_dist>` | `<vol_dist mean="300"/>` | |
 | Pharmacology / PK | `<k mean="0.1" cv="1" distr="lnorm"/>` | `<k mean="0.1" CV="1" distr="lognormal"/>` | |
 | Vivax | `<firstRelease mu="4.5294379" sigma="0.956" latentRelapseDays="10"/>` | `<firstReleaseDays mean="14.6" CV="1.22" distr="lognormal" latentRelapse="10"/>` | |
-| Vivax | `<bloodStageLengthDays weibullScale="115.0582" weibullShape="2.331"/>` | `<bloodStageLengthDays scale="115.0582" shape="2.331" distr="weibull"/> | |
+| Vivax | `<bloodStageLengthDays weibullScale="115.0582" weibullShape="2.331"/>` | `<bloodStageLengthDays scale="115.0582" shape="2.331" distr="weibull"/>` | |
+
+Note that log-normals are now parametrised via `CV` (coefficient of variance), not `sigma`. To convert:
+
+`sigma = sqrt(log(1 + CV*CV))` 
+`CV = sqrt(exp(sigma*sigma) - 1)`
 
 # From schema-version 32 on #
 
