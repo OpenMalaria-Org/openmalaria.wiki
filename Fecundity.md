@@ -27,7 +27,7 @@ holeScalingFactor:
 interactionFactor: holeFactor + insecticideFactor + interactionFactor must not be greater than 1, and is expected to be at least 0. A negative value is not necessarily invalid, but allows nets to increase transmission.
 
 Schema documentation:
-https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#elt-fecundityReduction
+https://swisstph.github.io/openmalaria/schema-latest.html#elt-fecundityReduction
 → scenario → interventions → human → component → ITN → anophelesParams → fecundityReduction
 
 # ITN, logit specification #
@@ -42,7 +42,7 @@ holeFactor: Coefficient of log(total holed surface area (in cm2) +1) in a genera
 interactionFactor: Coefficient of the interaction term of log(total holed surface area (in cm2) +1) with log(insecticide content+1) in a generalized linear model with logit link function.
 
 Schema documentation:
-https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#elt-fecundityReductionLogit
+https://swisstph.github.io/openmalaria/schema-latest.html#elt-fecundityReductionLogit
 → scenario → interventions → human → component → ITN → anophelesParams → fecundityReductionLogit
 
 
@@ -57,7 +57,7 @@ insecticideFactor: Value expected to be at least 0. Negative values are not nece
 insecticideScalingFactor:
 
 Schema documentation:
-https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#-fecundity-reduction-1
+https://swisstph.github.io/openmalaria/schema-latest.html#elt-fecundityReduction-2
 → scenario → interventions → human → component → IRS → anophelesParams → fecundityReduction
 
 # GVI #
@@ -67,7 +67,7 @@ Effect of intervention on fertility mosquitoes after successfully feeding on a h
 Fertility is multiplied by 1 - (fecundityReduction * decay).
 
 Schema documentation:
-https://github.com/SwissTPH/openmalaria/wiki/schema-38-intervs#-fecundity-reduction-effect
+https://swisstph.github.io/openmalaria/schema-latest.html#elt-fecundityReduction-3
 → scenario → interventions → human → component → GVI → anophelesParams → fecundityReduction
 
 
@@ -77,7 +77,7 @@ This functionality also allows the modeling of reduced fecundity after biting ho
 From Schema 38 onward, it is possible to simulate such differential fecundity of mosquitoes depending on the blood-host. This can be specified for each non-human host with the element 'hostFecundityFactor', which is a multiplicative factor for the number of fertile eggs laid by a mosquito after biting this type of host, relative to an unprotected human.
 
 Schema documentation:
-https://github.com/SwissTPH/openmalaria/wiki/schema-38#elt-hostFecundityFactor
+https://swisstph.github.io/openmalaria/schema-latest.html#elt-hostFecundityFactor
 → scenario → entomology → vector → anopheles → nonHumanHosts → hostFecundityFactor
 <hostFecundityFactor
     value=double

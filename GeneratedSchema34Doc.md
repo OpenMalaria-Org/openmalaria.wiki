@@ -1,1 +1,0 @@
-This page has moved to [schema-34](schema-34).
