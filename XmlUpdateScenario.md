@@ -23,7 +23,7 @@ The following table gives examples of how XML elements may need to be updated. I
 | Vivax | `<firstRelease mu="4.5294379" sigma="0.956" latentRelapseDays="10"/>` | `<firstReleaseDays mean="14.6" CV="1.22" distr="lognormal" latentRelapse="10"/>` | |
 | Vivax | `<bloodStageLengthDays weibullScale="115.0582" weibullShape="2.331"/>` | `<bloodStageLengthDays scale="115.0582" shape="2.331" distr="weibull"/>` | |
 
-Note that log-normals are now parametrised via `CV` (coefficient of variance), not `sigma`. To convert:
+Note that log-normals are now parametrised via `CV` (coefficient of variance, linear space), not `sigma` (log-space standard deviation). To convert:
 
 `sigma = sqrt(log(1 + CV*CV))` 
 `CV = sqrt(exp(sigma*sigma) - 1)`
