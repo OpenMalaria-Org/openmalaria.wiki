@@ -1,3 +1,11 @@
+# Recent versions #
+
+In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
+
+## Version 40 ##
+
+This version introduced backwards-incompatible changes to the PK/PD parametrisations. Since LSTM have been testing and updating their parametrisations over the same time period, we recommend updating to the more recent version of the pharmacology snippet [not yet published].
+
 # From schema-version 32 on #
 
 Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
