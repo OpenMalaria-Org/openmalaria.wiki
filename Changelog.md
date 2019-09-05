@@ -17,17 +17,15 @@ Schema 39 release
 
 ### Version 39.1
 
-[#215](https://github.com/SwissTPH/openmalaria/pull/215): Allow IC50 to be sampled per infection
+- [#215](https://github.com/SwissTPH/openmalaria/pull/215): Allow IC50 to be sampled per infection
 
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/212): Update version number
+### Version 39.0
 
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
-
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/208): Update to C++11
-
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/202): Fix reading the checkpoint time as a command line option
-
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/199): Name cleanup
+- [#212](https://github.com/SwissTPH/openmalaria/pull/212): Update version number
+- [#211](https://github.com/SwissTPH/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
+- [#208](https://github.com/SwissTPH/openmalaria/pull/208): Update to C++11
+- [#202](https://github.com/SwissTPH/openmalaria/pull/202): Fix reading the checkpoint time as a command line option
+- [#199](https://github.com/SwissTPH/openmalaria/pull/199): Name cleanup
 
 
 Schema 38 release
