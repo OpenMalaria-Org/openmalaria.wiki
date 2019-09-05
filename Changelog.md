@@ -10,6 +10,15 @@ Current development
 Schema 39 release
 ====
 
+### Versions 39.1.1 - 39.1.4
+
+- Guard against `log(0)` from monitoring system: [#216](https://github.com/SwissTPH/openmalaria/pull/216)
+- Tweak automated builds: [#217](https://github.com/SwissTPH/openmalaria/pull/217), [#218](https://github.com/SwissTPH/openmalaria/pull/218), [#221](https://github.com/SwissTPH/openmalaria/pull/221), [#222](https://github.com/SwissTPH/openmalaria/pull/222), [#223](https://github.com/SwissTPH/openmalaria/pull/223)
+
+### Version 39.1
+
+[#215](https://github.com/SwissTPH/openmalaria/pull/215): Allow IC50 to be sampled per infection
+
 [Pull request](https://github.com/SwissTPH/openmalaria/pull/212): Update version number
 
 [Pull request](https://github.com/SwissTPH/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
