@@ -62,6 +62,8 @@
 
 [Report from the WHO expert review group on mass drug administration: background paper on MDA modelling](http://www.who.int/entity/malaria/mpac/mpac-sept2015-consensus-modelling-mda.pdf)
 
+[Role of mass drug administration in elimination of Plasmodium falciparum malaria: a consensus modelling study](https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(17)30220-6/fulltext)
+
 [Assessing the impact of next-generation rapid diagnostic tests on Plasmodium falciparum malaria elimination strategies](http://www.nature.com/nature/journal/v528/n7580_supp_custom/full/nature16040.html)
 
 [Modelling reactive case detection strategies for interrupting transmission of Plasmodium falciparum malaria](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-019-2893-9)
@@ -106,6 +108,6 @@
 
 [Seasonally Dependent Relationships between Indicators of Malaria Transmission and Disease Provided by Mathematical Model Simulations](http://www.ploscompbiol.org/article/info%3Adoi%2F10.1371%2Fjournal.pcbi.1003812)
 
-[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)(
+[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
 
 [Incidence and admission rates for severe malaria and their impact on mortality in Africa.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1650-6)
