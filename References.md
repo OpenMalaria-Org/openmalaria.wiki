@@ -48,6 +48,8 @@
 
 [The public health impact and cost-effectiveness of malaria vaccine RTS,S/AS01: a systematic comparison of predictions and four mathematical models.](http://www.sciencedirect.com/science/article/pii/S0140673615007254)  
 
+[Country specific predictions of the cost-effectiveness of malaria vaccine RTS,S/AS01 in endemic Africa.](https://www.sciencedirect.com/science/article/pii/S0264410X16311033)
+
 ### _Case management and other drug-based interventions_ ###
 
 [Modelling the Epidemiological Impact of Intermittent Preventive Treatment against Malaria in Infants](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0002661)
@@ -98,12 +100,12 @@
 
 
 
-### _Transmission estimation_ ###
+### _Transmission and burden of Disease estimation_ ###
 
 [Estimating malaria transmission through mathematical models](http://www.sciencedirect.com/science/article/pii/S1471492213001359)
 
 [Seasonally Dependent Relationships between Indicators of Malaria Transmission and Disease Provided by Mathematical Model Simulations](http://www.ploscompbiol.org/article/info%3Adoi%2F10.1371%2Fjournal.pcbi.1003812)
 
-[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)
+[Distribution of malaria exposure in endemic countries in Africa considering country levels of effective Treatment.](http://www.malariajournal.com/content/14/1/384)(
 
-
+[Incidence and admission rates for severe malaria and their impact on mortality in Africa.](https://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1650-6)
