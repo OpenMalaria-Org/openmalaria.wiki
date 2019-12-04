@@ -1,4 +1,4 @@
-There are several methods of using **OpenMalaria**, aside from the stand-alone program described in [Running OpenMalaria](Running OpenMalaria).   
+There are several methods of using **OpenMalaria**, aside from the stand-alone program described in [Running OpenMalaria](SetupOverview).   
 
 ## Interfaces to databases of **OpenMalaria** simulation results  
 
