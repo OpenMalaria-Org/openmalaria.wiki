@@ -1,5 +1,4 @@
 ### [Introduction](Home) 
-- [Terminology / Glossary / Index](Terminology)
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
@@ -59,3 +58,5 @@
 ### [How to apply OpenMalaria to field sites](Instructions) ###
 
 ### [Publications on OpenMalaria](References) ###
+
+### [Terminology / Glossary / Index](Terminology)
