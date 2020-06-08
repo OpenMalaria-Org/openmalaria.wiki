@@ -32,7 +32,9 @@ chmod +x ./build.sh
 ```
 This script is relatively straightforward: it will clone the latest version of this repository, configure the build system with cmake, compile OpenMalaria, and create a tarball with all the files that you need.
 
-The release folder contains:
+# Running your first scenario
+
+The release folder should contain the following files, plus additional library files depending on your distribution.
 ```
 $>ls openMalaria-41.0/
 autoRegressionParameters.csv  openMalaria               run-example-scenario.sh
@@ -40,9 +42,8 @@ densities.csv                 README.md                 scenario_41.xsd
 example_scenario.xml          run-example-scenario.bat
 ```
 
-# Running your first scenario
+You can try to run the example_scenario.xml provided right away:
 
-The release folder contains an example scemario that you can try to run right way:
 **Linux / Mac Windows (Cygwin / MobaXTerm) releases**:
 ```
 ./openMalaria -s example_scenario.xml
