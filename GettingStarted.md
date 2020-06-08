@@ -8,7 +8,7 @@ For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refe
 
 ### Compile for Mac, Linux and Windows (Cygwin / MobaXTerm) ####
 
-**Note for Windows users:** if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html)MobaXTerm terminal, or a Cygwin shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
+**Note for Windows users:** if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) terminal, or a Cygwin shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
 
 First, install the required dependencies, e.g.:
 ```
