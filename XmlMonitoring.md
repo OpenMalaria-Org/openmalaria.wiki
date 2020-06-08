@@ -16,7 +16,7 @@ The "second column" column indicates the meaning of the contents of the second c
 
 ### <a name="0-29"/> Measures 0 - 29
 
-| id | measure | second column | cohort | description |
+| id | measure | third column | cohort | description |
 |:---|:--------|:--------------|:-------|:------------|
 |  0 | nHost  | age group | y | Total number of humans. **Note**: when using the `IPTI_SP_MODEL` option, humans not at risk of a further episode due to having had a recent episode within the health-system-memory period are subtracted from this and several other outputs (only applies to the `IPTI_SP_MODEL`). |
 |  1 | nInfect  | age group | y | The number of human hosts with an infection (patent or not) on the reporting timestep  |
