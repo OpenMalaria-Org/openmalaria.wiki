@@ -2,13 +2,11 @@
 
 You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
 
-## Compile from source ##
-
-### Windows ###
+### Compile for Windows ###
 
 For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refer to: https://github.com/SwissTPH/openmalaria/wiki/WindowsBuildOpenMalaria
 
-### Mac, Linux and Windows (Cygwin / MobaXTerm) ####
+### Compile for Mac, Linux and Windows (Cygwin / MobaXTerm) ####
 
 **Note for Windows users:** if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html)MobaXTerm terminal, or a Cygwin shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
 
