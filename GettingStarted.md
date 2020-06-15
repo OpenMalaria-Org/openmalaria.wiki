@@ -8,7 +8,9 @@ For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refe
 
 ### Compile for Mac, Linux and Windows (Cygwin / MobaXTerm) ####
 
-**Note for Windows users:** if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) terminal, or a Cygwin shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
+**Note for Windows users:**
+* if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) terminal, or a [Cygwin](https://cygwin.com/) shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
+* **Be sure to set a permanent home folder in the settings and restart MobaXTerm.** By default, the local terminal operates in a temporary folder and everything with will deleted when you close it. 
 
 First, install the required dependencies, e.g.:
 ```
@@ -22,13 +24,14 @@ brew install git boost coreutils cmake gcc gsl xerces-c xsd
 apt-get install zlib-devel make python2 git cmake libboost-devel libgsl-devel xsd libxerces-c-devel
 ```
 
-Then run the following [script](https://raw.githubusercontent.com/SwissTPH/openmalaria/develop/build.sh).
+Now clone the OpenMalaria git repository, and run the build script with the `-r` flag.
 ```
-wget https://raw.githubusercontent.com/SwissTPH/openmalaria/develop/build.sh
-chmod +x ./build.sh
-./build.sh
+git clone https://github.com/SwissTPH/openmalaria.git
+cd openmalaria && ./build.sh -r
 ```
-This script is relatively straightforward: it will clone the latest version of this repository, configure the build system with cmake, compile OpenMalaria, and create a tarball with all the files that you need.
+The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need.
+
+Your are now free to move and extract the tarball to any other directory on your system.
 
 # Running your first scenario
 
@@ -41,13 +44,6 @@ example_scenario.xml          run-example-scenario.bat
 ```
 
 You can try to run the example_scenario.xml provided right away:
-
-**Linux / Mac Windows (Cygwin / MobaXTerm) releases**:
 ```
 ./openMalaria -s example_scenario.xml
-```
-
-**Windows releases**:
-```
-openMalaria.exe -s example_scenario.xml
 ```
