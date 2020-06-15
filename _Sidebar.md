@@ -1,5 +1,5 @@
 ### [Introduction](Home) 
-- [Quick Start](GettingStarted)
+- [Beginner Guide](BeginnerGuide)
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
