@@ -13,7 +13,7 @@ The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org
 
 # Getting Started #
 
-[**Quick Start**](GettingStarted) - An easy guide to downloading and installing OpenMalaria, and running your first scenario.
+There is a [**Beginner Guide**](BeginnerGuide) to help you downloading and installing, and running OpenMalaria.
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
