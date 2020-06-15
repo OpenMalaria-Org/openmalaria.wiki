@@ -22,11 +22,11 @@ Selected publications can be found [here](References).
 Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are:
 * [Key Attributes](docs/1.-Intro-to-OpenMalaria_1day_key-attributes.pptx)
 * [Drug Interventions](docs/2.-Intro-to-OpenMalaria_1day_drug-interventions.pptx)
-* [Vector Interventions](docs/3.-Intro-to-OpenMalaria_1day_vector-interventions.pptx).
+* [Vector Interventions](docs/3.-Intro-to-OpenMalaria_1day_vector-interventions.pptx)
 
 ## Team ##
 
-The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx)
+The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 ## Offline Documentation ##
 
