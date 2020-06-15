@@ -1,5 +1,7 @@
 This guide is organized as follows:
 * [Recommandations](BeginnerGuide#Recommendations)
+* [Recommandations](BeginnerGuide#Install OpenMalaria)
+
 
 # Recommendations #
 
