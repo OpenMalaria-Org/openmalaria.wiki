@@ -217,3 +217,5 @@ Printed help; exiting...
 # Going forward
 
 From now on, learn how to design your own simulations by reading the [Scenario Design](ScenarioDesign) page.
+
+To understand and control the output of the simulation, refer to the [OutputFiles](OutputFiles) page. 
