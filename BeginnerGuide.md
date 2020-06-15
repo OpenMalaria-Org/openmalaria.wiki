@@ -2,17 +2,23 @@
 
 You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
 
-### Compile for Windows ###
+#### Requirements ####
+
+**Mac OS:** If you haven't installed Homebrew yet, you can do so with the following command: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
+
+**Windows:** A terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Be sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything with will deleted when you close it. 
+
+A good (free and open source) editor for text and code is [Atom](https://atom.io/).
+
+You need to know the basics of using a terminal (`cd`, `ls`, executing a program).
+
+#### Compile for Windows ####
 
 For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refer to: https://github.com/SwissTPH/openmalaria/wiki/WindowsBuildOpenMalaria
 
-### Compile for Mac, Linux and Windows (Cygwin / MobaXTerm) ####
+#### Compile for Mac, Linux or Windows (using Cygwin / MobaXTerm) ####
 
-**Note for Windows users:**
-* if you are using a local [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) terminal, or a [Cygwin](https://cygwin.com/) shell directly, then the following commands will work just as they do in Linux. If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all.
-* **Be sure to set a permanent home folder in the settings and restart MobaXTerm.** By default, the local terminal operates in a temporary folder and everything with will deleted when you close it. 
-
-First, install the required dependencies, e.g.:
+First, install the required dependencies:
 ```
 # Ubuntu (**requires admin privileges**):
 sudo apt-get install git cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx
@@ -24,18 +30,18 @@ brew install git boost coreutils cmake gcc gsl xerces-c xsd
 apt-get install zlib-devel make python2 git cmake libboost-devel libgsl-devel xsd libxerces-c-devel
 ```
 
-Now clone the OpenMalaria git repository, and run the build script with the `-r` flag.
+Now clone the OpenMalaria git repository, and run the `build.sh` script with the `-r` flag.
 ```
 git clone https://github.com/SwissTPH/openmalaria.git
 cd openmalaria && ./build.sh -r
 ```
-The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need.
+The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need. More detailed instructions can be found in the [Advanced Unix guide](UnixBuildOpenMalaria).
 
-Your are now free to move and extract the tarball to any other directory on your system.
+Your are now free to move and extract the compressed archive (openMalaria-41.0.tar.gz on Linux or openMalaria-41.0.zip in Windows) to any other directory on your system.
 
-### Check your installation
+#### Check your installation ####
 
-The release folder (where the **openMalaria** executable file is located) should contain the following files, plus additional library files depending on your distribution:
+The release folder that you have obtained by following the previous instruction (where the **openMalaria** executable file is located) should contain the following files, plus additional library files depending on your distribution:
 ```
 $> ls openMalaria-41.0/
 autoRegressionParameters.csv  openMalaria               run-example-scenario.sh
@@ -73,7 +79,7 @@ If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. 
 
-### Run your first scenario
+### Run your first scenario ###
 
 An example scenario is provided in the release folder. You can try to run the example_scenario.xml right away:
 ```
@@ -88,43 +94,35 @@ Once the simulation is complete, you will see two new files: `output.txt` and `c
 
 Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML) (an example input file is [here](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml)).
 
-## OpenMalaria Versions and Schema ##
+#### OpenMalaria Versions and Schema ####
 
 OpenMalaria's scenarios are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version (as of recently running OpenMalaria with the --version command-line option will print the current schema version together with the oldest version which would potentially be compatible). In any case, the schema document relevant to the current scenario (e.g. scenario_23.xsd) must be present, usually in the working directory, when running a scenario.
 
 Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) are needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the SchemaTranslator tool.
 
-## Running scenarios ##
+### Running scenarios via command-line ###
 
-Before running **OpenMalaria** one or more [scenario .XML](ScenarioDesign) files must also be present describing the required simulations. (New installations can be tested using pre-defined test simulations, downloaded with the binary).  There are several ways of running individual and batches of scenarios:
+Before running **OpenMalaria** one or more [scenario.xml](ScenarioDesign) files must also be present describing the required simulations. An example scenario is provided in the release folder. 
 
-#### (double) click on `openMalaria[.exe]` ####  
-This is not recommended since:
-  * If errors occur, you can't see the error messages can't do any more than guess at the problem
-  * The input scenario description file must always be named `scenario.xml` 
-  * Output always goes to the same file (output.txt or output.txt.gz) and if this file already exists OpenMalaria won't run.
+To run OpenMalaria from a terminal on Linux or Mac,
 
-#### Command line ####
-
-The above commands are relevant for the command-lines too (). On Windows this is usually not a convenient option, but on Unix is often the easiest way of doing things. To run OpenMalaria from a terminal on Linux or Mac,
-
-  * Open a terminal (xterm, konsole, iterm, MobaXTerm, etc.)
+  * Open a terminal
   * `cd` to a directory containing the scenario file, `.xsd` file, and auxiliary files (`densities.csv`, etc)
-  * Check there is no existing `output.txt`/`output.txt.gz` or `ctsout.txt` file
+  * Check that there is no existing `output.txt`/`output.txt.gz` or `ctsout.txt` file
   * Run `./openMalaria --scenario MyScenario.xml` (or with another path)
 
-#### Script files ####
+### Running scenarios via script files ###
 
-**OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt.  This makes it easier to run multiple simulations.
+**OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt.  This makes it easier to run multiple simulations, with multiple scenarios.xml files.
 
-On Windows, create a text file called `runOpenMalaria.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`), and add the following contents (using Notepad or a [better text editor](UtilsWindows)):
+For Windows, there is an example script called `run-example-scenario.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`):
 ```
 del output.txt
 openMalaria.exe --scenario scenario.xml
 pause
 ```
 
-On Linux, the following might work (although running from a command-line as below might be easier). Create a file called `runOpenMalaria.sh` (name isn't important), change the properties to make it executable, and add the following content:
+For Unix / Linux / Cygwin / MobaXTerm, there is an example script called `run-example-scenario.sh`:
 ```
 #!/bin/sh
 rm -f output.txt
@@ -141,17 +139,11 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 | rm | del | Delete a file |
 | read | pause | Something to wait for user input |
 
-Scripts can be edited by a text editor.  We recommend the following utilities:
+Scripts can be edited with a simple text/code editor. Make sure the text file is executable by using the command `chmod +x script-file.sh`.
 
-  * Various text editors and archive Tools for [Windows](UtilsWindows)
-  * MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
+We recommend the following utilities:
   * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
   * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
-
-#### Methods of running **OpenMalaria** for advanced users ####
-
-  * By renaming scenarioX.xml, placing in the `test` dir, and using [run.py](BuildSystem#running-the-tests) (sometimes useful, such as when forcing checkpointing or using GDB)
-  * [OpenMalariaTools](openmalariaTools) (this tool needs updating manually, and is no longer being supported)
 
 ### Command line options of **OpenMalaria** ###
 
