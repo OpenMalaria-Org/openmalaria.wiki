@@ -79,7 +79,7 @@ If it doesn't, see [Troubleshooting](Installation#troubleshooting).
 
 If it does, congratulations! You have successfully installed OpenMalaria. 
 
-### Run your first scenario ###
+#### Run your first scenario ####
 
 An example scenario is provided in the release folder. You can try to run the example_scenario.xml right away:
 ```
