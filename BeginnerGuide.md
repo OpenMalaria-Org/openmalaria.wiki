@@ -1,7 +1,8 @@
 This guide is organized as follows:
 * [Recommandations](BeginnerGuide#Recommendations)
-* [Recommandations](BeginnerGuide#Install OpenMalaria)
-
+* [Install OpenMalaria](BeginnerGuide#Install-OpenMalaria)
+* [Running OpenMalaria](BeginnerGuide#Running-OpenMalaria)
+* [Going Forward](BeginnerGuide#Going-Forward)
 
 # Recommendations #
 
@@ -14,7 +15,7 @@ A good (free and open source) editor for text and code is [Atom](https://atom.io
 You need to know the basics of using a terminal (`cd`, `ls`, executing a program, etc).
 
 
-# Install OpenMalaria #
+# Installing OpenMalaria #
 
 You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
 
