@@ -7,18 +7,22 @@ Welcome to the **OpenMalaria** wiki on GitHub.
 
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
+# Code #
+
+The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html). To run this program a configuration file written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML) is also needed.
+
 # Getting Started #
 
 [**Quick Start**](GettingStarted) - An easy guide to downloading and installing OpenMalaria, and running your first scenario.
-
-
-### Additional information ###
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
 Selected publications can be found [here](References).
 
-Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are: [Key Attributes](docs/1.-Intro-to-OpenMalaria_1day_key-attributes.pptx), [Drug Interventions](docs/2.-Intro-to-OpenMalaria_1day_drug-interventions.pptx), [Vector Interventions](docs/3.-Intro-to-OpenMalaria_1day_vector-interventions.pptx).
+Three introductory PowerPoint presentations providing an idea of some of the capabilities of **OpenMalaria** are:
+* [Key Attributes](docs/1.-Intro-to-OpenMalaria_1day_key-attributes.pptx)
+* [Drug Interventions](docs/2.-Intro-to-OpenMalaria_1day_drug-interventions.pptx)
+* [Vector Interventions](docs/3.-Intro-to-OpenMalaria_1day_vector-interventions.pptx).
 
 ## Team ##
 
@@ -32,11 +36,7 @@ In case you wish to have access to the documentation on this wiki without an int
 
 If you want to be able to change wiki pages with git you need to clone the wiki via `git clone git@github.com:SwissTPH/openmalaria.wiki.git` and provide an SSH-key in your user options.
 
-[Applications of OpenMalaria](Applications)
-
 [Advanced Installation Guide](Installation)
-
-[Download OpenMalaria](https://github.com/SwissTPH/openmalaria/releases/latest)
 
 [Detailed Instructions for Running OpenMalaria](Running-OpenMalaria)
 
@@ -51,12 +51,9 @@ The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for
 ### Prediction of epidemiological impacts of interventions ###
 
 Prediction of epidemiological impacts of interventions is used to:
-
   * analyze novel interventions to inform the development of target product profiles
-
   * analyze the effects of different deployment strategies for existing interventions
-
-  * analysis the potential effects for new interventions or [planned malaria control programs] (http://www3.nd.edu/~swarm06/SwarmFest2014/Stuckey_SwarmFest_2014.pdf).
+  * analysis the potential effects for new interventions or [planned malaria control programs](http://www3.nd.edu/~swarm06/SwarmFest2014/Stuckey_SwarmFest_2014.pdf).
 
 ### Economic (cost-effectiveness) analyses ###
 
