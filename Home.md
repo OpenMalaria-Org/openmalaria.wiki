@@ -40,11 +40,9 @@ If you want to be able to change wiki pages with git you need to clone the wiki 
 
 [Detailed Instructions for Running OpenMalaria](Running-OpenMalaria)
 
-**OpenMalaria** is used by malariacontrol.net (http://www.malariacontrol.net/) which is a platform for comparing, fitting, and evaluating different malaria models, to ensure that the models reproduce patterns of infection and disease observed in the field in malaria-endemic areas.
+## Applications of **OpenMalaria** ##
 
 The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for simulating the impact of interventions acting on humans(for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
-
-## Applications of **OpenMalaria** ##
 
 ### Simulation of current malariological situations ###
 
