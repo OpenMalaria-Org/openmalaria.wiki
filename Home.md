@@ -7,13 +7,17 @@ Welcome to the **OpenMalaria** wiki on GitHub.
 
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
-# Code #
+## Code ##
 
 The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html). To run this program a configuration file written in [Extensible Markup Language (XML)](http://en.wikipedia.org/wiki/XML) is also needed.
 
+## Team ##
+
+The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
+
 # Getting Started #
 
-There is a [**Beginner Guide**](BeginnerGuide) to help you downloading and installing, and running OpenMalaria.
+There is a [**Beginner Guide**](BeginnerGuide) to help you downloading, installing, and running OpenMalaria.
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
@@ -23,10 +27,6 @@ Three introductory PowerPoint presentations providing an idea of some of the cap
 * [Key Attributes](docs/1.-Intro-to-OpenMalaria_1day_key-attributes.pptx)
 * [Drug Interventions](docs/2.-Intro-to-OpenMalaria_1day_drug-interventions.pptx)
 * [Vector Interventions](docs/3.-Intro-to-OpenMalaria_1day_vector-interventions.pptx)
-
-## Team ##
-
-The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 ## Offline Documentation ##
 
@@ -40,26 +40,26 @@ If you want to be able to change wiki pages with git you need to clone the wiki 
 
 [Detailed Instructions for Running OpenMalaria](Running-OpenMalaria)
 
-## Applications of **OpenMalaria** ##
+# Applications of **OpenMalaria** #
 
 The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for simulating the impact of interventions acting on humans(for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
 
-### Simulation of current malariological situations ###
+## Simulation of current malariological situations ##
 
 **OpenMalaria** provides a way of relating different malaria indicators, such as prevalence, inoculation rates, clinical incidence, and mortality. Simulations of _status quo_ malaria situations can be used to estimate parameters that have not been measured from field data.  For instance, models can be used to predict mortality rates from entomological data. Such simulations are also useful for validating the relationships in models, and for improving their calibration to data.
 
-### Prediction of epidemiological impacts of interventions ###
+## Prediction of epidemiological impacts of interventions ##
 
 Prediction of epidemiological impacts of interventions is used to:
   * analyze novel interventions to inform the development of target product profiles
   * analyze the effects of different deployment strategies for existing interventions
   * analysis the potential effects for new interventions or [planned malaria control programs](http://www3.nd.edu/~swarm06/SwarmFest2014/Stuckey_SwarmFest_2014.pdf).
 
-### Economic (cost-effectiveness) analyses ###
+## Economic (cost-effectiveness) analyses ##
 
 The outputs from predictive simulations can be linked to cost data from endemic countries to analyze the economics of malaria interventions.
 
-### Uncertainty analysis ###
+## Uncertainty analysis ##
 
 The value of a point estimate is greatly enhanced when the variability associated with that point estimate is also available. The project analyzes different components of uncertainty associated with sets of model predictions, considering stochastic uncertainty, parameter uncertainty, and model uncertainty.
 
