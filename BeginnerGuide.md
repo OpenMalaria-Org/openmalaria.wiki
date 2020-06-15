@@ -1,10 +1,10 @@
 This guide is organized as follows:
-* [Recommandations](BeginnerGuide#Recommendations)
+* [Recommanded Softwares](BeginnerGuide#Recommended-Softwares)
 * [Install OpenMalaria](BeginnerGuide#Install-OpenMalaria)
 * [Running OpenMalaria](BeginnerGuide#Running-OpenMalaria)
 * [Going Forward](BeginnerGuide#Going-Forward)
 
-# Recommendations #
+# Recommended-Softwares #
 
 A good (free and open source) editor for text and code is [Atom](https://atom.io/).
 
