@@ -10,10 +10,12 @@ A good (free and open source) editor for text and code is [Atom](https://atom.io
 
 You need to know the basics of using a terminal (`cd`, `ls`, executing a program, etc).
 
-**Mac OS:** If you haven't installed the [Homebrew](https://brew.sh/) package manager yet, you can do so with the following command: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
+**Mac OS:** If you haven't installed the [Homebrew](https://brew.sh/) package manager yet, you can do so with the following command:
+
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
 
 **Windows:**
-* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make you must set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it. 
+* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it. 
 * Install [7zip](https://www.7-zip.org/) to compress  uncompress zip files
 
 # Installing OpenMalaria #
