@@ -36,10 +36,6 @@ In case you wish to have access to the documentation on this wiki without an int
 
 If you want to be able to change wiki pages with git you need to clone the wiki via `git clone git@github.com:SwissTPH/openmalaria.wiki.git` and provide an SSH-key in your user options.
 
-[Advanced Installation Guide](Installation)
-
-[Detailed Instructions for Running OpenMalaria](Running-OpenMalaria)
-
 # Applications of **OpenMalaria** #
 
 The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for simulating the impact of interventions acting on humans(for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
