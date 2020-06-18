@@ -3,7 +3,7 @@
 Welcome to the **OpenMalaria** wiki on GitHub.
 
 **OpenMalaria** is an open source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  It is based on microsimulations of _Plasmodium falciparum_ malaria in humans, originally developed for simulating malaria vaccines and described
-[here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations.  **OpenMalaria** is now meant to be run as stand-alone program.
+[here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations. **OpenMalaria** is now meant to be run as stand-alone program.
 
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
@@ -17,9 +17,9 @@ The **OpenMalaria** development team includes staff of the [Swiss Tropical and P
 
 # Getting Started #
 
-**Disclaimer:** the recommended way to use the OpenMalaria software is via command-line and automated scripts. At this time, there is no officially supported GUI for OpenMalaria.
+**Disclaimer:** the recommended way to use the **OpenMalaria** software is via command-line and automated scripts. At this time, there is no officially supported GUI for **OpenMalaria**.
 
-There is a [**Beginner Guide**](BeginnerGuide) to help you downloading, installing, and running OpenMalaria.
+There is a [**Beginner Guide**](BeginnerGuide) to help you downloading, installing, and running **OpenMalaria**.
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
 
