@@ -17,6 +17,8 @@ The **OpenMalaria** development team includes staff of the [Swiss Tropical and P
 
 # Getting Started #
 
+**Disclaimer:** the recommended way to use the OpenMalaria software is via command-line and automated scripts. At this time, there is no officially supported GUI for OpenMalaria.
+
 There is a [**Beginner Guide**](BeginnerGuide) to help you downloading, installing, and running OpenMalaria.
 
 A glossary of useful terms related to **OpenMalaria** can be found [here](Terminology)
