@@ -27,13 +27,6 @@
 - [Output formats](OutputFiles)
 - [Experiments](ExperimentDesign)
 
-# Running simulations
-# - [Getting started (local simulations)](SetupOverview)
-# - [Stand-alone OpenMalaria Singularity container](OpenMalariaContainer)
-# - [Installation of latest version](Installation)
-# - [Installation of previous versions](Binaries)
-# - [Building from source](BuildSystem)
-
 ### Tools ###
 - [Windows utilities](UtilsWindows)
 - [Scripts for running and analysing output](UtilsRunScripts)
