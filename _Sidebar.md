@@ -27,7 +27,7 @@
 - [Output formats](OutputFiles)
 - [Experiments](ExperimentDesign)
 
-# ### Running simulations ###
+# Running simulations
 # - [Getting started (local simulations)](SetupOverview)
 # - [Stand-alone OpenMalaria Singularity container](OpenMalariaContainer)
 # - [Installation of latest version](Installation)
