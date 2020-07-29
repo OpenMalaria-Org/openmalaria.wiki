@@ -68,15 +68,17 @@ In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks wh
 
 In the event that the the model has attempted to initiate itself 10 times without success, the simulation exits with an error.
 
+**Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.  There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, this may be achievable by simulating an additional phase at the start of the intervention period during which no interventions are deployed.**
+
+**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions.**
+
 ## Intervention period ##
 
 Finally, the so called "intervention period" starts: the period during which interventions may be deployed and measurements of the simulation may be taken. All times seen in the XML document and monitoring outputs are relative to the start of this period.
 
 Only once the intervention periods starts are the constants **`tI₀`** and **`tEnd`** known for certain. At this point the **`tI`** time measure starts being useful.
 
-**Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.  There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, this may be achievable by simulating an additional phase at the start of the intervention period during which no interventions are deployed.**
 
-**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions.**
 
 # Time steps #
 
