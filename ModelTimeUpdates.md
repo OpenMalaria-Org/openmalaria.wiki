@@ -68,7 +68,7 @@ In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks wh
 
 **Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.**  
 
-**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions. There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, an error `transmission initialisation exceeded 15 iterations` will be returned. This is more likely to arise if there are many species of mosquito. **
+**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions. There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, an error `transmission initialisation exceeded 15 iterations` will be returned. This is more likely to arise if there are many species of mosquito.**
 
 ## Intervention period ##
 
