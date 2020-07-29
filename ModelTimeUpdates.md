@@ -66,19 +66,15 @@ In the [non-vector model](ModelTransmission#non-vector-transmission),  **`initIt
 
 In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks whether or not the simulated EIR could significantly better reproduce the EIR requested in the scenario file or not. If so, it makes some adjustments and indicates the simulation should continue for six years before calling **`initIterate()`** again.  Once it is confirmed that the simulated EIR sufficiently approximates the requested EIR, the simulator indicates the simulation should be run for another year to let mosquito parameters stabilize before indicating that the next phase, dynamic transmission, may begin.
 
-In the event that the the model has attempted to initiate itself 10 times without success, the simulation exits with an error.
+**Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.**  
 
-**Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.  There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, this may be achievable by simulating an additional phase at the start of the intervention period during which no interventions are deployed.**
-
-**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions.**
+**The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions. There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, an error `transmission initialisation exceeded 15 iterations` will be returned. This is more likely to arise if there are many species of mosquito. **
 
 ## Intervention period ##
 
 Finally, the so called "intervention period" starts: the period during which interventions may be deployed and measurements of the simulation may be taken. All times seen in the XML document and monitoring outputs are relative to the start of this period.
 
 Only once the intervention periods starts are the constants **`tI₀`** and **`tEnd`** known for certain. At this point the **`tI`** time measure starts being useful.
-
-
 
 # Time steps #
 
