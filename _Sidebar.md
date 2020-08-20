@@ -25,9 +25,9 @@
 - [Pseudo-interventions and related functionality](ModelIntervMisc)
 - [Deprecated intervention specifications](InterventionsDeprecated)
 
-### [Specifying output](Monitoring) ###
+### [Specifying output](MonitoringOptions) ###
 - [Monitoring measures](XmlMonitoring)
-- [Output formats](OutputFiles)
+- [Output formats](MonitoringOutput)
 - [Experiments](ExperimentDesign)
 
 ### Tools ###
