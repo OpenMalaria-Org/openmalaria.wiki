@@ -6,7 +6,7 @@ This guide is organized as follows:
 
 # Recommended-Softwares #
 
-A good (free and open source) editor for text and code is [Atom](https://atom.io/).
+Good (free and open source) editors for text and code are [VSCode](https://code.visualstudio.com/) and [Atom](https://atom.io/).
 
 You need to know the basics of using a terminal (`cd`, `ls`, executing a program, etc).
 
