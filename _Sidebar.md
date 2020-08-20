@@ -44,11 +44,6 @@
 - [Changelog](Changelog)
 - [Source code](Code#Source_code)
 - [Updating schema version](XmlUpdateScenario)
-- [Building and Testing](BuildSystem)
-	- [Building on Linux](UnixBuildOpenMalaria)
-	- [Building on Mac](MacBuildOpenMalaria)
-	- [Building on Windows](WindowsBuildOpenMalaria)
-	- [Testing your build](TestSystem)
 
 ### [How to apply OpenMalaria to field sites](Instructions) ###
 
