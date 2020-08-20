@@ -158,6 +158,22 @@ We recommend the following utilities:
   * [run.py script](UtilsRunScripts#runpy) — sometimes useful for running test scenarios
   * [plotResult.py script](UtilsRunScripts#plotresultpy) — provides a quick way to plot outputs from one or a small number of scenarios
 
+### Interpretation of the results
+
+The `ctsout.txt` contains a table with outputs for "continuous time" the measures specified in the the scenario test.xml. There is one line for each (5-day) time step.
+
+The `output.txt` contains a table with four columns and no headers.
+
+The first column in `output.txt` corresponds to **surveys**. In `test.xml`, there are 81 surveys, for twenty years, four (quarterly) surveys per year. These are numbered 1 to 81.
+
+The second column in `output.txt` corresponds to age-groups. In `test.xml`, two age groups are specified (<5 year olds and 5 to 90 year olds), which are labeled "1" and "2" respectively. There is also a label "0" which is for monitoring measures that do not have an age group (in this case, for a transmission parameter).
+
+The third column has numeric labels for the monitoring measures specified in test.xml. In this example, measures 0, 3, 14, 15 and 36 were monitored. Finally, the fourth column contains the values. For quick interpretation of the output, making a pivot table (e.g. in Excel) can be helpful.
+
+E.g. after loading in Excel, insert a blank top row, and label the columns "Survey", "Group", "Measure" and "Value". Then insert a pivot table and look at the results. Point-prevalence (in each quarter) can be calculated by dividing output measure 3 by output measure 0, and quarterly case incidence can be calculated by dividing the sum of measures 14 and 15 by measure 0
+
+In `test.xml`, one round of vector control with indoor residual spraying was applied. From looking at the data, can you derive which year this was applied?
+
 ### Command line options of **OpenMalaria** ###
 
 In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option), other options are available.  The current set of such options can be viewed by running the --help option.  The following lists the options available with version 33.
