@@ -3,9 +3,10 @@
 - [Expert Guide](ExpertGuide)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
+- [Model structure and specification](ScenarioDesign) 
 - [Changelog](Changelog)
 
-### [Model structure and specification](ScenarioDesign) 
+### Model structure and specification
 - [Human demography](ModelDemography)
 - [Levels of transmission](ScenarioTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
