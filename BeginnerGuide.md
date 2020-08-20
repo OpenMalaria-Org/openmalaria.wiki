@@ -36,10 +36,13 @@ sudo apt-get install git cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx
 # Mac OS:
 brew install git boost coreutils cmake gcc gsl xerces-c xsd
 
-# Windows (Cygwin / MobaXTerm)
+# Windows (Cygwin / MobaXTerm):
 apt-get install zlib-devel make python2 git cmake libboost-devel libgsl-devel xsd libxerces-c-devel
 ```
 
+## To install an older version, or to tweak the compilation options, refer to the [Expert Guide](ExpertGuide).
+
+# Compile the lastest version:
 Now clone the OpenMalaria git repository, and run the `build.sh` script with the `-r` flag.
 ```
 git clone https://github.com/SwissTPH/openmalaria.git
