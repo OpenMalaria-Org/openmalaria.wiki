@@ -31,10 +31,8 @@
 - [Experiments](ExperimentDesign)
 
 ### Tools ###
-- [Windows utilities](UtilsWindows)
 - [Scripts for running and analysing output](UtilsRunScripts)
 - [LiveGraph](LiveGraph)
-- [Running scenarios](UtilsRunning)
 
 ### Technical Details ###
 - [Sequencing and time steps](ModelTimeUpdates)
