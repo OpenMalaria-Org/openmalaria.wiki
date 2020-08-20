@@ -61,4 +61,4 @@ The outputs from predictive simulations can be linked to cost data from endemic 
 
 The value of a point estimate is greatly enhanced when the variability associated with that point estimate is also available. The project analyzes different components of uncertainty associated with sets of model predictions, considering stochastic uncertainty, parameter uncertainty, and model uncertainty.
 
-A guide on how to apply **OpenMalaria** to field sites can be found [here](Instructions).
+A guide on how to apply **OpenMalaria** to field sites can be found [here](ApplicationtoFieldSites).
