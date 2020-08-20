@@ -2,6 +2,7 @@
 - [Beginner Guide](BeginnerGuide)
 - [Expert Guide](ExpertGuide)
 - [Developer Guide](DeveloperGuide)
+- [Schema Update Guide](SchemaUpdateGuide)
 - [Changelog](Changelog)
 
 ### [Model structure and specification](ScenarioDesign) 
