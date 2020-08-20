@@ -2,6 +2,7 @@
 - [Beginner Guide](BeginnerGuide)
 - [Expert Guide](ExpertGuide)
 - [Developer Guide](DeveloperGuide)
+- [Changelog](Changelog)
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
@@ -39,10 +40,6 @@
 - [XML basics](ScenarioXML)
 - [Schema doc](https://swisstph.github.io/openmalaria/)
 - [XML snippets](snippets)
-
-### Code development ###
-- [Changelog](Changelog)
-- [Updating schema version](XmlUpdateScenario)
 
 ### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
 
