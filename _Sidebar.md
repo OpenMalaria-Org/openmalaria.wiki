@@ -5,7 +5,6 @@
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
-	- [Sub Populations and cohorts](SubPopulations)
 - [Levels of transmission](ScenarioTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
 - [<i> P vivax </i> dynamics](ModelVivax)
