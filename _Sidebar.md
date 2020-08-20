@@ -45,7 +45,7 @@
 - [Source code](Code#Source_code)
 - [Updating schema version](XmlUpdateScenario)
 
-### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
+### [How to apply OpenMalaria to field sites](Application to Field Sites) ###
 
 ### [Publications on OpenMalaria](References) ###
 
