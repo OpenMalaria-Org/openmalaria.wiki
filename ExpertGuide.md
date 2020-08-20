@@ -58,7 +58,11 @@ Because you have already completed the compilation, build.sh will skip it and cr
 If your system ships Boost version > 1.61, there is a bug in OpenMalaria version < 42 that will cause an inifinite loop. You need to download Boost 1.61 and pass the right parameters to OpenMalaria.
 
 First, Download Boost 1.61 from https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip
-unzip it, and note the path to the directory.
+
+Once the download is complete, unzip the files and note the path to the directory, e.g. in my case it is:
+```
+/home/acavelan/Downloads/boost_1_61_0
+```
 
 Open a terminal, and go to the OpenMalaria build directory. **make sure the build directory is empty, be very careful when deleting files!!**
 ```
@@ -67,7 +71,7 @@ cd WORKSPACE/openmalaria/build/ && rm -rf * # will only rm files if cd is succes
 
 Export the path to the Boost directory you have previously extracted (**make sure the path is correct**)
 ```
-export MYBOOST=/home/username/Downloads/boost_1_61_0
+export MYBOOST=/home/username/path/to/boost/boost_1_61_0
 ```
 
 Finally, run `cmake` again, specifying the right Boost directory and version:
