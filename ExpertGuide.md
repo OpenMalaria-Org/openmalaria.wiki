@@ -73,6 +73,11 @@ If the command is successful, you should see in the output of `cmake`, something
 ...
 ```
 
+You can now proceed to the compilation step:
+```
+make -j4
+ctest -j4
+```
 
 ## General configuration settings
 
