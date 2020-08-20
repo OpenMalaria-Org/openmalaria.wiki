@@ -42,7 +42,6 @@
 
 ### Code development ###
 - [Changelog](Changelog)
-- [Source code](Code#Source_code)
 - [Updating schema version](XmlUpdateScenario)
 
 ### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
