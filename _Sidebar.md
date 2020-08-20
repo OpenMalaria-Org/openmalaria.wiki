@@ -1,5 +1,6 @@
 ### [Introduction](Home) 
 - [Beginner Guide](BeginnerGuide)
+- [Expert Guide](ExpertGuide)
 
 ### [Model structure and specification](ScenarioDesign) 
 - [Human demography](ModelDemography)
