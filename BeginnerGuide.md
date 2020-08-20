@@ -231,7 +231,7 @@ The second column in `output.txt` corresponds to age-groups. In `test.xml`, two 
 
 The third column has numeric labels for the monitoring measures specified in test.xml. In this example, measures 0, 3, 14, 15 and 36 were monitored. Finally, the fourth column contains the values. For quick interpretation of the output, making a pivot table (e.g. in Excel) can be helpful.
 
-To understand and control the output of the simulation, refer to the [OutputFiles](OutputFiles) page. 
+To understand and control the output of the simulation, refer to the [MonitoringOptions](MonitoringOptions) and [OutputFiles](MonitoringOutput) page. 
 
 # Going forward
 
