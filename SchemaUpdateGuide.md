@@ -2,7 +2,7 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
-## Version 40 ##
+## Version 40.0
 
 This version introduced backwards-incompatible changes to the PK/PD parametrisations and to specification of normal and log-normal distributions.
 
@@ -28,29 +28,29 @@ Note that log-normals are now parametrised via `CV` (coefficient of variance, li
 `sigma = sqrt(log(1 + CV*CV))` 
 `CV = sqrt(exp(sigma*sigma) - 1)`
 
-# From schema-version 32 on #
+### From schema-version 32 on #
 
 Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
 
-_Instructions will be added soon, if not please mention me in issue [#64](https://github.com/SwissTPH/openmalaria/issues/64) (@tph-thuering)_
+(By @tph-thuering), **Need to be updated**
 
-# Before schema-version 32 #
+### Before schema-version 32 #
 
 __Note: The following instruction are outdated__
 
-# Automatic schema version update #
+#### Automatic schema version update
 
 If you use some scenarios working with an older schema version, these can be updated with the schema translator. The translation may not work for all scenarios, but it will point out the area where it detects an  ambiguous situation, by either asking you to specify the value of a certain flag and then rerun the translator, or by pointing out where a manual edit in the scenario is required.
 
 The schema translator can be used within [openmalariaTools](openmalariaTools) or as a stand-alone tool. Alternately ask your local software developer for help.
 
-## Stand-alone ##
+#### Stand-alone
 
 You need Java version 7 or later (open a command prompt: does `java -version` or `java.exe -version` work and tell you it is version 7 (or 1.7) or later?). Then either [checkout the OpenMalaria code](https://github.com/SwissTPH/openmalaria.git) and go to the util/SchemaTranslator directory or download the jar files from [this directory](https://github.com/SwissTPH/openmalaria/tree/master/util/SchemaTranslator/bin) (optionally also a schema (.xsd) file). Create a `scenarios` directory and put the XML files there. Then run something like `java -jar bin/schema-translator.jar --help`.
 
 You will likely need to either use `--no-validation` or `--schema-folder PATH` (substituting PATH with the location of the directory where the XSD file is). You may be asked to specify other options when you try running the tool; if so just add them to the command line and try again (no need to remove existing translated scenarios first).
 
-## Build and Install ##
+#### Build and Install
 
 Building the schema translator from sources:
 
@@ -62,7 +62,7 @@ Building the schema translator from sources:
   1. Build the sources.
     * in the sources folder do `./compile`
 
-## Usage ##
+#### Usage
 
   1. Put the scenarios to be converted in the `scenarios` folder (sub-folders are fine too — directory structures are preserved)
   1. Run the program from terminal or command line with the command `java SchemaTranslator`
@@ -73,7 +73,7 @@ Building the schema translator from sources:
 
 If you don't add any options, then the scenarios will be converted to the latest schema version.
 
-### Options ###
+#### Options
 
 Below are some of the most useful options. To see a full list, run the schema translator with the help option: `java SchemaTranslator --help`
 
