@@ -1,5 +1,5 @@
 ### [Home](Home) 
-- [Beginner Guide](BeginnerGuide)
+- [User Guide](UserGuide)
 - [Expert Guide](ExpertGuide)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
