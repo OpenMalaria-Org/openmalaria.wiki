@@ -1,4 +1,4 @@
-| [Download openmalaria](https://github.com/SwissTPH/openmalaria/releases/latest) | [Installation instructions](Installation) | [XML Schema Documentation](https://github.com/SwissTPH/openmalaria/wiki/schema-Index) |
+| [Download openmalaria](https://github.com/SwissTPH/openmalaria/releases/latest) | [Installation instructions](UserGuide) | [XML Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html) |
 
 ***
 ### Status ###
