@@ -25,8 +25,8 @@ Usually, users will need to run many distinct simulations to compare the effects
 
 ## Contributing to **OpenMalaria** development ##
 
-  * If you want to join the development effort, you can find the source code [here](Code#source-code).
-  * To build the OpenMalaria executable from source, go [here](BuildSystem)
+  * If you want to join the development effort, you can find more information [here](DeveloperGuide).
+  * To build the OpenMalaria executable from source, go [here](ExpertGuide)
 
 ## Resources ##
 
