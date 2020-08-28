@@ -114,13 +114,13 @@ This documentation is intended to aid individuals modifying existing scenario fi
 
 The `monitoring` element is used to describe two types of output: continuous (or at least regular) reporting of single values, and survey data, which may be irregular and is usually sub-divided by age-group or another differentiator.
 
-Details on the [Monitoring system](Monitoring) and on [configuring monitoring](XmlMonitoring).
+Details on the [Monitoring system](Monitoring) and on [configuring monitoring](MonitoringOptions).
 
 ### Measures: `continuous`, `SurveyOptions` ###
 
 The `continuous` and `SurveyOptions` elements describe which outputs to enable for the two outputs, using a list of sub-elements of the form `<option name="NAME" value="true"/>`; lists of valid options are below.
 
-[Tables of continuous and survey measures.](XmlMonitoring)
+[Tables of continuous and survey measures.](MonitoringOptions)
 
 ### Continuous reporting: `continuous` ###
 
