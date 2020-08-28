@@ -3,7 +3,8 @@
 - [Expert Guide](ExpertGuide)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
-- [Scenario Design Guide](ScenarioDesign) 
+- [Scenario Design Guide](ScenarioDesign)
+- [Monitoring Guide](Monitoring)
 - [Changelog](Changelog)
 
 ### Model structure and specification
