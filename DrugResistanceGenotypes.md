@@ -72,7 +72,7 @@ An example:
 
 #### Monitoring of the dynamics of drug resistance ####
 
-To monitor the effects on parasite gene frequencies and parasite load, three different [survey measures](XmlMonitoring#monitoring-options) are available (in each case these are recorded by age-group):
+To monitor the effects on parasite gene frequencies and parasite load, three different [survey measures](MonitoringOptions#monitoring-options) are available (in each case these are recorded by age-group):
 
 | id | measure | description |
 |:---|:--------|:------------|
