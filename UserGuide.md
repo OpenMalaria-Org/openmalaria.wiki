@@ -1,8 +1,8 @@
 This guide is organized as follows:
-* [Recommended Softwares](BeginnerGuide#Recommended-Softwares)
-* [Installing OpenMalaria](BeginnerGuide#Installing-OpenMalaria)
-* [Running OpenMalaria](BeginnerGuide#Running-OpenMalaria)
-* [Going Forward](BeginnerGuide#Going-Forward)
+* [Recommended Softwares](UserGuide#Recommended-Softwares)
+* [Installing OpenMalaria](UserGuide#Installing-OpenMalaria)
+* [Running OpenMalaria](UserGuide#Running-OpenMalaria)
+* [Going Forward](UserGuide#Going-Forward)
 
 # Recommended-Softwares #
 
