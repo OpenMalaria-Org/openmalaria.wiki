@@ -8,7 +8,7 @@ OpenMalaria can be used for simulating _P. falciparum_ epidemiology in specific 
 
 The model is written in C++. In order to run the model you need to download the simulator that contains all the necessary code in an executable version. This is updated from time to time.  For instance, as of April 2011 the current version of the OpenMalaria schema was version 26.  Check back periodically to ensure you have the most up to date version. If you are in doubt contact the OpenMalaria administrator. To run the OpenMalaria simulator you need to create an XML file that contains all the data on malaria in your study area (described in later steps).
 
-A description of how to get started working with **OpenMalaria** can be found [here](SetupOverview).  
+A description of how to get started working with **OpenMalaria** can be found [here](UserGuide).  
 
 ## 2.	Decide on what you will be simulating ##
 
@@ -78,7 +78,7 @@ The run time of the model is dependent on the population size, so to make sure y
 
 ## 8.	Analyze outputs (statistical, visual, etc) ##
 
-The simulation results of the outputs you have chosen from Step #2 are produced in the form of two separate .txt files (ctsout.txt and output.txt) that can be imported into your program of choice for analysis (i.e. Excel, R, STATA, etc).  A guide to interpreting the output files can be found [here](OutputFiles).
+The simulation results of the outputs you have chosen from Step #2 are produced in the form of two separate .txt files (ctsout.txt and output.txt) that can be imported into your program of choice for analysis (i.e. Excel, R, STATA, etc).  A guide to interpreting the output files can be found [here](MonitoringOutput).
 
 Creating graphs that overlay observed field data onto the simulations will give you an idea of how much stochasticity exists in the model. Because there are many runs, consider showing the minimum, maximum and median simulation values as well as the inter-quartile range and compare this to the observed field data with its 95% CIs. There is no consensus in the modeling community on how to quantify how well the model “fits” the data so in practice this will evolve over time. For example, there is currently a debate over whether you can average the simulation runs for analysis. Picking a method and making sure to acknowledge its limitations is the best we can do at this point. Visually comparing model outputs to observed field data is a first step, then determining what proportion of model runs fall within the 95% CIs of the field data, and finally the sum of least squares if relevant.
 
