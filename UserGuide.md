@@ -48,7 +48,7 @@ Now clone the OpenMalaria git repository, and run the `build.sh` script with the
 git clone https://github.com/SwissTPH/openmalaria.git
 cd openmalaria && ./build.sh -r
 ```
-The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need. More detailed instructions can be found in the [Advanced Unix guide](UnixBuildOpenMalaria).
+The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need. More detailed instructions can be found in the [Expert guide](ExpertGuide).
 
 Your are now free to move and extract the compressed archive (openMalaria-41.0.tar.gz on Linux or openMalaria-41.0.zip in Windows) to any other directory on your system.
 
@@ -88,7 +88,7 @@ redistribution.
 Printed help; exiting...
 ```
 
-If it doesn't, see [Troubleshooting](Installation#troubleshooting).
+If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch)
 
 If it does, congratulations! You have successfully installed OpenMalaria. 
 
