@@ -91,7 +91,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 60 | nCtsScreenings | age group | y | Report the number of screenings used by MDA/MSAT when deployed via age-based deployment |
 | 61 | nSubPopRemovalTooOld | age group | y | Number of removals from a sub-population due to expiry of duration of membership (e.g. intervention too old). |
 | 62 | nSubPopRemovalFirstEvent | age group | y | Number of removals from a sub-population due to first infection/bout/treatment (see onFirstBout & co). |
-| 63 | nLiverStageTreatments | age group | y | Number of liver-stage treatments administered [see notes](XmlMonitoring#treatments) |
+| 63 | nLiverStageTreatments | age group | y | Number of liver-stage treatments administered [see notes](MonitoringOptions#treatments) |
 | 64 | nTreatDiagnostics | age group | y | Number of diagnostic tests performed (if in the health system description, useDiagnosticUC="true"). |
 
 ### <a name="65-73"/> Measures 65 - 73 (added in schema 33)
