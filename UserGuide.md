@@ -101,7 +101,7 @@ An example scenario is provided in the release folder. You can try to run the ex
 
 Once the simulation is complete, you will see two new files: `output.txt` and `ctsout.txt`. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.
 
-**For more information on output files, see [here](MonitoringOutput).**
+**For more information on output files, see [Monitoring](Monitoring).**
 
 # Running **OpenMalaria** #
 
