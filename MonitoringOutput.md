@@ -27,7 +27,7 @@ Some properties of the simulation can also be monitored continuously. The [conti
 
 This file starts with a line specifying the column separator (a tab) to make the files readable by [LiveGraph](LiveGraph). The next line is a header, giving a title for each column (note: spaces may occur within column names, whereas tab characters separate columns). Following this, each line corresponds to a time point.
 
-Available outputs are listed [here](XmlMonitoring#continuous_measures); note that some of these output a single value while others output multiple values (using titles of the format "measure (subcategory)").
+Available outputs are listed [here](MonitoringOptions#continuous_measures); note that some of these output a single value while others output multiple values (using titles of the format "measure (subcategory)").
 
 ## Checksum ##
 
