@@ -58,7 +58,7 @@ Restrictions: the same output number cannot be used by multiple active measures,
 
 ##### Only new episodes (only at risk)
 
-From Version 36 the option `<SurveyOptions onlyNewEpisode="true">` is available. If set, some statistics exclude humans who have been treated in the recent past (precisely, when the time of last treatment was before the current step and no more than health-system-memory days/steps ago). This is a rough replacement for the `REPORT_ONLY_AT_RISK` option, with one difference: the maximum age of treatment for `REPORT_ONLY_AT_RISK` was fixed at 20 days. The affected measures are those with the following `ID` values[in the table of survey measures](XmlMonitoring#survey-measures): 0-6,8,10,62,68-73.
+From Version 36 the option `<SurveyOptions onlyNewEpisode="true">` is available. If set, some statistics exclude humans who have been treated in the recent past (precisely, when the time of last treatment was before the current step and no more than health-system-memory days/steps ago). This is a rough replacement for the `REPORT_ONLY_AT_RISK` option, with one difference: the maximum age of treatment for `REPORT_ONLY_AT_RISK` was fixed at 20 days. The affected measures are those with the following `ID` values[in the table of survey measures](MonitoringOptions#survey-measures): 0-6,8,10,62,68-73.
 
 ### Survey time points ###
 
@@ -166,7 +166,7 @@ To enable continuous reporting, add a `continuous` sub-element to the `monitorin
 ```
 The `period` attribute specifies the number of time-steps between reports. `duringInit` is mostly used for debugging and can be omitted entirely; if set to true it enables reporting during the warm-up period and an extra column in the output (simulation time, the time-step counting from the beginning of the simulation rather than the beginning of the intervention period).
 
-A list of available continuous outputs is [here](XmlMonitoring#continuous-measures).
+A list of available continuous outputs is [here](MonitoringOptions#continuous-measures).
 
 ## Monitoring of sub-populations and cohorts ##
 
@@ -206,6 +206,6 @@ To monitor a defined cohort only, in Versions before 32, `cohortOnly` is set to 
 ```
 `cohortOnly` __works only for versions up to 31 and has been removed in schema version 32__. It may be assigned values `true` or `false` or, if not using cohorts (with Versions 32 or above), omitted entirely.
 
-If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](XmlMonitoring) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
+If `cohortOnly` is set to `true`, then the output of most measures are restricted to the cohort (although not quite all; see the [list of measures](MonitoringOptions) for details); if it is set to `false` or omitted, then these measures act on the entire simulated population.  To obtain outputs for both the cohort and the entire population prior to version 32 the simulation must be run twice.
 
 
