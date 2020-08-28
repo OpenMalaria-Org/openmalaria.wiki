@@ -164,7 +164,7 @@ A febrile illness, accompanied or not by parasites in the blood, which is not ca
 
 ##### Output
 
-See [here for documentation of output file format](OutputFiles).
+See [here for documentation of output file format](MonitoringOutput).
 
 ##### Pathogenesis
 
@@ -192,7 +192,7 @@ A script which allows some simple visualisations of one or a few scenario output
 
 ##### Running simulations
 
-See [this page for help on running simulations](SetupOverview#running-your-own-simulations) and [this page for more instructions](UtilsRunning).
+See [this page for help on running simulations](UserGuide) and [this page for more instructions](UtilsRunning).
 
 ##### `run.py`
 
