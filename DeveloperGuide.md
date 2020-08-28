@@ -121,8 +121,6 @@ git commit
 git push "YOUR_FEATURE_BRANCH_NAME"
 ```
 
-Please also update the [list of branches](Code#openmalaria-branches) with a description of the new branch when pushing.
-
 If you work on a new feature and using a specific test scenario you can change `.travis.yml` to use
 `test/run.py SCENARIO` instead of the whole test sequence `ctest`.
 But please revert this change once you want to merge.
