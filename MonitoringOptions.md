@@ -10,7 +10,7 @@ See here [for a description of survey measures](Monitoring#survey-measures).
 Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.h).
 
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
-The "second column" column indicates the meaning of the contents of the second column of [output files](OutputFiles). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
+The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput). The "cohort" column indicates whether, when per-cohort outputs are enabled, this output measure is reported seperately for each cohort set output or only once (if a number, it lists either the first or the first and last **OpenMalaria** versions for which the output is per cohort).
 
 | [0-29](XmlMonitoring#0-29) | [30-55](XmlMonitoring#30-55) | [56-64](XmlMonitoring#56-64) | [65-73](XmlMonitoring#65-73) | [74-78](XmlMonitoring#74-78) |
 
