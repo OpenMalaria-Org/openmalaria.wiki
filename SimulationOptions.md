@@ -1,4 +1,4 @@
-There are several methods of using **OpenMalaria**, aside from the stand-alone program described in [Running OpenMalaria](SetupOverview).   
+There are several methods of using **OpenMalaria**, aside from the stand-alone program described in the [User Guide](UserGuide).   
 
 ## Interfaces to databases of **OpenMalaria** simulation results  
 
@@ -31,7 +31,7 @@ Usually, users will need to run many distinct simulations to compare the effects
 ## Resources ##
 
   * The [XML snippet library](snippets) provides standard ways of specifying different interventions or settings for simulation.
-  * [Monitoring measures](XmlMonitoring)
+  * [Monitoring measures](MonitoringOptions)
   * A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)
 
 Schema (XSD) files are also available. Files with names like `scenario_32.xsd` are the complete schema for some version while files like `scenario.xsd`, `demography.xsd` contain the latest version in multiple parts.
