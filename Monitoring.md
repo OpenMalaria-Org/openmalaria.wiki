@@ -31,7 +31,7 @@ Standard outputs from **OpenMalaria** are intended to simulate the collection of
 
 (The `value` attribute is optional and can be omitted as in the last example. It can also be explicitly set to "false" which is the same as omitting the option entirely.)
 
-A list of all outputs currently implemented can be found [here](XmlMonitoring#survey-measures).
+A list of all outputs currently implemented can be found [here](MonitoringOptions#survey-measures).
 
 ##### Categorisation
 
