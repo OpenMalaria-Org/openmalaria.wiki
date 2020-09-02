@@ -1,11 +1,8 @@
 ### Install the required dependencies
 
 ```
-pip install dask distributed --upgrade # dask-distributed
-pip install dask-jobqueue # dask-jobqueue
-pip install psycopg2 # popular postgressql adapter for Python
-pip install sqlalchemy # popular SQL toolkit
-sudo apt install postgresql postgresql-contrib # PostgresSQL
+conda create -n dask-om
+conda install postgresql psycopg2 sqlalchemy dask distributed dask-jobqueue -c conda-forge
 ```
 
 add the line: `export PATH=$PATH:~/.local/bin` to your `~/.bashrc` file
