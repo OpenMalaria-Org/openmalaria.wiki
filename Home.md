@@ -13,7 +13,7 @@ The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org
 
 ## Team ##
 
-The **OpenMalaria** development team includes staff of the [Swiss Tropical and Public Health Institute (Swiss TPH)](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
+The **OpenMalaria** development team includes staff of the Swiss Tropical and Public Health Institute (Swiss TPH) ([Disease Dynamics Unit](https://www.swisstph.ch/en/about/eph/disease-dynamics/) and [Infecious Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/)), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 # Getting Started #
 
@@ -51,7 +51,7 @@ The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for
 Prediction of epidemiological impacts of interventions is used to:
   * analyze novel interventions to inform the development of target product profiles
   * analyze the effects of different deployment strategies for existing interventions
-  * analysis the potential effects for new interventions or [planned malaria control programs](http://www3.nd.edu/~swarm06/SwarmFest2014/Stuckey_SwarmFest_2014.pdf).
+  * analysis of the potential effects for new interventions or planned malaria control programs.
 
 ## Economic (cost-effectiveness) analyses ##
 
