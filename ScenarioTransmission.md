@@ -192,7 +192,7 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 
 Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XMLEntoVector#mosquito-lifecycle-and-behaviour).
 
-## Convert daily or monthly values to Fourrier coefficients
+## Convert daily or monthly EIR values to Fourrier coefficients
 
 Enter your daily or monthly values in the calculator here: https://swisstph.github.io/openmalaria/fourrier
 You will receive an xml snippet which you can copy-paste in your scenario file as follows:
