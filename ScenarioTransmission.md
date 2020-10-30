@@ -204,11 +204,15 @@ You will receive an xml snippet which you can copy-paste in your scenario file a
 
 ## Limits of the model
 
-The following plots show the normalized l2-norm between the simulated EIR and the input EIR. A value above 1 means that the corresponding simulated EIR is too far from the input and that OpenMalaria was not able to obtain a good fit. Typically, this will happen if the input EIR is too small or if the seasonality profile is too steep.
+This section is an attempt to describe the range of parameters where OpenMalaria is able to accurately reproduce the input EIR profile.
+ 
+The following plots show the normalized l2-norm between the **simulated EIR** and the **input EIR**. A value above 1 means that the corresponding simulated EIR is too far from the input and that OpenMalaria was not able to obtain a good fit. Typically, **this will happen if the input EIR is too small or if the seasonality profile is too steep**.
+
+In the following experiments, two mosquito species were used.
 
 #### Using small and large EIR values
 
-Varying EIR and seasonality profile (first Fourrier coefficient only). The following snippet was used, identical for the two mosquito species in this experiment:
+Varying EIR and seasonality profile (first Fourrier coefficient only). The following snippet was used:
 ```xml
 <seasonality annualEIR="0.083" input="EIR">
     <fourierSeries EIRRotateAngle="0">
