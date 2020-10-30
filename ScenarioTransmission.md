@@ -208,7 +208,7 @@ This section attempts to describe the range of parameters where OpenMalaria is a
  
 The following plots show the normalized l2-norm between the **simulated EIR** and the **input EIR**. A value above 1 means that the corresponding simulated EIR was too far from the input and that OpenMalaria was not able to obtain a good fit. Typically, **this will happen if the input EIR is too small or if the seasonality profile is too steep**.
 
-In the following experiments, two mosquito species were used.
+The following experiments were done using version 42, and two mosquito species were used.
 
 #### Using small and large EIR values
 
@@ -228,7 +228,7 @@ Varying EIR and seasonality profile (first Fourrier coefficient only). The follo
 
 #### Using different seasonality profiles for different mosquito species
 
-Varying seasonality profile (first Fourrier coefficient only) for two mosquito species.
+Varying seasonality profile (first Fourrier coefficient only).
 
 ![img/eir_seasonality/heatmap_a_a_2.0.png](img/eir_seasonality/heatmap_a_a_2.0.png)
 
