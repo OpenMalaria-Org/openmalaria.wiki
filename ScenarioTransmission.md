@@ -204,7 +204,7 @@ You will receive an xml snippet which you can copy-paste in your scenario file a
 
 ## Limits of the model
 
-This section is an attempt to describe the range of parameters where OpenMalaria is able to accurately reproduce the input EIR profile.
+This section attempts to describe the range of parameters where OpenMalaria is able to accurately reproduce the input EIR profile.
  
 The following plots show the normalized l2-norm between the **simulated EIR** and the **input EIR**. A value above 1 means that the corresponding simulated EIR is too far from the input and that OpenMalaria was not able to obtain a good fit. Typically, **this will happen if the input EIR is too small or if the seasonality profile is too steep**.
 
