@@ -191,3 +191,13 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 | propInfectious | int | proportion | Proportion of vectors infectious (sporozoites identified in salivary glands) in the month the simulation starts |
 
 Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XMLEntoVector#mosquito-lifecycle-and-behaviour).
+
+## Convert daily or monthly values to Fourrier coefficients
+
+Enter your daily or monthly values in the calculator here: https://swisstph.github.io/openmalaria/fourrier
+You will receive an xml snippet which you can copy-paste in your scenario file as follows:
+```xml
+<seasonality annualEIR="XXX" input="EIR">
+     ...
+</seasonality>
+```
