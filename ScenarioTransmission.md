@@ -201,3 +201,9 @@ You will receive an xml snippet which you can copy-paste in your scenario file a
      ...
 </seasonality>
 ```
+
+## Limits of the model
+
+#### Using small EIR values with high seasonality profiles
+
+![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_small_a.png):
