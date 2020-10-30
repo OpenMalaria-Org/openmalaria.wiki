@@ -208,7 +208,7 @@ The following plots show the normalized l2-norm between the simulated EIR and th
 
 #### Using small and large EIR values
 
-Varying EIR and the seasonality profile (first Fourrier coefficient only). The following snippet was used, identical for the two mosquito species in this experiment:
+Varying EIR and seasonality profile (first Fourrier coefficient only). The following snippet was used, identical for the two mosquito species in this experiment:
 ```xml
 <seasonality annualEIR="0.083" input="EIR">
     <fourierSeries EIRRotateAngle="0">
@@ -218,6 +218,16 @@ Varying EIR and the seasonality profile (first Fourrier coefficient only). The f
 </seasonality>
 ```
 
-![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_small_a.png):
+![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_small_a.png)
 
-![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_a.png):
+![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_a.png)
+
+#### Using different seasonality profiles for different mosquito species
+
+Varying seasonality profile (first Fourrier coefficient only) for two mosquito species.
+
+![img/eir_seasonality/heatmap_a_a_2.0.png](img/eir_seasonality/heatmap_a_a_2.0.png)
+
+![img/eir_seasonality/heatmap_a_a_20.0.png](img/eir_seasonality/heatmap_a_a_20.0.png)
+
+![img/eir_seasonality/heatmap_a_a_60.0.png](img/eir_seasonality/heatmap_a_a_60.0.png)
