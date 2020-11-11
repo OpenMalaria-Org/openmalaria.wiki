@@ -2,16 +2,16 @@
 
 ## Overall summary of the project ##
 
-Original publications in 2006-2008:
-
+Original publications in 2006-2008:  
 [Mathematical modeling of the impact of malaria Vaccines on the clinical epidemiology and natural history of Plasmodium falciparum malaria: Overview](http://www.ajtmh.org/content/journals/14761645/75/2_suppl)
 
 [Towards a comprehensive simulation model of malaria epidemiology and control](http://journals.cambridge.org/action/displayAbstract?fromPage=online&aid=2657312)
 
 [BBC News article on the project](http://news.bbc.co.uk/2/hi/programmes/click_online/7329990.stm)
 
-Publication 2012: new calibrations and new model variants
+Publication 2012: new calibrations and new model variants:  
 [Ensemble modeling of the likely public health impact of a pre-erythrocytic malaria vaccine](http://www.plosmedicine.org/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1001157)
+
 
 ## Models for malaria in humans ##
 
