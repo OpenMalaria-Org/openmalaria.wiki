@@ -160,7 +160,7 @@ This is configured using a section in the XML, per species, similar to the follo
 
 As of schema version 22 this method of entering EIR was added to simplify entry of field data. Fourier coefficients are still used within the code (for smoothing), but are calculated internally.
 
-**You can use this [Fourrier Calculator](https://swisstph.github.io/openmalaria/fourrier) to convert monthly values to Fourrier coefficients**.
+**You can use this [Fourier Calculator](https://swisstph.github.io/openmalaria/fourier) to convert monthly values to Fourier coefficients**.
 
 The `monthlyEIR` element requires one attribute: `annualEIR`, specifying the total annual EIR as infectious bites per person per year. It should have a sequence of 12 child elements, named `item`, specifying the relative in terms of infectious bites per person per month (which might be approximated by densities of  mosquito densities, with an appropriate lag), in the months of January through December. The overall EIR is scaled to the annualEIR value indicated at the top of the element. An (unrealistic) example:
 
@@ -194,9 +194,9 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 
 Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XMLEntoVector#mosquito-lifecycle-and-behaviour).
 
-## Convert daily or monthly EIR values to Fourrier coefficients
+## Convert daily or monthly EIR values to Fourier coefficients
 
-Enter your daily or monthly values in the calculator here: https://swisstph.github.io/openmalaria/fourrier
+Enter your daily or monthly values in the calculator here: https://swisstph.github.io/openmalaria/fourier
 You will receive an xml snippet which you can copy-paste in your scenario file as follows:
 ```xml
 <seasonality annualEIR="XXX" input="EIR">
@@ -214,7 +214,7 @@ The following experiments were done using version 42, and two mosquito species w
 
 #### Using small and large EIR values
 
-Varying EIR and seasonality profile (first Fourrier coefficient only). The following snippet was used:
+Varying EIR and seasonality profile (first Fourier coefficient only). The following snippet was used:
 ```xml
 <seasonality annualEIR="0.083" input="EIR">
     <fourierSeries EIRRotateAngle="0">
@@ -230,7 +230,7 @@ Varying EIR and seasonality profile (first Fourrier coefficient only). The follo
 
 #### Using different seasonality profiles for different mosquito species
 
-Varying seasonality profile (first Fourrier coefficient only).
+Varying seasonality profile (first Fourier coefficient only).
 
 ![img/eir_seasonality/heatmap_a_a_2.0.png](img/eir_seasonality/heatmap_a_a_2.0.png)
 
