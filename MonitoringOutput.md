@@ -1,6 +1,6 @@
 # Output of simulations #
 
-Output from OpenMalaria simulations is currently collected using two methods. The [monitoring](Monitoring) page describes how these methods work and are configured, while the [monitoring measures](XmlMonitoring) page lists what data these methods are able to output.
+Output from OpenMalaria simulations is currently collected using two methods. The [monitoring](Monitoring) page describes how these methods work and are configured, while the [monitoring measures](MonitoringOptions) page lists what data these methods are able to output.
 
 ## Surveys ##
 
@@ -11,7 +11,7 @@ Output from the [surveys](Monitoring#surveys) system is written at the end of th
 
 The survey number starts from one and corresponds to the [survey time point](Monitoring#survey-time-points). (Exception: measure 21 has one record from the end of the simulation and does not use the survey number or third dimension columns.)
 
-Output can be associated with several different [measures](Monitoring#survey-measures); the code under the label "id" in the first column of the [survey measures table](XmlMonitoring#survey-measures) appears in the third column of output.
+Output can be associated with several different [measures](Monitoring#survey-measures); the code under the label "id" in the first column of the [survey measures table](MonitoringOptions#survey-measures) appears in the third column of output.
 
 The "third dimension" (in the second column for historical reasons) specifies another dimension of the output. For many measures it identifies the human [age group](Monitoring#survey-age-groups), for a few measures it is unused, and for some it holds a [mosquito species](XmlEntoVector) or a [drug identifier](ModelDrug).
 
