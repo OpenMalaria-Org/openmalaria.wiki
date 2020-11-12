@@ -164,13 +164,17 @@ In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option),
 
 ```
 ./openMalaria -h
-OpenMalaria simulator of malaria epidemiology and control, schema version 33
-(oldest compatible: 32). For more information, see
-http://code.google.com/p/openmalaria/
+OpenMalaria simulator of malaria epidemiology and control.
 
-OpenMalaria is copyright © 2005-2010 Swiss Tropical Institute and Liverpool
-School Of Tropical Medicine.
+For more information, see https://github.com/SwissTPH/openmalaria/wiki
+
+	schema version: 	42
+	program version:	schema-42.0
+
+OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
+and Liverpool School Of Tropical Medicine.
 OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+
 are welcome to redistribute it under certain conditions. See the file COPYING
 or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
 redistribution.
@@ -178,41 +182,41 @@ redistribution.
 Usage: ./openMalaria [options]
 
 Options:
- -p --resource-path     Path to look up input resources with relative URLs (defaults to
-                        working directory). Not used for output files.
- -s --scenario file.xml Uses file.xml as the scenario. If not given, scenario.xml is used.
-                        If path is relative (doesn't start '/'), --resource-path is used.
- -o --output file.txt   Uses file.txt as output file name. If not given, output.txt is used.
-    --ctsout file.txt   Uses file.txt as ctsout file name. If not given, ctsout.txt is used.
- -n --name NAME         Equivalent to --scenario scenarioNAME.xml --output outputNAME.txt \
-                        --ctsout ctsoutNAME.txt
-    --validate-only     Initialise and validate scenario, but don't run simulation.
+ -p --resource-path	Path to look up input resources with relative URLs (defaults to
+			working directory). Not used for output files.
+ -s --scenario file.xml	Uses file.xml as the scenario. If not given, scenario.xml is used.
+			If path is relative (doesn't start '/'), --resource-path is used.
+ -o --output file.txt	Uses file.txt as output file name. If not given, output.txt is used.
+    --ctsout file.txt	Uses file.txt as ctsout file name. If not given, ctsout.txt is used.
+ -n --name NAME		Equivalent to --scenario scenarioNAME.xml --output outputNAME.txt \
+			--ctsout ctsoutNAME.txt
+ -z --compress-output	Compress output with gzip (writes output.txt.gz).
+    --validate-only	Initialise and validate scenario, but don't run simulation.
     --deprecation-warnings
-                        Warn about the use of features deemed error-prone and where
-                        more flexible alternatives are available.
+			Warn about the use of features deemed error-prone and where
+			more flexible alternatives are available.
 
 Debugging options:
- -m --print-model       Print all model options with a non-default value and exit.
-    --print-EIR         Print the annual EIR (of each species in vector mode) and exit.
-    --print-interventions                      
-                        Print intervention deployment details and exit.
+ -m --print-model	Print all model options with a non-default value and exit.
+    --print-EIR		Print the annual EIR (of each species in vector mode) and exit.
+    --print-interventions
+			Print intervention deployment details and exit.
+    --print-survey-times
+			Print out the times of all surveys and exit.
+    --print-genotypes
+                        Print out genotype ids and exit.
     --sample-interpolations
-                        Output samples of all used age-group data according to active
-                        interpolation method and exit.
-    --checkpoint=t      Forces a checkpoint a simulation time t (time steps). May
-                        be specified more than once. Overrides --checkpoint option.
- -c --checkpoint        Forces a checkpoint during each simulation
-                        period, exiting after completing each
-                        checkpoint. Doesn't require BOINC to do the checkpointing.
- -d --checkpoint-duplicates
-                        Write a checkpoint immediately after reading, which should be
-                        identical to that read.
-    --compress-checkpoints=boolean
-                        Set checkpoint compression on or off. Default is on.
+			Output samples of all used age-group data according to active
+			interpolation method and exit.
+ -c --checkpoint	Write a checkpoint just before starting the main phase.
+			This may be used to skip redundant computation when multiple
+			simulations differ only during the intervention phase.
+    --checkpoint-file file	Checkpoint as above. Uses file as checkpoint file name. If not given, checkpoint is used.
+    --checkpoint-stop	Checkpoint as above, then stop immediately afterwards. Can be used with --checkpoint-file.
     --debug-vector-fitting
-                        Show details of vector-parameter fitting. The fitting methods used
-                        aren't guaranteed to work. If they don't, this output should help
-                        work out why.
+			Show details of vector-parameter fitting. The fitting methods used
+			aren't guaranteed to work. If they don't, this output should help
+			work out why.
  -v --version           Display the current schema version of OpenMalaria.
  -h --help              Print this message.
 
