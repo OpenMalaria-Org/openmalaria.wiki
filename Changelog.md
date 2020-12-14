@@ -10,9 +10,9 @@ Current development
 Schema 43 release
 ====
 
-- Add non-human hosts interventions [#290]
-- propActive can be used again but it can only be set to either 0 or 1 [#290]
-- Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290]
+- Add non-human hosts interventions [#290](https://github.com/SwissTPH/openmalaria/pull/290)
+- propActive can be used again but it can only be set to either 0 or 1 [#290](https://github.com/SwissTPH/openmalaria/pull/290)
+- Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290](https://github.com/SwissTPH/openmalaria/pull/290)
 
 Schema 42 release
 ====
