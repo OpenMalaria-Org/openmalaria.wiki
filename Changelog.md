@@ -7,6 +7,28 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema 43 release
+====
+
+- Add non-human hosts interventions [#290]
+- propActive can be used again but it can only be set to either 0 or 1 [#290]
+- Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290]
+
+Schema 42 release
+====
+
+- Improve the fitting of the emergence rate, which results in a more accurate simulated EIR [#281]
+- Replaced the RNG with ChaCha [#284]
+- Disable propActive by setting it to 1 [#280]
+- New build script 'build.sh' used with automated builds with Travis and Appveyor [#260,#265,#268,#271]
+- Windows releases are compiled with Cygwin, which is more consistent with the Linux builds. All dependencies are provided via Cywgin packages [#261]. The release is standalone.
+- A checkpoint file path/name can be specified [#263]
+
+Schema 41.1 release
+====
+
+- Fix a bug that prevented scaling of the emergence rate during the fitting phase [#269]
+
 Schema 41 release
 ====
 
