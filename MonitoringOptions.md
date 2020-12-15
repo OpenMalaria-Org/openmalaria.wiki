@@ -163,11 +163,14 @@ The following table lists the measures that can be monitored in this way. The 'v
 | O\_v | from 30 | The number of infected host seeking mosquitoes |
 | S\_v | from 30 | The number of infectious host seeking mosquitoes |
 | P\_A | from 30 | The probability that a mosquito doesn't find a host and doesn't die on given night |
-| P\_df | from 30 | The probablity that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
+| P\_df | from 30 | The probability that a mosquito finds a host on a given night, feeds and survives to return to the host-seeking population |
 | P\_dif | from 30 | The probability that a mosquito finds a host on a given night, feeds, gets infected with _P. falciparum_ and survives to return to the host-seeking population |
 | alpha | from 30.1 | The availability rate of humans to mosquitoes (averaged across human population); units: humans/day (I think) |
 | P\_B | from 30.1 | The probability of a mosquito successfully biting a human after choosing, averaged across humans |
 | P\_C\*P\_D | from 30.1 | The probability of a mosquito successfully escaping a human and resting after biting, averaged across humans |
+| P_Amu | from 43.0 | The probability that a mosquito dies on a given night |
+| P_A1 | from 43.0 | The probability that a mosquito finds a human host on a given night |
+| P_Ah | from 43.0 | The probability that a mosquito finds a non-human host on a given night |
 | input EIR | from 30 | Requested entomological infection rate. This is a fixed periodic value, for comparison with simulated EIR. Units (from schema version 24): inoculations per adult per timestep. |
 | simulated EIR | from 30 | EIR acting on simulated humans. Units: from schema version 26, inoculations per adult per timestep, previously inoculations per person per timestep. |
 | hosts | from 30 | Total number of human hosts (fixed) |
