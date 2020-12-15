@@ -856,3 +856,42 @@ This intervention acts on top of whichever emergence model is in use by specifyi
 Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 implies no effect, -1 implies double the original emergence rate, etc.
 
 
+## Non-Human Hosts interventions
+
+From version 43.0 onward, two additional intervention blocks let you add new non-human hosts to the simulation, or modify existing non-human hosts. It is possible to combine them in order to add new non-human hosts and then modify them later.
+
+```
+<interventions name="No Interventions">
+   ...
+        <addNonHumanHosts>
+          <nonHumanHosts name="unprotectedAnimals2">
+            <description>
+                <anopheles mosquito="gambiae_ss">
+                    <mosqRelativeAvailabilityHuman value="1.0"/>
+                    <mosqProbBiting value="0.95"/>
+                    <mosqProbFindRestSite value="0.95"/>
+                    <mosqProbResting value="0.99"/>
+                    <hostFecundityFactor value="1.0"/>
+                </anopheles>
+                <anopheles mosquito="arabiensis">
+                    <mosqRelativeAvailabilityHuman value="1.0"/>
+                    <mosqProbBiting value="0.95"/>
+                    <mosqProbFindRestSite value="0.95"/>
+                    <mosqProbResting value="0.99"/>
+                    <hostFecundityFactor value="1.0"/>
+                </anopheles>
+                <anopheles mosquito="funestus">
+                    <mosqRelativeAvailabilityHuman value="1.0"/>
+                    <mosqProbBiting value="0.95"/>
+                    <mosqProbFindRestSite value="0.95"/>
+                    <mosqProbResting value="0.99"/>
+                    <hostFecundityFactor value="1.0"/>
+                </anopheles>
+            </description>
+            <timed>
+              <deploy time="189" lifespan="3y"/>
+            </timed>
+          </nonHumanHosts>
+        </addNonHumanHosts>
+   ...
+```
