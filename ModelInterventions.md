@@ -17,6 +17,8 @@ From Version 33 onwards, the primary distinction in the description of intervent
   * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#
 change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
 
+From version 43.0 onwards, it is possible to add new non human hosts, or to modify existing non human hosts using either `<addNonHumanHosts>` or `<nonHumanHostsModifications>` intervention blocks.
+
 ```xml
 <interventions name="example of intervention descriptions">
   <human>
@@ -31,6 +33,8 @@ change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-ei
   <importedInfections ... /> 
   <insertR_0Case ... /> 
   <uninfectVectors ... /> 
+  <addNonHumanHosts .../>
+  <nonHumanHostsModifications... />
 </interventions>
 ```
 
