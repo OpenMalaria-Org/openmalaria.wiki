@@ -860,11 +860,27 @@ Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 imp
 
 From version 43.0 onward, two additional intervention blocks let you add new non-human hosts to the simulation, or modify existing non-human hosts. It is possible to combine them in order to add new non-human hosts and then modify them later.
 
+### Adding new non-human hosts
+
+This intervention adds new non-human hosts that have not been described in the `<entomology> <vector> <anopheles> <nonHumanHosts>` section of the input scenario file, and have not been used in the initialization routine. The intervention should be described by 5 parameters that fully describe the non-human host and its effects on each mosquito species:
+
+`mosqRelativeAvailabilityHuman` The relative availability rate of one of these non-human hosts compared to one average adult human with no intervention;
+
+`mosqProbBiting` The probability of a mosquito surviving biting conditional on encountering this non-human host;
+
+`mosqProbFindRestSite` The probability of a mosquito successfully finding a resting conditional on biting this non-human host;
+
+`restingSurvivalProbability` The probability of a mosquito surviving the resting period conditional on finding a resting site; as well as a deployment time and a decay function for each of these parameters. 
+
+`hostFecundityFactor` Multiplicative factor for the number of fertile eggs laid by a mosquito after biting this type of host, relative to an unprotected human.
+
+as well as a deployment time and a lifespan, after which the added non-human hosts will be removed.
+
 ```xml
 <interventions name="No Interventions">
    ...
         <addNonHumanHosts>
-          <nonHumanHosts name="unprotectedAnimals2">
+          <nonHumanHosts name="unprotectedAnimalsNew">
             <description>
                 <anopheles mosquito="gambiae_ss">
                     <mosqRelativeAvailabilityHuman value="1.0"/>
@@ -899,6 +915,24 @@ From version 43.0 onward, two additional intervention blocks let you add new non
 
 ### Modifying existing non-human hosts
 
+
+This intervention modifies parameters of non-human hosts described in the `<entomology> <vector> <anopheles> <nonHumanHosts>` section of the input scenario file. The intervention is described by 5 parameters that define the change in each of non-human host parameters, for each mosquito species:
+
+`availabilityReduction` Reduction in the availability rate, αi. For example a value of 0 will result in no change; a value of 0.2 will reduce the availability to 0.8 of its initial value; and a value of 1 will set the availability to 0;
+
+`prePrandialKillingEffect` Reduction in the pre-prandial survival probability, PBi. For example a value of 0 will result in no change; a value of 0.2 will reduce PBi to 0.8 of its initial value; and a value of 1 will set PBi to 0;
+
+`postPrandialKillingEffect` Reduction in the post-prandial survival probability, PCi. For example a value of 0 will result in no change; a value of 0.2 will reduce PCi to 0.8 of its initial value; and a value of 1 will set PCi to 0;
+
+`restingKillingEffect` Reduction in the survival probability of the resting period, PDi. For example a value of 0 will result in no change; a value of 0.2 will reduce PDi to 0.8 of its initial value; and a value of 1 will set PDi to 0;
+
+`fecundityReduction` Reduction in the number of fertile eggs laid by a mosquito after biting this type of host, relative to an unprotected human. For example a value of 0 will result in no change; a value of 0.2 will reduce the fecundity factor to 0.8 of its initial value; and a value of 1 will set the fecundity factor to 0;
+
+as well as a deployment time and a decay function for each of these parameters.
+
+Although killing mosquitoes in any of the three stages (before feeding; after feeding; or resting) does not affect transmission, we separate the killing effects to be able to relate mosquito numbers to field data.At the deployment time, the parameters of the non-human hosts will be altered as described in the intervention. This is applicable to interventions such as spraying livestock with insecticide and increasing or reducing the number of livestock.
+
+
 ```xml
 <interventions name="No Interventions">
     ...
@@ -930,35 +964,6 @@ From version 43.0 onward, two additional intervention blocks let you add new non
             </description>
             <timed>
               <deploy time="116"/>
-            </timed>
-          </intervention>
-          <intervention name="fecundityReduction" nonHumanHostsName="unprotectedAnimals">
-            <decay function="step" L="1.0"/>
-            <description >
-              <anopheles mosquito="gambiae_ss">
-                <availabilityReduction initial="0.0"/>
-                <preprandialKillingEffect initial="0.0"/>
-                <postprandialKillingEffect initial="0.0"/>
-                <restingKillingEffect initial="0.0"/>
-                <fecundityReduction initial="1.0"/>
-              </anopheles>
-              <anopheles mosquito="arabiensis">
-                <availabilityReduction initial="0.0"/>
-                <preprandialKillingEffect initial="0.0"/>
-                <postprandialKillingEffect initial="0.0"/>
-                <restingKillingEffect initial="0.0"/>
-                <fecundityReduction initial="1.0"/>
-              </anopheles>
-              <anopheles mosquito="funestus">
-                <availabilityReduction initial="0.0"/>
-                <preprandialKillingEffect initial="0.0"/>
-                <postprandialKillingEffect initial="0.0"/>
-                <restingKillingEffect initial="0.0"/>
-                <fecundityReduction initial="1.0"/>
-              </anopheles>
-            </description>
-            <timed>
-              <deploy time="554"/>
             </timed>
           </intervention>
         </nonHumanHostsModifications>
