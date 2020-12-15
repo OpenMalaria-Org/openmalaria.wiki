@@ -14,6 +14,12 @@ Schema 43 release
 - propActive can be used again but it can only be set to either 0 or 1 [#290](https://github.com/SwissTPH/openmalaria/pull/290)
 - Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290](https://github.com/SwissTPH/openmalaria/pull/290)
 
+| output | versions | description |
+|:-------|:---------|:------------|
+| P_Amu | from 43.0 | The probability that a mosquito dies on a given night |
+| P_A1 | from 43.0 | The probability that a mosquito finds a human host on a given night |
+| P_Ah | from 43.0 | The probability that a mosquito finds a non-human host on a given night |
+
 Schema 42 release
 ====
 
