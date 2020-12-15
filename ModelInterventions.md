@@ -860,7 +860,7 @@ Initial must be at most 1; a (post-decay) value of 1 implies no emergence, 0 imp
 
 From version 43.0 onward, two additional intervention blocks let you add new non-human hosts to the simulation, or modify existing non-human hosts. It is possible to combine them in order to add new non-human hosts and then modify them later.
 
-```
+```xml
 <interventions name="No Interventions">
    ...
         <addNonHumanHosts>
@@ -894,4 +894,74 @@ From version 43.0 onward, two additional intervention blocks let you add new non
           </nonHumanHosts>
         </addNonHumanHosts>
    ...
+</interventions>
+```
+
+### Modifying existing non-human hosts
+
+```xml
+<interventions name="No Interventions">
+    ...
+        <nonHumanHostsModifications>
+          <intervention name="availabilityReduction" nonHumanHostsName="unprotectedAnimals">
+            <decay function="step" L="3.0"/>
+            <description >
+              <anopheles mosquito="gambiae_ss">
+                <availabilityReduction initial="1.0"/>
+                <preprandialKillingEffect initial="1.0"/>
+                <postprandialKillingEffect initial="1.0"/>
+                <restingKillingEffect initial="1.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+              <anopheles mosquito="arabiensis">
+                <availabilityReduction initial="1.0"/>
+                <preprandialKillingEffect initial="1.0"/>
+                <postprandialKillingEffect initial="1.0"/>
+                <restingKillingEffect initial="1.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+              <anopheles mosquito="funestus">
+                <availabilityReduction initial="1.0"/>
+                <preprandialKillingEffect initial="1.0"/>
+                <postprandialKillingEffect initial="1.0"/>
+                <restingKillingEffect initial="1.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+            </description>
+            <timed>
+              <deploy time="116"/>
+            </timed>
+          </intervention>
+          <intervention name="fecundityReduction" nonHumanHostsName="unprotectedAnimals">
+            <decay function="step" L="1.0"/>
+            <description >
+              <anopheles mosquito="gambiae_ss">
+                <availabilityReduction initial="0.0"/>
+                <preprandialKillingEffect initial="0.0"/>
+                <postprandialKillingEffect initial="0.0"/>
+                <restingKillingEffect initial="0.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+              <anopheles mosquito="arabiensis">
+                <availabilityReduction initial="0.0"/>
+                <preprandialKillingEffect initial="0.0"/>
+                <postprandialKillingEffect initial="0.0"/>
+                <restingKillingEffect initial="0.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+              <anopheles mosquito="funestus">
+                <availabilityReduction initial="0.0"/>
+                <preprandialKillingEffect initial="0.0"/>
+                <postprandialKillingEffect initial="0.0"/>
+                <restingKillingEffect initial="0.0"/>
+                <fecundityReduction initial="1.0"/>
+              </anopheles>
+            </description>
+            <timed>
+              <deploy time="554"/>
+            </timed>
+          </intervention>
+        </nonHumanHostsModifications>
+    ...
+</interventions>
 ```
