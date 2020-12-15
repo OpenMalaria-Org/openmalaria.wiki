@@ -16,7 +16,7 @@ From Version 33 onwards, the primary distinction in the description of intervent
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
   * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
 
-From version 43.0 onwards, it is possible to add new non human hosts, or to modify existing non human hosts using either `<addNonHumanHosts>` or `<nonHumanHostsModifications>` intervention blocks.
+From version 43.0 onwards, it is possible to add new non human hosts, or to modify existing non human hosts using either `<addNonHumanHosts>` or `<nonHumanHostsModifications>` intervention blocks. See [Non-human hosts interventions](ModelInterventions#non-human-hosts-interventions).
 
 ```xml
 <interventions name="example of intervention descriptions">
