@@ -29,6 +29,7 @@
 - [Deprecated intervention specifications](InterventionsDeprecated)
 
 ### Monitoring ###
+- [Monitoring Guide](Monitoring)
 - [Monitoring Options](MonitoringOptions)
 - [Monitoring Output](MonitoringOutput)
 - [Experiments](ExperimentDesign)
