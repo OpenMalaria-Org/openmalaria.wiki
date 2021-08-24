@@ -15,7 +15,7 @@ You need to know the basics of using a terminal (`cd`, `ls`, executing a program
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
 
 **Windows:**
-* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/) (**Cygwin is mandatory if you want to compile OpenMalaria on Windows**). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it. 
+* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/) (**Cygwin is preferred if you want to compile OpenMalaria on Windows**). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it. 
 * Install [7zip](https://www.7-zip.org/) to compress  uncompress zip files
 
 # Installing OpenMalaria #
