@@ -2,8 +2,7 @@
 
 Welcome to the **OpenMalaria** wiki on GitHub.
 
-**OpenMalaria** is an open source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  It is based on microsimulations of _Plasmodium falciparum_ malaria in humans, originally developed for simulating malaria vaccines and described
-[here](http://www.ajtmh.org/content/75/2_suppl). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations. **OpenMalaria** is now meant to be run as stand-alone program.
+**OpenMalaria** is an open-source C++ program for simulating malaria epidemiology and the impacts on that epidemiology of interventions against malaria.  OpenMalaria is a microsimulation, individual-based model of _Plasmodium falciparum_ malaria in humans, developed initially for simulating malaria vaccines. The models have been extended to include simulation of the dynamics of malaria in the mosquito vector and capture the delivery and impact of many malaria interventions (including for example, treatment, chemoprevention, and vector control). These models simulate the dynamics of malaria parasitaemia in the course of an infection, of transmission, of immunity, and of the processes leading to illness and death. The system is set up to simulate malaria in village, or district size human populations. **OpenMalaria** is now meant to be run as stand-alone program.
 
 This wiki details the model components required to capture the transmission of malaria, the processes leading to malaria disease and the action of interventions.
 
@@ -13,7 +12,7 @@ The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org
 
 ## Team ##
 
-The **OpenMalaria** development team includes staff of the Swiss Tropical and Public Health Institute (Swiss TPH) ([Disease Dynamics Unit](https://www.swisstph.ch/en/about/eph/disease-dynamics/) and [Infecious Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/infectious-disease-modelling/)), [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch), and the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
+Development of **OpenMalaria**  is lead by the [Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/disease-modelling/) of Swiss Tropical and Public Health Institute (Swiss TPH) and [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch). The development team includes collaborators from the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 # Getting Started #
 
@@ -35,7 +34,7 @@ If you want to be able to change wiki pages with git you need to clone the wiki 
 
 # Applications of **OpenMalaria** #
 
-The [original models](http://www.ajtmh.org/content/75/2_suppl) were designed for simulating the impact of interventions acting on humans(for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
+The [original models](https://www.ajtmh.org/view/journals/tpmd/75/2_suppl/tpmd.75.issue-2_suppl.xml) were designed for simulating the impact of interventions acting on humans (for example, chemotherapy, or vaccines).  **OpenMalaria** has subsequently been extended to include simulation of the dynamics of malaria in the mosquito vector, and of interventions that act on mosquitoes.  It also offers alternative model structures for many of the components of the human models. The models allow for variations among humans in their exposure to mosquitoes, and in their responses to the parasite.
 
 ## Simulation of current malariological situations ##
 
