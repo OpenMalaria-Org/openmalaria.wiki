@@ -6,7 +6,7 @@ This page describes how to implement simulations of preventive interventions. Cu
 
 Preventive interventions include:
   * Interventions targeting malaria in humans (mass drug deployment (MDA/MSAT), vaccines (PEV/BSV/TBV))
-  * Vector control interventions (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.
+  * Vector control interventions (insecticidal nets (ITN/LLIN), indoor spraying (IRS), larviciding, zoo-prophylaxis, odour-baited traps (OBTs) etc.)
 
 Preventive interventions are simulated by including sub-elements in the `<interventions>` element of the XML.
 Up to and including version 32, each intervention was separately specified within the `<interventions>` element. 
