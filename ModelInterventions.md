@@ -537,7 +537,7 @@ All effects decay to zero as described by the [decay function](ModelDecayFunctio
 
 From schema 30 onwards, the `<propActive>` option indicates the proportion of bites for which the intervention has any action whatsoever on the mosquito. This is helpful for accounting for preferential biting times and location (indoors vs outdoors) (see also under ITNs). However, recent testing (Schema 37) revealed that intervention effects do not behave as expected. Therefore, it best to set the `<propActive >` value to "1", and to factor in any reduction in the proportion of mosquito-human contacts potentially affected by the intervention directly into the effect parameterizations.
 
-**From scema 42 onwards, the <propActive> option is obsolete and will be ignored (set to 1).**
+**From schema 42 onwards, the <propActive> option is obsolete and will be ignored (set to 1).**
 
 Since Schema 38, it is possible to model effect of GVI on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#gvi).
 
