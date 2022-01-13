@@ -7,7 +7,7 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
-Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/313)
+Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/313))
 ====
 - Update the schema documentation for propActive (behaviour is unchanged from version 43.0)
 - Remove the boost dependency, OpenMalaria is a lot easier to compile yourself now
