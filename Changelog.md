@@ -7,6 +7,17 @@ Current development
 
 [Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
 
+Schema 43.1 release (see: https://github.com/SwissTPH/openmalaria/pull/313)
+====
+- Update the schema documentation for propActive (behaviour is unchanged from version 43.0)
+- Remove the boost dependency, OpenMalaria is a lot easier to compile yourself now
+- Add Docker image files for versions 30.3, 35.0, 36.0, 38.0, 40.0, 41.0, 41.1, 42.0 and 43.0 under docker/
+- Fix two errors related to "Numerical result  out of range" error
+- Add an errno check every loop to make it easier to spot similar errors
+- Transition from Travis to Github actions for continuous integration Ubuntu and MacOS (tests and releases)
+- Started refactoring some parts of the code
+- Add a rudimentary verbose output
+
 Schema 43 release
 ====
 
