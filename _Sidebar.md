@@ -6,7 +6,7 @@
 - [Scenario Design Guide](ScenarioDesign)
 - [Monitoring Guide](Monitoring)
 - [Changelog](Changelog)
-- [Xml Documentation](https://swisstph.github.io/openmalaria/schema-latest.html)
+- [Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html)
 
 ### Model structure and specification
 - [Human demography](ModelDemography)
