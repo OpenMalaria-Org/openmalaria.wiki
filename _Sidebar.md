@@ -19,7 +19,7 @@
 - [Time in the models](ModelTimeUpdates)
 
 ### Simulating Interventions ###
-- [Preventive interventions](ModelInterventions)
+- [Interventions](ModelInterventions)
 - [Case management](ScenarioHealthSystem)
 - [Pharmacology and PKPD](ScenarioPharmacology)
 - [Drug resistance](DrugResistanceGenotypes)
