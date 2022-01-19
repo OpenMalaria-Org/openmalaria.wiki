@@ -24,13 +24,9 @@ To check out a complete copy of one of the repositories and to commit changes, y
 
 ## OpenMalaria branches
 
-The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `master` branch, or for the very latest code, use the `develop` branch.
+The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `main` branch. We don't commit directly to the `main` branch. New changes should be committed to a *feature* branch forked from `main`. We recommend that you fork the repo, create your own feature branch forked from the main branch, and create a pull request from your branch to the main branch of SwissTPH/openmalaria when ready. The pull request will then be reviewed and merged.
 
-New changes should be committed to the `develop` branch or a *feature* branch forked from `develop`. For an explanation of the branch system see [*A successful git branching model*](http://nvie.com/posts/a-successful-git-branching-model/).
-
-Current branches include `master` (mirrors the latest release), `schema-30` etc. (release branches which receive only minor fixes after creation), `develop` (the main branch for development, but does not contain work done in feature branches before completion, and *feature branches*:
-
-You can find a little more information about organisation of the repository in 
+You can find more information about organisation of the repository in 
 * the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md)
 * and here the actual [branches](https://github.com/SwissTPH/openmalaria/branches)
 
