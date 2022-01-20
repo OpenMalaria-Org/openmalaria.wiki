@@ -182,6 +182,7 @@ redistribution.
 Usage: ./openMalaria [options]
 
 Options:
+ -V --verbose		Verbose output
  -p --resource-path	Path to look up input resources with relative URLs (defaults to
 			working directory). Not used for output files.
  -s --scenario file.xml	Uses file.xml as the scenario. If not given, scenario.xml is used.
