@@ -2,11 +2,6 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
-Current development
-=====
-
-[Development code](https://github.com/SwissTPH/openmalaria/tree/develop)
-
 Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/313))
 ====
 - Update the schema documentation for propActive (behaviour is unchanged from version 43.0)
