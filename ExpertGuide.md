@@ -11,13 +11,13 @@ cd openmalaria
 ```
 ## Select the version (or tag)
 
-By default, this will check out the "master" branch, which tracks the latest release. To use something else,
+By default, this will check out the "main" branch, which tracks the latest release. To use something else,
 ```
 git checkout develop   # the development version — this might not be ready for use!
 git tag --list   # show tags
 git checkout schema-34.0   # use release 34
 git branch -a    # show branches
-git checkout master   # go back to the latest stable version
+git checkout main   # go back to the latest stable version
 ```
 
 ## Building
