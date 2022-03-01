@@ -8,7 +8,9 @@ Schema 44.4 release
 - Fix --verbose not working
 - Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV.
 
-The **VACCINE_GENOTYPE** model option must be set.
+The **VACCINE_GENOTYPE** model option must be set:
+
+`<option name="VACCINE_GENOTYPE" value="true"/>`
 
 When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
 
