@@ -2,6 +2,10 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 44.0
+
+Backward-compatible with version 43, no changes required.
+
 ## Version 43.0
 
 **propActive** can be used again, but it can only be set to either 0 or 1. Any other value will result in an initialization error.
