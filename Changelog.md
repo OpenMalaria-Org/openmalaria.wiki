@@ -3,6 +3,7 @@
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
 Schema 44.4 release
+====
 
 Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria:
 - PEV
