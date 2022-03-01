@@ -5,14 +5,12 @@ Below is a list of the most significant changes in each release, together with t
 Schema 44.4 release
 ====
 
-Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria:
-- PEV
-- TBV
-- BSV
+- Fix --verbose not working
+- Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV.
 
-The VACCINE_GENOTYPE model option must be set.
+The **VACCINE_GENOTYPE** model option must be set.
 
-When the VACCINE_GENOTYPE option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
+When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
 
 ```
 ...
@@ -41,8 +39,6 @@ When the VACCINE_GENOTYPE option is set, the user MUST provide a phenotype descr
 ...
 ```
 When VACCINE_GENOTYPE is set, **nExpected** is no longer affected by the **PEV** vaccine. Only the reporting is affected, and the simulation will work as expected.
-
-When VACCINE_GENOTYPE is **NOT** set, then the above will work as usual for consistency with older versions.
 
 Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/313))
 ====
