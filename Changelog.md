@@ -10,7 +10,11 @@ Schema 44.4 release
 
 The **VACCINE_GENOTYPE** model option must be set:
 
-`<option name="VACCINE_GENOTYPE" value="true"/>`
+```
+        <ModelOptions>
+            <option name="VACCINE_GENOTYPE" value="true"/>
+        </ModelOptions>
+```
 
 When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
 
