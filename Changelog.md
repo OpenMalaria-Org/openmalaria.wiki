@@ -5,8 +5,8 @@ Below is a list of the most significant changes in each release, together with t
 Schema 44.4 release
 ====
 
-- Fix --verbose not working
-- Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV.
+- Fix `--verbose` not working ([PR#338](https://github.com/SwissTPH/openmalaria/pull/338))
+- Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV. ([PR#339](https://github.com/SwissTPH/openmalaria/pull/339))
 
 The **VACCINE_GENOTYPE** model option must be set:
 
