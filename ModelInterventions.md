@@ -231,6 +231,46 @@ The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set 
 
 Note: the mean initial efficacy is μ (`initialEfficacy`), and the variance is "m × (1 - m)^2 / (1 - m + β)" (thus a large β=efficacyB can be used to minimise variance).
 
+**Since version 44.0, it is possible to specify per-genotype vaccine efficacy**:
+
+The **VACCINE_GENOTYPE** model option must be set:
+
+```
+        <ModelOptions>
+            <option name="VACCINE_GENOTYPE" value="true"/>
+        </ModelOptions>
+```
+
+When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
+
+```
+...
+<PEV> <!--assuming csp (from RTS.S-A01), anti-circumsporozoit -->
+        <decay L="7.32" k="0.69" function="weibull"/>
+        <efficacyB value="10.0"/>   <!-- efficacyB is used in beta distribution to assign efficacy of vaccine to an individual, allows heterogeneity-->
+        <phenotype name="sensitive">
+                <restriction onLocus="x" toAllele="sensitive"/>
+                <initialEfficacy value="0.91"/>
+                <initialEfficacy value="0.49"/>
+        </phenotype>
+        <phenotype name="resistant">
+                <restriction onLocus="x" toAllele="resistant"/>
+                <initialEfficacy value="0.91"/>
+                <initialEfficacy value="0.49"/>
+        </phenotype>
+</PEV>
+...
+<parasiteGenetics samplingMode="tracking">
+        <!-- Define name/freq/fitness of the locus/alleles defined in the drugPD code -->
+        <locus name="x">
+                <allele fitness="1" initialFrequency="0.5" name="sensitive"/>
+                <allele fitness="1" initialFrequency="0.5" name="resistant"/>
+        </locus>
+</parasiteGenetics>
+...
+```
+When VACCINE_GENOTYPE is set, **nExpected** is no longer affected by the **PEV** vaccine. Only the reporting is affected, and the simulation will work as expected.
+
 ### Doses and schedules ###
 
 Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
