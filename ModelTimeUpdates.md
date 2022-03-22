@@ -39,6 +39,34 @@ and then the deployment date (again in the format `yyyy-m-d`). For example:
 
 corresponds to a relative deployment time of 100 days or 20 steps (31 + 28 + 31 + 11 - 1 = 100). Note that February always has 28 days in OpenMalaria.
 
+The following table illustrates the relationship between dates, days and timesteps.
+
+| date       | days | timestep |
+|:----------:|:----:|:--------:|
+| 2000-01-01 | 0    | 0        |
+| 2000-01-06 | 5    | 1        |
+| 2000-01-11 | 10   | 2        |
+| 2000-01-16 | 15   | 3        |
+| 2000-01-21 | 20   | 4        |
+| 2000-01-26 | 25   | 5        |
+| 2000-01-31 | 30   | 6        |
+| 2000-02-05 | 35   | 7        |
+| 2000-02-10 | 40   | 8        |
+| 2000-02-15 | 45   | 9        |
+| 2000-02-20 | 50   | 10       |
+| 2000-02-25 | 55   | 11       |
+| 2000-03-02 | 60   | 12       |
+| 2000-03-07 | 65   | 13       |
+| 2000-03-12 | 70   | 14       |
+| 2000-03-17 | 75   | 15       |
+| 2000-03-22 | 80   | 16       |
+| 2000-03-27 | 85   | 17       |
+| 2000-04-01 | 90   | 18       |
+| 2000-04-06 | 95   | 19       |
+| 2000-04-11 | 100  | 20       |
+
+Also note, that for dates or days which are between timesteps Open Malaria will round to the nearest, lower timestep. 
+For example the date "2000-04-10" corresponds to 99 days and will be rounded down to match timestep 19 ("2000-04-06").
 
 # Simulation phases #
 
