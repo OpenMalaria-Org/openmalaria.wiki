@@ -62,7 +62,7 @@ From Version 36 the option `<SurveyOptions onlyNewEpisode="true">` is available.
 
 ### Survey time points ###
 
-Surveys can take place at any time point, starting from the beginning of the intervention period. Surveys only report events which happened from the beginning of the time-step of the last survey until the end of the time-step _before_ the current survey time-step, and measures of the current state (such as the number of patent hosts) from the _beginning_ of the survey time-step.
+Surveys can take place at any time point, starting from the beginning of the intervention period. Surveys only report events which happened from the beginning of the time-step of the last survey until the end of the time-step _before_ the current survey time-step, and measures of the current state (such as the number of patent hosts) from the _beginning_ of the survey time-step. Therefore in order to report events at `t0`, you must do a survey at `t1`. It will report day 0-4, or January 1st to January 5th.
 
 The timing of these is described as in the XML fragment below. The first valid time-point for a survey is time-step 0; however, any events happening before time-step 0 are not reported, so measures of events (such as infectious bites received) will be zero. [Times may be specified in various units.](ModelTimeUpdates#specifying-times)
 
