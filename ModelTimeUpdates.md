@@ -65,8 +65,8 @@ The following table illustrates the relationship between dates, days and timeste
 | 2000-04-06 | 95   | 19       |
 | 2000-04-11 | 100  | 20       |
 
-Also note, that for dates or days which are between timesteps Open Malaria will round to the nearest, lower timestep. 
-For example the date "2000-04-10" corresponds to 99 days and will be rounded down to match timestep 19 ("2000-04-06").
+Also note, that for dates or days which are between timesteps OpenMalaria will round to the nearest, **lower** timestep. 
+For example, the date "2000-04-10" corresponds to 99 days and will be rounded down to match timestep 19 ("2000-04-06").
 
 # Simulation phases #
 
@@ -97,6 +97,10 @@ In the [vector transmission model](XmlEntoVector), **`initIterate()`** checks wh
 **Especially when using the "Vector" transmission specification, users are advised to check that the transmission initialization achieves the desired periodic state at the start of the intervention period.**  
 
 **The initialisation algorithm was updated at v42 to reduce the frequency of this problem. This leads to differences between the initialised transmission patterns with v42 onwards, from those with earlier versions. There is no guarantee that the algorithm used for transmission initialization will converge. If a steady-state has not been achieved at the start of the intervention period, an error `transmission initialisation exceeded 15 iterations` will be returned. This is more likely to arise if there are many species of mosquito.**
+
+The total warm-up and initialization time could be for example 115 years. Assuming `maximumAgeYrs="90"` is specified in the input xml file, then the warm-up was 90 years plus 25 years for initialization. 
+
+From v44 onwards, you can observe this behavior by using the `--verbose` commandline option and comparing the ouput after `Starting Intervention period...` with your input times.
 
 ## Intervention period ##
 
