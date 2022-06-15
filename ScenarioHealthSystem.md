@@ -132,7 +132,7 @@ An initial bout of uncomplicated clinical malaria may either be treated at home 
 
 ### Parameterisation of the five-day timestep decision tree
 
-Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v33/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
+Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
 1. for uncomplicated disease by setting `pSeekOfficialCareUncomplicated1`, and `pSeekOfficialCareUncomplicated2` to the coverage for uncomplicated disease (see below);
 1. for severe disease by setting `pSeekOfficialCareSevere`, 
 need to be specified. The other parameters of the case management model can be assigned default values.
