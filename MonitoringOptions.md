@@ -27,7 +27,7 @@ The "second column" column indicates the meaning of the contents of the second c
 | 6 | totalInfs  | age group, cohort, genotype | snapshot | integer | The sum of the all infections (liver stage and blood stage, detectable or not) across all human hosts |
 | 7 | nTransmit | none | snapshot | real | Infectiousness of human population to mosquitoes: sum(p(transmit\_i)) across humans i, weighted by availability to mosquitoes. Single value, not per age-group. |
 | 8 | totalPatentInf  | age group, cohort, genotype | snapshot | integer | The sum of all detectable infections (where blood stage parasite density is above the detection limit) across all human hosts.  Includes super-infections.|
-| 9 |  |  |  | (removed) |
+| 9 |  |  |  | | (removed) |
 | 10 | sumPyrogenThresh  | age group, cohort | snapshot | real | Sum of the pyrogenic threshold |
 | 11 | nTreatments1  | age group, cohort | aggregated | integer | number of treatments (1st line) [see notes](MonitoringOptions#treatments) |
 | 12 | nTreatments2  | age group, cohort | aggregated | integer | number of treatments (2nd line) [see notes](MonitoringOptions#treatments) |
@@ -46,8 +46,8 @@ The "second column" column indicates the meaning of the contents of the second c
 | 25 | nIPTDoses  | age group, cohort | aggregated | integer | number of IPT Doses (removed in version 32) |
 | 26 | annAvgK   | none | snapshot | real | Annual Average Kappa. The  probability that a mosquito bite results in the mosquito becoming infected, averaged over all mosquito bites. Calculated once a year. Note: the actual calculation weights by human body size and by the _input_ (pre-intervention) EIR to approximate the number of biting mosquitoes). |
 | 27 | nNMFever  | age group, cohort |  aggregated | integer | Number of episodes of non-malaria fever |
-| 28 |  |  | (removed) |
-| 29 |  |  | (removed) |
+| 28 |  |  | | | (removed) |
+| 29 |  |  | | | (removed) |
 
 ### <a name="30-55"/> Measures 30 - 55
 
