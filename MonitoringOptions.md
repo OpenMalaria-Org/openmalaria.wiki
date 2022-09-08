@@ -17,7 +17,7 @@ The "second column" column indicates the meaning of the contents of the second c
 ### <a name="0-29"/> Measures 0 - 29
 
 | id | measure | second column | report type | number | description |
-|:---|:--------|:--------------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:--|:------------|
 | 0 | nHost  | age group, cohort | snapshot | integer | Total number of humans. **Note**: when using the `IPTI_SP_MODEL` option, humans not at risk of a further episode due to having had a recent episode within the health-system-memory period are subtracted from this and several other outputs (only applies to the `IPTI_SP_MODEL`). |
 | 1 | nInfect  | age group, cohort | snapshot | integer | The number of human hosts with an infection (patent or not) on the reporting timestep  |
 | 2 | nExpectd  | age group, cohort | snapshot | real | expected number of infected hosts |
@@ -52,7 +52,7 @@ The "second column" column indicates the meaning of the contents of the second c
 ### <a name="30-55"/> Measures 30 - 55
 
 | id | measure | second column | report type | number | description |
-|:---|:--------|:--------------|:-------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:-------|:------------|
 | 30 | innoculationsPerAgeGroup | age group, cohort, genotype | snapshot | real | The total number of inoculations per age group, summed over the reporting period. (Units are not adjusted to account for reduced child availability to mosquitoes.) Output per-cohort only from v33. |
 | 31 | Vector\_Nv0 | vector species | snapshot | real | Number of emerging mosquitoes that survive to the first feeding search per day at this time-step (mosquito emergence rate). |
 | 32 | Vector\_Nv  | vector species | snapshot | real | Host seeking mosquito population size at this time step. |
@@ -66,10 +66,10 @@ The "second column" column indicates the meaning of the contents of the second c
 | 54 | nAntibioticTreatments | age group, cohort  | aggregated | integer | Report number of antibiotic treatments administered |
 | 55 | nMassScreenings | age group, cohort  | aggregated | integer | Report number of screenings used by MDA/MSAT when deployed via timed deployment |
 
-Note that the following measures are no longer available:
+**Note that the following measures are no longer available:**
 
 | id | measure | second column | versions | report type | number | description |
-|:---|:--------|:--------------|:-------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:-------|:--|:------------|
 | 37 |  | |  | | | (removed) |
 | 38 |  | |  | | | (removed) |
 | 39 | Clinical\_RDTs  | none  | 24-31 |  aggregated | integer | Number of Rapid Diagnostic Tests used |
@@ -88,7 +88,7 @@ Note that the following measures are no longer available:
 ### <a name="56-64"/> Measures 56 - 64 (added in schema 32)
 
 | id | measure | second column | report type | number | description |
-|:---|:--------|:--------------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:--|:------------|
 | 56 | nMassGVI | age group, cohort | aggregated | integer | Report the number of mass deployments of [generic vector interventions](ModelIntervVector#generic-vector-intervention-gvi) |
 | 57 | nCtsIRS | age group, cohort | aggregated | integer | Report the number of [IRS](ModelIntervVector#indoor-residual-spraying-irs) deployments via age-based deployment |
 | 58 | nCtsGVI | age group, cohort | aggregated | integer | Report the number of [GVI](ModelIntervVector#generic-vector-intervention-gvi) deployments via age-based deployment |
@@ -102,7 +102,7 @@ Note that the following measures are no longer available:
 ### <a name="65-73"/> Measures 65 - 73 (added in schema 33)
 
 | id | measure | second column | report type | number | description |
-|:---|:--------|:--------------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:--|:------------|
 | 65 | nMassRecruitOnly | age group, cohort | aggregated | integer | Number of "recruitment only" recruitments via timed deployment. |
 | 66 | nCtsRecruitOnly | age group, cohort | aggregated | integer | Number of "recruitment only" recruitments via age-based deployment. |
 | 67 | nTreatDeployments | age group, cohort | aggregated | integer | Number of deployments (of all intervention components) triggered by treatment (case management). |
@@ -131,7 +131,7 @@ Indirect death is only possible in the simulation when the individual is sick, s
 This is calculated as the sum over all steps in the reporting period and over all malaria bouts (severe or not) of the bout becoming severe. For 5-day time-steps this is calculated once per bout (which lasts one time-step). For other time-steps exact behaviour is not yet defined. This includes both severe malaria resulting from hyperparasitaemia or from complications due to coinfection (as with the `nSevere` output).  There may also be a selection bias in the expected number of bouts of severe malaria computed in this way because unlike severe episodes counted by measure 15, the computation of expected bouts does not result in selective treatment of susceptible individuals.
 
 | id | measure | second column | report type | number |description |
-|:---|:--------|:--------------|:--|:--|:-------|:------------|
+|:---|:--------|:--------------|:--|:-------|:------------|
 | 74 | expectedDirectDeaths | age group, cohort | snapshot | real | Expected number of direct malaria deaths, from those with severe disease. |
 | 75 | expectedHospitalDeaths | age group, cohort | snapshot | real | Subset of measure 74 which occur in hospital. |
 | 76 | expectedIndirectDeaths | age group, cohort | snapshot | real | Expected number of indirect malaria deaths (see notes above). |
@@ -143,7 +143,7 @@ This is calculated as the sum over all steps in the reporting period and over al
 Added in `schema-40.3`:
 
 | id | measure | second column | report type | number | description |
-|:---|:--------|:--------------|:-------|:--|:--|:------------|
+|:---|:--------|:--------------|:-------|:--|:------------|
 | 79 | innoculationsPerVector | vector species | snapshot | real | Inoculations per vector (same as output 30 but by species). |
 
 ## Continuous measures ##
