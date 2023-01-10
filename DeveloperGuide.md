@@ -52,7 +52,6 @@ are welcome to redistribute it under certain conditions. See the file COPYING
 or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
 redistribution.
 ```
-_for example: <https://travis-ci.org/SwissTPH/openmalaria/builds/73035096#L567> (you might need to scroll down in your browser to find line 567_
 
 ## Finding the right version
 
