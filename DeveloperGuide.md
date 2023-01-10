@@ -158,13 +158,11 @@ $ git push origin :refs/tags/release01
 If a tag is pushed to our github repository, the following happens:
 
 > _ci_ = Continuous Integration Service
-> * travis-ci for Linux and OS X, 
+> * github actions for Ubuntu and MacOS, 
 > * appveyor for Windows
 
 - _ci_ checks out our repository and tries to build it
 - _ci_ runs unittests and scenario tests and gives feedback
 - _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
-
-For example see this build for a bugfix (schema-33.0.1): https://travis-ci.org/SwissTPH/openmalaria/builds/71915483#L528
 
 For information on the progress of integration of these services see: [Build infrastructure Milestone](https://github.com/SwissTPH/openmalaria/milestones/Build%20infrastructure)
