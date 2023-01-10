@@ -89,6 +89,11 @@ When moving to a new version, the following files must be updated to reflect the
 - `version.txt`
 - The static variable `SCHEMA_VERSION` in `model/util/DocumentLoader.h`
 - The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt`
+- All the `schema/*.xsd files`
+- All the `test/*.xml` files
+- The `util/example_scenario.xml` file
+
+Don't forget to add the new scenario_XX.xsd to schema/.
 
 ## Pre-Releases
 
