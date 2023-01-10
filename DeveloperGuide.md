@@ -136,13 +136,16 @@ Once you have a new feature ready you can merge it to a MAJOR __branch__ (named 
 If you have implemented a new feature or a bugfix, update the version like this:
 
 ```
-echo "schema-33.1" > version.txt 
+echo "schema-45.0" > version.txt 
 git add version.txt 
 git commit -m "Bump version to $(cat version.txt)"
-git tag $(cat version.txt)
-git push $(cat version.txt)
+git tag -s -a $(cat version.txt)
+git push origin $(cat version.txt)
 ```
 This will create an openMalaria-binary for download. (This means you don't have to build manually anymore).
+
+Note that only tag names starting with `schema-` will trigger a release build, and it does not have to be on the main branch.
+See: `.github/workflows/build-and-deploy.yml`
 
 > In case you pushed tags you did not want to push, you can delete them on the repository like this:
 ```
