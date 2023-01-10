@@ -84,7 +84,11 @@ As a guideline, the following rules apply for releases:
 - Increase (or add) __PATCH__ number for bugfix releases.
 
 - The __MAJOR__ number should always be the same number as the schema version _(`model/util/DocumentLoader.h` should have the MAJOR number)_.
-- The file `version.txt` should reflect the version which is being released.
+
+When moving to a new version, the following files must be updated to reflect the version which is being released:
+- `version.txt`
+- The static variable `SCHEMA_VERSION` in `model/util/DocumentLoader.h`
+- The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt'
 
 ## Pre-Releases
 
