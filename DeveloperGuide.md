@@ -164,5 +164,3 @@ If a tag is pushed to our github repository, the following happens:
 - _ci_ checks out our repository and tries to build it
 - _ci_ runs unittests and scenario tests and gives feedback
 - _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
-
-For information on the progress of integration of these services see: [Build infrastructure Milestone](https://github.com/SwissTPH/openmalaria/milestones/Build%20infrastructure)
