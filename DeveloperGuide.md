@@ -88,7 +88,7 @@ As a guideline, the following rules apply for releases:
 When moving to a new version, the following files must be updated to reflect the version which is being released:
 - `version.txt`
 - The static variable `SCHEMA_VERSION` in `model/util/DocumentLoader.h`
-- The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt'
+- The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt`
 
 ## Pre-Releases
 
