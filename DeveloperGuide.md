@@ -30,36 +30,6 @@ You can find more information about organisation of the repository in
 * the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md)
 * and here the actual [branches](https://github.com/SwissTPH/openmalaria/branches)
 
-## Testing the version number of a openMalaria executable
-
-You can see the openMalaria version by running this command:
-```
-./openMalaria --version
-```
-and the output looks like this:
-```
-OpenMalaria simulator of malaria epidemiology and control.
-For more information, see https://github.com/SwissTPH/openmalaria/wiki
-
-	schema version: 	33
-	program version:	schema-33.1
-
-OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
-and Liverpool School Of Tropical Medicine.
-
-OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
-are welcome to redistribute it under certain conditions. See the file COPYING
-or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
-redistribution.
-```
-
-## Finding the right version
-
-You can use the `program version name` to find the right version of the source code and executables.
-
-`https://github.com/SwissTPH/openmalaria/releases/tag/ + schema-33.1` => [`https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1`](https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1)
-
-
 ## Versioning
 
 Everytime a new version of openMalaria needs to be built from source code into binary form, a decision has to be made how it is called.
@@ -82,7 +52,6 @@ As a guideline, the following rules apply for releases:
 - Increase __MAJOR__ number when there are changes to the XML syntax rendering old scenario files incompatible
 - Increase (or add) __MINOR__ number when a small feature is added _(e.g. backports from development versions)_ and XML syntax changes which do not render XMLs written for the previous release incompatible _e.g. annotation for documentation updates._
 - Increase (or add) __PATCH__ number for bugfix releases.
-
 - The __MAJOR__ number should always be the same number as the schema version _(`model/util/DocumentLoader.h` should have the MAJOR number)_.
 
 When moving to a new version, the following files must be updated to reflect the version which is being released:
