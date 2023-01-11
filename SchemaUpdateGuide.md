@@ -2,6 +2,10 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 45.0
+
+The `--deprecation-warnings` command-line option has been removed. Warnings are now shown by default. Instead, you can use `--no-deprecation-warnings` to hide them.
+ 
 ## Version 44.0
 
 Backward-compatible with version 43, no changes required.
