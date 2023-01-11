@@ -6,8 +6,16 @@ Schema 45.0 release
 ===
 
 **Deprecation warnings are now displayed by default ([PR#359](https://github.com/SwissTPH/openmalaria/pull/359))**
+
 * The `--deprecation-warnings` command-line option has been removed
 * A new `--no-deprecation-warnings` command line option has been added to hide the warnings
+
+**Add new and updated example scenario ([PR#360](https://github.com/SwissTPH/openmalaria/pull/360))**
+
+Replace the old `example_scenario.xml` file by a new and updated one. The new scenario does not contain any obsolete parameters and 
+is commented with tips and appropriate links to the wiki.
+
+The new scenario also comes with an updated plot.py file that is able to put together some simple plots based on the example_scenario.
 
 **Add new nodes to Clinical Model Decision Tree ([PR#362](https://github.com/SwissTPH/openmalaria/pull/362))**
 
