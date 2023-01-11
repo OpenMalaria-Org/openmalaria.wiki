@@ -174,12 +174,7 @@ Intervention:
                   <fever lookBack="5d">
                       <positive>
                           <multiple>
-                              <outcome p="0.872">
-                                  <treatSimple durationLiver="0" durationBlood="1t"/>
-                              </outcome>
-                              <outcome p="0.128">
-                                  <noTreatment/>
-                              </outcome>
+                              <treatSimple durationLiver="0" durationBlood="1t"/>
                               <report outputNumber="14"/> <!-- replaces nUncomp -->
                           </multiple>
                       </positive>
