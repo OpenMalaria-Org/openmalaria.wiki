@@ -53,7 +53,7 @@ Example of a mass test and treat intervention (MSAT) that will treat every sympt
 #### The `<report>` node
 This one allows the user to report custom events in the DecisionTree through the healthsystem, interventions, or both. The new measure is available by declaring the following survey option:
 ```XML
-<option name="nCMDTReport" value="true" >
+<option name="nCMDTReport" outputNumber="90" value="true" byAge="true"/> <!-- nHostsVisited -->
 ```
 Example of an intervention that will report clinical cases only if the host has fever and tests positive to the RDT diagnostic.
 ```XML
@@ -63,7 +63,7 @@ Example of an intervention that will report clinical cases only if the host has 
           <positive>
               <diagnostic diagnostic="RDT">
                 <positive>
-                  <report/>
+                  <report outputNumber="90"/>
                 </positive>
                 <negative>
                   <noTreatment/>
