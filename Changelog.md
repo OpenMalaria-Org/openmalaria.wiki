@@ -2,6 +2,218 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
+Schema 45.0 release
+===
+
+**Deprecation warnings are now displayed by default ([PR#359](https://github.com/SwissTPH/openmalaria/pull/359))**
+* The `--deprecation-warnings` command-line option has been removed
+* A new `--no-deprecation-warnings` command line option has been added to hide the warnings
+
+**Add new nodes to Clinical Model Decision Tree ([PR#362](https://github.com/SwissTPH/openmalaria/pull/362))**
+
+This is a major update of the `DecisionTree` module of OpenMalaria. This DecisionTree can be used in the more flexible `DecisionTree5Day` healthsystem, which replaces the `ImmediateOutcomes` healthsystem module.
+
+This update adds two nodes to the DecisionTree and the possibility of reporting events to surveys, which can used to more accurately model specific scenarios.
+
+#### The `<fever>` node
+Similarly to the `<diagnostic>` node, this one has two possible outcomes `<positive></positive>` and `<negative></negative>`.  Note that a **lookBack** parameter must be provided. Any fever that have occurred in the last lookBack days will be counted. Note that this parameter must be less than or equal to the health system memory (hsmemory) parameter. In general, this parameter should be less than or equal to the repeatStep parameter if used in a continuous intervention.
+As such <fever> is only positive if the time of the last event is within both the health system memory and the lookBack parameters for a given host.
+
+Example of a mass test and treat intervention (MSAT) that will treat every symptomatic hosts during one year.
+```XML
+    <component id="MSAT">
+      <decisionTree>
+          <!-- fevers (counted with healthsystem memory) -->
+          <fever lookBack="5d">
+            <positive>
+              <treatSimple durationLiver="0" durationBlood="1t"/>
+            </positive>
+            <negative>
+              <noTreatment/>
+            </negative>
+          </fever>
+      </decisionTree>
+    </component>
+    <deployment>
+      <component id="MSAT"/>
+      <timed>
+        <deploy coverage="1.0" time="1992-06-30" repeatStep="5d" repeatEnd="1993-06-30"/>
+      </timed>
+    </deployment>
+```
+
+#### The `<report>` node
+This one allows the user to report custom events in the DecisionTree through the healthsystem, interventions, or both. The new measure is available by declaring the following survey option:
+```XML
+<option name="nCMDTReport" value="true" >
+```
+Example of an intervention that will report clinical cases only if the host has fever and tests positive to the RDT diagnostic.
+```XML
+<component id="MSAT">
+      <decisionTree>
+        <fever lookBack="5d">
+          <positive>
+              <diagnostic diagnostic="RDT">
+                <positive>
+                  <report/>
+                </positive>
+                <negative>
+                  <noTreatment/>
+                </negative>
+              </diagnostic>
+          </positive>
+          <negative>
+            <noTreatment/>
+          </negative>
+        </fever>
+      </decisionTree>
+    </component>
+    <deployment>
+      <component id="MSAT"/>
+      <timed>
+        <deploy coverage="1.0" time="1992-06-30" repeatStep="5d" repeatEnd="1993-06-30"/>
+      </timed>
+    </deployment>
+  </human>
+```
+
+Note that the report node has an additional parameter: outputNumber="X" where X must be an integer. By default, the "nCMDTReport" corresponds to the output number 80. However, it is possible (like with other measures), to declare it multiple times with different outputNumbers. This can be useful to track different categories (by age groups, by cohort, ...), but here we can also use this feature to control the reporting from the `<report>` node by specifying the output number directly (see example below).
+
+Note that Any positive integer can be used as the outputNumber, but the user will get an error if a measure with the same number has already been declared in the SurveyOptions. If the outputNumber parameter specified in the `<report>` node does not exist, there will be no error and the report will have no effect. For this reason, it is important to double check that the outputNumbers declared in the SurveyOptions match the outputNumbers declared with `<report>`.
+
+In addition, note that this will only work for the nCMDTReport measure. If an outputNumber corresponding to another measure is used in `<report>`, this will have no effect.
+
+Example of an intervention that will report both fevers and clinical cases via the new "nCMDTReport" measure. The number of fever will be reported on measure 80 and the number of clinical cases will be reported on measure 81.
+
+SurveyOptions:
+```XML
+        <option name="nCMDTReport" value="true" outputNumber="80"/> <!-- n fevers -->
+        <option name="nCMDTReport" value="true" outputNumber="81"/> <!-- n clinical cases -->
+```
+
+Intervention:
+```XML
+   <human>
+    <component id="MSAT">
+      <decisionTree>
+        <multiple>
+
+          <!-- fevers (counted with healthsystem memory) -->
+          <fever lookBack="5d">
+            <positive>
+              <report outputNumber="80"/>
+            </positive>
+            <negative>
+              <noTreatment/>
+            </negative>
+          </fever>
+
+          <!-- clinical incidence (counted with healthsystem memory) -->
+          <fever lookBack="5d">
+            <positive>
+              <diagnostic diagnostic="RDT">
+                <positive>
+                  <report outputNumber="81"/>
+                </positive>
+                <negative>
+                  <noTreatment/>
+                </negative>
+              </diagnostic>
+            </positive>
+            <negative>
+              <noTreatment/>
+            </negative>
+          </fever>
+
+        </multiple>
+      </decisionTree>
+    </component>
+    <deployment>
+      <component id="MSAT"/>
+      <timed>
+        <deploy coverage="1.0" time="1992-06-30" repeatStep="5d" repeatEnd="1993-06-30"/>
+      </timed>
+    </deployment>
+  </human>
+```
+
+**Add increasing decay functions with complement=true option ([PR#356](https://github.com/SwissTPH/openmalaria/pull/356))**
+
+Add a `complement` parameter to `DecayFunction`, which makes the decay function return `1-f(x)` instead. Since DecayFunctions assume `0 <= f(x) <= 1.0`, this produces an increasing effect where the function will "decay" to 1.0 instead of 0.0.
+
+**Add ProbDeathSeeking to VectorPop intervention ([PR#353](https://github.com/SwissTPH/openmalaria/pull/353))**
+
+Add `probDeathSeeking` parameter effect to the VectorPop intervention. This parameter must be specified as a decay function and allows the user to **set** the probability of dying while host seeking.
+
+It can be used as follows:
+```
+<probDeathSeeking initial="0.01">
+        <decay L="3" function="step"/>
+</probDeathSeeking>
+```
+
+When using this effect, OpenMalaria will dynamically compute the corresponding increase in death rate while host seeking (mu_vA). This is done by internally solving an equation numerically every timestep, and as such a small drop in performance must be expected.
+
+If multiple VectorPop interventions overlap, the cumulative probability will be used. Note that it cannot exceed 1, and OpenMalaria will return an error during the simulation if it ever happens.
+
+**Add new severe measures excluding comorbidities ([PR#351](https://github.com/SwissTPH/openmalaria/pull/351))**
+
+Add two new measures:
+
+* nSevereWithoutComorbidities (81)
+* expectedSevereWithoutComborbidities (82)
+
+which are the same as 'nSevere' and 'expectedSevere', respectively, but without counting cases caused by comorbidities. 
+
+Note that 'nSevere' and 'expectedSevere' are unchanged.
+
+**Fix heterogenity of availability not working and add the option of using daily values with forced EIR in the Vector Model ([PR#354](https://github.com/SwissTPH/openmalaria/pull/354))**
+* Fix heterogenity of availability not working correctly with the Vector Model
+  * The Vector Model now uses the intervention availability instead of the initial availability 
+* Add the option of using daily values in the vector model
+  * Only works with forced EIR
+* Add the option of using the changeEIR intervention with the Vector Model
+  * Only works with forced EIR
+  * Only works with one species
+
+This update also affects the way EIR is computed in the model. Previously, Fourier coefficients were calculated and stored inside the AnophelesModel where they were used to compute EIR values at the time-step level. Scaling the EIR meant scaling the Fourier coefficients.
+With this update, Fourier coefficients are only used during initialization to calculate EIR values at the time-step level and are no longer used in the AnophelesModel. The AnophelesModel now relies on a vector of EIR values at the time-step level and it has become agnostic of what method is used to calculate the EIR values. Scaling the EIR means scaling the vector of EIR values at the time-step level.
+
+Fourier coefficients are only used when:
+* Monthly values are used with the smoothing="fourier" option during initialization
+* Fitting the simulated EIR to the input EIR after the warmup period with mode="dynamic"
+* Initializing EIR values directly from Fourier coefficients
+ 
+This also makes it possible to use daily values directly without smoothing and without Fourier coefficients with the Vector Model. For the same reasons, it is also possible to use the changeEIR intervention, right now limited to one species and forced EIR.
+
+**fix CFR_PF_USE_HOSPITAL ModelOption not working ([PR#358](https://github.com/SwissTPH/openmalaria/pull/358))**
+
+The `CFR_PF_USE_HOSPITAL` ModelOption was not assigned a value during initialization and was consequently always false, even if declared true in the xml. No errors were reported. This fixes the issue.
+
+**Add two test scenarios ([PR#362](https://github.com/SwissTPH/openmalaria/pull/362))**
+* `test/scenarioDecisionTree5DayDielmo.xml` to test the updated DecisonTree5Day module
+* `test/scenarioHetVecDailyEIR.xml` to test daily values and heterogenity in the Vector Model
+
+**Fix error when totalDensity is 0 in sumlogDens survey ([PR#342](https://github.com/SwissTPH/openmalaria/pull/342))**
+
+If the diagnostic specificity is less than 1.0, then there will be false positives, which is expected. However, OpenMalaria will try to report the sum of the log of the totalDensity values for each host, even when "sumlogDens" is false in the survey optons. Computing log(totalDensity) when totalDensity is 0 is not valid and raises an errno error, which is then reported in the main(). With this commit, OM will not compute the log if totalDensity is 0.
+
+**Fix error when mean is 0 in LogNormalSampler ([PR#358](https://github.com/SwissTPH/openmalaria/pull/358))**
+
+During the initialization of the LogNormalSampler, mu is set as log(mean), which will raise an error when the mean is 0. This commit sets mu to -infinity directly when mean is 0, without computing the log first.
+
+**Github Actions workflow updates**
+
+* Update the the action checkout to version 3 to avoid a warning ([PR#344](https://github.com/SwissTPH/openmalaria/pull/344))
+* Remove Ubuntu 18.04 as it is now obsolete ([PR#344](https://github.com/SwissTPH/openmalaria/pull/344))
+* Add macos 12 ubuntu 22.04, Remove macos 10.15 ([PR#350](https://github.com/SwissTPH/openmalaria/pull/350))
+
+**Continous integration with Appveyor for Windows updates**
+
+Note: cmake is broken in Cygwin: https://github.com/appveyor/ci/issues/3508 and cannot be updated without also upgrading the entire cygwin distribution
+* Force a Cygwin upgrade and fresh cmake install from the official package list ([PR#357](https://github.com/SwissTPH/openmalaria/pull/357))
+* Fix error in Appveyor builds due to a change of permissions ([PR#348](https://github.com/SwissTPH/openmalaria/pull/348))
+
 Schema 44.0 release
 ====
 
