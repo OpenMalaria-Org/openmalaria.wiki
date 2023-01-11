@@ -145,6 +145,61 @@ Intervention:
   </human>
 ```
 
+Another example where the DecisionTree is used to compute nPatent and nUncomp.
+
+SurveyOptions:
+```XML
+      <option name="nCMDTReport" outputNumber="3" value="true" byAge="true"/> <!-- replaces npatent -->
+      <option name="nCMDTReport" outputNumber="14" value="true" byAge="true"/> <!-- replaces nUncomp -->
+      <option name="nCMDTReport" outputNumber="80" value="true" byAge="true"/> <!-- nHostsVisited -->
+```
+
+Intervention:
+```XML
+<component id="MSAT">
+          <decisionTree>
+              <multiple>
+
+                  <report outputNumber="80"/> <!-- nVisited -->
+
+                  <diagnostic diagnostic="standard">
+                      <positive>
+                          <report outputNumber="3"/> <!-- replaces nPatent -->
+                      </positive>
+                      <negative>
+                          <noTreatment/>
+                      </negative>
+                  </diagnostic>
+
+                  <fever lookBack="5d">
+                      <positive>
+                          <multiple>
+                              <outcome p="0.872">
+                                  <treatSimple durationLiver="0" durationBlood="1t"/>
+                              </outcome>
+                              <outcome p="0.128">
+                                  <noTreatment/>
+                              </outcome>
+                              <report outputNumber="14"/> <!-- replaces nUncomp -->
+                          </multiple>
+                      </positive>
+                      <negative>
+                          <noTreatment/>
+                      </negative>
+                  </fever>
+
+              </multiple>
+          </decisionTree>
+      </component>
+
+      <deployment>
+        <component id="MSAT"/>
+        <timed>
+          <deploy coverage="1.0" time="1993-06-30" repeatStep="5d" repeatEnd="1994-06-30"/>
+        </timed>
+      </deployment>
+```
+
 **Add increasing decay functions with complement=true option ([PR#356](https://github.com/SwissTPH/openmalaria/pull/356))**
 
 Add a `complement` parameter to `DecayFunction`, which makes the decay function return `1-f(x)` instead. Since DecayFunctions assume `0 <= f(x) <= 1.0`, this produces an increasing effect where the function will "decay" to 1.0 instead of 0.0.
