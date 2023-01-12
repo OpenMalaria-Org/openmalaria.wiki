@@ -451,7 +451,7 @@ To deploy more than one component, or deploy on negative outcome:
 </screen>
 ```
 
-#### decisionTree ####
+## decisionTree ##
 
 Example:
 
@@ -506,8 +506,160 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
        </deployment> 
 </human>
 ```
+#### The `<fever>` node
+Similarly to the `<diagnostic>` node, this one has two possible outcomes `<positive></positive>` and `<negative></negative>`.  Note that a **lookBack** parameter must be provided. Any fever that have occurred in the last lookBack days will be counted. Note that this parameter must be less than or equal to the health system memory (hsmemory) parameter. In general, this parameter should be less than or equal to the repeatStep parameter if used in a continuous intervention.
+As such <fever> is only positive if the time of the last event is within both the health system memory and the lookBack parameters for a given host.
 
-#### Uninfect vectors ####
+Example of a mass test and treat intervention (MSAT) that will treat every symptomatic hosts during one year.
+```XML
+    <component id="MSAT">
+      <decisionTree>
+          <!-- fevers (counted with healthsystem memory) -->
+          <fever lookBack="5d">
+            <positive>
+              <treatSimple durationLiver="0" durationBlood="1t"/>
+            </positive>
+            <negative>
+              <noTreatment/>
+            </negative>
+          </fever>
+      </decisionTree>
+    </component>
+    <deployment>
+      <component id="MSAT"/>
+      <timed>
+        <deploy coverage="1.0" time="1992-06-30" repeatStep="5d" repeatEnd="1993-06-30"/>
+      </timed>
+    </deployment>
+```
+
+#### The `<report>` node
+This one allows the user to report custom events in the DecisionTree through the healthsystem, interventions, or both. The new measure is available by declaring the following survey option:
+```XML
+<option name="nCMDTReport" outputNumber="90" value="true" byAge="true"/> <!-- nHostsVisited -->
+```
+Example of an intervention that will report clinical cases only if the host has fever and tests positive to the RDT diagnostic.
+```XML
+<component id="MSAT">
+      <decisionTree>
+        <fever lookBack="5d">
+          <positive>
+              <diagnostic diagnostic="RDT">
+                <positive>
+                  <report outputNumber="90"/>
+                </positive>
+                <negative>
+                  <noTreatment/>
+                </negative>
+              </diagnostic>
+          </positive>
+          <negative>
+            <noTreatment/>
+          </negative>
+        </fever>
+      </decisionTree>
+    </component>
+    <deployment>
+      <component id="MSAT"/>
+      <timed>
+        <deploy coverage="1.0" time="1992-06-30" repeatStep="5d" repeatEnd="1993-06-30"/>
+      </timed>
+    </deployment>
+  </human>
+```
+
+Note that the report node has an additional parameter: outputNumber="X" where X must be an integer. By default, the "nCMDTReport" corresponds to the output number 80. However, it is possible (like with other measures), to declare it multiple times with different outputNumbers. This can be useful to track different categories (by age groups, by cohort, ...), but here we can also use this feature to control the reporting from the `<report>` node by specifying the output number directly (see example below).
+
+Note that Any positive integer can be used as the outputNumber, but the user will get an error if a measure with the same number has already been declared in the SurveyOptions. If the outputNumber parameter specified in the `<report>` node does not exist, there will be no error and the report will have no effect. For this reason, it is important to double check that the outputNumbers declared in the SurveyOptions match the outputNumbers declared with `<report>`.
+
+In addition, note that this will only work for the nCMDTReport measure. If an outputNumber corresponding to another measure is used in `<report>`, this will have no effect.
+
+Example where the DecisionTree is used to compute nPatent and nUncomp.
+
+SurveyOptions:
+```XML
+      <option name="nCMDTReport" outputNumber="3" value="true" byAge="true"/> <!-- replaces npatent -->
+      <option name="nCMDTReport" outputNumber="14" value="true" byAge="true"/> <!-- replaces nUncomp -->
+      <option name="nCMDTReport" outputNumber="80" value="true" byAge="true"/> <!-- nHostsVisited -->
+```
+
+Intervention:
+```XML
+<component id="MSAT">
+          <decisionTree>
+              <multiple>
+
+                  <report outputNumber="80"/> <!-- nVisited -->
+
+                  <diagnostic diagnostic="standard">
+                      <positive>
+                          <report outputNumber="3"/> <!-- replaces nPatent -->
+                      </positive>
+                      <negative>
+                          <noTreatment/>
+                      </negative>
+                  </diagnostic>
+
+                  <fever lookBack="5d">
+                      <positive>
+                          <multiple>
+                              <treatSimple durationLiver="0" durationBlood="1t"/>
+                              <report outputNumber="14"/> <!-- replaces nUncomp -->
+                          </multiple>
+                      </positive>
+                      <negative>
+                          <noTreatment/>
+                      </negative>
+                  </fever>
+
+              </multiple>
+          </decisionTree>
+      </component>
+
+      <deployment>
+        <component id="MSAT"/>
+        <timed>
+          <deploy coverage="1.0" time="1993-06-30" repeatStep="5d" repeatEnd="1994-06-30"/>
+        </timed>
+      </deployment>
+```
+
+Example with a random outcome:
+
+```XML
+<interventions name="triggered MSAT">
+    <human>
+      <component id="MSAT">
+        <decisionTree>
+          <diagnostic diagnostic="RDT">
+            <positive>
+              <random>
+                <outcome p="0.9">
+                  <treatSimple durationLiver="0" durationBlood="20d"/>
+                </outcome>
+                <outcome p="0.1">
+                  <treatFailure/>
+                </outcome>
+              </random>
+            </positive>
+            <negative>
+              <noTreatment/>
+            </negative>
+          </diagnostic>
+        </decisionTree>
+      </component>
+      <deployment>
+        <component id="MSAT"/>
+        <timed>
+          <deploy coverage="0.8" time="19t" repeatStep="1y" repeatEnd="20y"/>
+          <deploy coverage="0.8" time="37t" repeatStep="1y" repeatEnd="20y"/>
+        </timed>
+      </deployment>
+    </human>
+  </interventions>
+```
+
+## Uninfect vectors ##
 
 A special intervention which instantly uninfects all mosquitoes of malarial parasites (though doesn't prevent reinfection). If combining with mass drug administration to eliminate malaria from a scenario, note that humans can harbour gametocytes up to 20 days following "parasite clearance", hence vectors will need to be uninfected multiple times.
 
@@ -542,7 +694,7 @@ Example, clearing vector infections multiple times in line with above note about
 </interventions>
 ```
 
-# Mosquito-stage interventions allocated to individual humans #
+## Mosquito-stage interventions allocated to individual humans ##
 
 From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the `<human>` element of the XML using `<component>` and `<deployment>` sub-elements as with chemotherapeutic interventions and vaccines.
 
@@ -581,7 +733,7 @@ From schema 30 onwards, the `<propActive>` option indicates the proportion of bi
 
 Since Schema 38, it is possible to model effect of GVI on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#gvi).
 
-### Insecticide treated nets (ITNs) ###
+## Insecticide treated nets (ITNs) ##
 
 ITNs act via the [three factors described above](ModelInterventions#generic-vector-intervention-GVI), and can therefore be specified as a generic vector intervention (GVI).  Alternatively, there is a dedicated ITN specification available within the [`<human>`](ModelInterventions#human-targeting-interventions) element from schema v32 onwards.
 
@@ -765,7 +917,7 @@ The `holeIndexMax` is required to define the maximum holed surface area, typical
 Since Schema 38, it is possible to model effect of ITNs on fecundity of mosquitoes. See [Effects on fecundity of bloodmeal source and insecticide](Fecundity#itn-logit-specification).
 
 
-### Indoor residual spraying (IRS) ###
+## Indoor residual spraying (IRS) ##
 
 IRS acts via the same [three factors described above](ModelIntervVector#net--indoor-spraying-interventions), and is also deployed as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
 
@@ -851,7 +1003,7 @@ Effects are described per anopheles species; there must be exactly one `anophele
 </anopheles>
 ```
 
-### Death rate increase (or decrease) while host seeking ###
+## Death rate increase (or decrease) while host seeking ##
 
 The [vector model](ModelTransmission#vector-transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
 
@@ -865,7 +1017,7 @@ The [vector model](ModelTransmission#vector-transmission) specifies a rate of mo
 
 Initial must be greater than or equal to -1; a (post-decay) value of -1 implies no death while host seeking, 0 implies no effect, 1 implies double the usual death rate, etc.
 
-### Probability of death while ovipositing ###
+## Probability of death while ovipositing ##
 
 The [vector model](ModelTransmission#vector-transmission) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
@@ -879,7 +1031,7 @@ The [vector model](ModelTransmission#vector-transmission) describes a base proba
 
 Initial must be between 0 and 1; a (post-decay) value of 0 implies no additional risk of death while a value of 1 implies no mosquitoes survive ovipositing.
 
-### Emergence reduction or increase ###
+## Emergence reduction or increase ##
 
 Each day, some population of new vectors emerge from water bodies to join the population of flying vectors; this increases the number of flying vectors if it exceeds the number which died since the previous day. There are multiple models to describe the rate at which new vectors emerge. Modifications of the emergence rate with the `EmergenceReduction` intervention can be used to simulate either short-term (e.g. larviciding) or long-term (e.g. environmental modification) interventions that modify these emergence rates, including weather, climate or other environmental changes that may increase transmission potential. 
 
