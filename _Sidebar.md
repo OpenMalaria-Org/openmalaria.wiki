@@ -20,7 +20,7 @@
 
 ### Simulating Interventions ###
 - [Interventions](ModelInterventions)
-- [Case management](ScenarioHealthSystem)
+- [Health System](ScenarioHealthSystem)
 - [Pharmacology and PKPD](ScenarioPharmacology)
 - [Drug resistance](DrugResistanceGenotypes)
 - [Diagnostics](Diagnostics)
