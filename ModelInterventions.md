@@ -451,7 +451,7 @@ To deploy more than one component, or deploy on negative outcome:
 </screen>
 ```
 
-## decisionTree ##
+## The DecisionTree ##
 
 Example:
 
