@@ -31,7 +31,7 @@ For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refe
 First, install the required dependencies:
 ```
 # Ubuntu (**requires admin privileges**):
-sudo apt-get install git cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx
+sudo apt-get install git build-essentials cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx libz-dev 
 
 # Mac OS:
 brew install git boost coreutils cmake gcc gsl xerces-c xsd
