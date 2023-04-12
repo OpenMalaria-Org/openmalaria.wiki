@@ -8,7 +8,7 @@ added into schema version 25. The following set of functions are available:
 | function    | formula | L is time to |                |
 |:------------|:--------|:-------------|:---------------|
 | constant    | `1`     |              | no decay, ever |
-| step        | `1` | full decay | no decay for `t < L`, full decay (0) at time `L` |
+| step        | `1` | full decay | full decay for `t >= L`, otherwise 0 |
 | linear      | `1 - t/L` | full decay | for `t < L`, otherwise 0 |
 | exponential | `exp( - t/L * log(2) )` | half decay |  |
 | weibull     | `exp( -(t/L)^k * log(2) )` | half decay | equivalent to exponential when `k = 1` |
