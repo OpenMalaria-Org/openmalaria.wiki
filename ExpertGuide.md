@@ -1,4 +1,4 @@
-This page is a guide to compiling OpenMalaria steb by step, using cmake directly.
+# This page is a guide to compiling OpenMalaria steb by step, using cmake. This is the recommended approach for contributors.
 
 ## Clone the git repository
 First make sure you have installed the required dependencies, as explained in the [User Guide](UserGuide).
