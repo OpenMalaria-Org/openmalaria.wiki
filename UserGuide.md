@@ -1,22 +1,9 @@
-This guide is organized as follows:
-* [Recommended Softwares](UserGuide#Recommended-Softwares)
+# This guide is organized as follows:
 * [Installing OpenMalaria](UserGuide#Installing-OpenMalaria)
 * [Running OpenMalaria](UserGuide#Running-OpenMalaria)
 * [Going Forward](UserGuide#Going-Forward)
 
-# Recommended-Softwares #
-
-Good (free and open source) editors for text and code are [VSCode](https://code.visualstudio.com/) and [Atom](https://atom.io/).
-
-You need to know the basics of using a terminal (`cd`, `ls`, executing a program, etc).
-
-**Mac OS:** If you haven't installed the [Homebrew](https://brew.sh/) package manager yet, you can do so with the following command:
-
-`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
-
-**Windows:**
-* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/) (**Cygwin is preferred if you want to compile OpenMalaria on Windows**). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it. 
-* Install [7zip](https://www.7-zip.org/) to compress  uncompress zip files
+## You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases) (recommended), or you can compile OpenMalaria from source by following the instructions below. To see how to use OpenMalaria, go directly to [Running OpenMalaria](UserGuide#Running-OpenMalaria).
 
 # Installing OpenMalaria #
 
