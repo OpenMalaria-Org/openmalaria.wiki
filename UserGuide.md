@@ -9,13 +9,19 @@
 
 You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
 
-#### Compile for Windows ####
+#### Compile for Mac, Linux or Windows (using Cygwin) ####
 
-For building Openmalaria with an IDE such as Visual Studio or Code::Blocks, refer to: https://github.com/SwissTPH/openmalaria/wiki/WindowsBuildOpenMalaria
+You will need to install brew on Mac OS or Cygwin on Windows:
 
-#### Compile for Mac, Linux or Windows (using Cygwin / MobaXTerm) ####
+**Mac OS:** If you haven't installed the [Homebrew](https://brew.sh/) package manager yet, you can do so with the following command:
 
-First, install the required dependencies:
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"`
+
+**Windows:**
+* Install a terminal, either [MobaXTerm](https://mobaxterm.mobatek.net/download-home-edition.html) or [Cygwin](https://cygwin.com/) (**Cygwin is preferred if you want to compile OpenMalaria on Windows**). If you choose the Portable edition of MobaXTerm, you won't need admin privileges at all. However, **Make sure to set a permanent home folder** in the settings and restart MobaXTerm. By default, the local terminal operates in a temporary folder and everything you do there will be deleted when you close it.
+* Install [7zip](https://www.7-zip.org/) to compress  uncompress zip files
+
+Install the required dependencies:
 ```
 # Ubuntu (**requires admin privileges**):
 sudo apt-get install git build-essential cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx libz-dev 
@@ -23,7 +29,7 @@ sudo apt-get install git build-essential cmake libboost-dev libgsl-dev libxerces
 # Mac OS:
 brew install git boost coreutils cmake gcc gsl xerces-c xsd
 
-# Windows (Cygwin / MobaXTerm):
+# Windows (Cygwin):
 apt-get install zlib-devel make python2 git cmake libboost-devel libgsl-devel xsd libxerces-c-devel
 ```
 
