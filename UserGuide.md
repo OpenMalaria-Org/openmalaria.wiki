@@ -24,13 +24,13 @@ You will need to install brew on Mac OS or Cygwin on Windows:
 Install the required dependencies:
 ```
 # Ubuntu (**requires admin privileges**):
-sudo apt-get install git build-essential cmake libboost-dev libgsl-dev libxerces-c-dev xsdcxx libz-dev 
+sudo apt-get install git build-essential cmake libgsl-dev libxerces-c-dev xsdcxx libz-dev 
 
 # Mac OS:
-brew install git boost coreutils cmake gcc gsl xerces-c xsd
+brew install git coreutils cmake gcc gsl xerces-c xsd
 
 # Windows (Cygwin):
-apt-get install zlib-devel make python2 git cmake libboost-devel libgsl-devel xsd libxerces-c-devel
+apt-get install zlib-devel make python2 git cmake libgsl-devel xsd libxerces-c-devel
 ```
 
 ### To install an older version, or to tweak the compilation options, refer to the [Expert Guide](ExpertGuide).
