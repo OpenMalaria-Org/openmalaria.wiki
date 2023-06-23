@@ -13,7 +13,7 @@ added into schema version 25. The following set of functions are available:
 | exponential | `exp( - t/L * log(2) )` | half decay |  |
 | weibull     | `exp( -(t/L)^k * log(2) )` | half decay | equivalent to exponential when `k = 1` |
 | hill        | `1 / (1 + (t/L)^k)` | half decay |  |
-| smooth-compact | `exp( k - k / (1 - (t/L)^2) )` | full decay | for `t < L`, otherwise 0 |
+| smooth-compact | `exp(k - k / (1 - (t/L)^2) )` | full decay | for `t < L`, otherwise 0 |
 
 where `L` is a description of the rate of decay, either the time until half decay or the time until full decay (see above) in years, and `k` is a shape
 parameter (no dimension).
