@@ -1056,7 +1056,7 @@ From version 43.0 onward, two additional intervention blocks let you add new non
 
 This intervention adds new non-human hosts that have not been described in the `<entomology> <vector> <anopheles> <nonHumanHosts>` section of the input scenario file, and have not been used in the initialization routine. The intervention should be described by 5 parameters that fully describe the non-human host and its effects on each mosquito species:
 
-`mosqRelativeAvailabilityHuman` The relative availability rate of one of these non-human hosts compared to one average adult human with no intervention;
+`mosqRelativeAvailabilityHuman` The relative availability rate of one of these non-human hosts compared to the average availability of the entire human population with no intervention;
 
 `mosqProbBiting` The probability of a mosquito surviving biting conditional on encountering this non-human host;
 
