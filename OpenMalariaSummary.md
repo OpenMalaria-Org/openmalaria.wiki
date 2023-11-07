@@ -26,13 +26,8 @@ Variants of the model:
 . forcing EIR
 . emergence as an output in the pre-simulation, input during simulation
 
-xxx
-
-## Interventions on humans
-
-## Interventions on mosquitoes
-
-. 
+## Going further
+. ScenarioTransmission
 
 ## References
 - The OpenMalaria Model: A Summary (Sherrie)
