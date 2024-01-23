@@ -6,6 +6,7 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 
 * Progress information is disabled by default. Use the new `--progress` command-line option to enable it instead.
 * The parameter used to make a decay function increase has been renamed from `complement` to `increasing`
+* Minimum monthly EIR has been set to 1% of the maximum monthly EIR (nothing to do but be aware that using this version might produce slightly different results)
 
 ## Version 45.0
 
