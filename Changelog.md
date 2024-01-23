@@ -2,6 +2,131 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
+Schema 46.0 release
+===
+
+**This release focuses on improving the simulation of heterogeneity via availability of humans to mosquitoes (the `<availability/>` parameter in the vector model) and improving decay functions (see below).**
+
+**Progress information is now disabled by default for performance**
+* Use the new `--progress` command-line option to enable progress output
+
+**The minimum monthly EIR value is set to 1% of the maximum monthly EIR value (previously 0.1% of the annual EIR)**
+* This is only used with Fourier smoothing and this is done automatically to prevent bad smoothing (the smoothed input EIR sometimes does not match the original monthly values when very low monthly EIR values are used)
+
+**Heterogeneity and Availability**
+* Major overhaul of the heterogeneity features
+* Add Gamma distribution for availability of humans to mosquitoes in addition to constant (default) and lognormal
+* Possibility to use either a coefficient of variation (CV=...) or variance (variance=...)
+```
+<availability /> <!-- default -->
+<availability distr="gamma" CV="2"/>
+<availability distr="lognormal" CV="2"/>
+<availability distr="gamma" variance="3"/>
+<availability distr="lognormal" CV="3"/>``
+```
+
+**Deploy interventions based on human availability to mosquitoes (heterogeneity)**
+
+Add the possibility to deploy interventions with a minimum and / or maximum host availability. This is only useful when heterogeneity is used.  This may be used for example to simulate the deployment of interventions to remote areas where hosts are more exposed to bites.
+
+Heterogeneity in human-to-mosquito availability can be enabled in the vector model by specifying a distribution and coefficient of variation (or variance) for each species. For example:
+`<availability distr="lognormal" CV="2"/>`
+or
+`<availability distr="gamma" variance="2"/>`
+
+OpenMalaria will pre-compute percentiles by sampling the distribution made of the sum of the availability distribution for each species. Only the raw availability will be considered here, this excludes reduction in availability due to age or interventions.
+ 
+The deployment of human interventions (timed, cumulative or continuous) now allows a minimum and / or a maximum availability percentile, as follows:
+```
+    <interventions name="GVI example">
+        <human>
+            <component id="GVI_example">
+                <GVI>
+                    <decay function="exponential" L="3y"/>
+                    <anophelesParams mosquito="gambiae_ss">
+                        <deterrency value="0.7696"/>
+                        <postprandialKillingEffect value="0.0544"/>
+                    </anophelesParams>
+                    <anophelesParams mosquito="funestus">
+                        <deterrency value="0.7696"/>
+                        <postprandialKillingEffect value="0.0544"/>
+                    </anophelesParams>
+                    <anophelesParams mosquito="arabiensis">
+                        <deterrency value="0.7696"/>
+                        <postprandialKillingEffect value="0.0544"/>
+                    </anophelesParams>
+                </GVI>
+            </component>
+
+            <deployment name="GVI_example">
+                <component id="GVI_example"/>
+               <timed>
+                    <deploy coverage="0.8" maxAge="95" minAge="0" minAvailability="50" maxAvailability="100" time="2005-01-01"/> 
+                </timed>
+            </deployment>
+        </human>
+    </interventions>
+```
+
+Only hosts within the availability percentile range will be considered. If not specified, the range will be 0-100%. Note that 100% is equivalent for infinity.
+
+**Advanced decay functions (with heterogeneity)**
+
+This is a major overhaul of the decay function implementation. Decay function objects have now entire control on the heterogeneity implementation, which was not the case before. This allows for more complex decay functions to exist.
+
+Decay functions are now stored as unique_ptr. They still need to be sampled via the hetSample method. When doing so, the hetSample method now returns a new (sampled cloned) instance of the decay function, rather than a heterogeneity factor. This allows the decay functions to have their own implementation of heterogeneity, whether it is just sampling and returning a new internal heterogeneity factor or something more complicated depends on the decay function type.
+
+Heterogeneity can be enabled with the CV parameter. Older decay functions sample the half-life of the decay function using a log-normal sampler. Each host then has a different copy of the decay function with a half-life that differs from the mean.
+
+This pull request adds the ability to describe advanced decay function and brings four new decay function types: plus, minus, divides and multiplies, as illustrated below.
+
+Example 1. A biphasic function as the sum of two exponential decays. Note that both the plus, minus, divides and multiplies decay functions expect exactly two other decay functions and they will return an error otherwise. In this example, the other decay functions are added together. This decay function is maxed at 1.0. **Note that we can give an initiallEfficacy to each decay function to weigh their importance. initialEfficay is 1.0 by default and is only really needed for the plus and minus decay functions, but it can be used for all decay functions.**
+```
+<decay function="plus">
+    <decay function="exponential" L="1y" initialEfficacy="0.5"/>
+    <decay function="exponential" L="20y" initialEfficacy="0.5"/>
+</decay>
+```
+
+Example 2. Using s step function to abruptly stop the decay. Here the exponential decay will suddenly stop after 2 years.
+```
+<effect function="multiplies">
+    <decay function="exponential" L="5y" />
+    <decay function="step" L="2y" />
+</effect>
+``` 
+
+Example 3. Recursive definitions are allowed.
+```
+<decay function="multiplies">
+    <decay function="plus">
+        <decay function="exponential" L="1y" initialEfficacy="0.5"/>
+        <decay function="exponential" L="20y" initialEfficacy="0.5"/>
+    </decay>
+    <decay function="step" L="25y" initialEfficacy="1.0"/>
+</decay>
+```
+
+Example 4. Biphasic with heterogeneity.
+```
+<decay function="plus">
+    <decay function="exponential" L="5y" initialEfficacy="1.0" CV="2"/>
+    <decay function="exponential" L="10y" initialEfficacy="0.0" CV="2"/>
+</decay>
+```
+
+In addition, the parameter used to make a decay function increased has been renamed from `complement` to `increasing`.
+
+**Other updates**
+* Code refactor of parts the code
+* Cleanup doc folder
+* New docker files
+* New test scenarios
+* Update example scenario
+* Fix BetaSampler when variance is > 0
+* Throw exception if the seekingDeathRate is negative
+* Improve the performance of the DescriptiveWithinHost model
+
 Schema 45.0 release
 ===
 
