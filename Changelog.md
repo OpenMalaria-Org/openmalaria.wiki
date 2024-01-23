@@ -22,7 +22,7 @@ Schema 46.0 release
 <availability distr="gamma" CV="2"/>
 <availability distr="lognormal" CV="2"/>
 <availability distr="gamma" variance="3"/>
-<availability distr="lognormal" CV="3"/>``
+<availability distr="lognormal" CV="3"/>
 ```
 
 **Deploy interventions based on human availability to mosquitoes (heterogeneity)**
