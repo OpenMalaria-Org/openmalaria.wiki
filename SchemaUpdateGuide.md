@@ -2,6 +2,11 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 46.0
+
+* Progress information is disabled by default. Use the new `--progress` command-line option to enable it instead.
+* The parameter used to make a decay function increase has been renamed from `complement` to `increasing`
+
 ## Version 45.0
 
 The `--deprecation-warnings` command-line option has been removed. Warnings are now shown by default. Instead, you can use `--no-deprecation-warnings` to hide them.
