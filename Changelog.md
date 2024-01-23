@@ -78,7 +78,7 @@ Decay functions are now stored as unique_ptr. They still need to be sampled via 
 
 Heterogeneity can be enabled with the CV parameter. Older decay functions sample the half-life of the decay function using a log-normal sampler. Each host then has a different copy of the decay function with a half-life that differs from the mean.
 
-This pull request adds the ability to describe advanced decay function and brings four new decay function types: plus, minus, divides and multiplies, as illustrated below.
+There are four new decay function types: plus, minus, divides and multiplies, as illustrated below.
 
 Example 1. A biphasic function as the sum of two exponential decays. Note that both the plus, minus, divides and multiplies decay functions expect exactly two other decay functions and they will return an error otherwise. In this example, the other decay functions are added together. This decay function is maxed at 1.0. **Note that we can give an initiallEfficacy to each decay function to weigh their importance. initialEfficay is 1.0 by default and is only really needed for the plus and minus decay functions, but it can be used for all decay functions.**
 ```
