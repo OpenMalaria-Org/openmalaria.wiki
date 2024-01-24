@@ -10,7 +10,7 @@ Schema 46.0 release
 **Progress information is now disabled by default for performance**
 * Use the new `--progress` command-line option to enable progress output
 
-**The minimum monthly EIR value is set to 1% of the maximum monthly EIR value (previously 0.1% of the annual EIR)**
+**The minimum monthly EIR value is set to at least 1% of the maximum monthly EIR value (previously 0.1% of the annual EIR)**
 * This is only used with Fourier smoothing and this is done automatically to prevent bad smoothing (the smoothed input EIR sometimes does not match the original monthly values when very low monthly EIR values are used)
 
 **Heterogeneity and Availability**
