@@ -115,7 +115,7 @@ Example 4. Biphasic with heterogeneity.
 </decay>
 ```
 
-In addition, the parameter used to make a decay function increased has been renamed from `complement` to `increasing`.
+In addition, the parameter used to make a decay function increase has been renamed from `complement` to `increasing`.
 
 **Other updates**
 * Code refactor of parts the code
