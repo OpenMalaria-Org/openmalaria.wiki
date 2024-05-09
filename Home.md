@@ -12,7 +12,11 @@ The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org
 
 ## Team ##
 
-Development of **OpenMalaria**  is lead by the [Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/disease-modelling/) of Swiss Tropical and Public Health Institute (Swiss TPH) and [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch). The development team includes collaborators from the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
+Development of **OpenMalaria**  is lead by two modelling teams: 
+1. the [Intervention and Infectious Disease Modelling Team](https://www.telethonkids.org.au/our-research/early-environment/infection-and-vaccines/intervention-and-infectious-disease-modelling/) at Telethon Kids Insitute/University of Western Australia 
+2. and the [Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/disease-modelling/) of Swiss Tropical and Public Health Institute (Swiss TPH) 
+
+with the [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch). The development team in the past also includes collaborators from the [Liverpool School of Tropical Medicine](http://www.lstmliverpool.ac.uk). Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 # Getting Started #
 
