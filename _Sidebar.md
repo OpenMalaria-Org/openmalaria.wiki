@@ -1,6 +1,6 @@
 ### [Home](Home) 
 - [User Guide](UserGuide)
-- [Compilation Guide](ExpertGuide)
+- [Compilation Guide](Compilation-Guide)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
 - [Scenario Design Guide](ScenarioDesign)
