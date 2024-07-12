@@ -61,8 +61,7 @@ When moving to a new version, the following files must be updated to reflect the
 - All the `schema/*.xsd files`
 - All the `test/*.xml` files
 - The `util/example_scenario.xml` file
-
-Don't forget to add the new scenario_XX.xsd to schema/.
+- Copy build/schema/scenario_current.xsd to schema/scenario_XX.xsd.
 
 ## Pre-Releases
 
