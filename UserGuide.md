@@ -92,7 +92,7 @@ An example scenario is provided in the release folder. You can try to run the ex
 ./openMalaria -s example_scenario.xml
 ```
 
-Once the simulation is complete, you will see two new files: `output.txt` and `ctsout.txt`. These are your results, which can now be imported into Excel or another data viewer of your choice for analysis.
+Once the simulation is complete, you will see a new file named `output.txt`. This file represents model output, which can now be imported into Excel or another data viewer of your choice for analysis.
 
 **For more information on output files, see [Monitoring](Monitoring).**
 
