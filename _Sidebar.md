@@ -7,6 +7,7 @@
 - [Monitoring Guide](Monitoring)
 - [Changelog](Changelog)
 - [Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html)
+- [Example XML Scenario](https://github.com/SwissTPH/openmalaria/blob/main/util/example/example_scenario.xml)
 
 ### Model structure and specification
 - [Human demography](ModelDemography)
