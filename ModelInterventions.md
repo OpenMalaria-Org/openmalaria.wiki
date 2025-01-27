@@ -551,7 +551,7 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
        </deployment> 
 </human>
 ```
-#### The `<fever>` node
+#### The `<uncomplicated>` node
 Similarly to the `<diagnostic>` node, this one has two possible outcomes `<positive></positive>` and `<negative></negative>`.  Note that a **lookBack** parameter must be provided. Any fever that have occurred in the last lookBack days will be counted. Note that this parameter must be less than or equal to the health system memory (hsmemory) parameter. In general, this parameter should be less than or equal to the repeatStep parameter if used in a continuous intervention.
 As such <fever> is only positive if the time of the last event is within both the health system memory and the lookBack parameters for a given host.
 
@@ -560,14 +560,14 @@ Example of a mass test and treat intervention (MSAT) that will treat every sympt
     <component id="MSAT">
       <decisionTree>
           <!-- fevers (counted with healthsystem memory) -->
-          <fever lookBack="5d">
+          <uncomplicated lookBack="5d">
             <positive>
               <treatSimple durationLiver="0" durationBlood="1t"/>
             </positive>
             <negative>
               <noTreatment/>
             </negative>
-          </fever>
+          </uncomplicated>
       </decisionTree>
     </component>
     <deployment>
@@ -587,7 +587,7 @@ Example of an intervention that will report clinical cases only if the host has 
 ```XML
 <component id="MSAT">
       <decisionTree>
-        <fever lookBack="5d">
+        <uncomplicated lookBack="5d">
           <positive>
               <diagnostic diagnostic="RDT">
                 <positive>
@@ -601,7 +601,7 @@ Example of an intervention that will report clinical cases only if the host has 
           <negative>
             <noTreatment/>
           </negative>
-        </fever>
+        </uncomplicated>
       </decisionTree>
     </component>
     <deployment>
@@ -645,7 +645,7 @@ Intervention:
                       </negative>
                   </diagnostic>
 
-                  <fever lookBack="5d">
+                  <uncomplicated lookBack="5d">
                       <positive>
                           <multiple>
                               <treatSimple durationLiver="0" durationBlood="1t"/>
@@ -655,7 +655,7 @@ Intervention:
                       <negative>
                           <noTreatment/>
                       </negative>
-                  </fever>
+                  </uncomplicated>
 
               </multiple>
           </decisionTree>
