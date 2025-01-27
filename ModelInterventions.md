@@ -552,15 +552,14 @@ Each component has a corresponding 'deployment' element, so that overall, the sp
 </human>
 ```
 #### The `<uncomplicated>` node
-Similarly to the `<diagnostic>` node, this one has two possible outcomes `<positive></positive>` and `<negative></negative>`.  Note that a **lookBack** parameter must be provided. Any fever that have occurred in the last lookBack days will be counted. Note that this parameter must be less than or equal to the health system memory (hsmemory) parameter. In general, this parameter should be less than or equal to the repeatStep parameter if used in a continuous intervention.
-As such <fever> is only positive if the time of the last event is within both the health system memory and the lookBack parameters for a given host.
+Similarly to the `<diagnostic>` node, this one has two possible outcomes `<positive></positive>` and `<negative></negative>`.  Note that a **memory** parameter can be provided. The **memory** parameter the number of days to look back for fevers. This must be less than or equal to the healthsystem memory parameter. In general, this should be less than or equal to the repeatStep in an MSAT intervention.
 
 Example of a mass test and treat intervention (MSAT) that will treat every symptomatic hosts during one year.
 ```XML
     <component id="MSAT">
       <decisionTree>
           <!-- fevers (counted with healthsystem memory) -->
-          <uncomplicated lookBack="5d">
+          <uncomplicated memory="5d">
             <positive>
               <treatSimple durationLiver="0" durationBlood="1t"/>
             </positive>
@@ -587,7 +586,7 @@ Example of an intervention that will report clinical cases only if the host has 
 ```XML
 <component id="MSAT">
       <decisionTree>
-        <uncomplicated lookBack="5d">
+        <uncomplicated memory="5d">
           <positive>
               <diagnostic diagnostic="RDT">
                 <positive>
