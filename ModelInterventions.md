@@ -644,7 +644,7 @@ Intervention:
                       </negative>
                   </diagnostic>
 
-                  <uncomplicated lookBack="5d">
+                  <uncomplicated memory="5d">
                       <positive>
                           <multiple>
                               <treatSimple durationLiver="0" durationBlood="1t"/>
