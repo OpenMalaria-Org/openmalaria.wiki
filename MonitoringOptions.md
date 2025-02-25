@@ -18,7 +18,7 @@ The "second column" column indicates the meaning of the contents of the second c
 
 | id | measure | second column | report type | number | description |
 |:---|:--------|:--------------|:-------|:--|:------------|
-| 0 | nHost  | age group, cohort | snapshot | integer | Total number of humans. **Note**: when using the `IPTI_SP_MODEL` option, humans not at risk of a further episode due to having had a recent episode within the health-system-memory period are subtracted from this and several other outputs (only applies to the `IPTI_SP_MODEL`). |
+| 0 | nHost  | age group, cohort | snapshot | integer | Snapshot of the total number of hosts at the end of the survey. **Note**: when using the `IPTI_SP_MODEL` option, humans not at risk of a further episode due to having had a recent episode within the health-system-memory period are subtracted from this and several other outputs (only applies to the `IPTI_SP_MODEL`). |
 | 1 | nInfect  | age group, cohort | snapshot | integer | The number of human hosts with an infection (patent or not) on the reporting timestep  |
 | 2 | nExpectd  | age group, cohort | snapshot | real | expected number of infected hosts |
 | 3 | nPatent  | age group, cohort | snapshot | integer | The number of human hosts whose total (blood-stage) parasite density is above the detection threshold |
