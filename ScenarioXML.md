@@ -4,9 +4,9 @@
 
 We recommend the following approaches:
 
-  * [Windows](UtilsWindows) — indicates convenient text editors, and archive tools
   * For MacOSX — handles archives fine but not necessarily XML files; dashcode (presumably part of [xcode](http://developer.apple.com/tools/xcode/)) can edit XML files but struggles with scripts. There are a number of other MacOSX editors [search for one](http://www.google.com/search?q=macosx+text+editor)
   * Linux — Kate, vim, emacs, gedit, eclipse (or many more)
+  * Windows — a simple text editor or IDE
 
 ## Syntax
 
