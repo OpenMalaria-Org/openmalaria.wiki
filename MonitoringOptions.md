@@ -12,7 +12,7 @@ Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://g
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput) and indicates whether per-chohort, per-species or per-drug outputs are enabled. The output measure is then reported separately for each age group/cohort/species/drug (if the measure is compatible and if the corresponding option is enabled, which is the default). The table below also indicates whether the measure is aggregated over the survey period (aggregated) or is the current number when the survey is taken (snapshot), as well as if the number is a real number or an integer.
 
-| [0-29](MonitoringOptions#0-29) | [30-55](MonitoringOptions#30-55) | [56-64](MonitoringOptions#56-64) | [65-73](MonitoringOptions#65-73) | [74-78](MonitoringOptions#74-78) |
+| [0-29](MonitoringOptions#0-29) | [30-55](MonitoringOptions#30-55) | [56-64](MonitoringOptions#56-64) | [65-73](MonitoringOptions#65-73) | [74-78](MonitoringOptions#74-78) | [80+](MonitoringOptions#80+) |
 
 ### <a name="0-29"/> Measures 0 - 29
 
@@ -145,6 +145,14 @@ Added in `schema-40.3`:
 | id | measure | second column | report type | number | description |
 |:---|:--------|:--------------|:-------|:--|:------------|
 | 79 | innoculationsPerVector | vector species | snapshot | real | Inoculations per vector (same as output 30 but by species). |
+
+### <a name="80+"/> Measures 80+ (added in schema 45)
+
+##### Custom events in the DecisionTree
+
+| id | measure | second column | report type | number | description |
+|:---|:--------|:--------------|:-------|:--|:------------|
+| 80 (default) | nCMDTReport | age group, cohort | N/A (output measures referenced may be either snapshot or aggregated)| integer | Reports custom events in the DecisionTree through the healthsystem, interventions, or both, [see here for details](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#the-report-node). |
 
 ## Continuous measures ##
 
