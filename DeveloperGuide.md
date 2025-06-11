@@ -12,9 +12,7 @@ Code is stored with the 'git' version control system and is hosted on GitHub (si
     Python tools for quickly plotting results, generating documentation from OpenMalaria's XSD,
     and updating OpenMalaria XMLs.
 *   [vecnet.openmalaria](https://github.com/vecnet/vecnet.openmalaria)
-    Code for the VecNet OpenMalaria interface. Contains the new experiment creator
-*   [openmalaria.experiment-creator](https://github.com/SwissTPH/openmalaria.experiment-creator)
-    Old Java experiment creation tool
+    Code for the VecNet OpenMalaria interface.
 *   [openmalaria.omtools](https://github.com/SwissTPH/openmalaria.omtools)
     Guillaume's OpenMalaria frontend (unmaintained)
 *   [openmalaria.svn-archive](https://github.com/SwissTPH/openmalaria.svn-archive)
