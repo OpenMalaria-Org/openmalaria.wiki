@@ -70,7 +70,7 @@ This ignores all the non-elevated temperature related illness which could also l
 A smoothing spline was fit through the data to obtain age-incidence.
 
 
-The model section (excluding here the "human" and "parameters" sections), looks as follows for schema 30:
+The model section (excluding here the "human" and "parameters" sections), looks as follows for schema 30 (though newer schemas require a model section that looks quite different):
 
 	<model>
 		<ModelOptions>
