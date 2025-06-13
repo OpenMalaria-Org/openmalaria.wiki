@@ -28,7 +28,7 @@ The XML file has several sections corresponding to specific model blocks. The pr
 
 | XML element       | Content   | Description                                     |
 |:------------------|:----------|:------------------------------------------------|
-|`<model.../>`| Models of [malaria dynamics in the absence of interventions](ModelWithinHost)| Parameterised with data from field studies| 
+|`<model.../>`| Models of [malaria dynamics in the absence of interventions](ModelWithinHost) and some parameters of computation. | Parameterised with data from field studies| 
 |`<demography .../>`| simulated human [population size and age distribution](ModelDemography)||
 |`<entomology .../>`| The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission)| Setting specific details including seasonality and vector characteristics|
 |`<healthSystem .../>`| The assumptions about [case management](ScenarioHealthSystem)| i.e.treatment seeking, coverage etc.|
