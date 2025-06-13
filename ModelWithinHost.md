@@ -57,7 +57,7 @@ In addition the `<model>` element specifies the specific [parameter values](Mode
     </ModelOptions> 
     ....
 ```
-where each option is assigned a value of "true" or "false".  Options that are not included are by default "false".
+where each option is assigned a value of "true" or "false".
 
 The main choices to make with regards to the model to use is the [within-host / infection model](ModelWithinHost#asexual-infection-models):
   * "Descriptive" model: 5-day time-step; several parameterizations have been fit for this model
@@ -129,16 +129,17 @@ In addition to the specification of the model variants, the `<model>` element co
         <group lowerbound="20.0" value="1.0"/>
       </availabilityToMosquitoes>
     </human>
-    <parameters interval="5" iseed="2359" latentp="3">
+    <computationParameters interval="5" iseed="2359"/>
+    <parameters latentp="15d">
       .....
       .....
     </parameters> 
   <model>
 ```      
-1. The `interval` attribute; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Specifying a 1-day time-step results in more complex and slower runs for which parameterisations are less developed: in particular this invokes the 1-day time-step case management model, with 1-day discrete time stochastic processes determining access to care and treatment patterns. Several other parts of the configuration are entered using units of the length of a time-step. 
-1. The `iseed="2359"` attribute assigns the seed for the random number generator.
+1. The `interval` attribute on the `<computationParameters>` element; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Specifying a 1-day time-step results in more complex and slower runs for which parameterisations are less developed: in particular this invokes the 1-day time-step case management model, with 1-day discrete time stochastic processes determining access to care and treatment patterns. Several other parts of the configuration are entered using units of the length of a time-step. 
+1. The `iseed="2359"` attribute on the `<computationParameters>` element assigns the seed for the random number generator.
 1. `delta` — unused and removed in schema version 19.
-1. `latentp` — number of timesteps by which blood-stage infection is delayed from receipt of a mosquito bite
+1. `latentp` — duration by which blood-stage infection is delayed from receipt of a mosquito bite
 1. The '<parameter>' elements make up a list of the specific parameter values required by the chosen model variant.  The list of which parameters may be specified can be found [here](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h) (in some versions numbers, rather than names, are used to specify each parameter in the scenario file).The `parameters` element describes a list of parameters which are fitted. Usually, this section should be copied from an _appropriate_ scenario. Varying the length of the timestep or changing several of the model's options will affect the ideal values of these parameters.
 1. The `model` element also includes data for some [small human-related models](ModelTransmission#host-weight-and-availability-to-mosquitoes).
 1. A `pharmacology` sub-element is required when a 1-day time-step is used, and is essentially a library of parameters for the drug model. It should therefore not need to be edited (just copied from a source). 
