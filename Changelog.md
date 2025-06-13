@@ -2,6 +2,75 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
 
+Schema 48.0 release
+===
+
+**Support named models ([PR#419](https://github.com/SwissTPH/openmalaria/pull/419))**
+* The `interval` and `iseed` attributes have been removed from the `<parameters>` element in OpenMalaria's XML schema.  These two attributes are not really attributes of the malaria model itself.  It used to be possible to write this.
+
+```xml
+    <model>
+        <ModelOptions>          ...        </ModelOptions>
+        <clinical ...>          ...        </clinical>
+        <human>                 ...        </human>
+        <parameters interval="5" iseed="1" latentp="15d">
+                ...        
+        </parameters>
+   </model>
+```
+
+But now, it is necessary to write the `interval` and `iseed` attributes as part of a `<computationParameters>` element instead (this element is new).
+
+E.g.
+
+```xml
+    <model>
+        <ModelOptions>          ...        </ModelOptions>
+        <clinical ...>          ...        </clinical>
+        <human>                 ...        </human>
+        <computationParameters interval="5" iseed="1"/>
+        <parameters latentp="15d">
+                ...        
+        </parameters>
+   </model>
+```
+
+The `<computationParameters>` element must be included even if the `<parameters>` element is not included.
+
+* Scenarios using the base model can now be written more simply.
+
+Instead of writing model options and parameters for scenarios using the base model calibration like so
+
+```xml
+    <model>
+        <ModelName name="base"/>
+        ...
+        <!-- You can omit <ModelOptions> element. -->
+        ...
+        <!-- You can omit <parameters> element. -->
+    </model>
+```
+
+it is now possible to write the following instead.
+
+```xml
+    <model>
+        <ModelName name="base"/>
+        ...
+        <!-- You can omit <ModelOptions> element. -->
+        ...
+        <!-- You can omit <parameters> element. -->
+    </model>
+```
+
+This makes XML files for scenarios using the base model much more concise and provides an assurance that your scenario is indeed using the base model.
+
+If you want to use most of the base model's setting but override the value of some model options (on/off) or parameters (`double`s), this is possible.  You can include `<ModelName name="base"/>` then also include a `<ModelOptions>` or `<parameters>` element, as before, and any values written there will override the value of the model option/parameter set by the base model.
+
+If you don't want to use the base model at all, then don't include `<ModelName name="base"/>` in your scenario.
+
+Currently, no named model other than "base" is supported.
+
 Schema 46.0 release
 ===
 
