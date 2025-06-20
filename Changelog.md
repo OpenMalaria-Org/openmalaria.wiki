@@ -6,7 +6,10 @@ Schema 48.0 release
 ===
 
 **Support named models ([PR#419](https://github.com/SwissTPH/openmalaria/pull/419))**
-* The `interval` and `iseed` attributes have been removed from the `<parameters>` element in OpenMalaria's XML schema.  These two attributes are not really attributes of the malaria model itself.  It used to be possible to write this.
+
+**Add a default time step duration to the base model([PR#422](https://github.com/SwissTPH/openmalaria/pull/422))**
+
+* The `iseed` attribute has been removed from the `<parameters>` element in OpenMalaria's XML schema.  This attribute, being the seed of the random number generator, is not really an attribute of the malaria model itself.  It used to be possible to write this.
 
 ```xml
     <model>
@@ -19,7 +22,7 @@ Schema 48.0 release
    </model>
 ```
 
-But now, it is necessary to write the `interval` and `iseed` attributes as part of a `<computationParameters>` element instead (this element is new).
+But now, it is necessary to write the `iseed` attribute as part of a `<computationParameters>` element instead (this element is new).
 
 E.g.
 
@@ -28,8 +31,8 @@ E.g.
         <ModelOptions>          ...        </ModelOptions>
         <clinical ...>          ...        </clinical>
         <human>                 ...        </human>
-        <computationParameters interval="5" iseed="1"/>
-        <parameters latentp="15d">
+        <computationParameters iseed="1"/> <!-- This is new. -->
+        <parameters interval="5" latentp="15d"> <!-- Note the absence of the iseed attribute here. -->
                 ...        
         </parameters>
    </model>
@@ -43,11 +46,48 @@ Instead of writing model options and parameters for scenarios using the base mod
 
 ```xml
     <model>
-        <ModelName name="base"/>
+        <ModelOptions>
+            <option name="INNATE_MAX_DENS" value="false"/> <!-- MANDATORY WITH THE BASE MODEL DO NOT REMOVE -->
+            <option name="INDIRECT_MORTALITY_FIX" value="false"/> <!-- MANDATORY WITH THE BASE MODEL DO NOT REMOVE -->
+            <option name="MAX_DENS_CORRECTION" value="false"/> <!-- MANDATORY WITH THE BASE MODEL DO NOT REMOVE -->
+            <option name="HEALTH_SYSTEM_MEMORY_FIX" value="false"/> <!-- MANDATORY WITH THE BASE MODEL DO NOT REMOVE -->
+        </ModelOptions>
+
         ...
-        <!-- You can omit <ModelOptions> element. -->
-        ...
-        <!-- You can omit <parameters> element. -->
+
+        <!-- DO NOT CHANGE THE MODEL PARAMETERS BELOW -->
+        <parameters interval="5" iseed="1" latentp="15d">
+           <parameter name="'-ln(1-Sinf)'" number="1" value="0.050736"/>
+           <parameter name="Estar" number="2" value="0.03247"/>
+           <parameter name="Simm" number="3" value="0.138161050830301"/>
+           <parameter name="Xstar_p" number="4" value="1514.385853233699891"/>
+           <parameter name="gamma_p" number="5" value="2.03692533424484"/>
+           <parameter name="sigma2i" number="6" value="10.173598698525799"/>
+           <parameter name="CumulativeYstar" number="7" value="35158523.31132510304451"/>
+           <parameter name="CumulativeHstar" number="8" value="97.334652723897705"/>
+           <parameter name="'-ln(1-alpha_m)'" number="9" value="2.33031045876193"/>
+           <parameter name="decay_m" number="10" value="2.53106547375805"/>
+           <parameter name="sigma2_0" number="11" value="0.655747311168152"/>
+           <parameter name="Xstar_v" number="12" value="0.916181104713054"/>
+           <parameter name="Ystar2" number="13" value="6502.26335600001039"/>
+           <parameter name="alpha" number="14" value="142601.912520000012591"/>
+           <parameter name="Density bias (non Garki)" number="15" value="0.177378570987455"/>
+           <parameter name=" sigma2 " number="16" value="1.0"/>
+           <parameter name="log oddsr CF community" number="17" value="0.736202"/>
+           <parameter name="Indirect risk cofactor" number="18" value="0.018777338"/>
+           <parameter name="Non-malaria infant mortality" number="19" value="49.539046599999999"/>
+           <parameter name="Density bias (Garki)" number="20" value="4.79610772546704"/>
+           <parameter name="Severe Malaria Threshhold" number="21" value="784455.599999999976717"/>
+           <parameter name="Immunity Penalty" number="22" value="1"/>
+           <parameter name="Immune effector decay" number="23" value="0"/>
+           <parameter name="comorbidity intercept" number="24" value="0.0968"/>
+           <parameter name="Ystar half life" number="25" value="0.275437402"/>
+           <parameter name="Ystar1" number="26" value="0.596539864"/>
+           <parameter name="Asexual immunity decay" number="27" value="0"/>
+           <parameter name="Ystar0" number="28" value="296.302437899999973"/>
+           <parameter name="Idete multiplier" number="29" value="2.797523626"/>
+           <parameter name="critical age for comorbidity" number="30" value="0.117383"/>
+       </parameters>
     </model>
 ```
 
@@ -55,6 +95,7 @@ it is now possible to write the following instead.
 
 ```xml
     <model>
+        <!-- Add this instead! -->
         <ModelName name="base"/>
         ...
         <!-- You can omit <ModelOptions> element. -->
