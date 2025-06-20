@@ -129,14 +129,14 @@ In addition to the specification of the model variants, the `<model>` element co
         <group lowerbound="20.0" value="1.0"/>
       </availabilityToMosquitoes>
     </human>
-    <computationParameters interval="5" iseed="2359"/>
-    <parameters latentp="15d">
+    <computationParameters iseed="2359"/>
+    <parameters interval="5" latentp="15d">
       .....
       .....
     </parameters> 
   <model>
 ```      
-1. The `interval` attribute on the `<computationParameters>` element; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Specifying a 1-day time-step results in more complex and slower runs for which parameterisations are less developed: in particular this invokes the 1-day time-step case management model, with 1-day discrete time stochastic processes determining access to care and treatment patterns. Several other parts of the configuration are entered using units of the length of a time-step. 
+1. The `interval` attribute on the `<parameters>` element; this specifies the length (in days) of the fundamental time-step of the simulator. The [original model variant](http://www.ajtmh.org/content/75/2_suppl) uses 5-day time steps. There is also a [set of alternative models](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001157), also using 5-day time steps.   Specifying a 1-day time-step results in more complex and slower runs for which parameterisations are less developed: in particular this invokes the 1-day time-step case management model, with 1-day discrete time stochastic processes determining access to care and treatment patterns. Several other parts of the configuration are entered using units of the length of a time-step. 
 1. The `iseed="2359"` attribute on the `<computationParameters>` element assigns the seed for the random number generator.
 1. `delta` — unused and removed in schema version 19.
 1. `latentp` — duration by which blood-stage infection is delayed from receipt of a mosquito bite
