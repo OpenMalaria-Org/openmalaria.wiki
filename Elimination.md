@@ -50,6 +50,7 @@ Tracking is done by adding the corresponding monitoring options:
 ```
 
 Example:
+
 ![Prevalence](https://github.com/SwissTPH/openmalaria/assets/2157755/89649f30-cbf5-4a98-83da-1765136e8d0a)
 ![Clinical Incidence](https://github.com/SwissTPH/openmalaria/assets/2157755/d9d4065f-eda4-4faa-bace-a1a23c887c6e)
 
