@@ -8,7 +8,7 @@ The VectorModel has also been updated to track the population of mosquitoes infe
 
 The new equations are detailed in the attached document:[OpenMalariaElimination.pdf](https://github.com/SwissTPH/openmalaria/files/15126901/OpenMalariaElimination.pdf)
 
-This pull request adds **Imported**, **Introduced** and **Indigenous** for the following output measures:
+This adds **Imported**, **Introduced** and **Indigenous** for the following output measures:
 - nInfect
 - nPatent
 - nUncomp
