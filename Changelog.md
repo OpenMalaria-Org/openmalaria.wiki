@@ -5,7 +5,7 @@ Below is a list of the most significant changes in each release, together with t
 Schema 47.0 release
 ===
 
-**This release comes with a new elimination model: see #384**
+**This release comes with a new elimination model: see [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)**
 
 ### Set minimum monthly EIR to 1% of the max monthly EIR
 
