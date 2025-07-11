@@ -112,6 +112,29 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
+### Other maintenance/bug fixes
+
+https://github.com/SwissTPH/openmalaria/pull/426
+
+Some code that is deprecated after C++17 was updated.
+
+https://github.com/SwissTPH/openmalaria/pull/425
+
+OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
+
+https://github.com/SwissTPH/openmalaria/pull/422
+
+The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
+
+https://github.com/SwissTPH/openmalaria/pull/412
+
+An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
+
+https://github.com/SwissTPH/openmalaria/pull/411
+
+CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
+
+Some updates to documentation were made to improve currency.
 
 Schema 47.0 release
 ===
