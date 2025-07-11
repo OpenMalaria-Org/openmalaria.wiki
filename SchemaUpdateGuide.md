@@ -2,6 +2,10 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 49.0
+
+* Locate the <parameters> element, under <model>.  Before <parameters> (but after <human>), create a <computationParameters> element.  Move the `iseed="..."` attribute from the <parameters> element to the <computationParameters> element.
+
 ## Version 47.0
 
 * Nothing to do but note that the minimum monthly EIR value is automatically set to 1% of the maximum EIR to help with seaosnality smoothing when using monthly values. This helps conserving the input seasonality in low EIR settings.
