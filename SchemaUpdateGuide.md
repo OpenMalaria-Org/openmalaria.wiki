@@ -2,7 +2,7 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
-## Version 49.0
+## Version 48.0
 
 * Locate the <parameters> element, under <model>.  Before <parameters> (but after <human>), create a <computationParameters> element.  Move the `iseed="..."` attribute from the <parameters> element to the <computationParameters> element.
 
