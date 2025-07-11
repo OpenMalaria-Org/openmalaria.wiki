@@ -4,7 +4,7 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 
 ## Version 48.0
 
-* Locate the <parameters> element, under <model>.  Before <parameters> (but after <human>), create a <computationParameters> element.  Move the `iseed="..."` attribute from the <parameters> element to the <computationParameters> element.
+* Locate the `<parameters>` element, under `<model>`.  Before `<parameters>` (but after `<human>`), create a `<computationParameters>` element.  Move the `iseed="..."` attribute from the `<parameters>` element to the `<computationParameters>` element.
 
 ## Version 47.0
 
