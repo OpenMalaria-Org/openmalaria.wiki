@@ -1,7 +1,6 @@
 # OpenMalaria releases #
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
-
 Schema 48.0 release
 ===
 
@@ -111,6 +110,34 @@ If you want to use most of the base model's setting but override the value of so
 If you don't want to use the base model at all, then don't include `<ModelName name="base"/>` in your scenario.
 
 Currently, no named model other than "base" is supported.
+
+
+Schema 47.0 release
+===
+
+**This release comes with a new elimination model: see [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)**
+
+### Set minimum monthly EIR to 1% of the max monthly EIR
+
+The minimum monthly EIR value is set to 1% of the maximum monthly EIR. This helps conserving the original length of the season better after smoothing (only applicable to when monthly EIR values are used). When low seasonal values (or even zeros) are used, the Fourier smoothing struggles to find a good approximation and the resulting smoothed seasonality may not match the original monthly values well.
+
+### Health-System memory change
+
+The clinical element has a healthSystemMemory attribute: if, when a sickness bout occurs, the previous episode was less than or equal to this many time-steps ago, the new bout is considered a second case (second-line treatment may be used and the two bouts will likely be reported as a single episode). The healthSystemMemory is defined in time steps.
+
+Currently in the 5 day model, a value of 6 corresponds to 35 days (not the 30 days previously claimed).
+
+The following model option has been added: `HEALTH_SYSTEM_MEMORY_FIX`. This option is set to true by default.
+
+**The model option `<option name="HEALTH_SYSTEM_MEMORY_FIX" value="false"/>` must be set to false if used with the current base model.**
+
+This makes the health system memory behaves as expected. With this option, specifying a health system memory of 30 days means that a new clinical case will be reported as early as 30 days after the initial case (6 time-steps), rather than 35d (7 time-steps) currently. With this option, setting the health system memory to 5 days allows the model to report a new clinical case every time step.
+
+### Other
+
+- Adds <severe> and <cohort component="id"> nodes to the DecisionTree (see: [Wiki: DecisionTree](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#the-decisiontree)).
+- example_scenario.xml has been updated
+- Adds additional error checks in multiple places
 
 Schema 46.0 release
 ===

@@ -2,6 +2,11 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 47.0
+
+* Nothing to do but note that the minimum monthly EIR value is automatically set to 1% of the maximum EIR to help with seaosnality smoothing when using monthly values. This helps conserving the input seasonality in low EIR settings.
+* The model option <option name="HEALTH_SYSTEM_MEMORY_FIX" value="false"/> must be set to false if used with the current base model.
+
 ## Version 46.0
 
 * Progress information is disabled by default. Use the new `--progress` command-line option to enable it instead.

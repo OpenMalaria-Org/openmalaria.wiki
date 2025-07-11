@@ -130,3 +130,14 @@ If a tag is pushed to our github repository, the following happens:
 - _ci_ checks out our repository and tries to build it
 - _ci_ runs unittests and scenario tests and gives feedback
 - _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
+
+## Automated tests
+
+There are 2 kinds of tests in OpenMalaria:
+
+1. unit tests, and
+2. System tests AKA "black box" tests.
+
+Unit tests uses the cxxtest unit testing framework.
+
+System tests simply associated different input scenarios with expected simulation output files, and are executed by a Python script that calls OpenMalaria.
