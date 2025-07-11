@@ -21,7 +21,7 @@ The within-host models cover the following steps in the parasite life-cycle:
 
 In some way the [drug models](ScenarioPharmacology) could also be considered within-host models, though in the code they come under the `PkPd` directory and namespace.
 
-## Infection of humans ##
+### Infection of humans ##
 
 The `InfectionIncidenceModel` translates the EIR at each time step into simulated infections in specific Hosts. 
 In all cases, the number of infections introduced at each time step is sampled from a Poisson Distribution. Different model variants, specified as described [below](ModelWithinHost#specification-of-model-variants) may
@@ -35,14 +35,24 @@ Implemented variants of the models for human susceptibility are therefore:
   * NEGATIVE_BINOMIAL_MASS_ACTION: Infections introduced by mass action. Baseline availability of humans is sampled from a gamma distribution (see below).
   * LOGNORMAL_MASS_ACTION: Infections introduced by mass action with log normal variation in human availability.
 
-## Asexual infection models ##
+### Asexual infection models ##
 
 Currently implemented models are:
   1. [Maire et al (2006)](http://www.ncbi.nlm.nih.gov/pubmed/16931812) (implemented in the `DescriptiveInfection` class).  This model takes, as a representation of a malaria infection in a naive human, a statistical description of the parasite densities over time during a malariatherapy infection, with stochastic noise added independently at each time point.  Acquired immunity, due to previous exposure, is assumed to reduce these parasite densities.  This model uses discrete 5-day time-steps.
   2. (As-yet no publication; implemented in the `EmpiricalInfection` class). This is a model of _Plasmodium falciparum_ asexual parasite densities based on an autoregressive time-series model to fitted to malariatherapy data using a Bayesian simulation-based algorithm. The fitting algorithm immediately suggests a corresponding prediction method that provides stochastic predictions of parasite density profiles, and a natural approach for incorporating effects on parasite multiplication of blood stage vaccines and of sub-therapeutic drug concentrations. This model uses discrete 1-day time-steps.
   3. [Molineaux et al (2001)](http://journals.cambridge.org/action/displayAbstract?aid=76599) (implemented in the   `MolineauxInfection` class).  This is a mass action model of _Plasmodium falciparum_ asexual parasite densities fitted to malariatherapy data.  In incorporates (i) intra-clonal antigenic variation, (ii) large variations of the variants' baseline growth rate, depending on both variant and case, (iii) innate autoregulation of the asexual parasite density, variable among cases, (iv) acquired variant-specific immunity and (v) acquired variant-transcending immunity, variable among cases.  The published model uses a discrete time-step of 2 days.  The **OpenMalaria** implementation adapts this to a 1-day time-step by interpolating the parasite multiplication rate. Drug-, vaccine-, and natural immune effects of previous exposure are represented by further modifying the parasite multiplication rates.  Parameterisations in use up to and including Version 34 use 1-day timesteps for pharmacokinetic and pharmacodynamic models with intervention deployment and monitoring are specified by 5-day step (in these parameterisations the `interval` attribute is set to 5 days). 
 
-## Specification of model variants ##
+## Model options and parameters
+
+### Named models
+
+Full details on model options and parameters are given under following headings.
+
+Users wishing to use OpenMalaria's "base" model may choose to omit `<ModelOptions>` or `<parameters>` elements and, as the first element under `<model>` write `<ModelName name="base"></ModelName>`.
+
+At time of writing (OpenMalaria schema 48), the "base" model is the only named model available in OpenMalaria.
+
+### Specification of model variants ##
 
 The `<model>` element of the XML contains the specification of which of the different model variants is required.
 In addition the `<model>` element specifies the specific [parameter values](ModelWithinHost#parameter-values) required for the the chosen variant.  The variant is specified by `<ModelOption>` sub-elements, as in the following example: 
