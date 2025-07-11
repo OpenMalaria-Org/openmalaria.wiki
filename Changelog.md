@@ -1,6 +1,7 @@
 # OpenMalaria releases #
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
+
 Schema 48.0 release
 ===
 
