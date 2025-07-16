@@ -33,8 +33,6 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 apt-get install zlib-devel make python2 git cmake libgsl-devel xsd libxerces-c-devel
 ```
 
-### To install an older version, or to tweak the compilation options, refer to the [Expert Guide](ExpertGuide).
-
 #### Compile the lastest version:
 Now clone the OpenMalaria git repository, and run the `build.sh` script with the `-r` flag.
 ```
