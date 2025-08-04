@@ -8,7 +8,7 @@ The VectorModel has also been updated to track the population of mosquitoes infe
 
 The new equations are detailed in the attached document:[OpenMalariaElimination.pdf](https://github.com/SwissTPH/openmalaria/files/15126901/OpenMalariaElimination.pdf)
 
-This adds **Imported**, **Introduced** and **Indigenous** for the following output measures:
+Currently, the following monitoring measures can be used to track **Imported**, **Introduced** and **Indigenous** infections or cases:
 - nInfect
 - nPatent
 - nUncomp
@@ -16,8 +16,8 @@ This adds **Imported**, **Introduced** and **Indigenous** for the following outp
 - totalPatentInf
 - nNewInfections
 - SimulatedEIR (only Introduced and Indigenous)
-    
-The corresponding new output numbers are defined as follows: Imported: +1000, Introduced: +2000 and Indigenous: +3000
+
+The corresponding new output numbers in the outfile file are defined as follows: Imported: +1000, Introduced: +2000 and Indigenous: +3000.
     
 For example **nPatent** (output measure number 3) can now be tracked as four separate values:
 - nPatent: 3
@@ -44,10 +44,14 @@ Tracking is done by adding the corresponding monitoring options:
             <option name="totalPatentInf_Imported"/> <!-- id 1008 -->
             <option name="totalPatentInf_Introduced"/> <!-- id 2008 -->
             <option name="totalPatentInf_Indigenous"/> <!-- id 3008 -->
+            <option name="totalPatentInf"/> <!-- id 8 -->
             <option name="nUncomp"/>        <!-- id 14 -->
             <option name="nUncomp_Imported"/>        <!-- id 1014 -->
             <option name="nUncomp_Introduced"/>        <!-- id 2014 -->
             <option name="nUncomp_Indigenous"/>        <!-- id 3014 -->
+            <option name="nNewInfections_Imported"/>        <!-- id 1043 -->
+            <option name="nNewInfections_Introduced"/>        <!-- id 2043 -->
+            <option name="nNewInfections_Indigenous"/>        <!-- id 3043 -->
 ```
 
 Hosts can multiple infections of different origin at the same time. The following rule is used to classify a host with multiple infections (relevant for nPatent and nUncomp): if a human has an indigenous infection, the human is classified as an indigenous case. If a human does have an indigenous infection but has an introduced infection, the human is classified as an introduced case. If a human only has imported infections, the human is classified as an imported case.
