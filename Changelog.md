@@ -112,6 +112,114 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
+**Elimination model update. See: https://github.com/SwissTPH/openmalaria/wiki/Elimination**
+
+Since version 47, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
+
+`nNewInfections` has been added to the list of supported monitoring outputs.
+
+Note: `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
+
+**Add `<infectionOrigin>` to the DecisionTree ([PR#402](https://github.com/SwissTPH/openmalaria/pull/402))**
+
+Add `<infectionOrigin>`  together with `<imported>`, `<introduced>` and `<indigenous>` branches to the DecisionTree.
+
+Users can apply different treatments or deploy different interventions depending on if the host classifies as  "imported", "introduced" or "indigenous" based on the origin of its current infection(s). 
+
+Example of DecisionTree used in an intervention, with a diagnostic:
+```xml
+<component id="MSAT">
+  <decisionTree>
+    <diagnostic diagnostic="deterministic">
+      <positive>
+        <infectionOrigin>
+            <imported>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </imported>
+            <introduced>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </introduced>
+            <indigenous>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </indigenous>
+        </infectionOrigin>
+      </positive>
+      <negative>
+        <noTreatment/>
+      </negative>
+    </diagnostic>
+  </decisionTree>
+</component>
+```
+
+**Heterogenous intervention coverage: correlation with the availability of the hosts**
+
+## Host availability to mosquitoes
+
+Each host receives an availability factor for each Anopheles species in the simulation. In the case where no species are described or if the Vector Model is not used, hosts receive a unique availability factor instead. 
+
+The default distribution is set to constant, so that there is no heterogeneity (in terms of host availability to mosquitoes) by default, i.e. all hosts in the simulation receive the same availability factor. 
+
+After initialization, the availability of the hosts in the simulation is scaled with a factor proportional to the number of hosts and with respect to other Anopheles parameters.
+
+We used to scale the availability distribution with this factor, which is rather difficult to get right and to maintain. Instead, we now set the mean of the availability distribution to 1 and we scale the sampled host availability with the factor mentioned above outside of the distribution. 
+
+## Introducing a correlation between availability and intervention coverage
+
+The user can introduce a correlation between the availability of a host (drawn for one of the supported distributions for each Anopheles species e.g. LogNormal, Gamma,...) and the coverage probability of the intervention being deployed.
+
+This is done via a Gaussian Copula transformation from one of the available distribution for the host availability to mosquitoes, to a Beta distribution for the coverage probability of the intervention. 
+
+Note that this is in fact the latent correlation in the copula transformation and not the direct correlation between availability rate and coverage probability.
+
+This provides three key features:
+- Heterogeneous coverage – interventions can now be deployed with realistic variability in coverage across the population.
+- Correlation with host availability – individuals more (or less) available to mosquitoes can have systematically higher (or lower) probabilities of receiving the intervention.
+- Consistency over time – if a host’s probability of receiving the intervention is high for an initial deployment, it will remain consistently high for subsequent deployments of the same intervention.
+
+## Example
+
+Anopheles description (note the availability parameter with a gamma distribution and a CV of `0.5`):
+
+```XML
+<mosq minInfectedThreshold="1">
+  <mosqRestDuration value="2"/>
+  <extrinsicIncubationPeriod value="12"/>
+  <mosqLaidEggsSameDayProportion value="0.59"/>
+  <mosqSeekingDuration value="0.33"/>
+  <mosqSurvivalFeedingCycleProbability value="0.611"/>
+  <availability distr="gamma" CV="0.5"/>
+  <mosqProbBiting mean="0.95" variance="0"/>
+  <mosqProbFindRestSite mean="0.95" variance="0"/>
+  <mosqProbResting mean="0.99" variance="0"/>
+  <mosqProbOvipositing value="0.88"/>
+  <mosqHumanBloodIndex value=".98"/>
+</mosq>
+```
+
+Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a coverage variance (coverageVar) of `0.15`:
+```XML
+<human>
+  <!-- ITN taken from Andrew's optimal allocation project -->
+  <component id="kill_repell" name="kill_repell">
+    <GVI>
+                        <decay L="3" k="1" function="weibull"/>
+      <anophelesParams mosquito="funestus" propActive="1">
+        <deterrency value="0.44"/>
+        <preprandialKillingEffect value="0.27"/>
+        <postprandialKillingEffect value="0.27"/>
+      </anophelesParams>
+    </GVI>
+  </component>
+  <deployment name="kill_repell_deploy">
+    <component id="kill_repell"/>
+    <timed>
+                        <deploy coverage="0.8" coverageCorr="-1.0" coverageVar="0.15" time="2030-01-01" repeatStep="3y" repeatEnd="2059-01-01" /> 
+    </timed>
+  </deployment>
+</human>
+```
+
 ### Other maintenance/bug fixes
 
 https://github.com/SwissTPH/openmalaria/pull/426
