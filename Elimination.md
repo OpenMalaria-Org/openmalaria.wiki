@@ -49,14 +49,13 @@ Tracking is done by adding the corresponding monitoring options:
             <option name="nUncomp_Indigenous"/>        <!-- id 3014 -->
 ```
 
+Hosts can multiple infections of different origin at the same time. The following rule is used to classify a host with multiple infections (relevant for nPatent and nUncomp): if a human has an indigenous infection, the human is classified as an indigenous case. If a human does have an indigenous infection but has an introduced infection, the human is classified as an introduced case. If a human only has imported infections, the human is classified as an imported case.
+
 Example:
 
 ![Prevalence](https://github.com/SwissTPH/openmalaria/assets/2157755/89649f30-cbf5-4a98-83da-1765136e8d0a)
 ![Clinical Incidence](https://github.com/SwissTPH/openmalaria/assets/2157755/d9d4065f-eda4-4faa-bace-a1a23c887c6e)
-
 The simulation in this example lasts 20 years, with a constant importation rate of 1 infection per person per year and a GVI intervention is deployed after 5 years.
-
-Regarding nPatent (and therefore nUncomp), the rule is he following: if a human has an indigenous infection, the human is classified as an indigenous case. If a human does have an indigenous infection but has an introduced infection, the human is classified as an introduced case. If a human only has imported infections, the human is classified as an imported case.
 
 **Note that these changes have no impact and predictions will be identical to previous versions as long as there is no imported infection. If imported infections are in place then the model will output slightly different results because of an additional rng call in the code.** 
 
