@@ -19,6 +19,7 @@
 - [Elimination](Elimination)
 - [Clinical (illness) models](ModelClinical)
 - [Time in the models](ModelTimeUpdates)
+- [Elimination](Elimination)
 
 ### Simulating Interventions ###
 - [Interventions](ModelInterventions)
