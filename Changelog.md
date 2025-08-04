@@ -112,7 +112,9 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
-**Elimination model update [#402](https://github.com/SwissTPH/openmalaria/pull/402) [#407](https://github.com/SwissTPH/openmalaria/pull/407) [#407](https://github.com/SwissTPH/openmalaria/pull/414). See: https://github.com/SwissTPH/openmalaria/wiki/Elimination**
+**Elimination model update [#402](https://github.com/SwissTPH/openmalaria/pull/402) [#407](https://github.com/SwissTPH/openmalaria/pull/407) [#407](https://github.com/SwissTPH/openmalaria/pull/414). 
+
+See: https://github.com/SwissTPH/openmalaria/wiki/Elimination**
 
 Since version 47, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
 
@@ -120,9 +122,9 @@ Since version 47, OpenMalaria supports tracking _imported_, _introduced_ or _ind
 
 **Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
 
-**Add `<infectionOrigin>` to the DecisionTree ([PR#402](https://github.com/SwissTPH/openmalaria/pull/402))**
+**Add `<infectionOrigin>` to the DecisionTree ([#402](https://github.com/SwissTPH/openmalaria/pull/402))**
 
-Add `<infectionOrigin>`  together with `<imported>`, `<introduced>` and `<indigenous>` branches to the DecisionTree.
+With `<imported>`, `<introduced>` and `<indigenous>` sub-branches also added to the DecisionTree.
 
 Users can apply different treatments or deploy different interventions depending on if the host classifies as  "imported", "introduced" or "indigenous" based on the origin of its current infection(s). 
 
@@ -154,7 +156,7 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 
 **Heterogenous intervention coverage: correlation with the availability of the hosts**
 
-### Host availability to mosquitoes
+##### Host availability to mosquitoes
 
 Each host receives an availability factor for each Anopheles species in the simulation. In the case where no species are described or if the Vector Model is not used, hosts receive a unique availability factor instead. 
 
@@ -164,7 +166,7 @@ After initialization, the availability of the hosts in the simulation is scaled 
 
 We used to scale the availability distribution with this factor, which is rather difficult to get right and to maintain. Instead, we now set the mean of the availability distribution to 1 and we scale the sampled host availability with the factor mentioned above outside of the distribution. 
 
-### Introducing a correlation between availability and intervention coverage
+##### Introducing a correlation between availability and intervention coverage
 
 The user can introduce a correlation between the availability of a host (drawn for one of the supported distributions for each Anopheles species e.g. LogNormal, Gamma,...) and the coverage probability of the intervention being deployed.
 
@@ -177,7 +179,7 @@ This provides three key features:
 - Correlation with host availability – individuals more (or less) available to mosquitoes can have systematically higher (or lower) probabilities of receiving the intervention.
 - Consistency over time – if a host’s probability of receiving the intervention is high for an initial deployment, it will remain consistently high for subsequent deployments of the same intervention.
 
-### Example
+##### Example
 
 Anopheles description (note the availability parameter with a gamma distribution and a CV of `0.5`):
 
@@ -220,11 +222,9 @@ Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a
 </human>
 ```
 
-**Other maintenance/bug fixes**
+### Other maintenance/bug fixes
 
-https://github.com/SwissTPH/openmalaria/pull/426
-
-Some code that is deprecated after C++17 was updated.
+[#426](https://github.com/SwissTPH/openmalaria/pull/426) Some code that is deprecated after C++17 was updated.
 
 https://github.com/SwissTPH/openmalaria/pull/425
 
