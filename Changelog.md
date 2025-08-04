@@ -5,9 +5,9 @@ Below is a list of the most significant changes in each release, together with t
 Schema 48.0 release
 ===
 
-**Support named models ([PR#419](https://github.com/SwissTPH/openmalaria/pull/419))**
+**Support named models ([#419](https://github.com/SwissTPH/openmalaria/pull/419))**
 
-**Add a default time step duration to the base model([PR#422](https://github.com/SwissTPH/openmalaria/pull/422))**
+**Add a default time step duration to the base model([#422](https://github.com/SwissTPH/openmalaria/pull/422))**
 
 * The `iseed` attribute has been removed from the `<parameters>` element in OpenMalaria's XML schema.  This attribute, being the seed of the random number generator, is not really an attribute of the malaria model itself.  It used to be possible to write this.
 
@@ -112,9 +112,9 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
-**Elimination model update [#402](https://github.com/SwissTPH/openmalaria/pull/402) [#407](https://github.com/SwissTPH/openmalaria/pull/407) [#407](https://github.com/SwissTPH/openmalaria/pull/414). 
+**[#402](https://github.com/SwissTPH/openmalaria/pull/402) [#407](https://github.com/SwissTPH/openmalaria/pull/407) [#407](https://github.com/SwissTPH/openmalaria/pull/414) Elimination model update.** 
 
-See: https://github.com/SwissTPH/openmalaria/wiki/Elimination**
+See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
 
 Since version 47, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
 
