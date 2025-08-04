@@ -154,6 +154,32 @@ Added in `schema-40.3`:
 |:---|:--------|:--------------|:-------|:--|:------------|
 | 80 (default) | nCMDTReport | age group, cohort | N/A (output measures referenced may be either snapshot or aggregated)| integer | Reports custom events in the DecisionTree through the healthsystem, interventions, or both, [see here for details](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#the-report-node). |
 
+## Tracking imported, introduced and indigenous infections ##
+
+See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
+
+Since version 47, it is possible to track infections and cases resulting from imported, introduced or indigenous infections. Currently, only the following monitoring outputs can be used to track imported, introduced and indigenous infections:
+- nInfect
+- nPatent
+- totalInfs
+- totalPatentInf
+- nUncomp
+- nNewInfections
+- simulatedEIR (only introduced and indigenous)
+
+It can be done by adding the corresponding suffix: `_Imported`, `_Introduced` or `_Indigenous` to the name of the measure in the monitoring section of the xml file. In the output file, the new outputs will be indicated with a `1000`, `2000` and `3000` increment for `imported`, `introduced` and `indigenous`, respectively, in the column reserved for indicating the id of the measure (NOT in the column reserved for age-groups). 
+
+For example, one can track nPatent for imported, introduced and indigenous infections as follows:
+
+```XML
+            <option name="nPatent"/>        <!-- id 3 -->
+            <option name="nPatent_Imported"/>        <!-- id 1003 -->
+            <option name="nPatent_Introduced"/>        <!-- id 2003 -->
+            <option name="nPatent_Indigenous"/>        <!-- id 3003 -->
+``` 
+
+All four measures can be used at the same time.
+
 ## Continuous measures ##
 
 Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continous output is enabled by adding a sub-element to `continuous`.
