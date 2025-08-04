@@ -330,9 +330,73 @@ Vaccines need to be configured per-scenario. From schema 32, each vaccine effect
 </interventions>
 ```
 
-## Deploy interventions based on human availability to mosquitoes (heterogeneity) ##
+## Heterogeneous deployment ##
 
-Add the possibility to deploy interventions with a minimum and / or maximum host availability. This is only useful when heterogeneity is used.  This may be used for example to simulate the deployment of interventions to remote areas where hosts are more exposed to bites.
+### Host availability to mosquitoes
+
+Each host receives an availability factor for each Anopheles species in the simulation. In the case where no species are described or if the Vector Model is not used, hosts receive a unique availability factor instead. 
+
+The default distribution is set to constant, so that there is no heterogeneity (in terms of host availability to mosquitoes) by default, i.e. all hosts in the simulation receive the same availability factor. 
+
+### Introducing a correlation between availability and intervention coverage
+
+The user can introduce a correlation between the availability of a host (drawn for one of the supported distributions for each Anopheles species e.g. LogNormal, Gamma,...) and the coverage probability of the intervention being deployed.
+
+This is done via a Gaussian Copula transformation from one of the available distribution for the host availability to mosquitoes, to a Beta distribution for the coverage probability of the intervention. 
+
+Note that this is in fact the latent correlation in the copula transformation and not the direct correlation between availability rate and coverage probability.
+
+This provides three key features:
+- Heterogeneous coverage – interventions can now be deployed with realistic variability in coverage across the population.
+- Correlation with host availability – individuals more (or less) available to mosquitoes can have systematically higher (or lower) probabilities of receiving the intervention.
+- Consistency over time – if a host’s probability of receiving the intervention is high for an initial deployment, it will remain consistently high for subsequent deployments of the same intervention.
+
+### Example
+
+Anopheles description (note the availability parameter with a gamma distribution and a CV of `0.5`):
+
+```XML
+<mosq minInfectedThreshold="1">
+  <mosqRestDuration value="2"/>
+  <extrinsicIncubationPeriod value="12"/>
+  <mosqLaidEggsSameDayProportion value="0.59"/>
+  <mosqSeekingDuration value="0.33"/>
+  <mosqSurvivalFeedingCycleProbability value="0.611"/>
+  <availability distr="gamma" CV="0.5"/>
+  <mosqProbBiting mean="0.95" variance="0"/>
+  <mosqProbFindRestSite mean="0.95" variance="0"/>
+  <mosqProbResting mean="0.99" variance="0"/>
+  <mosqProbOvipositing value="0.88"/>
+  <mosqHumanBloodIndex value=".98"/>
+</mosq>
+```
+
+Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a coverage variance (coverageVar) of `0.15`:
+```XML
+<human>
+  <!-- ITN taken from Andrew's optimal allocation project -->
+  <component id="kill_repell" name="kill_repell">
+    <GVI>
+                        <decay L="3" k="1" function="weibull"/>
+      <anophelesParams mosquito="funestus" propActive="1">
+        <deterrency value="0.44"/>
+        <preprandialKillingEffect value="0.27"/>
+        <postprandialKillingEffect value="0.27"/>
+      </anophelesParams>
+    </GVI>
+  </component>
+  <deployment name="kill_repell_deploy">
+    <component id="kill_repell"/>
+    <timed>
+                        <deploy coverage="0.8" coverageCorr="-1.0" coverageVar="0.15" time="2030-01-01" repeatStep="3y" repeatEnd="2059-01-01" /> 
+    </timed>
+  </deployment>
+</human>
+```
+
+### Deployment of interventions using min/max availability filters ##
+
+Since version 47, it is possible to deploy interventions with a minimum and / or maximum host availability. This is only useful when heterogeneity is used.  This may be used for example to simulate the deployment of interventions to remote areas where hosts are more exposed to bites.
 
 Heterogeneity in human-to-mosquito availability can be enabled in the vector model by specifying a distribution and coefficient of variation (or variance) for each species. For example:
 `<availability distr="lognormal" CV="2"/>`
