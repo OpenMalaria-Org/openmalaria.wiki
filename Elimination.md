@@ -14,6 +14,7 @@ This adds **Imported**, **Introduced** and **Indigenous** for the following outp
 - nUncomp
 - totalInfs
 - totalPatentInf
+- nNewInfections
 - SimulatedEIR (only Introduced and Indigenous)
     
 The corresponding new output numbers are defined as follows: Imported: +1000, Introduced: +2000 and Indigenous: +3000
