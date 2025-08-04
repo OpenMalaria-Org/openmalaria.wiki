@@ -158,6 +158,8 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 
 ### Heterogenous intervention coverage: correlation with the availability of the hosts ###
 
+[#354](https://github.com/SwissTPH/openmalaria/pull/354), [#369](https://github.com/SwissTPH/openmalaria/pull/369), [#374](https://github.com/SwissTPH/openmalaria/pull/374), [#375](https://github.com/SwissTPH/openmalaria/pull/375), [#406](https://github.com/SwissTPH/openmalaria/pull/406).
+
 See: https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#heterogeneous-deployment.
 
 ##### Host availability to mosquitoes
