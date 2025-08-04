@@ -5,6 +5,8 @@ Below is a list of the most significant changes in each release, together with t
 Schema 48.0 release
 ===
 
+### Support for named models ###
+
 **Support named models ([#419](https://github.com/SwissTPH/openmalaria/pull/419))**
 
 **Add a default time step duration to the base model([#422](https://github.com/SwissTPH/openmalaria/pull/422))**
@@ -112,7 +114,7 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
-**[#402](https://github.com/SwissTPH/openmalaria/pull/402) [#407](https://github.com/SwissTPH/openmalaria/pull/407) [#407](https://github.com/SwissTPH/openmalaria/pull/414) Elimination model update.** 
+### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#407](https://github.com/SwissTPH/openmalaria/pull/414)). ###
 
 See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
 
@@ -154,7 +156,7 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 </component>
 ```
 
-**Heterogenous intervention coverage: correlation with the availability of the hosts**
+### Heterogenous intervention coverage: correlation with the availability of the hosts ###
 
 ##### Host availability to mosquitoes
 
@@ -228,11 +230,19 @@ Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a
 
 [#425](https://github.com/SwissTPH/openmalaria/pull/425) OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
 
-[#425](https://github.com/SwissTPH/openmalaria/pull/422) The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
+[#425](https://github.com/SwissTPH/openmalaria/pull/425) The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
+
+[#424](https://github.com/SwissTPH/openmalaria/pull/424) Add the possibility to truncate samples from the available distributions: LogNormal and Gamma using the truncate="" xml parameter.
+
+[#415](https://github.com/SwissTPH/openmalaria/pull/415) Fix checkpointing errors when running non-default heterogeneity and when using the elimnation model.
 
 [#412](https://github.com/SwissTPH/openmalaria/pull/412) An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
 
 [#411](https://github.com/SwissTPH/openmalaria/pull/411) CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
+
+[#409](https://github.com/SwissTPH/openmalaria/pull/409) Update example scenario.
+
+[#403](https://github.com/SwissTPH/openmalaria/pull/403) Fix small memory leak.
 
 Some updates to documentation were made to improve currency.
 
