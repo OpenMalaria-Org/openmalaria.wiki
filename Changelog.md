@@ -226,21 +226,13 @@ Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a
 
 [#426](https://github.com/SwissTPH/openmalaria/pull/426) Some code that is deprecated after C++17 was updated.
 
-https://github.com/SwissTPH/openmalaria/pull/425
+[#425](https://github.com/SwissTPH/openmalaria/pull/425) OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
 
-OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
+[#425](https://github.com/SwissTPH/openmalaria/pull/422) The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
 
-https://github.com/SwissTPH/openmalaria/pull/422
+[#412](https://github.com/SwissTPH/openmalaria/pull/412) An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
 
-The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
-
-https://github.com/SwissTPH/openmalaria/pull/412
-
-An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
-
-https://github.com/SwissTPH/openmalaria/pull/411
-
-CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
+[#411](https://github.com/SwissTPH/openmalaria/pull/411) CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
 
 Some updates to documentation were made to improve currency.
 
