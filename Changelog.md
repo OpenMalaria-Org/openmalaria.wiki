@@ -158,6 +158,8 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 
 ### Heterogenous intervention coverage: correlation with the availability of the hosts ###
 
+See: https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#heterogeneous-deployment.
+
 ##### Host availability to mosquitoes
 
 Each host receives an availability factor for each Anopheles species in the simulation. In the case where no species are described or if the Vector Model is not used, hosts receive a unique availability factor instead. 
