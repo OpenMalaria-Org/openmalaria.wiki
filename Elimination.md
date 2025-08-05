@@ -59,6 +59,16 @@ Tracking is done by adding the corresponding monitoring options:
 
 Hosts can multiple infections of different origin at the same time. The following rule is used to classify a host with multiple infections (relevant for nPatent and nUncomp): if a human has an indigenous infection, the human is classified as an indigenous case. If a human does have an indigenous infection but has an introduced infection, the human is classified as an introduced case. If a human only has imported infections, the human is classified as an imported case.
 
+Note that imported and introduced cases only exist when imported infections are enabled. This is done via the `<importedInfections>` intervention, for example:
+
+```xml
+<importedInfections name="5 infections per individuals per year">
+<timed>
+  <rate time="0" value="1000"/> <!-- infections per 1000 individuals per year -->
+</timed>
+</importedInfections>
+```
+
 Example:
 
 ![Prevalence](https://github.com/SwissTPH/openmalaria/assets/2157755/89649f30-cbf5-4a98-83da-1765136e8d0a)
