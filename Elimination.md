@@ -1,10 +1,10 @@
-**Since version 47:**
+**From version 47 onward.**
 
 Infections now have an _origin_ type which can be either _imported_, _introduced_ or _indigenous_.
 
 The code has been updated to track introduced and indigenous infections separately in the Host, WithinHost and InfectionIncidence model. 
 
-The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
+The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separately.
 
 The new equations are detailed in the attached document:[OpenMalariaElimination.pdf](https://github.com/SwissTPH/openmalaria/files/15126901/OpenMalariaElimination.pdf)
 
@@ -17,8 +17,10 @@ Currently, the following monitoring measures can be used to track **Imported**, 
 - nNewInfections
 - SimulatedEIR (only Introduced and Indigenous)
 
-The corresponding new output numbers in the outfile file are defined as follows: Imported: +1000, Introduced: +2000 and Indigenous: +3000.
-    
+It is done by adding the corresponding suffix to the named measure: `_Imported`, `_Introduced` or `_Indigenous`.
+
+Note that the corresponding output numbers in the outfile file are defined as follows: Imported: +1000, Introduced: +2000 and Indigenous: +3000. This is NOT in the age-group column, but in the column reserved for the measure id.
+   
 For example **nPatent** (output measure number 3) can now be tracked as four separate values:
 - nPatent: 3
 - nPatent_Imported: 1003
@@ -26,6 +28,7 @@ For example **nPatent** (output measure number 3) can now be tracked as four sep
 - nPatent_Indigenous: 3003
 
 Tracking is done by adding the corresponding monitoring options:
+
 ```xml
             <option name="nHost"/>          <!-- id 0 -->
             <option name="nInfect"/>        <!-- id 1 -->
