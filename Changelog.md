@@ -118,9 +118,9 @@ Currently, no named model other than "base" is supported.
 
 See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
 
-From version 47 onwards, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
+From version 47 onward, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separately.
 
-`nNewInfections` has been added to the list of supported monitoring outputs.
+**`nNewInfections` has been added to the list of supported monitoring outputs for Elimination, and can be used with `_imported`, `_introduced` and `_indigenous` suffixes.**
 
 **Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
 
