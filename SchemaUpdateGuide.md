@@ -13,7 +13,11 @@ to
 ## Version 47.0
 
 * Nothing to do but note that the minimum monthly EIR value is automatically set to 1% of the maximum EIR to help with seaosnality smoothing when using monthly values. This helps conserving the input seasonality in low EIR settings.
-* The model option <option name="HEALTH_SYSTEM_MEMORY_FIX" value="false"/> must be set to false if used with the current base model.
+* The model option `<option name="HEALTH_SYSTEM_MEMORY_FIX" value="false"/>` must be set to false if used with the current base model.
+* The name of the node`<fever>` was changed to `<uncomplicated>`.
+  * It's attribute "lookBack" was renamed to "memory".
+  * Whereas lookBack was mandatory, memory is optional.
+  * So where one might have had `<fever lookBack="5d">` in v46, they could write `<uncomplicated memory="5d">` in newer versions (or leave out memory entirely).
 
 ## Version 46.0
 
