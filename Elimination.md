@@ -77,10 +77,6 @@ Example:
 ![Clinical Incidence](https://github.com/SwissTPH/openmalaria/assets/2157755/d9d4065f-eda4-4faa-bace-a1a23c887c6e)
 The simulation in this example lasts 20 years, with a constant importation rate of 1 infection per person per year and a GVI intervention is deployed after 5 years.
 
-**Note that these changes have no impact and predictions will be identical to previous versions as long as there is no imported infection. If imported infections are in place then the model will output slightly different results because of an additional rng call in the code.** 
-
-The expected results of three tests (which use imported infections) had to be updated because of this.
-
 ## Interventions
 
 `<infectionOrigin>` has been to the DecisionTree, with support for `<imported>`, `<introduced>` and `<indigenous>` sub-branches. Different treatments or interventions can be deployed depending on if the host classifies as _imported_, _introduced_ or _indigenous_ based on the _origin_ of its current infection(s). 
