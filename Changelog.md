@@ -114,7 +114,7 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
-### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#407](https://github.com/SwissTPH/openmalaria/pull/414)). ###
+### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#414](https://github.com/SwissTPH/openmalaria/pull/414)). ###
 
 Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)
 
