@@ -2,6 +2,8 @@
 
 Infections now have an _origin_ type which can be either _imported_, _introduced_ or _indigenous_.
 
+## Monitoring
+
 The code has been updated to track introduced and indigenous infections separately in the Host, WithinHost and InfectionIncidence model. 
 
 The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separately.
@@ -79,3 +81,32 @@ The simulation in this example lasts 20 years, with a constant importation rate 
 
 The expected results of three tests (which use imported infections) had to be updated because of this.
 
+## Interventions
+
+`<infectionOrigin>` has been to the DecisionTree, with support for `<imported>`, `<introduced>` and `<indigenous>` sub-branches. Different treatments or interventions can be deployed depending on if the host classifies as _imported_, _introduced_ or _indigenous_ based on the _origin_ of its current infection(s). 
+
+Example of DecisionTree used in an intervention with a diagnostic (here, using only a 'treatSimple' treatment):
+```xml
+<component id="MSAT">
+  <decisionTree>
+    <diagnostic diagnostic="deterministic">
+      <positive>
+        <infectionOrigin>
+            <imported>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </imported>
+            <introduced>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </introduced>
+            <indigenous>
+                 <treatSimple durationLiver="0" durationBlood="1t"/>
+            </indigenous>
+        </infectionOrigin>
+      </positive>
+      <negative>
+        <noTreatment/>
+      </negative>
+    </diagnostic>
+  </decisionTree>
+</component>
+```
