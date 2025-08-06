@@ -116,19 +116,11 @@ Currently, no named model other than "base" is supported.
 
 ### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#407](https://github.com/SwissTPH/openmalaria/pull/414)). ###
 
-See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
+Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: https://github.com/SwissTPH/openmalaria/wiki/Elimination
 
-From version 47 onward, OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separately.
+In version 48.0, `nNewInfections` has been added to the list of supported monitoring outputs for Elimination, and can be used to track both `_imported`, `_introduced` and `_indigenous` infections. **Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
 
-**`nNewInfections` has been added to the list of supported monitoring outputs for Elimination, and can be used with `_imported`, `_introduced` and `_indigenous` suffixes.**
-
-**Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
-
-**Add `<infectionOrigin>` to the DecisionTree ([#402](https://github.com/SwissTPH/openmalaria/pull/402))**
-
-With `<imported>`, `<introduced>` and `<indigenous>` sub-branches also added to the DecisionTree.
-
-Users can apply different treatments or deploy different interventions depending on if the host classifies as  "imported", "introduced" or "indigenous" based on the origin of its current infection(s). 
+In addition, `<infectionOrigin>` has been to the DecisionTree ([#402](https://github.com/SwissTPH/openmalaria/pull/402)) with support for `<imported>`, `<introduced>` and `<indigenous>` sub-branches also added. This allows users to apply different treatments or deploy different interventions depending on if the host classifies as _imported_, _introduced_ or _indigenous_ based on the _origin_ of its current infection(s). 
 
 Example of DecisionTree used in an intervention, with a diagnostic:
 ```xml
