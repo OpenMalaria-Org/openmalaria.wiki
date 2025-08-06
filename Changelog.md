@@ -116,7 +116,7 @@ Currently, no named model other than "base" is supported.
 
 ### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#407](https://github.com/SwissTPH/openmalaria/pull/414)). ###
 
-Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: https://github.com/SwissTPH/openmalaria/wiki/Elimination
+Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)
 
 In version 48.0, `nNewInfections` has been added to the list of supported monitoring outputs for Elimination, and can be used to track both `_imported`, `_introduced` and `_indigenous` infections. **Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
 
@@ -152,7 +152,7 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 
 [#354](https://github.com/SwissTPH/openmalaria/pull/354), [#369](https://github.com/SwissTPH/openmalaria/pull/369), [#374](https://github.com/SwissTPH/openmalaria/pull/374), [#375](https://github.com/SwissTPH/openmalaria/pull/375), [#406](https://github.com/SwissTPH/openmalaria/pull/406).
 
-See: https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#heterogeneous-deployment.
+See: [Wiki: Heterogeneous deployment](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#heterogeneous-deployment).
 
 ##### Host availability to mosquitoes
 
