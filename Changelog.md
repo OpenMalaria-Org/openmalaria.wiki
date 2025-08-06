@@ -249,6 +249,10 @@ Schema 47.0 release
 
 OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
 
+**Note that these changes have no impact and predictions will be identical to previous versions as long as there is no imported infection. If imported infections are in place then the model will output slightly different results because of an additional rng call in the code.** 
+
+The expected results of three tests (which use imported infections) had to be updated because of this.
+
 ### Set minimum monthly EIR to 1% of the max monthly EIR
 
 The minimum monthly EIR value is set to 1% of the maximum monthly EIR. This helps conserving the original length of the season better after smoothing (only applicable to when monthly EIR values are used). When low seasonal values (or even zeros) are used, the Fourier smoothing struggles to find a good approximation and the resulting smoothed seasonality may not match the original monthly values well.
