@@ -1,3 +1,18 @@
+# NEWS OpenMalaria v48.0 has been released!
+
+7th August 2025: **OpenMalaria v48.0**  has been released!
+ 
+You can download it [here](https://github.com/SwissTPH/openmalaria/releases/tag/schema-48.0)
+ 
+Information about the changes can be found in the [Changelog](https://github.com/SwissTPH/openmalaria/wiki/Changelog)
+ 
+Three updates to functionality include
+1. **Elimination** model updates
+2. **Heterogenous intervention** coverage
+3. Simplification for **XML specification**: you now don’t need to specify base model parameters, you can use a simplified XML structure with model name.
+ 
+Please check out the [Example XML](https://github.com/SwissTPH/openmalaria/blob/schema-48.0/util/example/example_scenario.xml) and details for updating existing XML to be compatible with v48 [here](https://github.com/SwissTPH/openmalaria/wiki/SchemaUpdateGuide) 
+
 # OpenMalaria #
 
 Welcome to the **OpenMalaria** wiki on GitHub.
