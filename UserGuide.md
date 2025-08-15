@@ -41,21 +41,21 @@ cd openmalaria && ./build.sh -r
 ```
 The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need. More detailed instructions can be found in the [Expert guide](ExpertGuide).
 
-Your are now free to move and extract the compressed archive (openMalaria-41.0.tar.gz on Linux or openMalaria-41.0.zip in Windows) to any other directory on your system.
+Your are now free to move and extract the compressed archive (`openMalaria-<version number>.0.tar.gz` on Linux or `openMalaria-<version number>.0.zip` in Windows) to any other directory on your system.  Note `<version number>` will be an actual number.
 
 #### Check your installation ####
 
 The release folder that you have obtained by following the previous instruction (where the **openMalaria** executable file is located) should contain the following files, plus additional library files depending on your distribution:
 ```
-$> ls openMalaria-41.0/
+$> ls openMalaria-<version number>.0/
 autoRegressionParameters.csv  openMalaria               run-example-scenario.sh
-densities.csv                 README.md                 scenario_41.xsd
+densities.csv                 README.md                 scenario_<version number>.xsd
 example_scenario.xml          run-example-scenario.bat
 ```
 
 Go inside this folder and ask openMalaria to print the version.
 ```
-cd openMalaria-41.0/
+cd openMalaria-<version number>.0/
 ./openMalaria --version
 ```
 
@@ -65,21 +65,17 @@ OpenMalaria simulator of malaria epidemiology and control.
 
 For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-	schema version: 	41
-	program version:	schema-41.0
+	schema version: 	<version number>
+	program version:	schema-<version number>.0
 
-OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
-and Liverpool School Of Tropical Medicine.
-OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+<copyright information>
 
-are welcome to redistribute it under certain conditions. See the file COPYING
-or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
-redistribution.
+<license information>
 
 Printed help; exiting...
 ```
 
-If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch)
+If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch) or [baxter.smith@thekids.org.au](baxter.smith@thekids.org.au).
 
 If it does, congratulations! You have successfully installed OpenMalaria. 
 
@@ -151,7 +147,7 @@ We recommend the following utilities:
 
 ### Command line options of **OpenMalaria** ###
 
-In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option), other options are available.  The current set of such options can be viewed by running the --help option.  The following lists the options available with version 33.
+In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option), other options are available.  The current set of such options can be viewed by running the --help option.  The actual set of options in newer versions of the software are likely to be different to those displayed in the example below.
 
 ```
 ./openMalaria -h
@@ -159,16 +155,12 @@ OpenMalaria simulator of malaria epidemiology and control.
 
 For more information, see https://github.com/SwissTPH/openmalaria/wiki
 
-	schema version: 	42
-	program version:	schema-42.0
+	schema version: 	<version number>
+	program version:	schema-<version number>.0
 
-OpenMalaria is copyright © 2005-2015 Swiss Tropical Institute
-and Liverpool School Of Tropical Medicine.
-OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
+<copyright information>
 
-are welcome to redistribute it under certain conditions. See the file COPYING
-or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
-redistribution.
+<license information>
 
 Usage: ./openMalaria [options]
 
