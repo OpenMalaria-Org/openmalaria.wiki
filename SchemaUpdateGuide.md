@@ -8,7 +8,7 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 ```XML
 <computationParameters iseed="1"/>
 ``` 
-in the `<model>` section. For example, after `</human>` and before `<parameters>`. Then locate the `<parameters ...>` element and remove the iseed="1" attribute (now moved to `<computationParameters>`). It should look like this:
+in the `<model>` section. For example, after `</human>` and before `<parameters>`. Then locate the `<parameters>` element and remove the iseed="1" attribute (now moved to `<computationParameters>`). It should look like this:
 ```XML
 <parameters interval="5" latentp="15d">
 ```
