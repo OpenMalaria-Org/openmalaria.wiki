@@ -4,11 +4,22 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 
 ## Version 48.0
 
-* Locate the `<parameters>` element, under `<model>`.  Insert a `<computationParameters/>` element after `</human>` and before `<parameters>`. Move the `iseed="..."` attribute from the `<parameters>` element to the `<computationParameters/>` element.
-* Any and all `include` attributes on a `<parameter>` element need to be deleted.  In recent versions of OpenMalaria, the `include` attribute did not do anything to change the behaviour of the simulation _regardless_ of whether its value was set to true or false.  Now, its presence is strictly forbidden by the XML schema.  For example, update
-`<parameter include="false" name="'-ln(1-Sinf)'" number="1" value="0.050736"/>`
+* Insert the following element:
+```XML
+<computationParameters iseed="1"/>
+``` 
+in the `<model>` section. For example, after `</human>` and before `<parameters>`. Then locate the `<parameters ...>` element and remove the iseed="1" attribute (now moved to `<computationParameters>`). It should look like this:
+```XML
+<parameters interval="5" latentp="15d">
+```
+* Remove any and all `include` attributes inside the `<parameters>` element. In recent versions of OpenMalaria, the `include` attribute did not do anything to change the behaviour of the simulation _regardless_ of whether its value was set to true or false. Now, its presence is strictly forbidden by the XML schema. For example, update
+```XML
+<parameter include="false" name="'-ln(1-Sinf)'" number="1" value="0.050736"/>
+```
 to
-`<parameter name="'-ln(1-Sinf)'" number="1" value="0.050736"/>`.
+```XML
+<parameter name="'-ln(1-Sinf)'" number="1" value="0.050736"/>`
+```
 
 ## Version 47.0
 
