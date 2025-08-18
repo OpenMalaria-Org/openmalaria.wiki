@@ -49,7 +49,7 @@ Tests with stochastic outcomes are specified as follows:
 ```
 `dens_50` is again in parasites/microlitre, while the specificity is a proportion.
 
-This formulation allows specification of both false positive and false negative rates. The probability of a positive outcome is modelled as 1 + s×(x/(x+d) - 1) where x is the parasite density, d is the density at which the test outcome has a 50% chance of being positive, and s is the probability of a positive outcome given no parasites (the specificity). (Note that parasite density outputs should not be used if the specificity is assigned a value < 1 as this can lead to missing values).
+This formulation allows specification of both false positive and false negative rates. The probability of a positive outcome is modelled as $$1 + s \times (\frac{x}{x + d} - 1)$$ where x is the parasite density, d is the density at which the test outcome has a 50% chance of being positive, and s is the probability of a positive outcome given no parasites (the specificity). (Note that parasite density outputs should not be used if the specificity is assigned a value < 1 as this can lead to missing values).
 
 ### Parameterisation of diagnostic tests ###
 
