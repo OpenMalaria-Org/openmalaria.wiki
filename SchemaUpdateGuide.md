@@ -21,6 +21,8 @@ to
 <parameter name="'-ln(1-Sinf)'" number="1" value="0.050736"/>`
 ```
 
+As a starting point, you can use the [Example scenario](https://github.com/SwissTPH/openmalaria/blob/schema-48.0/util/example/example_scenario.xml)
+
 ## Version 47.0
 
 * Nothing to do but note that the minimum monthly EIR value is automatically set to 1% of the maximum EIR to help with seaosnality smoothing when using monthly values. This helps conserving the input seasonality in low EIR settings.
