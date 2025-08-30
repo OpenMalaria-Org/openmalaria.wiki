@@ -62,10 +62,10 @@ Example 1. A biphasic function as the sum of two exponential decays. Note that b
 
 Example 2. Using s step function to abruptly stop the decay. Here the exponential decay will suddenly stop after 2 years.
 ```xml
-<effect function="multiplies">
+<decay function="multiplies">
     <decay function="exponential" L="5y" />
     <decay function="step" L="2y" />
-</effect>
+</decay>
 ``` 
 
 Example 3. Recursive definitions are allowed.
