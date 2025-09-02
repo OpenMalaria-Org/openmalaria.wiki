@@ -4,7 +4,7 @@ Output from OpenMalaria simulations is currently collected using two methods. Th
 
 ## Surveys ##
 
-Output from the [surveys](Monitoring#surveys) system is written at the end of the simulation to the `output.txt` (or when compiled in BOINC mode `output.txt.gz`) file. The contents are formatted as in a database, with tab-separated columns and one record per line. Each line has four columns with the following meaning:
+Output from the [surveys](Monitoring#surveys) system is written at the end of the simulation to the `output.txt`. The contents are formatted as in a database, with tab-separated columns and one record per line. Each line has four columns with the following meaning:
 
 | survey number | third dimension | measure | value |
 |:--------------|:----------------|:--------|:------|
@@ -28,7 +28,3 @@ Some properties of the simulation can also be monitored continuously. The [conti
 This file starts with a line specifying the column separator (a tab) to make the files readable by [LiveGraph](LiveGraph). The next line is a header, giving a title for each column (note: spaces may occur within column names, whereas tab characters separate columns). Following this, each line corresponds to a time point.
 
 Available outputs are listed [here](MonitoringOptions#continuous_measures); note that some of these output a single value while others output multiple values (using titles of the format "measure (subcategory)").
-
-## Checksum ##
-
-When compiled in BOINC mode, an additional file is output: `scenario.sum`, which is a checksum of the input XML file.
