@@ -10,7 +10,7 @@ See here [for a description of survey measures](Monitoring#survey-measures).
 Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.h).
 
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
-The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput) and indicates whether per-chohort, per-species or per-drug outputs are enabled. The output measure is then reported separately for each age group/cohort/species/drug (if the measure is compatible and if the corresponding option is enabled, which is the default). The table below also indicates whether the measure is aggregated over the survey period (aggregated) or is the current number when the survey is taken (snapshot), as well as if the number is a real number or an integer.
+The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput) and indicates whether per-cohort, per-species or per-drug outputs are enabled. The output measure is then reported separately for each age group/cohort/species/drug (if the measure is compatible and if the corresponding option is enabled, which is the default). The table below also indicates whether the measure is aggregated over the survey period (aggregated) or is the current number when the survey is taken (snapshot), as well as if the number is a real number or an integer.
 
 | [0-29](MonitoringOptions#0-29) | [30-55](MonitoringOptions#30-55) | [56-64](MonitoringOptions#56-64) | [65-73](MonitoringOptions#65-73) | [74-78](MonitoringOptions#74-78) | [80+](MonitoringOptions#80+) |
 
@@ -182,7 +182,7 @@ All four measures can be used at the same time.
 
 ## Continuous measures ##
 
-Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continous output is enabled by adding a sub-element to `continuous`.
+Continuous measures are output for regular time periods in the simulation.  This output format was introduced in schema version 19; some outputs were added later. To enable continuous outputs a 'continuous' element must precede the 'SurveyOptions' element within the monitoring section of the XML. Each different continuous output is enabled by adding a sub-element to `continuous`.
 
 For example:
 
