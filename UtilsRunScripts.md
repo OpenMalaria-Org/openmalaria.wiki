@@ -7,7 +7,7 @@ We have developed a few scripts to ease running and analysing the output of indi
   * [compareCtsout.py](UtilsRunScripts#comparectsoutpy)
   * [plotResult.py](UtilsRunScripts#plotresultpy)
 
-The first of these is used by [ctest](http://cmake.org/) to [run the built-in tests](BuildSystem#running-the-tests).
+The first of these is used by [ctest](http://cmake.org/) to run the built-in tests.
 
 
 # run.py #
