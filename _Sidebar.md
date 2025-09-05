@@ -39,7 +39,6 @@
 
 ### Tools ###
 - [Scripts for running and analysing output](UtilsRunScripts)
-- [LiveGraph](LiveGraph)
 
 ### Technical Details ###
 - [Sequencing and time steps](ModelTimeUpdates)
