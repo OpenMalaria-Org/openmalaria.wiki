@@ -57,7 +57,7 @@ The following table lists interventions which have been implemented in **OpenMal
 |Ivermectin treatment of humans                |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Zoo-prophylaxis|`<vectorPop>`| [see host independent vector control](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
 |Insecticidal baits|`<vectorPop>`| [`<seekingDeathRateIncrease>`](ModelInterventions#host-independent-vector-interventions) || yes |no| yes |no|
-|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no, yes (emergenceReduction) |yes|
+|Source reduction|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no (changeEIR), yes (emergenceReduction) |yes|
 |Larviciding|`<vectorPop>`| [`<changeEIR>`](ModelIntervMisc#change-eir) [`<emergenceReduction>`](ModelInterventions#host-independent-vector-interventions) ||yes|no|no (changeEIR), yes (emergenceReduction)|yes|
 
 An intervention is a method used to bring about a _change_ in the state of the simulation (e.g. to reduce transmission). Some are designed to simulate a real-world malaria control device (e.g. a bed net) but there are also several with no real-world equivalent (e.g. "uninfect vectors").
