@@ -1,21 +1,20 @@
 # Vivax model
 
-The vivax model contains components for primary infection and relapse, blood-stage clearance, clinical illness and infectiousness to mosquitoes. It dovetails with the vector model, and chemotherapy, including liver-stage drugs, and other interventions in OpenMalaria. 
+The vivax model is a simple model under development. It contains components for primary infection and relapse, blood-stage clearance, clinical illness and infectiousness to mosquitoes. It dovetails with the vector model, and chemotherapy, including liver-stage drugs, and other interventions in OpenMalaria. 
 
-The Vivax within-host model components work as an alternative to the falciparum-specific within-host models. Parasite densities are not modelled. 
+The vivax within-host model components are an alternative to the falciparum-specific within-host models. Parasite densities are not modelled. 
 
- 
 ## Vivax broods
  
- In the model, a *brood* is the set of hypnozoites resulting from an innoculation together with the primary infection.
+In the model, we use *brood* to mean the primary infections and relapses stemming from related parasites in the same mosquito bite.
+
+The number of hypnozoite releases is set at the time of infection (see `sampleNHypnozoites()`). The time of each release is determined to be `infectionTime + latentPeriod +relapseLatentPeriod + delay` where `delay` is sampled from a truncated log-normal distribution (see `sampleReleaseDelay()`).
  
- The number of hypnozoite releases is fixed at the time of infection (see `sampleNHypnozoites()`). The time of each release is determined to be `infectionTime + latentPeriod +relapseLatentPeriod + delay` where `delay` is sampled from a truncated log-normal distribution (see `sampleReleaseDelay()`).
- 
- The first release from each brood commences a blood-stage infection denoted the *primary*. Subsequent releases during a blood-stage infection from the same brood, or within a short time-period afterwards (the "blood stage protection latency"), do nothing; releases after this time will start a new blood-stage infection denoted a *relapse*. Note that blood stage infections from a different brood have no affect on this brood. The length of each blood-stage infection is sampled from a Weibull distribution.
+ The first release from each brood commences a blood-stage infection denoted the *primary infection*. Subsequent releases during a blood-stage infection from the same brood, or within a short time-period afterwards (the "blood stage protection latency"), do nothing; releases after this time will start a new blood-stage infection denoted a *relapse*. Note that blood stage infections from a different brood have no affect on this brood. The length of each blood-stage infection is sampled from a Weibull distribution.
  
  ## Patency
  
- All active blood stages are patent. The host is patent if any brood has a patent blood stage. Otherwise (even if dormant hypnozoites are present) the host is not patent. Since this would not be true for low-density infections, work is currently underway to parameterize the blood-stage component correctly. Currently the prevalence will be overestimated for all settings.
+ All active blood stages currently patent. The host is patent if any brood has a patent blood stage. Otherwise (even if dormant hypnozoites are present) the host is not patent. Since this would not be true for low-density infections, work is currently underway to parameterize the blood-stage component correctly. Currently the prevalence will be overestimated for all settings.
  
  ## Transmission
  
