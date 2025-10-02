@@ -2,12 +2,10 @@
 
 The vivax model contains components for primary infection and relapse, blood-stage clearance, clinical illness and infectiousness to mosquitoes. It dovetails with the vector model, and chemotherapy, including liver-stage drugs, and other interventions in OpenMalaria. 
 
-The Vivax within-host model components work as an alternative to the falciparum-specific within-host models.
-[As of version 36] parasite densities are not modelled. 
+The Vivax within-host model components work as an alternative to the falciparum-specific within-host models. Parasite densities are not modelled. 
+
  
- [Link to schema documentation](schema-36#elt-vivax)
- 
- ## Vivax broods
+## Vivax broods
  
  In the model, a *brood* is the set of hypnozoites resulting from an innoculation together with the primary infection.
  
