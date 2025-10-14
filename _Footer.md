@@ -1,7 +1,1 @@
 | [Download openmalaria](https://github.com/SwissTPH/openmalaria/releases/latest) | [Installation instructions](UserGuide) | [XML Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html) |
-
-***
-### Status ###
-| XML Schema Version | Program version | `master` | `develop` |
-|-----------------------|------------------------|-----------------------|------------------------|
-| [__43__](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario_43.xsd) | [__schema-43.0__](https://github.com/SwissTPH/openmalaria/releases/tag/schema-43.0) | [![Linux Build Status](https://travis-ci.org/SwissTPH/openmalaria.svg?branch=master)](https://travis-ci.org/SwissTPH/openmalaria) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/8el77m2gg4aqqnqg/branch/master?svg=true)](https://ci.appveyor.com/project/tph-thuering/openmalaria/branch/master) | [![Build Status](https://travis-ci.org/SwissTPH/openmalaria.svg?branch=develop)](https://travis-ci.org/SwissTPH/openmalaria) [![Windows Build Status](https://ci.appveyor.com/api/projects/status/8el77m2gg4aqqnqg/branch/develop?svg=true)](https://ci.appveyor.com/project/tph-thuering/openmalaria/branch/develop) |
