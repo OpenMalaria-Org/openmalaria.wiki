@@ -44,9 +44,27 @@ Our standard set of demography data comes from Ifakara, Tanzania:
 </demography>
 ```
 
-The only aspect of this we commonly change is the population size. Population sizes below around 1000 humans tend to have large amounts of stochastic noise (although this is still clearly noticeable with 1000 humans, particularly in low-frequency outputs such as deaths resulting from malaria). Large numbers increase computation time and RAM usage; as a rough guide 100,000 individuals when using a 5-day time-step or 10,000 individuals when using a 1-day time-step should require somewhere (very roughly, depending on machine performance) in the region of two hours computation.
-
 If you need to change the age distribution, you can find other tested `demography` XML elements in the [snippet library](snippets). 
+
+The only aspect of the demography element we commonly change is the population size. 
+
+**General guidance for population size:**
+
+- **Trade-off:** Smaller populations run faster but exhibit more stochastic noise. Larger populations reduce noise but increase computation time and RAM usage.
+- **Stochastic Noise:** Population sizes below 1000 tend to have a lot of stochastic noise. Even with 1000, it's still noticeable, particularly in low-frequency outputs like deaths from malaria.
+- **Recommendation:** Start with a smaller population size (e.g., 100) to test your scenario file for syntax errors.  Once it runs successfully, increase the population size for more realistic simulations.
+
+**Nuances and considerations for population size:**
+
+1. **Simulation Purpose:**
+    - If you're primarily interested in prevalence and incidence then a population size of 10,000 should suffice.
+    - If you're primarily interested in rare events such as severe cases or deaths then a population size of 100,000 should suffice.
+    - If studying elimination, it is necessary to consider that population size directly affects probability of reaching elimination.
+    - If you are simulating a specific real-world setting, it is generally not recommended to match the exact population size in that real-world setting in your OpenMalaria scenario.
+2. **Subpopulations/Cohorts:**
+    - If you're dividing the population into subpopulations (e.g., for simulating intervention trials), ensure that each subpopulation has a sufficient number of individuals to provide meaningful results.
+
+Overall our recommendation is to start with a smaller population for testing and gradually increase it until the stochastic noise is at an acceptable level for your research question, while still being computationally feasible.
 
 ## Subpopulations ##
 
