@@ -241,7 +241,7 @@ The **VACCINE_GENOTYPE** model option must be set:
         </ModelOptions>
 ```
 
-When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficay values for each locus and allele defined in the parasiteGenetics section of the xml.
+When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype description including initialEfficacy values for each locus and allele defined in the parasiteGenetics section of the xml.
 
 ```
 ...
