@@ -6,8 +6,8 @@
 - [Scenario Design Guide](ScenarioDesign)
 - [Monitoring Guide](Monitoring)
 - [Changelog](Changelog)
-- [XML: Example Scenario](https://github.com/SwissTPH/openmalaria/blob/main/util/example/example_scenario.xml)
-- [XSD: Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html)
+- [XML: Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml)
+- [XSD: Schema Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html)
 
 ### Model structure and specification
 - [Human demography](ModelDemography)
@@ -43,7 +43,6 @@
 ### Technical Details ###
 - [Sequencing and time steps](ModelTimeUpdates)
 - [XML basics](ScenarioXML)
-- [Schema doc](https://swisstph.github.io/openmalaria/)
 - [XML snippets](snippets)
 
 ### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
