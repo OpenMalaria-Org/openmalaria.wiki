@@ -32,12 +32,6 @@ Usually, users will need to run many distinct simulations to compare the effects
   * [Monitoring measures](MonitoringOptions)
   * A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)
 
-Schema (XSD) files are also available. Files with names like `scenario_32.xsd` are the complete schema for some version while files like `scenario.xsd`, `demography.xsd` contain the latest version in multiple parts.
-
-  * [Schema v30](https://github.com/SwissTPH/openmalaria/tree/schema-30.4/schema)
-  * [Schema v32](https://github.com/SwissTPH/openmalaria/tree/schema-32/schema)
-  * [Schema latest code (development version)](https://github.com/SwissTPH/openmalaria/tree/develop/schema)
-
 ## Troubleshooting ##
 
 Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation+issues+__INSERT_ERROR_HERE_IF_ANY__). However you contact us, please include a copy of the error message that is generated.
