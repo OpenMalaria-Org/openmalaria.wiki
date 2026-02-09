@@ -1,15 +1,15 @@
 # OpenMalaria releases #
 
-Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/SwissTPH/openmalaria/releases).
+Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/OpenMalaria-org/openmalaria/releases).
 
 Schema 48.0 release
 ===
 
 ### Support for named models ###
 
-**Support named models ([#419](https://github.com/SwissTPH/openmalaria/pull/419))**
+**Support named models ([#419](https://github.com/OpenMalaria-org/openmalaria/pull/419))**
 
-**Add a default time step duration to the base model([#422](https://github.com/SwissTPH/openmalaria/pull/422))**
+**Add a default time step duration to the base model([#422](https://github.com/OpenMalaria-org/openmalaria/pull/422))**
 
 * The `iseed` attribute has been removed from the `<parameters>` element in OpenMalaria's XML schema.  This attribute, being the seed of the random number generator, is not really an attribute of the malaria model itself.  It used to be possible to write this.
 
@@ -114,13 +114,13 @@ If you don't want to use the base model at all, then don't include `<ModelName n
 
 Currently, no named model other than "base" is supported.
 
-### Elimination model update ([#402](https://github.com/SwissTPH/openmalaria/pull/402), [#407](https://github.com/SwissTPH/openmalaria/pull/407), [#414](https://github.com/SwissTPH/openmalaria/pull/414)). ###
+### Elimination model update ([#402](https://github.com/OpenMalaria-org/openmalaria/pull/402), [#407](https://github.com/OpenMalaria-org/openmalaria/pull/407), [#414](https://github.com/OpenMalaria-org/openmalaria/pull/414)). ###
 
-Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)
+Version 47.0 added support _imported_, _introduced_ or _indigenous_ infections, see: [Wiki: Elimination](https://github.com/OpenMalaria-org/openmalaria/wiki/Elimination)
 
 In version 48.0, `nNewInfections` has been added to the list of supported monitoring outputs for Elimination, and can be used to track both `_imported`, `_introduced` and `_indigenous` infections. **Note:** `nNewInfections` now includes infections due to imported infections, which was not the case before and could break older simulations (will produce different results) if they were using imported infections.)
 
-In addition, `<infectionOrigin>` has been to the DecisionTree ([#402](https://github.com/SwissTPH/openmalaria/pull/402)) with support for `<imported>`, `<introduced>` and `<indigenous>` sub-branches also added. This allows users to apply different treatments or deploy different interventions depending on if the host classifies as _imported_, _introduced_ or _indigenous_ based on the _origin_ of its current infection(s). 
+In addition, `<infectionOrigin>` has been to the DecisionTree ([#402](https://github.com/OpenMalaria-org/openmalaria/pull/402)) with support for `<imported>`, `<introduced>` and `<indigenous>` sub-branches also added. This allows users to apply different treatments or deploy different interventions depending on if the host classifies as _imported_, _introduced_ or _indigenous_ based on the _origin_ of its current infection(s). 
 
 Example of DecisionTree used in an intervention, with a diagnostic:
 ```xml
@@ -150,9 +150,9 @@ Example of DecisionTree used in an intervention, with a diagnostic:
 
 ### Heterogenous intervention coverage: correlation with the availability of the hosts ###
 
-[#354](https://github.com/SwissTPH/openmalaria/pull/354), [#369](https://github.com/SwissTPH/openmalaria/pull/369), [#374](https://github.com/SwissTPH/openmalaria/pull/374), [#375](https://github.com/SwissTPH/openmalaria/pull/375), [#406](https://github.com/SwissTPH/openmalaria/pull/406).
+[#354](https://github.com/OpenMalaria-org/openmalaria/pull/354), [#369](https://github.com/OpenMalaria-org/openmalaria/pull/369), [#374](https://github.com/OpenMalaria-org/openmalaria/pull/374), [#375](https://github.com/OpenMalaria-org/openmalaria/pull/375), [#406](https://github.com/OpenMalaria-org/openmalaria/pull/406).
 
-See: [Wiki: Heterogeneous deployment](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#heterogeneous-deployment).
+See: [Wiki: Heterogeneous deployment](https://github.com/OpenMalaria-org/openmalaria/wiki/ModelInterventions#heterogeneous-deployment).
 
 ##### Host availability to mosquitoes
 
@@ -222,30 +222,30 @@ Intervention deployment with a coverage correlation (coverageCorr) of `-1` and a
 
 ### Other maintenance/bug fixes
 
-[#426](https://github.com/SwissTPH/openmalaria/pull/426) Some code that is deprecated after C++17 was updated.
+[#426](https://github.com/OpenMalaria-org/openmalaria/pull/426) Some code that is deprecated after C++17 was updated.
 
-[#425](https://github.com/SwissTPH/openmalaria/pull/425) OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
+[#425](https://github.com/OpenMalaria-org/openmalaria/pull/425) OpenMalaria was extended to make it easier to add other named models (other than just the "base" model) in future.
 
-[#425](https://github.com/SwissTPH/openmalaria/pull/425) The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
+[#425](https://github.com/OpenMalaria-org/openmalaria/pull/425) The default time step for the base model was _explicitly_ set to 5 days.  Before, a 5-day timestep had to be manually specified in the scenario, by the user, in order for the base model to be used.
 
-[#424](https://github.com/SwissTPH/openmalaria/pull/424) Add the possibility to truncate samples from the available distributions: LogNormal and Gamma using the truncate="" xml parameter.
+[#424](https://github.com/OpenMalaria-org/openmalaria/pull/424) Add the possibility to truncate samples from the available distributions: LogNormal and Gamma using the truncate="" xml parameter.
 
-[#415](https://github.com/SwissTPH/openmalaria/pull/415) Fix checkpointing errors when running non-default heterogeneity and when using the elimnation model.
+[#415](https://github.com/OpenMalaria-org/openmalaria/pull/415) Fix checkpointing errors when running non-default heterogeneity and when using the elimnation model.
 
-[#412](https://github.com/SwissTPH/openmalaria/pull/412) An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
+[#412](https://github.com/OpenMalaria-org/openmalaria/pull/412) An unused XML attribute was made unsupported by the OpenMalaria's XML schema.
 
-[#411](https://github.com/SwissTPH/openmalaria/pull/411) CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
+[#411](https://github.com/OpenMalaria-org/openmalaria/pull/411) CI scripts were updated in response to a change in the list of supported OS images for GitHub Actions workflows.
 
-[#409](https://github.com/SwissTPH/openmalaria/pull/409) Update example scenario.
+[#409](https://github.com/OpenMalaria-org/openmalaria/pull/409) Update example scenario.
 
-[#403](https://github.com/SwissTPH/openmalaria/pull/403) Fix small memory leak.
+[#403](https://github.com/OpenMalaria-org/openmalaria/pull/403) Fix small memory leak.
 
 Some updates to documentation were made to improve currency.
 
 Schema 47.0 release
 ===
 
-**This release comes with a new elimination model: see [Wiki: Elimination](https://github.com/SwissTPH/openmalaria/wiki/Elimination)**
+**This release comes with a new elimination model: see [Wiki: Elimination](https://github.com/OpenMalaria-org/openmalaria/wiki/Elimination)**
 
 OpenMalaria supports tracking _imported_, _introduced_ or _indigenous_ infections. The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separetly.
 
@@ -271,7 +271,7 @@ This makes the health system memory behaves as expected. With this option, speci
 
 ### Other
 
-- Adds <severe> and <cohort component="id"> nodes to the DecisionTree (see: [Wiki: DecisionTree](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#the-decisiontree)).
+- Adds <severe> and <cohort component="id"> nodes to the DecisionTree (see: [Wiki: DecisionTree](https://github.com/OpenMalaria-org/openmalaria/wiki/ModelInterventions#the-decisiontree)).
 - example_scenario.xml has been updated
 - Adds additional error checks in multiple places
 
@@ -403,19 +403,19 @@ In addition, the parameter used to make a decay function increase has been renam
 Schema 45.0 release
 ===
 
-**Deprecation warnings are now displayed by default ([PR#359](https://github.com/SwissTPH/openmalaria/pull/359))**
+**Deprecation warnings are now displayed by default ([PR#359](https://github.com/OpenMalaria-org/openmalaria/pull/359))**
 
 * The `--deprecation-warnings` command-line option has been removed
 * A new `--no-deprecation-warnings` command line option has been added to hide the warnings
 
-**Add new and updated example scenario ([PR#360](https://github.com/SwissTPH/openmalaria/pull/360))**
+**Add new and updated example scenario ([PR#360](https://github.com/OpenMalaria-org/openmalaria/pull/360))**
 
 Replace the old `example_scenario.xml` file by a new and updated one. The new scenario does not contain any obsolete parameters and 
 is commented with tips and appropriate links to the wiki.
 
 The new scenario also comes with an updated plot.py file that is able to put together some simple plots based on the example_scenario.
 
-**Add new nodes to Clinical Model Decision Tree ([PR#362](https://github.com/SwissTPH/openmalaria/pull/362))**
+**Add new nodes to Clinical Model Decision Tree ([PR#362](https://github.com/OpenMalaria-org/openmalaria/pull/362))**
 
 This is a major update of the `DecisionTree` module of OpenMalaria. This DecisionTree can be used in the more flexible `DecisionTree5Day` healthsystem, which replaces the `ImmediateOutcomes` healthsystem module.
 
@@ -593,11 +593,11 @@ Intervention:
       </deployment>
 ```
 
-**Add increasing decay functions with complement=true option ([PR#356](https://github.com/SwissTPH/openmalaria/pull/356))**
+**Add increasing decay functions with complement=true option ([PR#356](https://github.com/OpenMalaria-org/openmalaria/pull/356))**
 
 Add a `complement` parameter to `DecayFunction`, which makes the decay function return `1-f(x)` instead. Since DecayFunctions assume `0 <= f(x) <= 1.0`, this produces an increasing effect where the function will "decay" to 1.0 instead of 0.0.
 
-**Add ProbDeathSeeking to VectorPop intervention ([PR#353](https://github.com/SwissTPH/openmalaria/pull/353))**
+**Add ProbDeathSeeking to VectorPop intervention ([PR#353](https://github.com/OpenMalaria-org/openmalaria/pull/353))**
 
 Add `probDeathSeeking` parameter effect to the VectorPop intervention. This parameter must be specified as a decay function and allows the user to **set** the probability of dying while host seeking.
 
@@ -612,7 +612,7 @@ When using this effect, OpenMalaria will dynamically compute the corresponding i
 
 If multiple VectorPop interventions overlap, the cumulative probability will be used. Note that it cannot exceed 1, and OpenMalaria will return an error during the simulation if it ever happens.
 
-**Add new severe measures excluding comorbidities ([PR#351](https://github.com/SwissTPH/openmalaria/pull/351))**
+**Add new severe measures excluding comorbidities ([PR#351](https://github.com/OpenMalaria-org/openmalaria/pull/351))**
 
 Add two new measures:
 
@@ -623,7 +623,7 @@ which are the same as 'nSevere' and 'expectedSevere', respectively, but without 
 
 Note that 'nSevere' and 'expectedSevere' are unchanged.
 
-**Fix heterogenity of availability not working and add the option of using daily values with forced EIR in the Vector Model ([PR#354](https://github.com/SwissTPH/openmalaria/pull/354))**
+**Fix heterogenity of availability not working and add the option of using daily values with forced EIR in the Vector Model ([PR#354](https://github.com/OpenMalaria-org/openmalaria/pull/354))**
 * Fix heterogenity of availability not working correctly with the Vector Model
   * The Vector Model now uses the intervention availability instead of the initial availability 
 * Add the option of using daily values in the vector model
@@ -642,39 +642,39 @@ Fourier coefficients are only used when:
  
 This also makes it possible to use daily values directly without smoothing and without Fourier coefficients with the Vector Model. For the same reasons, it is also possible to use the changeEIR intervention, right now limited to one species and forced EIR.
 
-**fix CFR_PF_USE_HOSPITAL ModelOption not working ([PR#358](https://github.com/SwissTPH/openmalaria/pull/358))**
+**fix CFR_PF_USE_HOSPITAL ModelOption not working ([PR#358](https://github.com/OpenMalaria-org/openmalaria/pull/358))**
 
 The `CFR_PF_USE_HOSPITAL` ModelOption was not assigned a value during initialization and was consequently always false, even if declared true in the xml. No errors were reported. This fixes the issue.
 
-**Add two test scenarios ([PR#362](https://github.com/SwissTPH/openmalaria/pull/362))**
+**Add two test scenarios ([PR#362](https://github.com/OpenMalaria-org/openmalaria/pull/362))**
 * `test/scenarioDecisionTree5DayDielmo.xml` to test the updated DecisonTree5Day module
 * `test/scenarioHetVecDailyEIR.xml` to test daily values and heterogenity in the Vector Model
 
-**Fix error when totalDensity is 0 in sumlogDens survey ([PR#342](https://github.com/SwissTPH/openmalaria/pull/342))**
+**Fix error when totalDensity is 0 in sumlogDens survey ([PR#342](https://github.com/OpenMalaria-org/openmalaria/pull/342))**
 
 If the diagnostic specificity is less than 1.0, then there will be false positives, which is expected. However, OpenMalaria will try to report the sum of the log of the totalDensity values for each host, even when "sumlogDens" is false in the survey optons. Computing log(totalDensity) when totalDensity is 0 is not valid and raises an errno error, which is then reported in the main(). With this commit, OM will not compute the log if totalDensity is 0.
 
-**Fix error when mean is 0 in LogNormalSampler ([PR#358](https://github.com/SwissTPH/openmalaria/pull/358))**
+**Fix error when mean is 0 in LogNormalSampler ([PR#358](https://github.com/OpenMalaria-org/openmalaria/pull/358))**
 
 During the initialization of the LogNormalSampler, mu is set as log(mean), which will raise an error when the mean is 0. This commit sets mu to -infinity directly when mean is 0, without computing the log first.
 
 **Github Actions workflow updates**
 
-* Update the the action checkout to version 3 to avoid a warning ([PR#344](https://github.com/SwissTPH/openmalaria/pull/344))
-* Remove Ubuntu 18.04 as it is now obsolete ([PR#344](https://github.com/SwissTPH/openmalaria/pull/344))
-* Add macos 12 ubuntu 22.04, Remove macos 10.15 ([PR#350](https://github.com/SwissTPH/openmalaria/pull/350))
+* Update the the action checkout to version 3 to avoid a warning ([PR#344](https://github.com/OpenMalaria-org/openmalaria/pull/344))
+* Remove Ubuntu 18.04 as it is now obsolete ([PR#344](https://github.com/OpenMalaria-org/openmalaria/pull/344))
+* Add macos 12 ubuntu 22.04, Remove macos 10.15 ([PR#350](https://github.com/OpenMalaria-org/openmalaria/pull/350))
 
 **Continous integration with Appveyor for Windows updates**
 
 Note: cmake is broken in Cygwin: https://github.com/appveyor/ci/issues/3508 and cannot be updated without also upgrading the entire cygwin distribution
-* Force a Cygwin upgrade and fresh cmake install from the official package list ([PR#357](https://github.com/SwissTPH/openmalaria/pull/357))
-* Fix error in Appveyor builds due to a change of permissions ([PR#348](https://github.com/SwissTPH/openmalaria/pull/348))
+* Force a Cygwin upgrade and fresh cmake install from the official package list ([PR#357](https://github.com/OpenMalaria-org/openmalaria/pull/357))
+* Fix error in Appveyor builds due to a change of permissions ([PR#348](https://github.com/OpenMalaria-org/openmalaria/pull/348))
 
 Schema 44.0 release
 ====
 
-- Fix `--verbose` not working ([PR#338](https://github.com/SwissTPH/openmalaria/pull/338))
-- Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV. ([PR#339](https://github.com/SwissTPH/openmalaria/pull/339))
+- Fix `--verbose` not working ([PR#338](https://github.com/OpenMalaria-org/openmalaria/pull/338))
+- Add the possibility to specify per genotype vaccine efficacy for all the three vaccines implemented in OpenMalaria: PEV, TBV and BSV. ([PR#339](https://github.com/OpenMalaria-org/openmalaria/pull/339))
 
 The **VACCINE_GENOTYPE** model option must be set:
 
@@ -714,7 +714,7 @@ When the **VACCINE_GENOTYPE** option is set, the user MUST provide a phenotype d
 ```
 When VACCINE_GENOTYPE is set, **nExpected** is no longer affected by the **PEV** vaccine. Only the reporting is affected, and the simulation will work as expected.
 
-Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/313))
+Schema 43.1 release (see: [PR#313](https://github.com/OpenMalaria-org/openmalaria/pull/313))
 ====
 - Update the schema documentation for propActive (behaviour is unchanged from version 43.0)
 - Remove the boost dependency, OpenMalaria is a lot easier to compile yourself now
@@ -728,9 +728,9 @@ Schema 43.1 release (see: [PR#313](https://github.com/SwissTPH/openmalaria/pull/
 Schema 43 release
 ====
 
-- Add non-human hosts interventions [#290](https://github.com/SwissTPH/openmalaria/pull/290)
-- propActive can be used again but it can only be set to either 0 or 1 [#290](https://github.com/SwissTPH/openmalaria/pull/290)
-- Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290](https://github.com/SwissTPH/openmalaria/pull/290)
+- Add non-human hosts interventions [#290](https://github.com/OpenMalaria-org/openmalaria/pull/290)
+- propActive can be used again but it can only be set to either 0 or 1 [#290](https://github.com/OpenMalaria-org/openmalaria/pull/290)
+- Probabilities PAh, PAmu and PA1 have been added to the continuous output [#290](https://github.com/OpenMalaria-org/openmalaria/pull/290)
 
 | output | versions | description |
 |:-------|:---------|:------------|
@@ -741,90 +741,90 @@ Schema 43 release
 Schema 42 release
 ====
 
-- Improve the fitting of the emergence rate, which results in a more accurate simulated EIR [#281](https://github.com/SwissTPH/openmalaria/pull/281)
-- Replaced the RNG with ChaCha [#284](https://github.com/SwissTPH/openmalaria/pull/284)
-- Disable propActive by setting it to 1 [#280](https://github.com/SwissTPH/openmalaria/pull/280)
-- New build script 'build.sh' used with automated builds with Travis and Appveyor [#260](https://github.com/SwissTPH/openmalaria/pull/260) [#265](https://github.com/SwissTPH/openmalaria/pull/265) [#268](https://github.com/SwissTPH/openmalaria/pull/268) [#271](https://github.com/SwissTPH/openmalaria/pull/271)
-- Windows releases are compiled with Cygwin, which is more consistent with the Linux builds. All dependencies are provided via Cywgin packages [#261](https://github.com/SwissTPH/openmalaria/pull/261). The release is standalone.
-- A checkpoint file path/name can be specified [#263](https://github.com/SwissTPH/openmalaria/pull/263)
+- Improve the fitting of the emergence rate, which results in a more accurate simulated EIR [#281](https://github.com/OpenMalaria-org/openmalaria/pull/281)
+- Replaced the RNG with ChaCha [#284](https://github.com/OpenMalaria-org/openmalaria/pull/284)
+- Disable propActive by setting it to 1 [#280](https://github.com/OpenMalaria-org/openmalaria/pull/280)
+- New build script 'build.sh' used with automated builds with Travis and Appveyor [#260](https://github.com/OpenMalaria-org/openmalaria/pull/260) [#265](https://github.com/OpenMalaria-org/openmalaria/pull/265) [#268](https://github.com/OpenMalaria-org/openmalaria/pull/268) [#271](https://github.com/OpenMalaria-org/openmalaria/pull/271)
+- Windows releases are compiled with Cygwin, which is more consistent with the Linux builds. All dependencies are provided via Cywgin packages [#261](https://github.com/OpenMalaria-org/openmalaria/pull/261). The release is standalone.
+- A checkpoint file path/name can be specified [#263](https://github.com/OpenMalaria-org/openmalaria/pull/263)
 
 Schema 41.1 release
 ====
 
-- Fix a bug that prevented scaling of the emergence rate during the fitting phase [#269](https://github.com/SwissTPH/openmalaria/pull/269)
+- Fix a bug that prevented scaling of the emergence rate during the fitting phase [#269](https://github.com/OpenMalaria-org/openmalaria/pull/269)
 
 Schema 41 release
 ====
 
-[Downloads](https://github.com/SwissTPH/openmalaria/releases/tag/schema-41.0)
-- Enable [modeling of HRP2 deletions](https://github.com/SwissTPH/openmalaria/wiki/Diagnostics#hrp2-deletions): [#248](https://github.com/SwissTPH/openmalaria/pull/248)
-- Switch to PCG random number generator: [#242](https://github.com/SwissTPH/openmalaria/pull/242)
-- Update Python scripts to Python 3.x: [#245](https://github.com/SwissTPH/openmalaria/pull/245)
-- Automatic build of schema docs: [#239](https://github.com/SwissTPH/openmalaria/pull/239)
-- More adjustments to build scripts: [#240](https://github.com/SwissTPH/openmalaria/pull/240), [#241](https://github.com/SwissTPH/openmalaria/pull/241), [#243](https://github.com/SwissTPH/openmalaria/pull/243), [#244](https://github.com/SwissTPH/openmalaria/pull/244)
-- Code quality improvements: [#246](https://github.com/SwissTPH/openmalaria/pull/246), [#247](https://github.com/SwissTPH/openmalaria/pull/247)
+[Downloads](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-41.0)
+- Enable [modeling of HRP2 deletions](https://github.com/OpenMalaria-org/openmalaria/wiki/Diagnostics#hrp2-deletions): [#248](https://github.com/OpenMalaria-org/openmalaria/pull/248)
+- Switch to PCG random number generator: [#242](https://github.com/OpenMalaria-org/openmalaria/pull/242)
+- Update Python scripts to Python 3.x: [#245](https://github.com/OpenMalaria-org/openmalaria/pull/245)
+- Automatic build of schema docs: [#239](https://github.com/OpenMalaria-org/openmalaria/pull/239)
+- More adjustments to build scripts: [#240](https://github.com/OpenMalaria-org/openmalaria/pull/240), [#241](https://github.com/OpenMalaria-org/openmalaria/pull/241), [#243](https://github.com/OpenMalaria-org/openmalaria/pull/243), [#244](https://github.com/OpenMalaria-org/openmalaria/pull/244)
+- Code quality improvements: [#246](https://github.com/OpenMalaria-org/openmalaria/pull/246), [#247](https://github.com/OpenMalaria-org/openmalaria/pull/247)
 
 Schema 40 release
 ====
 
 ### Version 40.3
 
-- Add `innoculationsPerVector` output: [#238](https://github.com/SwissTPH/openmalaria/pull/238)
+- Add `innoculationsPerVector` output: [#238](https://github.com/OpenMalaria-org/openmalaria/pull/238)
 
 ### Version 40.2
 
-- Adjustments to random number generation support code: [#235](https://github.com/SwissTPH/openmalaria/pull/235)
-- Add `--compress-output` option; remove BOINC code: [#236](https://github.com/SwissTPH/openmalaria/pull/236)
-- Misc. fixes to build and code documentation: [#237](https://github.com/SwissTPH/openmalaria/pull/237)
+- Adjustments to random number generation support code: [#235](https://github.com/OpenMalaria-org/openmalaria/pull/235)
+- Add `--compress-output` option; remove BOINC code: [#236](https://github.com/OpenMalaria-org/openmalaria/pull/236)
+- Misc. fixes to build and code documentation: [#237](https://github.com/OpenMalaria-org/openmalaria/pull/237)
 
 ### Version 40.1
 
-- Fix numerical integration used in PK/PD model: [#234](https://github.com/SwissTPH/openmalaria/pull/234)
+- Fix numerical integration used in PK/PD model: [#234](https://github.com/OpenMalaria-org/openmalaria/pull/234)
 
 ### Version 40.0
 
-This version includes breaking changes to the XML schema; see [schema update guide](https://github.com/SwissTPH/openmalaria/wiki/XmlUpdateScenario#version-40).
+This version includes breaking changes to the XML schema; see [schema update guide](https://github.com/OpenMalaria-org/openmalaria/wiki/XmlUpdateScenario#version-40).
 
-- Adjustments to 3-compartment PK/PD model: [#227](https://github.com/SwissTPH/openmalaria/pull/227)
-- Code improvements enabled by C++11: [#228](https://github.com/SwissTPH/openmalaria/pull/228)
-- PK/PD conversion model: allow covariance of IC50 samples [#229](https://github.com/SwissTPH/openmalaria/pull/229)
-- Consistent specification of log-normal samples: [#230](https://github.com/SwissTPH/openmalaria/pull/230)
+- Adjustments to 3-compartment PK/PD model: [#227](https://github.com/OpenMalaria-org/openmalaria/pull/227)
+- Code improvements enabled by C++11: [#228](https://github.com/OpenMalaria-org/openmalaria/pull/228)
+- PK/PD conversion model: allow covariance of IC50 samples [#229](https://github.com/OpenMalaria-org/openmalaria/pull/229)
+- Consistent specification of log-normal samples: [#230](https://github.com/OpenMalaria-org/openmalaria/pull/230)
 
 Schema 39 release
 ====
 
 ### Versions 39.1.1 - 39.1.4
 
-- Guard against `log(0)` from monitoring system: [#216](https://github.com/SwissTPH/openmalaria/pull/216)
-- Tweak automated builds: [#217](https://github.com/SwissTPH/openmalaria/pull/217), [#218](https://github.com/SwissTPH/openmalaria/pull/218), [#221](https://github.com/SwissTPH/openmalaria/pull/221), [#222](https://github.com/SwissTPH/openmalaria/pull/222), [#223](https://github.com/SwissTPH/openmalaria/pull/223)
+- Guard against `log(0)` from monitoring system: [#216](https://github.com/OpenMalaria-org/openmalaria/pull/216)
+- Tweak automated builds: [#217](https://github.com/OpenMalaria-org/openmalaria/pull/217), [#218](https://github.com/OpenMalaria-org/openmalaria/pull/218), [#221](https://github.com/OpenMalaria-org/openmalaria/pull/221), [#222](https://github.com/OpenMalaria-org/openmalaria/pull/222), [#223](https://github.com/OpenMalaria-org/openmalaria/pull/223)
 
 ### Version 39.1
 
-- [#215](https://github.com/SwissTPH/openmalaria/pull/215): Allow IC50 to be sampled per infection
+- [#215](https://github.com/OpenMalaria-org/openmalaria/pull/215): Allow IC50 to be sampled per infection
 
 ### Version 39.0
 
-- [#212](https://github.com/SwissTPH/openmalaria/pull/212): Update version number
-- [#211](https://github.com/SwissTPH/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
-- [#208](https://github.com/SwissTPH/openmalaria/pull/208): Update to C++11
-- [#202](https://github.com/SwissTPH/openmalaria/pull/202): Fix reading the checkpoint time as a command line option
-- [#199](https://github.com/SwissTPH/openmalaria/pull/199): Name cleanup
+- [#212](https://github.com/OpenMalaria-org/openmalaria/pull/212): Update version number
+- [#211](https://github.com/OpenMalaria-org/openmalaria/pull/211): Bug fix: pass correct value for age and handle delay
+- [#208](https://github.com/OpenMalaria-org/openmalaria/pull/208): Update to C++11
+- [#202](https://github.com/OpenMalaria-org/openmalaria/pull/202): Fix reading the checkpoint time as a command line option
+- [#199](https://github.com/OpenMalaria-org/openmalaria/pull/199): Name cleanup
 
 
 Schema 38 release
 ====
 
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/198)
+[Pull request](https://github.com/OpenMalaria-org/openmalaria/pull/198)
 
 - Add mosquito fecundity modifier for non-human hosts
 - Allow human-vector interventions to affect mosquito fecundity
 
-[Version 38 code — released Oct 2017](https://github.com/SwissTPH/openmalaria/tree/schema-38.0).
+[Version 38 code — released Oct 2017](https://github.com/OpenMalaria-org/openmalaria/tree/schema-38.0).
 
 Schema 37 release
 ====
 
-[Pull request](https://github.com/SwissTPH/openmalaria/pull/184)
+[Pull request](https://github.com/OpenMalaria-org/openmalaria/pull/184)
 
 - Add "logit" parameterisation for ITNs
 - Fix for genotype sampling given zero transmission (imported cases?).
@@ -835,7 +835,7 @@ Schema 37 release
 - Some work to limit uses of human population in transmission code to small regions
 - ?
 
-[Version 37 code — released Jan 2017](https://github.com/SwissTPH/openmalaria/tree/schema-37.0).
+[Version 37 code — released Jan 2017](https://github.com/OpenMalaria-org/openmalaria/tree/schema-37.0).
 
 Schema version 36
 ==========
@@ -846,9 +846,9 @@ This new version introduces testing for the _example_scenario.xml_ we distribute
 
 ### Version 36.1 release
 
-[Version 36.1 code — released April 2016](https://github.com/SwissTPH/openmalaria/tree/schema-36.1).
+[Version 36.1 code — released April 2016](https://github.com/OpenMalaria-org/openmalaria/tree/schema-36.1).
 
-This fixes bugs [#134](https://github.com/SwissTPH/openmalaria/issues/134), [#155](https://github.com/SwissTPH/openmalaria/issues/155) and [#169](https://github.com/SwissTPH/openmalaria/issues/169).
+This fixes bugs [#134](https://github.com/OpenMalaria-org/openmalaria/issues/134), [#155](https://github.com/OpenMalaria-org/openmalaria/issues/155) and [#169](https://github.com/OpenMalaria-org/openmalaria/issues/169).
 
 In particular, the PK & PD convergence models have been fixed to generate the correct values for Artemether-DHA and Artesunate-DHA drugs (at least, the values from both models now match those produced from an independent implementation in R).
 
@@ -856,9 +856,9 @@ There are no changes to the XML / XSD in this release (except that PK/PD paramet
 
 ### Version 36.0 release
 
-[Version 36 code — released April 2016](https://github.com/SwissTPH/openmalaria/tree/schema-36.0).
+[Version 36 code — released April 2016](https://github.com/OpenMalaria-org/openmalaria/tree/schema-36.0).
 
-Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/SwissTPH/openmalaria/wiki/Monitoring#categorisation)
+Revised monitoring code (equivalent functionality). [Updated doc of existing functionality.](https://github.com/OpenMalaria-org/openmalaria/wiki/Monitoring#categorisation)
 
 [`onlyNewEpisode` monitoring option](Monitoring#only-new-episodes-only-at-risk) replaces `REPORT_ONLY_AT_RISK` model option. Both affect many measures simultaneously.
 
@@ -868,13 +868,13 @@ Vector traps intervention.
 Schema version 35
 =========
 
-[Schema 35 code — released February 2016](https://github.com/SwissTPH/openmalaria/tree/schema-35.0).
+[Schema 35 code — released February 2016](https://github.com/OpenMalaria-org/openmalaria/tree/schema-35.0).
 
 #### Expected deaths / severe cases
 
-The goal of this change is to allow simulations to be run with smaller population sizes while still getting useful data on rare events (deaths, severe cases and sequelae). Extra outputs allow the expected number of cases to be calculated. Formulae for doing this have not yet been derived or experimentally proved. See [ticket 151](https://github.com/SwissTPH/openmalaria/issues/151).
+The goal of this change is to allow simulations to be run with smaller population sizes while still getting useful data on rare events (deaths, severe cases and sequelae). Extra outputs allow the expected number of cases to be calculated. Formulae for doing this have not yet been derived or experimentally proved. See [ticket 151](https://github.com/OpenMalaria-org/openmalaria/issues/151).
 
-[Documentation of monitoring measures](https://github.com/SwissTPH/openmalaria/wiki/XmlMonitoring#-measures-74---78-added-in-schema-35)
+[Documentation of monitoring measures](https://github.com/OpenMalaria-org/openmalaria/wiki/XmlMonitoring#-measures-74---78-added-in-schema-35)
 
 #### Triggered interventions
 
@@ -887,9 +887,9 @@ Triggered interventions allow deployments to be enabled (or disabled) by specifi
 Schema version 34
 ====
 
-[Schema 34 code — released September 2015](https://github.com/SwissTPH/openmalaria/tree/schema-34.0).
+[Schema 34 code — released September 2015](https://github.com/OpenMalaria-org/openmalaria/tree/schema-34.0).
 
-For details about related work packages have a look at milestone [Schema-34](https://github.com/SwissTPH/openmalaria/issues?q=milestone%3A%22Schema+34%22+is%3Aclosed).
+For details about related work packages have a look at milestone [Schema-34](https://github.com/OpenMalaria-org/openmalaria/issues?q=milestone%3A%22Schema+34%22+is%3Aclosed).
 
 __Schema changes requiring updates to scenario XMLs__
 ----
@@ -922,7 +922,7 @@ __Backwards-compatible schema changes__
 		* _`<metabolite>`: Metabolite drug (abbreviation)_
 		* _`<rate>`: Rate of conversion_
 		* _`<molRatio>`: Molecular weight ratio_
-        *  Details: see [#53](https://github.com/SwissTPH/openmalaria/issues/53) and [#134](https://github.com/SwissTPH/openmalaria/issues/134). Will be patched in a follow up release of schema-34 (see [Schema-34.1](https://github.com/SwissTPH/openmalaria/milestones/Schema-34.1) Milestone)_
+        *  Details: see [#53](https://github.com/OpenMalaria-org/openmalaria/issues/53) and [#134](https://github.com/OpenMalaria-org/openmalaria/issues/134). Will be patched in a follow up release of schema-34 (see [Schema-34.1](https://github.com/OpenMalaria-org/openmalaria/milestones/Schema-34.1) Milestone)_
 
 #### PKPD: ####
 
@@ -935,7 +935,7 @@ such as patient weight.
 	* elimination rate ([`<k>`](schema-34#-constant-associated-with-elimination-rate-k) & [`<m_exponent>`](schema-34#-constant-associated-with-elimination-rate-m_exponent))
 
 
-#### Intervention usage [#56](https://github.com/SwissTPH/openmalaria/issues/56): ####
+#### Intervention usage [#56](https://github.com/OpenMalaria-org/openmalaria/issues/56): ####
 
 * [`<GVI>`](schema-34#-generic-vector-intervention) and [`<IRS>`](schema-34#-indoor-residual-spraying) now have an optional `<usage>` element.
 * `<ITN>`'s [`<usage>`](schema-34#-proportion-of-time-nets-are-used-by-humans) child element  is now optional too.
@@ -947,17 +947,17 @@ the usage modifier is 1 (100%)
 Schema version 33.1
 ====
 
-[Schema 33.1 code — released July 2015](https://github.com/SwissTPH/openmalaria/tree/ffb0219f3a1d71a1304f4c7d90def52ddcf4a8f0)
+[Schema 33.1 code — released July 2015](https://github.com/OpenMalaria-org/openmalaria/tree/ffb0219f3a1d71a1304f4c7d90def52ddcf4a8f0)
 
-Includes new semantic versioning: [Schema-33.1](https://github.com/SwissTPH/openmalaria/releases/tag/schema-33.1)
+Includes new semantic versioning: [Schema-33.1](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-33.1)
 
 
 Schema version 33
 ====
 
-[Schema 33 code — released December 2014](https://github.com/SwissTPH/openmalaria/tree/schema-33)
+[Schema 33 code — released December 2014](https://github.com/OpenMalaria-org/openmalaria/tree/schema-33)
 
-[supplementary changelog](https://github.com/SwissTPH/openmalaria/blob/develop/doc/changelog.txt)
+[supplementary changelog](https://github.com/OpenMalaria-org/openmalaria/blob/develop/doc/changelog.txt)
 
 __Schema changes requiring updates to scenario XMLs__
 ----
@@ -1048,9 +1048,9 @@ results by cohort and genotype (on x-axis as separate lines).
 
 ## Schema version 32 ##
 
-[Schema-32 code - released 24th June 2014](https://github.com/SwissTPH/openmalaria/tree/schema-32)
+[Schema-32 code - released 24th June 2014](https://github.com/OpenMalaria-org/openmalaria/tree/schema-32)
 
-[supplementary changelog](https://github.com/SwissTPH/openmalaria/blob/schema-32/doc/changelog.txt)
+[supplementary changelog](https://github.com/OpenMalaria-org/openmalaria/blob/schema-32/doc/changelog.txt)
 
   * Many changes to human-targeting intervention descriptions as well as a few changes elsewhere in the XML
   * [Human-targeting interventions can have multiple descriptions and be deployed simultaneously with other human-targeting interventions](ModelInterventions#human-targeting-interventions)
@@ -1065,16 +1065,16 @@ results by cohort and genotype (on x-axis as separate lines).
   * Removed the [IPT model](ModelIntervHuman#intermittent-preventive-treatment-ipt) (the treatment model mentioned above allows a prophylactic effect which was the main thing IPT code was still used for; there is however no current replacement for modelling resistant infections which IPT code had a very basic model for).
   * [Vaccines: vaccine effects (PEV, BSV, TBV) are now described independently](ModelIntervHuman#vaccines)
   * [Vaccine schedules: removed the implicit schedules used previously by all age-based deployments and added explicit schedules](ModelIntervHuman#doses-and-schedules)
-  * Bugfix: [treat and apply indirect mortality correctly](https://github.com/SwissTPH/openmalaria/blob/schema-32/model/util/ModelOptions.cpp#L244) (this is an option, enabled by default).
+  * Bugfix: [treat and apply indirect mortality correctly](https://github.com/OpenMalaria-org/openmalaria/blob/schema-32/model/util/ModelOptions.cpp#L244) (this is an option, enabled by default).
   * The [R\_0 special intervention](ModelIntervMisc#Insert_R_0_case) has been disabled (purely to avoid maintenance work; it can be re-enabled if needed)
   * [New output/monitoring measures](XmlMonitoring#added-in-schema-32) (56 - 60)
   * Removed some "continuous" monitoring measures
   * Included simple _P. vivax_ model (originally developed on top of version 31)
   * Explicit namespace in XML: [scenario → om:scenario and XML header changes](ScenarioDesign#xml)
   * [Clarified the order in which intervention effects are deployed](ModelInterventions#order-of-deployments), [making sure that cohort selection happens first](http://code.google.com/p/openmalaria/source/detail?r=dd7506e85d878f6578f9d3ba48bb8cdb8a88716a).
-  * _Reorganise intervention code: most now lives in the [interventions folder](https://github.com/SwissTPH/openmalaria/tree/master/model/interventions) and namesake namespace; details commonly needed elsewhere in the code now live in [Interfaces.hpp](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp)._
-  * _Reorganise XML loading code: what was in inputData.h/cpp has moved to [Parameters.h](https://github.com/SwissTPH/openmalaria/blob/master/model/Parameters.h)/[.cpp](https://github.com/SwissTPH/openmalaria/blob/master/model/Population.cpp) and [util::DocumentLoader.h](https://github.com/SwissTPH/openmalaria/blob/master/model/util/DocumentLoader.h)/[.cpp](https://github.com/SwissTPH/openmalaria/blob/master/model/util/DocumentLoader.cpp)_
-  * _Partial implementation of a Vivax model (which would be used instead of any Falciparum infection models in the simulator). Not yet usable but motivated some code changes: the old WithinHostModel class has been replaced by [WHInterface](https://github.com/SwissTPH/openmalaria/blob/master/model/WithinHost/WHInterface.h) and [WHFalciparum](https://github.com/SwissTPH/openmalaria/blob/master/model/WithinHost/WHFalciparum.h) and the [Pathogenesis](https://github.com/SwissTPH/openmalaria/blob/master/model/WithinHost/Pathogenesis/PathogenesisModel.h), [Diagnostic](https://github.com/SwissTPH/openmalaria/blob/master/model/WithinHost/Diagnostic.h) and [(new, non-PK/PD) Treatments](https://github.com/SwissTPH/openmalaria/blob/master/model/WithinHost/Treatments.h) models have moved within the `WithinHost` namespace/directory._
+  * _Reorganise intervention code: most now lives in the [interventions folder](https://github.com/OpenMalaria-org/openmalaria/tree/master/model/interventions) and namesake namespace; details commonly needed elsewhere in the code now live in [Interfaces.hpp](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/interventions/Interfaces.hpp)._
+  * _Reorganise XML loading code: what was in inputData.h/cpp has moved to [Parameters.h](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/Parameters.h)/[.cpp](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/Population.cpp) and [util::DocumentLoader.h](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/util/DocumentLoader.h)/[.cpp](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/util/DocumentLoader.cpp)_
+  * _Partial implementation of a Vivax model (which would be used instead of any Falciparum infection models in the simulator). Not yet usable but motivated some code changes: the old WithinHostModel class has been replaced by [WHInterface](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/WithinHost/WHInterface.h) and [WHFalciparum](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/WithinHost/WHFalciparum.h) and the [Pathogenesis](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/WithinHost/Pathogenesis/PathogenesisModel.h), [Diagnostic](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/WithinHost/Diagnostic.h) and [(new, non-PK/PD) Treatments](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/WithinHost/Treatments.h) models have moved within the `WithinHost` namespace/directory._
   * An anonymous conservation society decided that [elimination of P. falciparum isn't always desirable](http://code.google.com/p/openmalaria/source/detail?r=7a346a6501ace06dc7d24178cdb98d16c1a6c491). [Some](http://code.google.com/p/openmalaria/source/detail?r=39577fe93e9c7d91c10d404b0579e719e2f0b141) [other](http://code.google.com/p/openmalaria/source/detail?r=cf6d4d4654820b8f99562879bd510d96a418cd4a) [changes](http://code.google.com/p/openmalaria/source/detail?r=bcd337bcb0d1c6634b859f68f6f2cf32d071d92a) [to](http://code.google.com/p/openmalaria/source/detail?r=99f859b880271ad955db7aee1c1f1e98e6df4b41&name=develop) [tests](http://code.google.com/p/openmalaria/source/detail?r=281e573285ab42c22bbc28dd5fb6d2268397184c&name=develop).
 
 Updating scenarios from schema 31:
@@ -1086,7 +1086,7 @@ There is [a tool to do this in an automated fashion](XmlUpdateScenario). Note th
 
 ## Schema Version 31 ##
 
-[Released 8th July 2013](https://github.com/SwissTPH/openmalaria/tree/schema-31)
+[Released 8th July 2013](https://github.com/OpenMalaria-org/openmalaria/tree/schema-31)
 
   * Simple mosquito population dynamics model: model allowing reduced numbers of adult mosquitoes to reduce the numbers of eggs laid.
   * Enabled INNATE\_MAX\_DENS by default
@@ -1098,7 +1098,7 @@ There is [a tool to do this in an automated fashion](XmlUpdateScenario). Note th
 
 ## Schema Version 30.4 ##
 
-[Parallel development in July 2013 to add new models to the fitting runs](https://github.com/SwissTPH/openmalaria/tree/schema-30.4)
+[Parallel development in July 2013 to add new models to the fitting runs](https://github.com/OpenMalaria-org/openmalaria/tree/schema-30.4)
 
   * Make the _sigma_ parameter of the Penny infection model fittable
   * `PENNY_JULY_2013` variant of the Penny 1-day-timestep model

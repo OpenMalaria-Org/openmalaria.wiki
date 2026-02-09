@@ -3,11 +3,11 @@
 * [Running OpenMalaria](UserGuide#Running-OpenMalaria)
 * [Going Forward](UserGuide#Going-Forward)
 
-## You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases) (recommended), or you can compile OpenMalaria from source by following the instructions below. To see how to use OpenMalaria, go directly to [Running OpenMalaria](UserGuide#Running-OpenMalaria).
+## You can find the latest releases [here](https://github.com/OpenMalaria-org/openmalaria/releases) (recommended), or you can compile OpenMalaria from source by following the instructions below. To see how to use OpenMalaria, go directly to [Running OpenMalaria](UserGuide#Running-OpenMalaria).
 
 # Installing OpenMalaria #
 
-You can find the latest releases [here](https://github.com/SwissTPH/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
+You can find the latest releases [here](https://github.com/OpenMalaria-org/openmalaria/releases), or you can compile OpenMalaria from source (recommended for Linux and Mac users) by following the instructions below.
 
 #### Compile for Mac, Linux or Windows (using Cygwin) ####
 
@@ -36,7 +36,7 @@ apt-get install zlib-devel make python2 git cmake libgsl-devel xsd libxerces-c-d
 #### Compile the lastest version:
 Now clone the OpenMalaria git repository, and run the `build.sh` script with the `-r` flag.
 ```
-git clone https://github.com/SwissTPH/openmalaria.git
+git clone https://github.com/OpenMalaria-org/openmalaria.git
 cd openmalaria && ./build.sh -r
 ```
 The build.sh script is relatively straightforward: it will configure the build system with Cmake, compile OpenMalaria, and create a tarball with all the files that you need. More detailed instructions can be found in the [Expert guide](ExpertGuide).
@@ -63,7 +63,7 @@ You should see the following output:
 ```
 OpenMalaria simulator of malaria epidemiology and control.
 
-For more information, see https://github.com/SwissTPH/openmalaria/wiki
+For more information, see https://github.com/OpenMalaria-org/openmalaria/wiki
 
 	schema version: 	<version number>
 	program version:	schema-<version number>.0
@@ -92,7 +92,7 @@ Once the simulation is complete, you will see a new file named `output.txt`. Thi
 
 # Running **OpenMalaria** #
 
-Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML) (an example input file is [here](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml)).
+Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML) (an example input file is [here](http://github.com/OpenMalaria-org/openmalaria/blob/master/test/scenarioKK_20150612.xml)).
 
 #### OpenMalaria Versions and Schema ####
 
@@ -153,7 +153,7 @@ In addition to the normal usage of **OpenMalaria** (i.e. the --scenario Option),
 ./openMalaria -h
 OpenMalaria simulator of malaria epidemiology and control.
 
-For more information, see https://github.com/SwissTPH/openmalaria/wiki
+For more information, see https://github.com/OpenMalaria-org/openmalaria/wiki
 
 	schema version: 	<version number>
 	program version:	schema-<version number>.0

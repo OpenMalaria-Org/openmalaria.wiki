@@ -7,7 +7,7 @@
 ## Survey measures ##
 
 See here [for a description of survey measures](Monitoring#survey-measures). 
-Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/mon/OutputMeasures.h).
+Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/mon/OutputMeasures.h).
 
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput) and indicates whether per-cohort, per-species or per-drug outputs are enabled. The output measure is then reported separately for each age group/cohort/species/drug (if the measure is compatible and if the corresponding option is enabled, which is the default). The table below also indicates whether the measure is aggregated over the survey period (aggregated) or is the current number when the survey is taken (snapshot), as well as if the number is a real number or an integer.
@@ -152,11 +152,11 @@ Added in `schema-40.3`:
 
 | id | measure | second column | report type | number | description |
 |:---|:--------|:--------------|:-------|:--|:------------|
-| 80 (default) | nCMDTReport | age group, cohort | N/A (output measures referenced may be either snapshot or aggregated)| integer | Reports custom events in the DecisionTree through the healthsystem, interventions, or both, [see here for details](https://github.com/SwissTPH/openmalaria/wiki/ModelInterventions#the-report-node). |
+| 80 (default) | nCMDTReport | age group, cohort | N/A (output measures referenced may be either snapshot or aggregated)| integer | Reports custom events in the DecisionTree through the healthsystem, interventions, or both, [see here for details](https://github.com/OpenMalaria-org/openmalaria/wiki/ModelInterventions#the-report-node). |
 
 ## Tracking imported, introduced and indigenous infections ##
 
-See: https://github.com/SwissTPH/openmalaria/wiki/Elimination
+See: https://github.com/OpenMalaria-org/openmalaria/wiki/Elimination
 
 Since version 47, it is possible to track infections and cases resulting from imported, introduced or indigenous infections. Currently, only the following monitoring outputs can be used to track imported, introduced and indigenous infections:
 - nInfect

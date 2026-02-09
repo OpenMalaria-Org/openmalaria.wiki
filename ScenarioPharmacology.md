@@ -4,7 +4,7 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
   1. [A simple success/failure model](ScenarioHealthSystem#immediateoutcomes-case-management-model) in which drug treatment either clears all infections in the host or does nothing. This can be extended to include a prophylactic effect which simply removes all new infections for a configurable number of steps in the future.
   2. Clearing infections via above method then using [Pre-erythrocytic vaccines](ModelInterventions#vaccines) to probabilistically prevent reinfection (this allows a slightly more realistic prophylactic effect than the above).
-  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
+  3. Explicit pharmacokinetic and pharmacodynamic (PK/PD) modelling of drugs (v33 onwards).  A complete xml configuration file using much of this functionality is [available](http://github.com/OpenMalaria-org/openmalaria/blob/master/test/scenarioKK_20150612.xml). This is required if the objective is detailed studies of effects of drug dynamics on infection, transmission, or drug resistance.
 
 ## Simple treatment model
 
@@ -23,7 +23,7 @@ More documentation can be found [in the schema docs](https://swisstph.github.io/
 
 A dynamic model of the course of parasite densities during an infection is required for explicit PK/PD modeling. This is possible only for a limited set of model and health system options.  Currently the [Molineaux et al (2001)](http://journals.cambridge.org/action/displayAbstract?aid=76599) (implemented in the `MolineauxInfection` class) is the only such model that has been parameterised for these purposes. 
 
-Within the `<model>` element the following options must be used (as well as [appropriate parameter values](http://github.com/SwissTPH/openmalaria/blob/master/test/scenarioKK_20150612.xml) from a functioning xml file):  
+Within the `<model>` element the following options must be used (as well as [appropriate parameter values](http://github.com/OpenMalaria-org/openmalaria/blob/master/test/scenarioKK_20150612.xml) from a functioning xml file):  
   
 ```xml  
     <ModelOptions>
@@ -166,7 +166,7 @@ The specific PK/PD drug description depends on the structural PK model for the d
 3. Three-compartment PK model with first-order absorption, linear elimination and multiple doses (without lag time) as described by [Bertrand & Mentré (2008)](http://www.facm.ucl.ac.be/cooperation/Vietnam/WBI-Vietnam-October-2011/Modelling/Monolix32_PKPD_library.pdf) (Equation 1.72). The equations were subsequently edited for inclusion into the OpenMalaria code ([edited equations](docs/pkpd3compeq.pdf) ).
 4. A two-compartment PK model can be simulated by setting the inter-compartment clearance between the central and peripheral compartment two to zero. 
 
-XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/SwissTPH/openmalaria.snippets/tree/master/pharmacology) as follows:
+XML and pharmacokinetic/pharmacodynamic (PK/PD) parameter values are available within the [pharmacology library](https://github.com/OpenMalaria-org/openmalaria.snippets/tree/master/pharmacology) as follows:
 
 
 |  Drug        | One compartment | One Comp. absorption-conversion | Two compartment | Three compartment  | 

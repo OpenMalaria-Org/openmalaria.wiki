@@ -6,7 +6,7 @@ First make sure you have installed the required dependencies, as explained in th
 The first step is to clone OpenMalaria:
 ```
 cd WORKSPACE
-git clone https://github.com/SwissTPH/openmalaria.git
+git clone https://github.com/OpenMalaria-org/openmalaria.git
 cd openmalaria
 ```
 ## Select the version (or tag)
@@ -105,7 +105,7 @@ ctest -j4
   * `OM_CXXTEST_ENABLE`
 > Enables OpenMalaria's (few) unit tests. These should test individual components of OpenMalaria, however not that many have been written.
   * `OM_STREAM_VALIDATOR`
-> Tool to aid analysis of why a black-box test is failing. See note in [`model/util/StreamValidator.h`](https://github.com/SwissTPH/openmalaria/blob/master/model/util/StreamValidator.h) for usage.
+> Tool to aid analysis of why a black-box test is failing. See note in [`model/util/StreamValidator.h`](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/util/StreamValidator.h) for usage.
   * `OM_STATICALLY_LINK` (GCC), `OM_USE_LIBCMT` (MSVC)
 > Options to control/reduce the run-time dependencies needed by the resultant binary. May be useful when compiling a binary which will be distributed to other computers (*deprecated*)
 

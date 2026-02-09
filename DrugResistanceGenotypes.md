@@ -1,4 +1,4 @@
-This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/SwissTPH/openmalaria/wiki/ScenarioPharmacology). It is not required for single-genotype PK/PD treatment.
+This page is about adding drug resistance modelling (via multiple genotypes) to scenarios already using [PK/PD modelled treatment](https://github.com/OpenMalaria-org/openmalaria/wiki/ScenarioPharmacology). It is not required for single-genotype PK/PD treatment.
 
 ### Interaction with other models
 
@@ -32,7 +32,7 @@ An example:
   </parasiteGenetics>
 ```
 The "initialFrequency" values must sum to one (or the simulation will stop with an error explaining this).
-The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (fitness < 1 slows reproduction, fitness > 1 speeds it up). [Schema documentation is here](https://github.com/SwissTPH/openmalaria/wiki/schema-36#elt-allele).
+The "fitness" multiplies the within-host multiplication rate of the parasites, so that in the absence of drug pressure, genotypes with a high fitness outcompete the resistant genotypes (fitness < 1 slows reproduction, fitness > 1 speeds it up). [Schema documentation is here](https://github.com/OpenMalaria-org/openmalaria/wiki/schema-36#elt-allele).
 
 #### Assignment of drug resistance phenotypes ####
 

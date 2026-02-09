@@ -79,7 +79,7 @@ Publication 2012: new calibrations and new model variants:
 
 [Importance of factors determining the effective lifetime of a mass, long-lasting, insecticidal net distribution: a sensitivity analysis](http://www.malariajournal.com/content/11/1/20/abstract)
 
-[Estimated malaria epidemiologically effective lifetime of mass LLIN distributions depending on transmission in African countries](https://github.com/SwissTPH/openmalaria/wiki/docs/ALMA_report.pdf)
+[Estimated malaria epidemiologically effective lifetime of mass LLIN distributions depending on transmission in African countries](https://github.com/OpenMalaria-org/openmalaria/wiki/docs/ALMA_report.pdf)
 
 [Effects of pyrethroid resistance on the cost effectiveness of a mass distribution of long-lasting insecticidal nets: a modelling study](http://www.malariajournal.com/content/12/1/77)
 

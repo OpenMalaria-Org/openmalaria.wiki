@@ -34,4 +34,4 @@ Usually, users will need to run many distinct simulations to compare the effects
 
 ## Troubleshooting ##
 
-Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/SwissTPH/openmalaria/issues/new?title=Installation+issues+__INSERT_ERROR_HERE_IF_ANY__). However you contact us, please include a copy of the error message that is generated.
+Still have problems? We want to know! Send us an e-mail, or, better yet open an [issue](https://github.com/OpenMalaria-org/openmalaria/issues/new?title=Installation+issues+__INSERT_ERROR_HERE_IF_ANY__). However you contact us, please include a copy of the error message that is generated.

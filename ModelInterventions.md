@@ -211,7 +211,7 @@ The target population is normally the entire simulated population, but attribute
 
 In most cases where multiple interventions are deployed at the same time, the exact order in which they are deployed does not matter, but in some cases it does, e.g. where intervention deployment is restricted to members of a sub-population who are recruited on the same timestep.
 
-Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/SwissTPH/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
+Timed intervention deployments always happen before continuous intervention deployments. Within each of these sets, deployments happen in the order the `<deploy>` elements occur in the XML. Each deployment ("campaign" or ...) may include multiple intervention components (e.g. ITN, vaccine). The [order in which these components are deployed is fixed](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/interventions/Interfaces.hpp), but note that selection happens before any effects are deployed.
 
 ## Vaccines ##
 
@@ -806,7 +806,7 @@ Example, clearing vector infections multiple times in line with above note about
 
 From Version 33 onwards, those vector control interventions that are allocated to individual humans are specified within the `<human>` element of the XML using `<component>` and `<deployment>` sub-elements as with chemotherapeutic interventions and vaccines.
 
-The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. There are two ways of specifying net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelInterventions#insecticide-treated-nets-itns) and [IRS](ModelInterventions#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects. Suggested values for the parameters of these models for the main African vectors can be found [here](https://github.com/SwissTPH/openmalaria/files/541418/ParameterValues-EntomologicalModel.pdf)
+The following interventions all work by multiplying [vector model](XmlEntoVector) parameters affecting individual humans. There are two ways of specifying net or indoor spraying interventions, namely via Generic vector intervention (GVI) or dedicated [ITN](ModelInterventions#insecticide-treated-nets-itns) and [IRS](ModelInterventions#indoor-residual-spraying-irs) models.  These interact with the vector transmission model in the same places as GVI but include more detailed models of decay of effects. Suggested values for the parameters of these models for the main African vectors can be found [here](https://github.com/OpenMalaria-org/openmalaria/files/541418/ParameterValues-EntomologicalModel.pdf)
 
 The outcome of these interventions will depend on the parameterisation of the mosquito life cycle. Inclusion of the life-cycle vector models is needed to capture cumulative effects over time on vector populations.  However, simulations that do include larval dynamics depend on very uncertain calibration and parameterisations. 
 

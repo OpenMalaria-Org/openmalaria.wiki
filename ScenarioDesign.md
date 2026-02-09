@@ -7,7 +7,7 @@ The main input to the simulator is a file generally called `scenario.xml` (thoug
 ## Editing Scenario XML ##
 [XML configuration files can be edited by a text editor — see here](ScenarioXML).  
 
-To understand the structure of **OpenMalaria** scenarios, copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
+To understand the structure of **OpenMalaria** scenarios, copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/OpenMalaria-org/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -56,7 +56,7 @@ It has the following attributes:
 
 | attribute         | data type | purpose                                         |
 |:------------------|:----------|:------------------------------------------------|
-| schemaVersion     | int       | Version of XSD schema to use; should correspond to one of the `scenario_VER.xsd` files in [test](https://github.com/SwissTPH/openmalaria/tree/master/test) |
+| schemaVersion     | int       | Version of XSD schema to use; should correspond to one of the `scenario_VER.xsd` files in [test](https://github.com/OpenMalaria-org/openmalaria/tree/master/test) |
 | analysisNo        | int       |                                                 |
 | name              | string    | user-friendly name for the scenario             |
 | wuID              | int       | BOINC workunit number (automatically set when needed) |
@@ -64,9 +64,9 @@ It has the following attributes:
 
 ## Test scenarios, and snippets ##
 
-Constructing scenario files from scratch can be challenging. You can view our base scenario [here](https://github.com/SwissTPH/openmalaria/commits/master/schema/scenario.xsd). A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios and should be used as templates for any specific application. 
+Constructing scenario files from scratch can be challenging. You can view our base scenario [here](https://github.com/OpenMalaria-org/openmalaria/commits/master/schema/scenario.xsd). A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios and should be used as templates for any specific application. 
 
-The [test scenarios](https://github.com/SwissTPH/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/SwissTPH/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. The [centre scenario](http://www.malariajournal.com/content/supplementary/1475-2875-11-20-s1.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point. The construction of a complete scenario file then entails checking that the correct XML code is included for each module of the program. 
+The [test scenarios](https://github.com/OpenMalaria-org/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/OpenMalaria-org/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. The [centre scenario](http://www.malariajournal.com/content/supplementary/1475-2875-11-20-s1.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point. The construction of a complete scenario file then entails checking that the correct XML code is included for each module of the program. 
 
 ## Simulation time and phases ##
 

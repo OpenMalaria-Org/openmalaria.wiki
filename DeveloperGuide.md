@@ -5,28 +5,28 @@
 
 Code is stored with the 'git' version control system and is hosted on GitHub (since Google Code was shut down). Repositories:
 
-*   [openmalaria](https://github.com/SwissTPH/openmalaria) (this one)
-*   [openmalaria.snippets](https://github.com/SwissTPH/openmalaria.snippets)
+*   [openmalaria](https://github.com/OpenMalaria-org/openmalaria) (this one)
+*   [openmalaria.snippets](https://github.com/OpenMalaria-org/openmalaria.snippets)
     Short bits of XML as templates and examples of how to configure scenarios
 *   [openmalaria.tools](https://github.com/vecnet/openmalaria.tools)
     Python tools for quickly plotting results, generating documentation from OpenMalaria's XSD,
     and updating OpenMalaria XMLs.
 *   [vecnet.openmalaria](https://github.com/vecnet/vecnet.openmalaria)
     Code for the VecNet OpenMalaria interface.
-*   [openmalaria.omtools](https://github.com/SwissTPH/openmalaria.omtools)
+*   [openmalaria.omtools](https://github.com/OpenMalaria-org/openmalaria.omtools)
     Guillaume's OpenMalaria frontend (unmaintained)
-*   [openmalaria.svn-archive](https://github.com/SwissTPH/openmalaria.svn-archive)
+*   [openmalaria.svn-archive](https://github.com/OpenMalaria-org/openmalaria.svn-archive)
     Pre-2013 history of OpenMalaria development
 
 To check out a complete copy of one of the repositories and to commit changes, you need to use git. The [Git Pro](http://git-scm.com/book) book should help get you started.
 
 ## OpenMalaria branches
 
-The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `main` branch. We don't commit directly to the `main` branch. New changes should be committed to a *feature* branch forked from `main`. We recommend that you fork the repo, create your own feature branch forked from the main branch, and create a pull request from your branch to the main branch of SwissTPH/openmalaria when ready. The pull request will then be reviewed and merged.
+The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `main` branch. We don't commit directly to the `main` branch. New changes should be committed to a *feature* branch forked from `main`. We recommend that you fork the repo, create your own feature branch forked from the main branch, and create a pull request from your branch to the main branch of OpenMalaria-org/openmalaria when ready. The pull request will then be reviewed and merged.
 
 You can find more information about organisation of the repository in 
-* the [readme file](https://github.com/SwissTPH/openmalaria/blob/master/README.md)
-* and here the actual [branches](https://github.com/SwissTPH/openmalaria/branches)
+* the [readme file](https://github.com/OpenMalaria-org/openmalaria/blob/master/README.md)
+* and here the actual [branches](https://github.com/OpenMalaria-org/openmalaria/branches)
 
 ## Versioning
 
@@ -39,7 +39,7 @@ openMalaria uses two kind of release types which use different names
 * __pre-releases__, which are used for development versions
   * `schema-MAJOR[|.MINOR]-BRANCH[-NUMBER]` e.g.: `schema-34-develop-2` for branch `develop` or `schema-34-feature-branch-1` for branch `feature-branch`
 
-[Releases](DeveloperGuide#releases) and [Pre-Releases](DeveloperGuide#pre-releases) are being compiled and tested automatically by the [Continuous Integration](DeveloperGuide#continuous-integration) system and uploaded to the [Github Releases page](https://github.com/SwissTPH/openmalaria/releases)
+[Releases](DeveloperGuide#releases) and [Pre-Releases](DeveloperGuide#pre-releases) are being compiled and tested automatically by the [Continuous Integration](DeveloperGuide#continuous-integration) system and uploaded to the [Github Releases page](https://github.com/OpenMalaria-org/openmalaria/releases)
 
 ## Releases
 
@@ -129,7 +129,7 @@ If a tag is pushed to our github repository, the following happens:
 
 - _ci_ checks out our repository and tries to build it
 - _ci_ runs unittests and scenario tests and gives feedback
-- _ci_ will upload the build (if successful) to github [releases](https://github.com/SwissTPH/openmalaria/releases) if a __tagged__ commit is successful.
+- _ci_ will upload the build (if successful) to github [releases](https://github.com/OpenMalaria-org/openmalaria/releases) if a __tagged__ commit is successful.
 
 ## Automated tests
 

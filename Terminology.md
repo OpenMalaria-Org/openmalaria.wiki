@@ -206,7 +206,7 @@ A scenario is a single simulation run by the model.  Encoded in [XML](ScenarioXM
 
 ##### Schema
 
-OpenMalaria simulations are described in an [XML](Terminology#xml) document. XML supports a schema format, **XSD**, describing what content is allowed in XML files. Schema files for released versions are named after the version, e.g. `scenario_35.xsd`. These "release versions" are generated from several smaller schema files, starting with [`schema/scenario.xsd`](https://github.com/SwissTPH/openmalaria/blob/master/schema/scenario.xsd).
+OpenMalaria simulations are described in an [XML](Terminology#xml) document. XML supports a schema format, **XSD**, describing what content is allowed in XML files. Schema files for released versions are named after the version, e.g. `scenario_35.xsd`. These "release versions" are generated from several smaller schema files, starting with [`schema/scenario.xsd`](https://github.com/OpenMalaria-org/openmalaria/blob/master/schema/scenario.xsd).
 
 The schema serves several purposes:
 

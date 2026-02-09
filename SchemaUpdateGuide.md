@@ -21,7 +21,7 @@ to
 <parameter name="'-ln(1-Sinf)'" number="1" value="0.050736"/>`
 ```
 
-As a starting point, you can use the [Example scenario](https://github.com/SwissTPH/openmalaria/blob/schema-48.0/util/example/example_scenario.xml)
+As a starting point, you can use the [Example scenario](https://github.com/OpenMalaria-org/openmalaria/blob/schema-48.0/util/example/example_scenario.xml)
 
 ## Version 47.0
 
@@ -82,7 +82,7 @@ Note that log-normals are now parametrised via `CV` (coefficient of variance, li
 
 ### From schema-version 32 on #
 
-Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
+Use this python script to translate old scenario XML's: [translateXML](https://github.com/OpenMalaria-org/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
 
 (By @tph-thuering), **Need to be updated**
 
@@ -98,7 +98,7 @@ The schema translator can be used within [openmalariaTools](openmalariaTools) or
 
 #### Stand-alone
 
-You need Java version 7 or later (open a command prompt: does `java -version` or `java.exe -version` work and tell you it is version 7 (or 1.7) or later?). Then either [checkout the OpenMalaria code](https://github.com/SwissTPH/openmalaria.git) and go to the util/SchemaTranslator directory or download the jar files from [this directory](https://github.com/SwissTPH/openmalaria/tree/master/util/SchemaTranslator/bin) (optionally also a schema (.xsd) file). Create a `scenarios` directory and put the XML files there. Then run something like `java -jar bin/schema-translator.jar --help`.
+You need Java version 7 or later (open a command prompt: does `java -version` or `java.exe -version` work and tell you it is version 7 (or 1.7) or later?). Then either [checkout the OpenMalaria code](https://github.com/OpenMalaria-org/openmalaria.git) and go to the util/SchemaTranslator directory or download the jar files from [this directory](https://github.com/OpenMalaria-org/openmalaria/tree/master/util/SchemaTranslator/bin) (optionally also a schema (.xsd) file). Create a `scenarios` directory and put the XML files there. Then run something like `java -jar bin/schema-translator.jar --help`.
 
 You will likely need to either use `--no-validation` or `--schema-folder PATH` (substituting PATH with the location of the directory where the XSD file is). You may be asked to specify other options when you try running the tool; if so just add them to the command line and try again (no need to remove existing translated scenarios first).
 

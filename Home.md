@@ -2,16 +2,16 @@
 
 7th August 2025: **OpenMalaria v48.0**  has been released!
  
-You can download it [here](https://github.com/SwissTPH/openmalaria/releases/tag/schema-48.0)
+You can download it [here](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-48.0)
  
-Information about the changes can be found in the [Changelog](https://github.com/SwissTPH/openmalaria/wiki/Changelog)
+Information about the changes can be found in the [Changelog](https://github.com/OpenMalaria-org/openmalaria/wiki/Changelog)
  
 Three updates to functionality include
 1. **Elimination** model updates
 2. **Heterogenous intervention** coverage
 3. Simplification for **XML specification**: you now don’t need to specify base model parameters, you can use a simplified XML structure with model name.
  
-Please check out the [Example XML](https://github.com/SwissTPH/openmalaria/blob/schema-48.0/util/example/example_scenario.xml) and details for updating existing XML to be compatible with v48 [here](https://github.com/SwissTPH/openmalaria/wiki/SchemaUpdateGuide) 
+Please check out the [Example XML](https://github.com/OpenMalaria-org/openmalaria/blob/schema-48.0/util/example/example_scenario.xml) and details for updating existing XML to be compatible with v48 [here](https://github.com/OpenMalaria-org/openmalaria/wiki/SchemaUpdateGuide) 
 
 # OpenMalaria #
 
@@ -51,9 +51,9 @@ Selected publications can be found [here](References).
 
 In case you wish to have access to the documentation on this wiki without an internet connection, you can clone this repository:
 
-`git clone https://github.com/SwissTPH/openmalaria.wiki.git`
+`git clone https://github.com/OpenMalaria-org/openmalaria.wiki.git`
 
-If you want to be able to change wiki pages with git you need to clone the wiki via `git clone git@github.com:SwissTPH/openmalaria.wiki.git` and provide an SSH-key in your user options.
+If you want to be able to change wiki pages with git you need to clone the wiki via `git clone git@github.com:OpenMalaria-org/openmalaria.wiki.git` and provide an SSH-key in your user options.
 
 # Applications of **OpenMalaria** #
 

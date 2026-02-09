@@ -12,7 +12,7 @@ The first of these is used by [ctest](http://cmake.org/) to run the built-in tes
 
 # run.py #
 
-Code: [test/run.py](https://github.com/SwissTPH/openmalaria/blob/master/test/run.py)
+Code: [test/run.py](https://github.com/OpenMalaria-org/openmalaria/blob/master/test/run.py)
 
 This script can run one or more scenarios in a temporary directory with various options and test the output is as expected. It is designed for running the built-in test scenarios and aiding further analysis when these do not work as expected, and thus is sometimes more convenient than [running scenarios directly](UtilsRunning).
 
@@ -60,11 +60,11 @@ Various options can also be given to run.py:
 
 As an example, `test/run.py Cohort -c` runs the Cohort scenario, but doesn't delete expected temporary files from the output directory so you can inspect what's there (or run OpenMalaria directly from there). Note that any unexpected files and output files which are different from expectation are not deleted in any case.
 
-After running scenarios, the generated output ([output.txt](OutputFiles#surveys) and [ctsout.txt](OutputFiles#continuous_monitoring)) is compared against that in [`OMROOT/test/expected`](https://github.com/SwissTPH/openmalaria/tree/master/test/expected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
+After running scenarios, the generated output ([output.txt](OutputFiles#surveys) and [ctsout.txt](OutputFiles#continuous_monitoring)) is compared against that in [`OMROOT/test/expected`](https://github.com/OpenMalaria-org/openmalaria/tree/master/test/expected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
 
 ## compareOutput.py ##
 
-Code: [util/compareOutput.py](https://github.com/SwissTPH/openmalaria/blob/master/util/compareOutput.py)
+Code: [util/compareOutput.py](https://github.com/OpenMalaria-org/openmalaria/blob/master/util/compareOutput.py)
 
 This script is designed to test whether two output.txt files are identical, similar or completely different. It is used in testing, usually through `run.py`.
 
@@ -93,13 +93,13 @@ As summary, this script reports the "total relative diff". This is the some of a
 
 ## compareCtsout.py ##
 
-Code: [util/compareCtsout.py](https://github.com/SwissTPH/openmalaria/blob/master/util/compareCtsout.py)
+Code: [util/compareCtsout.py](https://github.com/OpenMalaria-org/openmalaria/blob/master/util/compareCtsout.py)
 
 This functions similarly to compareOutput.py but reads the ctsout.txt files. It needs [matplotlib](http://matplotlib.sourceforge.net/) installed to work.
 
 # plotResult.py #
 
-Code: [plotResult.py](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py)
+Code: [plotResult.py](https://github.com/OpenMalaria-org/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py)
 
 This is a command-line script designed to produce rapid visualisations of output.txt files. A couple of examples:
 
@@ -168,4 +168,4 @@ util/plotResult.py outputA.txt outputB.txt -e 'm in [11,12,13]' -g x-axis -f lin
 util/plotResult.py outputA.txt outputB.txt -e 'm in [11,12,13]' -s x-axis -f line -a
 ```
 
-This script can be run directly from the source code directory, or you can download [plotResult.py](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py) and [readOutput.py](https://raw.githubusercontent.com/SwissTPH/openmalaria/master/util/readOutput.py) then run with Python.
+This script can be run directly from the source code directory, or you can download [plotResult.py](https://github.com/OpenMalaria-org/openmalaria.tools/blob/master/openmalaria/tools/plotResult.py) and [readOutput.py](https://raw.githubusercontent.com/OpenMalaria-org/openmalaria/master/util/readOutput.py) then run with Python.

@@ -8,7 +8,7 @@ The code has been updated to track introduced and indigenous infections separate
 
 The VectorModel has also been updated to track the population of mosquitoes infected from an imported infection and mosquitoes infected from an introduced or indigenous infection separately.
 
-The new equations are detailed in the attached document:[OpenMalariaElimination.pdf](https://github.com/SwissTPH/openmalaria/files/15126901/OpenMalariaElimination.pdf)
+The new equations are detailed in the attached document:[OpenMalariaElimination.pdf](https://github.com/OpenMalaria-org/openmalaria/files/15126901/OpenMalariaElimination.pdf)
 
 Currently, the following monitoring measures can be used to track **Imported**, **Introduced** and **Indigenous** infections or cases:
 - nInfect
@@ -73,8 +73,8 @@ Note that imported and introduced cases only exist when imported infections are 
 
 Example:
 
-![Prevalence](https://github.com/SwissTPH/openmalaria/assets/2157755/89649f30-cbf5-4a98-83da-1765136e8d0a)
-![Clinical Incidence](https://github.com/SwissTPH/openmalaria/assets/2157755/d9d4065f-eda4-4faa-bace-a1a23c887c6e)
+![Prevalence](https://github.com/OpenMalaria-org/openmalaria/assets/2157755/89649f30-cbf5-4a98-83da-1765136e8d0a)
+![Clinical Incidence](https://github.com/OpenMalaria-org/openmalaria/assets/2157755/d9d4065f-eda4-4faa-bace-a1a23c887c6e)
 The simulation in this example lasts 20 years, with a constant importation rate of 1 infection per person per year and a GVI intervention is deployed after 5 years.
 
 ## Interventions

@@ -6,7 +6,7 @@ This can be modeled, assuming that the effect lasts only for the duration of the
 Then Pdff = Sum(PAi*PBi*PCi*PDi*PEi*PFi) is the Probability of finding a host and surviving the feeding cycle and producing fertile eggs. (Analogous to Pdf= Sum(PAi*PBi*PCi*PDi*PEi)).
 
 This has effect only with the simple dynamic model option active (described in [ https://github.com/SwissTPH/OpenMalaria/wiki/ModelMosqPopDynamics ] and in [
-https://github.com/SwissTPH/openmalaria/wiki/docs/MosquitoLifeCycleSimplePer.pdf
+https://github.com/OpenMalaria-org/openmalaria/wiki/docs/MosquitoLifeCycleSimplePer.pdf
 ]), where equation 2b y(t) = bPdfx(t-tau); would be modified into y(t) = bPdffx(t-tau).
 
 From Schema 38 onward, it is possible to simulate fecundity-reducing effects of insect growth regulators (e.g. pyriproxyfen) applied on bed nets (module: ITN) and as used in IRS (module: Generalized Vector Intervention (GVI)) and module: IRS. 

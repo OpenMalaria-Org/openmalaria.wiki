@@ -36,7 +36,7 @@ Here is an example triggered intervention:
   </interventions>
 ```
 This rules out a mass-screen-and-treat campaign twice a year (steps 19 and 37) every year for 19 years, *conditional* on there being at least 20 first-line treatments given during the last completed survey.
-[See full example](https://github.com/SwissTPH/openmalaria/blob/develop/test/scenarioTriggeredMSAT.xml).
+[See full example](https://github.com/OpenMalaria-org/openmalaria/blob/develop/test/scenarioTriggeredMSAT.xml).
 
 The line
 ```xml
