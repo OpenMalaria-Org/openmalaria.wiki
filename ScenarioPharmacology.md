@@ -10,12 +10,12 @@ There are three different ways of modelling antimalarial drug action in OpenMala
 
 This is compatible with all within-host models and can be used simultaneously with PK/PD modelled treatment.
 
-Where treatment is possible (e.g. [health system decision tree](https://swisstph.github.io/openmalaria/schema-latest.html#elt-treeUCOfficial) or [human intervention components](https://swisstph.github.io/openmalaria/schema-latest.html#elt-component-2)), use the `treatSimple` element:
+Where treatment is possible (e.g. [health system decision tree](https://OpenMalaria-org.github.io/openmalaria/schema-latest.html#elt-treeUCOfficial) or [human intervention components](https://OpenMalaria-org.github.io/openmalaria/schema-latest.html#elt-component-2)), use the `treatSimple` element:
 
 ```xml
 <treatSimple durationLiver="0" durationBlood="1t" />
 ```
-More documentation can be found [in the schema docs](https://swisstph.github.io/openmalaria/schema-latest.html#elt-treatSimple).
+More documentation can be found [in the schema docs](https://OpenMalaria-org.github.io/openmalaria/schema-latest.html#elt-treatSimple).
 
 ## Explicit pharmacokinetic and pharmacodynamic (PK/PD) models   
 
@@ -46,7 +46,7 @@ Within the health system / intervention component a `treatPKPD` option must be s
       <treeUCOfficial>
         <!-- treatment description -->
         <!-- If needed, a decision tree can be used here: -->
-        <!-- https://swisstph.github.io/openmalaria/schema-latest.html#elt-treeUCOfficial -->
+        <!-- https://OpenMalaria-org.github.io/openmalaria/schema-latest.html#elt-treeUCOfficial -->
         <treatPKPD schedule="CQ_3_dose" dosage="CQ"/>
       </treeUCOfficial>
       <!-- optionally, also for unofficial treatment:

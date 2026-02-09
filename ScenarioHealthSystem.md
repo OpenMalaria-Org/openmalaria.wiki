@@ -554,7 +554,7 @@ Incidence of NMF (all health systems) and the probability that the NMF requires 
 
 Treatment and outcomes of NMFs are described as part of the health-system model. The uncomplicated decision tree is followed as for uncomplicated malaria, the only difference being that malaria diagnostics are likely to give a negative result unless the patient also carries malaria parasites.
 
-When using the EventScheduler, two additional decisions are made for NMFs: whether antibiotics are administered and whether the fever is fatal. (Antibiotics are never administered for malaria fevers.) These decisions are described by the parameters below. [Link to schema doc.](https://swisstph.github.io/openmalaria/schema-latest.html#elt-NonMalariaFevers)
+When using the EventScheduler, two additional decisions are made for NMFs: whether antibiotics are administered and whether the fever is fatal. (Antibiotics are never administered for malaria fevers.) These decisions are described by the parameters below. [Link to schema doc.](https://OpenMalaria-org.github.io/openmalaria/schema-latest.html#elt-NonMalariaFevers)
 
 ```xml
 <healthSystem>

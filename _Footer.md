@@ -1,1 +1,1 @@
-| [Download openmalaria](https://github.com/OpenMalaria-org/openmalaria/releases/latest) | [Installation instructions](UserGuide) | [XML Schema Documentation](https://swisstph.github.io/openmalaria/schema-latest.html) |
+| [Download openmalaria](https://github.com/OpenMalaria-org/openmalaria/releases/latest) | [Installation instructions](UserGuide) | [XML Schema Documentation](https://OpenMalaria-org.github.io/openmalaria/schema-latest.html) |

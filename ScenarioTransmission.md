@@ -196,7 +196,7 @@ Complete specification of the `anopheles` sub-element also requires parameterisa
 
 ## Convert daily or monthly EIR values to Fourier coefficients
 
-Enter your daily or monthly values in the calculator here: https://swisstph.github.io/openmalaria/fourier
+Enter your daily or monthly values in the calculator here: https://OpenMalaria-org.github.io/openmalaria/fourier
 You will receive an xml snippet which you can copy-paste in your scenario file as follows:
 ```xml
 <seasonality annualEIR="XXX" input="EIR">
