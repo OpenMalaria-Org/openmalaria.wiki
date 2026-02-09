@@ -78,7 +78,7 @@ This will also determine which [clinical / health system model](ModelClinical) m
   * 5-day timestep model with simple cure/fail response to treatment and immediately determined clinical outcome
   * 1-day timestep model: treatments use full PKPD modelling with a daily effect on parasite densities; clinical outcome determined by both the parasite density and clinical decisions.
 
-Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so after selecting the within-host model(s) to use, an appropriate pre-parameterised  `<model>...</model>` element should be obtained from (https://github.com/OpenMalaria-org/openmalaria.svn-archive/tree/master/download/experiments), or from the standard set of 14 parameterisations for the 5-day timestep in the [snippet library](snippets). **Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour**.
+Each model variant has a unique model structure and it is challenging to parameterise this with appropriate values, so after selecting the within-host model(s) to use, an appropriate pre-parameterised  `<model>...</model>` element should be obtained from (https://github.com/SwissTPH/openmalaria.svn-archive/tree/master/download/experiments), or from the standard set of 14 parameterisations for the 5-day timestep in the [snippet library](snippets). **Arbitrary parameterisations are likely to reproduce extremely unrealistic behaviour**.
 
 For completeness the possible model options (which include bug fixes as well as model variant switches), are listed in the following table:
 

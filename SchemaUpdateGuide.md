@@ -82,7 +82,7 @@ Note that log-normals are now parametrised via `CV` (coefficient of variance, li
 
 ### From schema-version 32 on #
 
-Use this python script to translate old scenario XML's: [translateXML](https://github.com/OpenMalaria-org/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
+Use this python script to translate old scenario XML's: [translateXML](https://github.com/SwissTPH/openmalaria.tools/blob/master/openmalaria/tools/translateXML.py)
 
 (By @tph-thuering), **Need to be updated**
 

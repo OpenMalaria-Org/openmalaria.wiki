@@ -7,7 +7,7 @@ The main input to the simulator is a file generally called `scenario.xml` (thoug
 ## Editing Scenario XML ##
 [XML configuration files can be edited by a text editor — see here](ScenarioXML).  
 
-To understand the structure of **OpenMalaria** scenarios, copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/OpenMalaria-org/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
+To understand the structure of **OpenMalaria** scenarios, copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>

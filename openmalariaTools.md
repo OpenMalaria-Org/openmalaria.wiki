@@ -1,4 +1,4 @@
-> __Note: This software is unmaintained and not related to the [openmalaria.tools](https://github.com/OpenMalaria-org/openmalaria.tools) repository__
+> __Note: This software is unmaintained and not related to the [openmalaria.tools](https://github.com/SwissTPH/openmalaria.tools) repository__
 
 A GUI frontend for managing, creating and running local experiments.
 

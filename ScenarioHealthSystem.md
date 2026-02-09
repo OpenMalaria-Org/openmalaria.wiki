@@ -132,7 +132,7 @@ An initial bout of uncomplicated clinical malaria may either be treated at home 
 
 ### Parameterisation of the five-day timestep decision tree
 
-Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/OpenMalaria-org/openmalaria.snippets/blob/master/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
+Where case management is not the primary interest of the simulation, a [simple parameterisation](https://github.com/SwissTPH/openmalaria.snippets/blob/master/healthSystem/healthSystem%20standardSimplified.xml) can be used, in which only the effective coverage of treatment:
 1. for uncomplicated disease by setting `pSeekOfficialCareUncomplicated1`, and `pSeekOfficialCareUncomplicated2` to the coverage for uncomplicated disease (see below);
 1. for severe disease by setting `pSeekOfficialCareSevere`, 
 need to be specified. The other parameters of the case management model can be assigned default values.
@@ -528,7 +528,7 @@ By default, no Non-Malaria Fevers (NMFs) are modelled. If the option `NON_MALARI
 
 In the case of 1-day time-steps using the `EventScheduler` health system model, antibiotic usage and non-malaria fever deaths are also modelled. Two categories of NMF are considered: bacterial/viral infections which are self-limiting, never fatal and therefore require no treatment, and bacterial infections which may lead to death and thus should be treated. The extra outcomes reported are the numbers of NMF deaths and of antibiotic treatments taken.
 
-Incidence of NMF (all health systems) and the probability that the NMF requires treatment (EventScheduler only) are described like below. [Link to schema doc.](schema-36#elt-NonMalariaFevers-2) [Link to example incidence data.](https://github.com/OpenMalaria-org/openmalaria.snippets/blob/master/nmf_incidence.xml)
+Incidence of NMF (all health systems) and the probability that the NMF requires treatment (EventScheduler only) are described like below. [Link to schema doc.](schema-36#elt-NonMalariaFevers-2) [Link to example incidence data.](https://github.com/SwissTPH/openmalaria.snippets/blob/master/nmf_incidence.xml)
 ```xml
 <model>
   <ModelOptions>
