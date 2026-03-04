@@ -14,6 +14,7 @@ added into schema version 25. The following set of functions are available:
 | weibull     | `exp( -(t/L)^k * log(2) )` | half decay | equivalent to exponential when `k = 1` |
 | hill        | `1 / (1 + (t/L)^k)` | half decay |  |
 | smooth-compact | `exp(k - k / (1 - (t/L)^2))` | full decay | for `t < L`, otherwise 0 |
+| emax | `Emax * C(t)^slope / (C(t)^slope + IC50^slope)` | n/a | `C(t)=initialConcentration * f(t)`, where `f(t)` is one nested decay function |
 
 where `L` is a description of the rate of decay, either the time until half decay or the time until full decay (see above) in years, and `k` is a shape
 parameter (no dimension).
@@ -21,6 +22,15 @@ parameter (no dimension).
 The smooth-compact, step, and linear decay functions reach zero at time L, whereas the
 Weibull, Hill and exponential functions never reach zero and have half their
 original efficacies at time L.
+
+For `emax`, additional parameters are:
+- `Emax`: maximum efficacy (must be in `[0,1]`)
+- `initialConcentration`: initial concentration `C(0)` (must be `>= 0`)
+- `IC50`: concentration for half-maximal effect (must be `> 0`)
+- `slope`: Hill slope / steepness (must be `> 0`)
+- exactly one nested `<decay .../>` function that defines `f(t)`.
+
+`initialConcentration` and `IC50` use user-defined concentration units, but they must be consistent with each other.
 
 ![img/graphs/decay-functions.png](img/graphs/decay-functions.png)
 
@@ -85,4 +95,11 @@ Example 4. Biphasic with heterogeneity.
     <decay function="exponential" L="5y" initialEfficacy="1.0" CV="2"/>
     <decay function="exponential" L="10y" initialEfficacy="0.0" CV="2"/>
 </decay>
+```
+
+Example 5. Emax with exponential decay
+```xml
+<eltName function="emax" Emax="0.8" initialConcentration="2.0" IC50="1.0" slope="1.2">
+    <decay function="exponential" L="10y"/>
+</eltName>
 ```
