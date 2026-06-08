@@ -11,7 +11,7 @@
 
 ### Model structure and specification
 - [Human demography](ModelDemography)
-- [Levels of transmission](ScenarioTransmission)
+- [Transmission and EIR](ScenarioTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
 - [<i> P vivax </i> dynamics](ModelVivax)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
