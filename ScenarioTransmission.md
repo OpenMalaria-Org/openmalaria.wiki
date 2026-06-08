@@ -1,4 +1,4 @@
-# Levels of Transmission #
+# Transmission #
 
 **OpenMalaria** simulations of malaria transmission require specification of:
 
