@@ -228,12 +228,45 @@ Varying EIR and seasonality profile (first Fourier coefficient only). The follow
 
 ![img/eir_seasonality/heatmap_EIR_small_a.png](img/eir_seasonality/heatmap_EIR_a.png)
 
-#### Using different seasonality profiles for different mosquito species
+## Exact Emergence Rate Calculation (From Version 49 onwards)
 
-Varying seasonality profile (first Fourier coefficient only).
+Use the following model option to enable the new exact emergence rate calculation:
+```
+        <ModelOptions>
+            <option name="USE_EXACT_NV0_SOLVER" value="true"/>
+        </ModelOptions>
+```
 
-![img/eir_seasonality/heatmap_a_a_2.0.png](img/eir_seasonality/heatmap_a_a_2.0.png)
+The option defaults to false. Simply remove this option or set it to false to fallback to the old method.
 
-![img/eir_seasonality/heatmap_a_a_20.0.png](img/eir_seasonality/heatmap_a_a_20.0.png)
+### Old method
 
-![img/eir_seasonality/heatmap_a_a_60.0.png](img/eir_seasonality/heatmap_a_a_60.0.png)
+The old method to calculate the emergence rate (Nv0) consists in scaling and shifting the initial Sv vector (the population of infectious mosquitoes initialized from the seasonal profile) and comparing the resulting SimulatedEIR to the InputEIR after 5 years of additional simulation time. This process can be repeated up to 30 times (up to 150 years of additional simulation) to reach an acceptable error threshold, which is currently defined as being within 10% of the InputEIR. This is done for each species, sequentially.
+
+This is a long process and 10% is a relatively large error threshold. This is because Sv -> SimulatedEIR depends on many factors including changes in immunity and human infectivity, which take time to stabilize and create a feedback loop with the SimulatedEIR.
+
+For extreme seasonal profiles and/or low EIR values, this method sometimes fails to reach the minimum error threshold even after 30 iterations.
+
+### New method 
+
+The emergence rate is calculated according to the system of equations described in https://doi.org/10.1007/s11538-011-9710-0, by Nakul Chitnis. We use a root-finding algorithm to compute the unique solution in one time-step.
+
+Because the unique solution is calculated from the equations and not inferred, the result is that the difference between the SimulatedEIR and the InputEIR is much smaller on average. This is especially noticeable for low annual EIR values. 
+
+The root-finding algorithm is also extremely fast and we no longer need to rely on the the long iterative process described above.
+
+We currently use a root-finding algorithm because it is fast and well-understood. We note that a linear solver has been tested and produces the same results on all tested scenarios so far,and is faster. However, the derivations to arrive at the linear formulation are more complex and need a formal proof. Both the root-finding algorithm and the linear solver rely on the GSL library, which is already a dependency of OpenMalaria.
+
+## New Model Option
+
+USE_EXACT_NV0_SOLVER is used for choosing the Nv0 emergence-rate initialization method. The option defaults to false. The default remains the EmergenceRateAdaptiveFitter for now.
+
+The new solver can sometimes produce negative emergence rate values when the EIR seasonal profile has a sharp peak (fast increase, fast decrease). While the old method would sometimes still run and produce questionable results, the new method will fail explicitly and immediately. This will result in more failures than before but it also ensures that only scenarios where the SimulatedEIR matches the InputEIR very well will work, and it is up to the user to smooth the EIR seasonal profile. 
+
+If the emergence rate vector contains negative values, the user will receive the following error:
+`Error: The exact emergence solver produced negative emergence rates. With the current mosquito mortality/survival parameters, the requested EIR likely falls faster than the infectious mosquito population can decline biologically; matching it exactly would require negative emergence. Recommended action: smooth the EIR seasonality. Alternatively, remove <option name="USE_EXACT_NV0_SOLVER" value="true"/> to use the legacy adaptive fitter. This may allow the simulation to run, but the simulated EIR may deviate more from the input EIR.
+
+## Heatmap
+
+<img width="2400" height="1500" alt="584810124-02ad66a8-4524-4d27-911b-cfc6732adc1d" src="https://github.com/user-attachments/assets/cdfa04f5-981e-4fb2-817c-35dc7ae81fbd" />
+
