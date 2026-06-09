@@ -2,6 +2,15 @@
 
 In most instances of recent versions, schemas are backwards-compatible, i.e. you only have to update the version numbers at the top. Schema translation tools have not been updated.
 
+## Version 49.0
+
+* `minInfectedThreshold` defaults to 0. You can remove it from the xml or keep it as it is.
+
+* Remove `propInfected` and `propInfectious` parameters, as they are now hard-coded in the C++ code.
+```XML
+<anopheles mosquito="flavirostris" propInfected="0.078" propInfectious="0.000021">
+```
+
 ## Version 48.0
 
 * Insert the following element:
