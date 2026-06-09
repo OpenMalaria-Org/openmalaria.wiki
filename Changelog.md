@@ -2,6 +2,36 @@
 
 Below is a list of the most significant changes in each release, together with the date and revision number of initial release. Releases are available [here](https://github.com/OpenMalaria-org/openmalaria/releases).
 
+Schema 49.0 release
+===
+
+### Vector Model: A new method for calculating the emergence rate
+
+The following model option can be enabled to use the new emergence rate calculation method. 
+
+```XML
+<ModelOptions>
+    <option name="USE_EXACT_NV0_SOLVER" value="true"/>
+</ModelOptions>
+```
+
+Note that this option is set to "false" by default, and OpenMalaria will fallback to the same iterative method that has been used in previous versions to estimate the emergence rate.
+
+Using this new method, OpenMalaria will calculate the emergence rate by solving the equations described [here](https://link.springer.com/article/10.1007/s11538-011-9710-0) using a fast root-finding algorithm. This method is faster, but also helps getting a more accurate SimulatedEIR (closer to the InputEIR), especially for low annual EIR inputs (<5). 
+
+However, it is possible that this method produces negative emergence rate values, which will result in the following explicit error:
+
+```
+Error: The exact emergence solver produced negative emergence rates. With the current mosquito mortality/survival parameters, the requested EIR likely falls faster than the infectious mosquito population can decline biologically; matching it exactly would require negative emergence. Recommended action: smooth the EIR seasonality. Alternatively, remove <option name="USE_EXACT_NV0_SOLVER" value="true"/> to use the legacy adaptive fitter. This may allow the simulation to run, but the simulated EIR may deviate more from the input EIR.
+```
+
+Read more here: https://github.com/OpenMalaria-Org/openmalaria/wiki/ScenarioTransmission#exact-emergence-rate-calculation-from-version-49-onwards
+
+
+* Support for Linux HPC systems using ARM64 CPUs
+* Release of a hybrid AMD64/ARM64 docker image
+* An upgrade to C++20
+
 Schema 48.0 release
 ===
 
