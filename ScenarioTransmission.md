@@ -268,5 +268,4 @@ If the emergence rate vector contains negative values, the user will receive the
 
 ## Heatmap
 
-<img width="2400" height="1500" alt="584810124-02ad66a8-4524-4d27-911b-cfc6732adc1d" src="https://github.com/user-attachments/assets/cdfa04f5-981e-4fb2-817c-35dc7ae81fbd" />
-
+![heatmap](https://github.com/user-attachments/assets/062786cc-7bcf-44b1-9929-397977221c97)
