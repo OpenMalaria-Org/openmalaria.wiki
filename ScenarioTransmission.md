@@ -230,14 +230,23 @@ Varying EIR and seasonality profile (first Fourier coefficient only). The follow
 
 ## Exact Emergence Rate Calculation (From Version 49 onwards)
 
-Use the following model option to enable the new exact emergence rate calculation:
-```
-        <ModelOptions>
-            <option name="USE_EXACT_NV0_SOLVER" value="true"/>
-        </ModelOptions>
+The following model option can be enabled to use the new emergence rate calculation method. 
+
+```XML
+<ModelOptions>
+    <option name="USE_EXACT_NV0_SOLVER" value="true"/>
+</ModelOptions>
 ```
 
-The option defaults to false. Simply remove this option or set it to false to fallback to the old method.
+Note that this option is set to "false" by default, and OpenMalaria will fallback to the same iterative method that has been used in previous versions to estimate the emergence rate.
+
+Using this new method, OpenMalaria will calculate the emergence rate by solving the equations described [here](https://link.springer.com/article/10.1007/s11538-011-9710-0) using a fast root-finding algorithm. This method is faster, but also helps getting a more accurate SimulatedEIR (closer to the InputEIR), especially for low annual EIR inputs (<5). 
+
+However, it is possible that this method produces negative emergence rate values, which will result in the following explicit error:
+
+```
+Error: The exact emergence solver produced negative emergence rates. With the current mosquito mortality/survival parameters, the requested EIR likely falls faster than the infectious mosquito population can decline biologically; matching it exactly would require negative emergence. Recommended action: smooth the EIR seasonality. Alternatively, remove <option name="USE_EXACT_NV0_SOLVER" value="true"/> to use the legacy adaptive fitter. This may allow the simulation to run, but the simulated EIR may deviate more from the input EIR.
+```
 
 ### Old method
 
@@ -256,16 +265,5 @@ Because the unique solution is calculated from the equations and not inferred, t
 The root-finding algorithm is also extremely fast and we no longer need to rely on the the long iterative process described above.
 
 We currently use a root-finding algorithm because it is fast and well-understood. We note that a linear solver has been tested and produces the same results on all tested scenarios so far,and is faster. However, the derivations to arrive at the linear formulation are more complex and need a formal proof. Both the root-finding algorithm and the linear solver rely on the GSL library, which is already a dependency of OpenMalaria.
-
-## New Model Option
-
-USE_EXACT_NV0_SOLVER is used for choosing the Nv0 emergence-rate initialization method. The option defaults to false. The default remains the EmergenceRateAdaptiveFitter for now.
-
-The new solver can sometimes produce negative emergence rate values when the EIR seasonal profile has a sharp peak (fast increase, fast decrease). While the old method would sometimes still run and produce questionable results, the new method will fail explicitly and immediately. This will result in more failures than before but it also ensures that only scenarios where the SimulatedEIR matches the InputEIR very well will work, and it is up to the user to smooth the EIR seasonal profile. 
-
-If the emergence rate vector contains negative values, the user will receive the following error:
-`Error: The exact emergence solver produced negative emergence rates. With the current mosquito mortality/survival parameters, the requested EIR likely falls faster than the infectious mosquito population can decline biologically; matching it exactly would require negative emergence. Recommended action: smooth the EIR seasonality. Alternatively, remove <option name="USE_EXACT_NV0_SOLVER" value="true"/> to use the legacy adaptive fitter. This may allow the simulation to run, but the simulated EIR may deviate more from the input EIR.
-
-## Heatmap
 
 ![heatmap](https://github.com/user-attachments/assets/062786cc-7bcf-44b1-9929-397977221c97)
