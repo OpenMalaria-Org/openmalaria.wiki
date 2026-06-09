@@ -25,12 +25,38 @@ However, it is possible that this method produces negative emergence rate values
 Error: The exact emergence solver produced negative emergence rates. With the current mosquito mortality/survival parameters, the requested EIR likely falls faster than the infectious mosquito population can decline biologically; matching it exactly would require negative emergence. Recommended action: smooth the EIR seasonality. Alternatively, remove <option name="USE_EXACT_NV0_SOLVER" value="true"/> to use the legacy adaptive fitter. This may allow the simulation to run, but the simulated EIR may deviate more from the input EIR.
 ```
 
-Read more here: https://github.com/OpenMalaria-Org/openmalaria/wiki/ScenarioTransmission#exact-emergence-rate-calculation-from-version-49-onwards
+See: https://github.com/OpenMalaria-Org/openmalaria/wiki/ScenarioTransmission#exact-emergence-rate-calculation-from-version-49-onwards
 
+### Explicit error for misplaced/misnamed/unlocatable XSD file
 
-* Support for Linux HPC systems using ARM64 CPUs
-* Release of a hybrid AMD64/ARM64 docker image
-* An upgrade to C++20
+Users now receives the following error  message instead of 100+ lines list of errors.
+```
+Parsing scenario file failed.
+        Likely the XSD schema file is not present at an expected location/with expected filename.
+OpenMalaria: No such file or directory
+```
+
+### Support for ARM64 architecture
+
+We have added support for the ARM64 architecture. We have added a new workflow to build a multi-arch Docker image compatible with AMD64 and ARM64 architectures: [https://hub.docker.com/r/swisstph/openmalaria/tags](https://hub.docker.com/r/swisstph/openmalaria/tags).
+
+### Elimination update
+
+`minInfectedThreshold` is the number of mosquitoes below which transmission is interrupted. This used to be an arbitrary threshold, which can cause unexpected elimination in some scenarios. This threshold is now set to 0 by default and it has been removed from the example_scenario.xml, but can still be changed.
+
+Instead, elimination studies should focus on the number of indigenous cases in the population: https://github.com/SwissTPH/openmalaria/wiki/Elimination
+
+### Removed propInfected and propInfectious parameters
+
+```XML
+<anopheles mosquito="flavirostris" propInfected="0.078" propInfectious="0.000021">
+```
+are initial guess values to estimate the number of mosquitoes in the initial population. The population is later adjusted to match the InputEIR provided by the user. Since these parameters are never used, this PR removes them from the schema. They are hard-coded in the C++ code instead.
+
+### Other updates
+
+* The demography `growthRate` parameter has been removed, since it was not usable anyway
+* Code upgrade to C++20
 
 Schema 48.0 release
 ===
