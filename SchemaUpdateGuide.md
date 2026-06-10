@@ -11,6 +11,8 @@ In most instances of recent versions, schemas are backwards-compatible, i.e. you
 <anopheles mosquito="flavirostris" propInfected="0.078" propInfectious="0.000021">
 ```
 
+* Remove the `growthRate` attribute from the `<demography>` element if it is present. Only constant population size was tolerated by OpenMalaria previously (zero growth rate), but now this constraint is enforced in the schema.
+
 ## Version 48.0
 
 * Insert the following element:
