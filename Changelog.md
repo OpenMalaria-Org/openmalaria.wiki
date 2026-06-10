@@ -29,7 +29,8 @@ See: https://github.com/OpenMalaria-Org/openmalaria/wiki/ScenarioTransmission#ex
 
 ### Explicit error for misplaced/misnamed/unlocatable XSD file
 
-Users now receives the following error  message instead of 100+ lines list of errors.
+OpenMalaria now distinguishes a missing/misplaced/misnamed XSD file from a non-conforming scenario. The former now gives the concise message below instead of 100+ lines of errors. A non-conforming scenario still produces the detailed validation output.
+
 ```
 Parsing scenario file failed.
         Likely the XSD schema file is not present at an expected location/with expected filename.
