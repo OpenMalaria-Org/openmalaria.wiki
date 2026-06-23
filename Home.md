@@ -1,6 +1,6 @@
 # NEWS OpenMalaria v49.0 has been released!
 
-7th August 2025: **OpenMalaria v49.0**  has been released!
+June 23rd: **OpenMalaria v49.0**  has been released!
  
 You can download it [here](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-49.0)
  
