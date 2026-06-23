@@ -1,17 +1,18 @@
-# NEWS OpenMalaria v48.0 has been released!
+# NEWS OpenMalaria v49.0 has been released!
 
-7th August 2025: **OpenMalaria v48.0**  has been released!
+7th August 2025: **OpenMalaria v49.0**  has been released!
  
-You can download it [here](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-48.0)
+You can download it [here](https://github.com/OpenMalaria-org/openmalaria/releases/tag/schema-49.0)
  
 Information about the changes can be found in the [Changelog](https://github.com/OpenMalaria-org/openmalaria/wiki/Changelog)
  
-Three updates to functionality include
-1. **Elimination** model updates
-2. **Heterogenous intervention** coverage
-3. Simplification for **XML specification**: you now don’t need to specify base model parameters, you can use a simplified XML structure with model name.
+Some major updates are
+1. A new root-finding algorithm for calculating emergence rate
+2. Support for Linux HPC systems using ARM64 CPUs
+3. Release of a hybrid AMD64/ARM64 docker image
+4. An upgrade to C++20
  
-Please check out the [Example XML](https://github.com/OpenMalaria-org/openmalaria/blob/schema-48.0/util/example/example_scenario.xml) and details for updating existing XML to be compatible with v48 [here](https://github.com/OpenMalaria-org/openmalaria/wiki/SchemaUpdateGuide) 
+Please check out the [Example XML](https://github.com/OpenMalaria-org/openmalaria/blob/schema-49.0/util/example/example_scenario.xml) and details for updating existing XML to be compatible with v49 [here](https://github.com/OpenMalaria-org/openmalaria/wiki/SchemaUpdateGuide) 
 
 # OpenMalaria #
 
