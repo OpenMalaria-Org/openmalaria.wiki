@@ -4,9 +4,9 @@
 - [Building From Source](BuildingOpenMalaria)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
-- [Changelog](Changelog)
 - [XML: Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml)
 - [XSD: Schema Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html)
+- [Changelog](Changelog)
 
 ### Demography
 - [Demography](ModelDemography)
