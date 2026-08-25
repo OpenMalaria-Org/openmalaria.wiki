@@ -22,9 +22,7 @@ You can try to run the example_scenario.xml right away:
 ./openMalaria -s example_scenario.xml --progress
 ```
 
-If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch) or [baxter.smith@thekids.org.au](baxter.smith@thekids.org.au).
-
-If it does, congratulations! You have successfully installed OpenMalaria. 
+If it does, congratulations! You have successfully installed OpenMalaria. If not, please [Contact us](#Contact).
 
 Once the simulation is complete, you will see a new file named `output.txt`. This file represents model output, which can now be imported into Excel or another data viewer of your choice for analysis.
 
@@ -43,3 +41,8 @@ For Windows, there is an example script called `run-example-scenario.bat` (make 
 # Going forward
 
 From now on, learn how to design your own simulations by reading the [Scenario Design](ScenarioDesign) page.
+
+# Contact
+
+[aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch)
+[baxter.smith@thekids.org.au](baxter.smith@thekids.org.au)
