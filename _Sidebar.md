@@ -20,7 +20,7 @@
 ### Interventions
 - [Interventions](ModelInterventions)
 - [Decay of intervention effects](ModelDecayFunctions)
-- [Pseudo-interventions and related functionality](ModelIntervMisc)
+- [Pseudo-interventions](ModelIntervMisc)
 - [Deprecated intervention specifications](InterventionsDeprecated)
 
 ### Health System
