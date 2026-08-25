@@ -6,7 +6,7 @@
 - [Scenario Design Guide](ScenarioDesign)
 - [Monitoring Surveys](Monitoring)
 - [Monitoring Output Format](MonitoringOutput)
-- [Monitoring Outputs](MonitoringOptions)
+- [Monitoring Options](MonitoringOptions)
 - [Changelog](Changelog)
 - [XML: Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml)
 - [XSD: Schema Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html)
