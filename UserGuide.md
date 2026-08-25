@@ -30,11 +30,11 @@ Each simulation produces an `output.txt` file containing the simulation results 
 
 The output format is described in [Monitoring Output](MonitoringOutput). For more information on how to configure the monitoring system, visit [Monitoring Surveys](Monitoring). You can find the complete list of monitoring options in [Monitoring Options](MonitoringOptions). These pages are also available in the sidebar.
 
-## OpenMalaria Versions and Schema
+### OpenMalaria Versions and Schema
 
 OpenMalaria's scenarios are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version. The schema document relevant to the current scenario (e.g. scenario_49.xsd) must be present in the working directory when running a scenario.
 
-## Running scenarios via script files
+### Running scenarios via script files
 
 **OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt. This makes it easier to run multiple simulations, with multiple scenarios.xml files.
 
