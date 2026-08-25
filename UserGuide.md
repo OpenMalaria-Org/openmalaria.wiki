@@ -1,6 +1,6 @@
-## Download OpenMalaria [here](https://github.com/OpenMalaria-org/openmalaria/releases)
+# Download OpenMalaria [here](https://github.com/OpenMalaria-org/openmalaria/releases)
 
-## Installing the required dependencies
+# Installing the required dependencies
 ```
 # Ubuntu:
 apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
@@ -11,7 +11,7 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 # Windows (Cygwin): included as .dlls in release folder
 ```
 
-## Running the example scenario
+# Running the example scenario
 
 Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file written in XML format.
 
@@ -30,16 +30,16 @@ Once the simulation is complete, you will see a new file named `output.txt`. Thi
 
 **For more information on output files, see [Monitoring](Monitoring).**
 
-#### OpenMalaria Versions and Schema
+## OpenMalaria Versions and Schema
 
 OpenMalaria's scenarios are described in an XML document, which must conform to the executable's XSD (Xml Schema Document) version. The schema document relevant to the current scenario (e.g. scenario_49.xsd) must be present in the working directory when running a scenario.
 
-#### Running scenarios via script files ###
+## Running scenarios via script files
 
 **OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt. This makes it easier to run multiple simulations, with multiple scenarios.xml files.
 
 For Windows, there is an example script called `run-example-scenario.bat` (make sure you enable explorer options to show file extension, and that it does actually end with `.bat`). For Unix / Linux / Cygwin, there is an example script called `run-example-scenario.sh`.
 
-## Going forward
+# Going forward
 
 From now on, learn how to design your own simulations by reading the [Scenario Design](ScenarioDesign) page.
