@@ -18,27 +18,40 @@ As a guideline, the following rules apply for releases:
 - Increase (or add) __PATCH__ number for bugfix releases.
 - The __MAJOR__ number should always be the same number as the schema version _(`model/util/DocumentLoader.h` should have the MAJOR number)_.
 
+
+
+## Increase the version number
+
 When moving to a new version, the following files must be updated to reflect the version which is being released:
 - `version.txt`
 - The static variable `SCHEMA_VERSION` in `model/util/DocumentLoader.h`
 - The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt`
-- All the `schema/*.xsd files`
-- All the `test/*.xml` files
 - The `util/example_scenario.xml` file
 - Copy build/schema/scenario_current.xsd to schema/scenario_XX.xsd.
-
-## How to update to a new version
-
-If you have implemented a new feature or a bugfix, update the version like this:
-
+- `schema/*.xsd files` (update the version number in the command):
 ```
-echo "schema-45.0" > version.txt 
+find schema -maxdepth 1 -type f -name '*.xsd' ! -name 'scenario_*.xsd' -exec perl -pi -e 's#http://openmalaria\.org/schema/scenario_49#http://openmalaria.org/schema/scenario_50#g' {} +
+```
+- All the `test/*.xml` files (update the version number in the command):
+```
+perl -pi -e '
+    s#http://openmalaria\.org/schema/scenario_49#http://openmalaria.org/schema/scenario_50#g;
+    s#schemaVersion="49"#schemaVersion="50"#g;
+' test/scenario*.xml
+```
+
+## Trigger a release build
+
+Update the following file, commit and create a new tag:
+```
+echo "schema-50.0" > version.txt 
 git add version.txt 
 git commit -m "Bump version to $(cat version.txt)"
 git tag -s -a $(cat version.txt)
 git push origin $(cat version.txt)
 ```
-Pushing the tag will trigger a release build, which will automatically upload artifacts available for download [here](https://github.com/OpenMalaria-Org/openmalaria/tags).
+
+Pushing the tag to this repository will trigger a release build, which will automatically upload artifacts available for download [here](https://github.com/OpenMalaria-Org/openmalaria/tags).
 
 Note that only tag names starting with `schema-` will trigger a release build, and it does not have to be on the main branch.
 See: `.github/workflows/build-and-deploy.yml`
