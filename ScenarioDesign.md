@@ -5,7 +5,6 @@ Each **OpenMalaria** simulation corresponds to a single scenario defined by one 
 The main input to the simulator is a file generally called `scenario.xml` (though it may be named something different if the `--scenario FILE` command-line option is passed to **OpenMalaria**). 
 
 ## Editing Scenario XML ##
-[XML configuration files can be edited by a text editor — see here](ScenarioXML).  
 
 To understand the structure of **OpenMalaria** scenarios, copy one of the `scenario.xml` documents from the snippet library linked above (e.g. [v32](https://github.com/SwissTPH/openmalaria.snippets/blob/master/v32/scenario.xml)). It should have this layout:
 
