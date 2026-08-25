@@ -1,7 +1,7 @@
 ### [Home](Home) 
 - [User Guide](UserGuide)
 - [Scenario Design Guide](ScenarioDesign)
-- [Compilation Guide](Compilation-Guide)
+- [Building Guide](Compilation-Guide)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
 - [Changelog](Changelog)
