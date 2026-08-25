@@ -1,6 +1,6 @@
-## OpenMalaria branches
+## Contributing
 
-The main OpenMalaria repository (i.e. for the OpenMalaria model code) has several different branches. To get the latest stable code, use the `main` branch. We don't commit directly to the `main` branch. New changes should be committed to a *feature* branch based on `main`. We recommend that you fork the repo, create your own feature branch forked from the main branch, and create a pull request from your branch to the main branch of OpenMalaria-org/openmalaria when ready. The pull request will then be reviewed and merged.
+Committing to the `main` branch is strictly forbidden. New changes should be committed to a *feature* branch based on `main`. We recommend that you fork the repo, create your own feature branch and create a pull request to the `main` branch when ready. The pull request will then be reviewed and merged.
 
 You can find more information about the organization of the repository in the [readme file](https://github.com/OpenMalaria-org/openmalaria/blob/master/README.md).
 
