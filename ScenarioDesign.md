@@ -32,7 +32,7 @@ The XML file has several sections corresponding to specific model blocks. The pr
 |`<interventions .../>`| The assumptions about [Interventions](ModelInterventions)| (e.g. administering vaccines, deploying bed nets or changing the health system)|
 |`<healthSystem .../>`| The assumptions about [case management](ScenarioHealthSystem)| i.e.treatment seeking, coverage etc.|
 |`<entomology .../>`| The assumptions about [exposure to infective mosquitoes](ScenarioTransmission) and [Transmission from humans to mosquito](ModelTransmission)| Setting specific details including seasonality and vector characteristics|
-|`<parasiteGenetics .../>`||Option from v33+ only |
+|`<parasiteGenetics .../>`|[Drug resistance genotypes](DrugResistanceGenotypes)|Option from v33+ only |
 |`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option from v33+ only |
 |`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ScenarioPharmacology)| Option from v33+ only |
 |`<model.../>`| Models of [malaria dynamics in the absence of interventions](ModelWithinHost) and some parameters of computation. | Parameterised with data from field studies| 
