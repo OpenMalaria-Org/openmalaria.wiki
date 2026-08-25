@@ -1,6 +1,8 @@
-# Download OpenMalaria [here](https://github.com/OpenMalaria-org/openmalaria/releases)
+# Installing OpenMalaria
 
-# Installing the required dependencies
+**Download [here](https://github.com/OpenMalaria-org/openmalaria/releases)**
+
+Install the required dependencies:
 ```
 # Ubuntu:
 apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
