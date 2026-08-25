@@ -1,4 +1,4 @@
-# Human to mosquito transmission#
+# Human to mosquito transmission
 
 **OpenMalaria** simulates inter-human transmission of malaria, taking modeled values of human infectiousness to mosquitoes as input and translating this into subsequent human exposure to infectious mosquitoes (as inoculations per person per year, denoted EIR: Entomological Infection Rate).  Humans vary in the extent to which they are bitten by mosquitoes and the consequent relative availability to mosquitoes must be taken into account both in determining how average exposure translates into infections in any specific human, and also the rate at which any specific human infection transmits to mosquitoes.  
 
