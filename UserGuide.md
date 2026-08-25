@@ -64,7 +64,7 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 
 Scripts can be edited with a simple text/code editor. Make sure the text file is executable by using the command `chmod +x script-file.sh`.
 
-## Interpreting of the test scenario
+## Interpreting the output
 
 The `ctsout.txt` contains a table with outputs for "continuous time" the measures specified in the the scenario test.xml. There is one line for each (5-day) time step.
 
