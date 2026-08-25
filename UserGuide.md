@@ -13,9 +13,11 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 
 ## Running the example scenario
 
-Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML).
+Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file written in XML format.
 
-An example scenario is provided in the release folder. You can try to run the example_scenario.xml right away:
+An example scenario is provided in the release folder. This scenario uses sensible default parameters and also include an example intervention. This is a good starting point for more complex simulation scenarios.
+
+You can try to run the example_scenario.xml right away:
 ```
 ./openMalaria -s example_scenario.xml --progress
 ```
