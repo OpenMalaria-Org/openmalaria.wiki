@@ -18,7 +18,7 @@ As a guideline, the following rules apply for releases:
 - Increase (or add) __PATCH__ number for bugfix releases.
 - The __MAJOR__ number should always be the same number as the schema version _(`model/util/DocumentLoader.h` should have the MAJOR number)_.
 
-## Increase the version number
+## Increasing the version number
 
 When moving to a new version, the following files must be updated to reflect the version which is being released. Remember to update the version number in the following commands:
 - echo "schema-50.0" > version.txt 
@@ -38,7 +38,7 @@ perl -pi -e '
 ' test/scenario*.xml
 ```
 
-## Trigger a release build
+## Triggering a release build
 
 After updating the files below, commit and create a new tag:
 ```
