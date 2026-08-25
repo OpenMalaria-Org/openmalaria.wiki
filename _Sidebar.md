@@ -3,7 +3,7 @@
 - [Scenario Design Guide](ScenarioDesign)
 - [Monitoring Surveys](Monitoring)
 - [Monitoring Cohorts](MonitoringCohorts)
-- [Monitoring Output Format](MonitoringOutput)
+- [Monitoring Output](MonitoringOutput)
 - [Monitoring Options](MonitoringOptions)
 - [XML: Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml)
 - [XSD: Schema Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html)
