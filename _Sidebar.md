@@ -23,7 +23,8 @@
 - [Decay of intervention effects](ModelDecayFunctions)
 - [Pseudo-interventions](ModelIntervMisc)
 - [Deprecated intervention specifications](InterventionsDeprecated)
-
+- [Intervention Conditions](InterventionConditions)
+- [Fecundity Reduction](Fecundity)
 ### Health System
 - [Health System](ScenarioHealthSystem)
 
