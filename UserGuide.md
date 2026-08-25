@@ -28,7 +28,7 @@ If it works, congratulations! You have successfully installed OpenMalaria. If it
 
 Each simulation produces an `output.txt` file containing the simulation results in a simple CSV format, which can be easily imported into Excel, R data tables, or Python data frames.
 
-The output format is described [here](MonitoringOutput). For more information on how to configure the monitoring system, visit the [Monitoring Surveys](Monitoring) page. You can find the complete list of monitoring options by visiting the [Monitoring Options](MonitoringOptions) page.
+The output format is described in [Monitoring Output](MonitoringOutput). For more information on how to configure the monitoring system, visit [Monitoring Surveys](Monitoring). You can find the complete list of monitoring options in [Monitoring Options](MonitoringOptions). These pages are also available in the sidebar.
 
 ## OpenMalaria Versions and Schema
 
