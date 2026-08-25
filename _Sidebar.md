@@ -5,6 +5,7 @@
 - [Schema Update Guide](SchemaUpdateGuide)
 - [Scenario Design Guide](ScenarioDesign)
 - [Monitoring Surveys](Monitoring)
+- [Monitoring Cohorts](MonitoringCohorts)
 - [Monitoring Output Format](MonitoringOutput)
 - [Monitoring Options](MonitoringOptions)
 - [Changelog](Changelog)
