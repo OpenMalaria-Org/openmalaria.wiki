@@ -64,20 +64,6 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 
 Scripts can be edited with a simple text/code editor. Make sure the text file is executable by using the command `chmod +x script-file.sh`.
 
-## Interpreting the output
-
-The `ctsout.txt` contains a table with outputs for "continuous time" the measures specified in the the scenario test.xml. There is one line for each (5-day) time step.
-
-The `output.txt` contains a table with four columns and no headers.
-
-The first column in `output.txt` corresponds to **surveys**. In `test.xml`, there are 81 surveys, for twenty years, four (quarterly) surveys per year. These are numbered 1 to 81.
-
-The second column in `output.txt` corresponds to age-groups. In `test.xml`, two age groups are specified (<5 year olds and 5 to 90 year olds), which are labeled "1" and "2" respectively. There is also a label "0" which is for monitoring measures that do not have an age group (in this case, for a transmission parameter).
-
-The third column has numeric labels for the monitoring measures specified in test.xml. In this example, measures 0, 3, 14, 15 and 36 were monitored. Finally, the fourth column contains the values. For quick interpretation of the output, making a pivot table (e.g. in Excel) can be helpful.
-
-To understand and control the output of the simulation, refer to the [MonitoringOptions](MonitoringOptions) and [OutputFiles](MonitoringOutput) page. 
-
 ## Going forward
 
 From now on, learn how to design your own simulations by reading the [Scenario Design](ScenarioDesign) page.
