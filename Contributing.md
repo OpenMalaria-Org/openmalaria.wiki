@@ -18,21 +18,19 @@ As a guideline, the following rules apply for releases:
 - Increase (or add) __PATCH__ number for bugfix releases.
 - The __MAJOR__ number should always be the same number as the schema version _(`model/util/DocumentLoader.h` should have the MAJOR number)_.
 
-
-
 ## Increase the version number
 
-When moving to a new version, the following files must be updated to reflect the version which is being released:
-- `version.txt`
+When moving to a new version, the following files must be updated to reflect the version which is being released. Remember to update the version number in the following commands:
+- echo "schema-50.0" > version.txt 
 - The static variable `SCHEMA_VERSION` in `model/util/DocumentLoader.h`
-- The line `--namespace-map http://openmalaria.org/schema/scenario_45=scnXml` in `schema/CMakeLists.txt`
+- The line `--namespace-map http://openmalaria.org/schema/scenario_50=scnXml` in `schema/CMakeLists.txt`
 - The `util/example_scenario.xml` file
-- Copy build/schema/scenario_current.xsd to schema/scenario_XX.xsd.
-- `schema/*.xsd files` (update the version number in the command):
+- `cp build/schema/scenario_current.xsd schema/scenario_50.xsd`
+- `schema/*.xsd files`
 ```
 find schema -maxdepth 1 -type f -name '*.xsd' ! -name 'scenario_*.xsd' -exec perl -pi -e 's#http://openmalaria\.org/schema/scenario_49#http://openmalaria.org/schema/scenario_50#g' {} +
 ```
-- All the `test/*.xml` files (update the version number in the command):
+- All the `test/scenario*.xml` files:
 ```
 perl -pi -e '
     s#http://openmalaria\.org/schema/scenario_49#http://openmalaria.org/schema/scenario_50#g;
@@ -42,10 +40,13 @@ perl -pi -e '
 
 ## Trigger a release build
 
-Update the following file, commit and create a new tag:
+After updating the files below, commit and create a new tag:
 ```
-echo "schema-50.0" > version.txt 
 git add version.txt 
+git add model/util/DocumentLoader.h
+git add util/example/example_scenario.xml
+git add -u test/
+git add -u schema/
 git commit -m "Bump version to $(cat version.txt)"
 git tag -s -a $(cat version.txt)
 git push origin $(cat version.txt)
