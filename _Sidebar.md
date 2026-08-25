@@ -12,6 +12,7 @@
 - [Demography](ModelDemography)
 
 ### Monitoring
+- [Time-Steps and Dates](ModelTimeUpdates)
 - [Monitoring Surveys](Monitoring)
 - [Monitoring Cohorts](MonitoringCohorts)
 - [Monitoring Output](MonitoringOutput)
@@ -42,10 +43,9 @@
 - [Human to mosquito transmisison](ModelTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
 - [<i> P vivax </i> dynamics](ModelVivax)
+- [Clinical (illness) models](ModelClinical)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
 - [Mosquito population dynamics](ModelMosqPopDynamics)
-- [Clinical (illness) models](ModelClinical)
-- [Time in the models](ModelTimeUpdates)
 - [Elimination](Elimination)
 
 ### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
