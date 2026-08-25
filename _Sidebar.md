@@ -12,10 +12,10 @@
 - [Demography](ModelDemography)
 
 ### Monitoring
-- [Surveys](Monitoring)
-- [Cohorts](MonitoringCohorts)
-- [Output](MonitoringOutput)
-- [Options](MonitoringOptions)
+- [Monitoring Surveys](Monitoring)
+- [Monitoring Cohorts](MonitoringCohorts)
+- [Monitoring Output](MonitoringOutput)
+- [Monitoring Options](MonitoringOptions)
 
 ### Interventions
 - [Interventions](ModelInterventions)
