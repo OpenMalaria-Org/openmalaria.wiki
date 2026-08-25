@@ -2,7 +2,7 @@
 - [User Guide](UserGuide)
 - [Scenario Design Guide](ScenarioDesign)
 - [Building From Source](BuildingOpenMalaria)
-- [Developer Guide](DeveloperGuide)
+- [Contributing](Contributing)
 - [Schema Update Guide](SchemaUpdateGuide)
 - [XML: Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml)
 - [XSD: Schema Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html)
