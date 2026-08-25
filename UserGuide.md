@@ -17,18 +17,18 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 
 Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file written in XML format.
 
-An example scenario is provided in the release folder. This scenario uses sensible default parameters and also include an example intervention. This is a good starting point for more complex simulation scenarios.
+An example scenario is provided in the release folder. This scenario uses sensible default parameters and also includes an example intervention. The file itself contains a lot of useful information to help you set up the simulation and provides a good starting point for building more complex simulation scenarios.
 
-You can try to run the example_scenario.xml right away:
+You can run the example_scenario.xml right away:
 ```
 ./openMalaria -s example_scenario.xml --progress
 ```
 
-If it does, congratulations! You have successfully installed OpenMalaria. If not, please [Contact us](#Contact).
+If it works, congratulations! You have successfully installed OpenMalaria. If it doesn't work and you need help to figure it out, please [Contact us](#Contact).
 
-Once the simulation is complete, you will see a new file named `output.txt`. This file represents model output, which can now be imported into Excel or another data viewer of your choice for analysis.
+Each simulation produces an `output.txt` file containing the simulation results in a simple CSV format, which can be easily imported into Excel, R data tables, or Python data frames.
 
-**For more information on output files, see [Monitoring](Monitoring).**
+The output format is described [here](MonitoringOutput). For more information on how to configure the monitoring system, visit the [Monitoring Surveys](Monitoring) page. You can find the complete list of monitoring options by visiting the [Monitoring Options](MonitoringOptions) page.
 
 ## OpenMalaria Versions and Schema
 
