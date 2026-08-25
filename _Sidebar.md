@@ -28,7 +28,6 @@
 
 ### Entomology
 - [Specifying Transmission](ScenarioTransmission)
-- [Human to mosquito transmisison](ModelTransmission)
 
 ### Parasite-Genetics
 - [Drug resistance genotypes](DrugResistanceGenotypes)
@@ -40,6 +39,7 @@
 - [Pharmacology and PKPD](ScenarioPharmacology)
 
 ### Model
+- [Human to mosquito transmisison](ModelTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
 - [<i> P vivax </i> dynamics](ModelVivax)
 - [Vector bionomics and transmission to humans](XmlEntoVector)
