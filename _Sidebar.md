@@ -1,7 +1,7 @@
 ### [Home](Home) 
 - [User Guide](UserGuide)
 - [Scenario Design Guide](ScenarioDesign)
-- [Building Guide](BuildingGuide)
+- [Building From Source](BuildingOpenMalaria)
 - [Developer Guide](DeveloperGuide)
 - [Schema Update Guide](SchemaUpdateGuide)
 - [Changelog](Changelog)
