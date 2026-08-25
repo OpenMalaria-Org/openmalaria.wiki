@@ -1,9 +1,9 @@
 ## [Download](https://github.com/OpenMalaria-org/openmalaria/releases)
 
-## Install the required dependencies:
+## Installing the required dependencies:
 ```
-# Ubuntu (**requires admin privileges**):
-sudo apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
+# Ubuntu:
+apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
 
 # Mac OS:
 brew install git coreutils cmake gcc gsl xerces-c xsd
@@ -11,50 +11,7 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 # Windows (Cygwin): included as .dlls in release folder
 ```
 
-## Check your installation
-
-The release folder that you have obtained by following the previous instruction (where the **openMalaria** executable file is located) should contain the following files, plus additional library files depending on your distribution:
-```
-$> ls openMalaria-49.0/
-autoRegressionParameters.csv  openMalaria               run-example-scenario.sh
-densities.csv                 README.md                 scenario_49.xsd
-example_scenario.xml          run-example-scenario.bat
-```
-
-Go inside this folder and ask openMalaria to print the version.
-```
-cd openMalaria-49.0/
-./openMalaria --version
-```
-
-You should see the following output:
-```
-OpenMalaria simulator of malaria epidemiology and control.
-
-For more information, see https://github.com/OpenMalaria-Org/openmalaria/wiki
-
-	schema version: 	49
-	program version:	schema-49.0
-
-	Copyright © 2005-2026 Swiss Tropical and Public Health Institute
-	Copyright © 2005-2015 Liverpool School Of Tropical Medicine
-	Copyright © 2020-2026 University of Basel
-	Copyright © 2025-2026 The Kids Research Institute Australia
-
-OpenMalaria comes with ABSOLUTELY NO WARRANTY. This is free software, and you
-
-are welcome to redistribute it under certain conditions. See the file COPYING
-or http://www.gnu.org/licenses/gpl-2.0.html for details of warranty or terms of
-redistribution.
-
-Printed help; exiting...
-```
-
-If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch) or [baxter.smith@thekids.org.au](baxter.smith@thekids.org.au).
-
-If it does, congratulations! You have successfully installed OpenMalaria. 
-
-## Run your first scenario
+## Running the example scenario
 
 Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file [written in XML](ScenarioXML).
 
@@ -62,6 +19,10 @@ An example scenario is provided in the release folder. You can try to run the ex
 ```
 ./openMalaria -s example_scenario.xml --progress
 ```
+
+If it doesn't, contact [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch) or [baxter.smith@thekids.org.au](baxter.smith@thekids.org.au).
+
+If it does, congratulations! You have successfully installed OpenMalaria. 
 
 Once the simulation is complete, you will see a new file named `output.txt`. This file represents model output, which can now be imported into Excel or another data viewer of your choice for analysis.
 
@@ -73,7 +34,7 @@ OpenMalaria's scenarios are described in an XML document, which must conform to 
 
 Usually new schema versions introduce new features, and in some cases no changes (other than increasing the version number) are needed when updating scenarios to a later schema version, while in other cases further changes are necessary. In any case, scenarios can be updated with the SchemaTranslator tool.
 
-### Running scenarios via script files ###
+#### Running scenarios via script files ###
 
 **OpenMalaria** can be launched using a simple script file which is a list of commands used by the shell/command prompt.  This makes it easier to run multiple simulations, with multiple scenarios.xml files.
 
@@ -103,7 +64,7 @@ The first line in the .sh file (`#!/bin/sh`) is required to say its a shell scri
 
 Scripts can be edited with a simple text/code editor. Make sure the text file is executable by using the command `chmod +x script-file.sh`.
 
-## Interpretation of the test scenario
+## Interpreting of the test scenario
 
 The `ctsout.txt` contains a table with outputs for "continuous time" the measures specified in the the scenario test.xml. There is one line for each (5-day) time step.
 
