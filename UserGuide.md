@@ -1,6 +1,6 @@
 ## [Download](https://github.com/OpenMalaria-org/openmalaria/releases)
 
-## Installing the required dependencies:
+## Installing the required dependencies
 ```
 # Ubuntu:
 apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
