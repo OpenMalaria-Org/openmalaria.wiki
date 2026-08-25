@@ -1,4 +1,4 @@
-## [Download](https://github.com/OpenMalaria-org/openmalaria/releases)
+## Download OpenMalaria [here] https://github.com/OpenMalaria-org/openmalaria/releases)
 
 ## Installing the required dependencies
 ```
