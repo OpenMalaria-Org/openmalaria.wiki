@@ -1,6 +1,6 @@
 # Installing OpenMalaria
 
-## Download [here](https://github.com/OpenMalaria-org/openmalaria/releases)
+### Download [here](https://github.com/OpenMalaria-org/openmalaria/releases)
 
 Install the required dependencies:
 ```
