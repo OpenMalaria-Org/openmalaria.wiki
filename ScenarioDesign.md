@@ -36,7 +36,7 @@ The XML file has several sections corresponding to specific model blocks. The pr
 |`<diagnostics .../>`|[Diagnostic tests in use](ScenarioHealthSystem#diagnostics)|Option from v33+ only |
 |`<pharmacology .../>`| [Pharmacokinetics and Pharmacodynamics](ScenarioPharmacology)| Option from v33+ only |
 |`<model.../>`| Models of [malaria dynamics in the absence of interventions](ModelWithinHost) and some parameters of computation. | Parameterised with data from field studies| 
-In addition, the [automatically generated schema documentation](schema-Index) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
+In addition, the [automatically generated XSD Documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html) for each version of **OpenMalaria** provides a full description of the syntax for the scenario files.  The key to the syntax of this document is: 
 
 Key:
 ```
