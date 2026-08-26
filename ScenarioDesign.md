@@ -67,19 +67,19 @@ Older options used for BOINC (ignore in new scenarios):
 
 ## Test scenarios, and snippets ##
 
-Constructing scenario files from scratch can be challenging. You can view our base scenario [here](https://github.com/OpenMalaria-org/openmalaria/commits/master/schema/scenario.xsd). A [library of XML snippets](snippets) contains templates and parameters useful in creating scenarios and should be used as templates for any specific application. 
+Constructing scenario files from scratch can be challenging. We recommend that you use our [XML Example Scenario](https://github.com/OpenMalaria-Org/openmalaria/blob/main/util/example/example_scenario.xml) as a starting point. This scenario uses sensible values and contains many comments to help you configure the important parameters.
 
-The [test scenarios](https://github.com/OpenMalaria-org/openmalaria/tree/master/test) which can be used both as template scenarios and to check that OpenMalaria is working as usual.  If you have downloaded the binary from the [binary archive](https://github.com/OpenMalaria-org/openmalaria/releases/tag/binary-archive) then you have also downloaded a folder of these tests. **Note that the test scenarios include many non-default options which will mostly need to be removed if the XML is used a template for simulating malaria in the real world**. The [centre scenario](http://www.malariajournal.com/content/supplementary/1475-2875-11-20-s1.xml) from [Briët et al., 2012](http://www.malariajournal.com/content/11/1/20) is a good starting point. The construction of a complete scenario file then entails checking that the correct XML code is included for each module of the program. 
+The [test scenarios](https://github.com/OpenMalaria-org/openmalaria/tree/main/test) can be used to get specific snippets (e.g. interventions, health-system, parasite genetics, pharmacology, model variants, ...). intervention snippetswhich can be used both as template scenarios and to check that OpenMalaria is working as usual. 
 
 ## Simulation time and phases ##
 
-OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. It is less good at simulating low levels of transmission and when historical transmission does not follow some consistent seasonal pattern.
+OpenMalaria can simulate a steady-state of malaria transmission (with or without health system coverage), followed by one or more interventions and monitoring over a follow-up period. Recent versions of OpenMalaria have made it considerably easier to simulate EIRs under 1, but note that population size need to be 10,000 or above for consistent results.
 
-Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys. [More details on time...](ModelTimeUpdates)
+Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys.
 
-The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year.
+The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year. [More on time...](ModelTimeUpdates)
 
-[More on time...](ModelTimeUpdates)
+Use the sidebar to explore Monitoring options.
 
 ## Model diagrams ##
 
