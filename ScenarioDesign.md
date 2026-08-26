@@ -55,10 +55,15 @@ It has the following attributes:
 | attribute         | data type | purpose                                         |
 |:------------------|:----------|:------------------------------------------------|
 | schemaVersion     | int       | Version of XSD schema to use; should correspond to one of the `scenario_VER.xsd` files in [test](https://github.com/OpenMalaria-org/openmalaria/tree/master/test) |
-| analysisNo        | int       |                                                 |
 | name              | string    | user-friendly name for the scenario             |
+
+Older options used for BOINC (ignore in new scenarios):
+
+| attribute         | data type | purpose                                         |
+|:------------------|:----------|:------------------------------------------------|
 | wuID              | int       | BOINC workunit number (automatically set when needed) |
 | assimMode         | 0 or 1    | removes 3 columns from output.txt for BOINC usage (use 0 for local scenarios) |
+| analysisNo        | int       |                                                 |
 
 ## Test scenarios, and snippets ##
 
