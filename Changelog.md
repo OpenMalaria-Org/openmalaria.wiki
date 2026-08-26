@@ -328,7 +328,7 @@ This makes the health system memory behaves as expected. With this option, speci
 
 ### Other
 
-- Adds <severe> and <cohort component="id"> nodes to the DecisionTree (see: [Wiki: DecisionTree](https://github.com/OpenMalaria-org/openmalaria/wiki/ModelInterventions#the-decisiontree)).
+- Adds `<severe>` and `<cohort component="id">` nodes to the DecisionTree (see: [Wiki: DecisionTree](https://github.com/OpenMalaria-org/openmalaria/wiki/ModelInterventions#the-decisiontree)).
 - example_scenario.xml has been updated
 - Adds additional error checks in multiple places
 
