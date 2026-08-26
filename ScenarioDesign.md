@@ -77,7 +77,7 @@ OpenMalaria can simulate a steady-state of malaria transmission (with or without
 
 Simulations have essentially two phases: a **warm-up phase** which is used to initialise human-immunity models (by simulating a whole lifespan of transmission) as well as transmission models, and an **intervention phase** during which interventions may be deployed and the results monitored. OpenMalaria automatically handles the warm-up phase, while events in the intervention phase are determined by configuration of interventions and monitoring surveys.
 
-The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year. [More on time...](ModelTimeUpdates)
+The OpenMalaria simulator uses discrete time step updates of one and/or five days, resulting in 365 or 73 steps per year.
 
 Use the sidebar to explore Monitoring options.
 
