@@ -64,7 +64,7 @@ You can re-run cmake if necessary or proceed to compiling.
 
 ## Use a different Boost version (REQUIRED FOR OpenMalaria < 42)
 
-Note that newer versions of OpenMalaria don't rely on Boost anymore.
+**Note that newer versions of OpenMalaria don't rely on Boost anymore.**
 
 If your system ships Boost version > 1.61, there is a bug in OpenMalaria version < 42 that will cause an inifinite loop. You need to download Boost 1.61 and pass the right parameters to OpenMalaria.
 
