@@ -47,4 +47,5 @@ From now on, learn how to design your own simulations by reading the [Scenario D
 # Contact
 
 [aurelien.cavelan@unibas.ch](aurelien.cavelan@unibas.ch)
+
 [baxter.smith@thekids.org.au](baxter.smith@thekids.org.au)
