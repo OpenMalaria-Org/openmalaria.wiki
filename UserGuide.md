@@ -10,7 +10,7 @@ apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
 # Mac OS:
 brew install git coreutils cmake gcc gsl xerces-c xsd
 
-# Windows (Cygwin): included as .dlls in release folder
+# Windows (Cygwin): included as .dlls in release folder (nothing to do, skip to next step)
 ```
 
 # Running the example scenario
