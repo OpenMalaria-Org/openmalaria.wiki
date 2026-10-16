@@ -30,13 +30,13 @@ The core program is written in C++ with a [GNU GPL 2 licence](http://www.gnu.org
 
 Development of **OpenMalaria**  is lead by two modelling teams: 
 1. The [Global Disease Modelling Team](https://www.thekids.org.au/our-research/early-environment/infection-and-vaccines/global-disease-modelling/) at [The Kids Research Institute Australia](https://www.thekids.org.au) / University of Western Australia 
-2. The [Disease Modelling Unit](https://www.swisstph.ch/en/about/eph/disease-modelling/) of Swiss Tropical and Public Health Institute (Swiss TPH) 
+2. The [Disease Modelling Group](https://www.swisstph.ch/en/about/eph/disease-modelling/) at the Swiss Tropical and Public Health Institute (Swiss TPH) 
 
 along with the [SciCORE Center for Scientific Computing, University of Basel](https://scicore.unibas.ch). 
 
 The development team in the past also includes collaborators from the [Liverpool School of Tropical Medicine](http://www.lstmed.ac.uk). 
 
-Financial support is from the [Bill & Melinda Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
+Financial support is from the [Gates Foundation](http://www.gatesfoundation.org/Pages/home.aspx).
 
 # Getting Started #
 
