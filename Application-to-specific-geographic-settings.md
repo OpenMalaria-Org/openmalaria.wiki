@@ -1,6 +1,6 @@
-# How to apply OpenMalaria to field sites #
+# How to apply OpenMalaria to specific geographic settings #
 
-OpenMalaria can be used for simulating _P. falciparum_ epidemiology in specific sites, using measured characteristics of the vectors in the site and information on the local prevalence of incidence to parameterise the models.  This may be used both for:
+OpenMalaria can be used for simulating _P. falciparum_ epidemiology in specific settings, using measured characteristics of the vectors in the site and information on the local prevalence of incidence to parameterise the models.  This may be used both for:
 (i) validating the models by comparing their outputs to additional data from the site.
 (ii) projecting the likely effects of interventions in that specific location.
 
@@ -12,12 +12,12 @@ A description of how to get started working with **OpenMalaria** can be found [h
 
 ## 2.	Decide on what you will be simulating ##
 
-Before doing anything else, collaborate with the research team and/or control program managers in the study area (if possible) to ensure field data is available for what you want to simulate. For example, if the field study is a cohort where people are tested for malaria using rapid diagnostic tests (RDTs), you will be simulating patent infections. If the field study is an entomological study where mosquitoes are trapped, dissected and analyzed for sporozoites, you will be simulating number of infectious mosquitoes.
+Before doing anything else, collaborate with the research team and/or control program managers in the study area (if possible) to ensure site or clinical trial data is available for what you want to simulate. For example, if the study is a cohort where people are tested for malaria using rapid diagnostic tests (RDTs), you will be simulating patent infections. If the study is an entomological study where mosquitoes are trapped, dissected and analyzed for sporozoites, you will be simulating number of infectious mosquitoes.
 
 The full list of outputs OpenMalaria is able to simulate can be found
 [here](MonitoringOptions).  Try to keep the number of outputs limited to 3 or 4 maximum for ease of analysis. The models are driven by the simulated Entomological Inoculation Rate (EIR), which is the main measure of transmission so this should ideally be one of the outputs if you are interested in simulating the effects of interventions on transmission.
 
-It is important for this step to happen early on because you don’t want to get to the end of running simulations and find out your analysis is not relevant in the field. It will help immensely if everyone is on the same page at the beginning with what you are simulating and why.
+It is important for this step to happen early on because you don’t want to get to the end of running simulations and find out your analysis is not relevant. It will help immensely if everyone is on the same page at the beginning with what you are simulating and why.
 
 ## 3.	Choose model(s) ##
 
@@ -80,7 +80,7 @@ The run time of the model is dependent on the population size, so to make sure y
 
 The simulation results of the outputs you have chosen from Step #2 are produced in the form of two separate .txt files (ctsout.txt and output.txt) that can be imported into your program of choice for analysis (i.e. Excel, R, STATA, etc).  A guide to interpreting the output files can be found [here](MonitoringOutput).
 
-Creating graphs that overlay observed field data onto the simulations will give you an idea of how much stochasticity exists in the model. Because there are many runs, consider showing the minimum, maximum and median simulation values as well as the inter-quartile range and compare this to the observed field data with its 95% CIs. There is no consensus in the modeling community on how to quantify how well the model “fits” the data so in practice this will evolve over time. For example, there is currently a debate over whether you can average the simulation runs for analysis. Picking a method and making sure to acknowledge its limitations is the best we can do at this point. Visually comparing model outputs to observed field data is a first step, then determining what proportion of model runs fall within the 95% CIs of the field data, and finally the sum of least squares if relevant.
+Creating graphs that overlay observed data onto the simulations will give you an idea of how much stochasticity exists in the model. Because there are many runs, consider showing the minimum, maximum and median simulation values as well as the inter-quartile range and compare this to the observed data with its 95% CIs. There is no consensus in the modeling community on how to quantify how well the model “fits” the data so in practice this will evolve over time. For example, there is currently a debate over whether you can average the simulation runs for analysis. Picking a method and making sure to acknowledge its limitations is the best we can do at this point. Visually comparing model outputs to observed data is a first step, then determining what proportion of model runs fall within the 95% CIs of the data, and finally the sum of least squares if relevant.
 
 
 ## 9.	Conduct experiments – evaluate uncertainty with a sensitivity analysis and examining a mix of intervention options ##
