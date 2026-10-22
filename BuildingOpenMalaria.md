@@ -12,7 +12,14 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 apt-get install p7zip gcc-g++ git cmake make zlib-devel libgsl-devel xsd libxerces-c-devel
 ```
 
-The easiest way to build OpenMalaria is to use the provided `build.sh` script. To build OpenMalaria from the source, run the tests and create the release archive, run:
+The easiest way to build OpenMalaria is to use the provided `build.sh` script. To build OpenMalaria from the source, run the tests and create the release archive, first either clone the git repository:
+```BASH
+https://github.com/OpenMalaria-Org/openmalaria.git
+```
+
+or download the code: https://github.com/OpenMalaria-Org/openmalaria/archive/refs/heads/main.zip
+
+Then inside the folder that you have downloaded, run:
 
 ```BASH
 ./build.sh -t -r
