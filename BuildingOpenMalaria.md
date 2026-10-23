@@ -24,14 +24,7 @@ Then inside the folder that you have downloaded, run:
 ```BASH
 ./build.sh -t -r
 ```
-Use `./build.sh --help` for more options.
-
-To build OpenMalaria using CMake directly, create a build folder and from that folder use the following command to generate the Makefile, then run it.
-```
-cmake -DCMAKE_BUILD_TYPE=Release -DOM_BOXTEST_ENABLE=ON -DOM_CXXTEST_ENABLE=ON ..
-make -j4
-ctest -j4
-```
+This will create the release archive.
 
 ## General configuration settings
 
