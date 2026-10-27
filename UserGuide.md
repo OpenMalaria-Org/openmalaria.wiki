@@ -13,6 +13,8 @@ brew install git coreutils cmake gcc gsl xerces-c xsd
 # Windows (Cygwin): included as .dlls in release folder (nothing to do, skip to next step)
 ```
 
+Note: if downloading a release as .tar.gz on a Mac machine, use `curl` from the command line, instead of your browser, to download the .tar.gz file. This prevents the creation of specific metadata on the `openMalaria` executable, which then causes macOS to not run the executable.
+
 # Running the example scenario
 
 Each **OpenMalaria** simulation is intended to reproduce malaria dynamics in single human population (from approximately village to district scale). This corresponds to a single scenario defined by one input file written in XML format.
