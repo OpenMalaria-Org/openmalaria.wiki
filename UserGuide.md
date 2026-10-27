@@ -7,13 +7,13 @@ Install the required dependencies:
 # Ubuntu:
 apt-get install build-essential git cmake libgsl-dev libxerces-c-dev xsdcxx
 
-# Mac OS:
+# macOS:
 brew install git coreutils cmake gcc gsl xerces-c xsd
 
 # Windows (Cygwin): included as .dlls in release folder (nothing to do, skip to next step)
 ```
 
-Note: if downloading a release as .tar.gz on a Mac machine, use `curl` from the command line, instead of your browser, to download the .tar.gz file. This prevents the creation of specific metadata on the `openMalaria` executable, which then causes macOS to not run the executable.
+Note: if downloading a release as .tar.gz on a macOS machine, use `curl` from the command line, instead of your browser, to download the .tar.gz file. This prevents the creation of specific metadata on the `openMalaria` executable, which then causes macOS to not run the executable. E.g. `curl -LO https://github.com/OpenMalaria-Org/openmalaria/releases/download/schema-49.0/openMalaria-macos-15.tar.gz`
 
 # Running the example scenario
 
