@@ -14,11 +14,11 @@ The first of these is used by [ctest](http://cmake.org/) to run the built-in tes
 
 Code: [test/run.py](https://github.com/OpenMalaria-org/openmalaria/blob/master/test/run.py)
 
-This script can run one or more scenarios in a temporary directory with various options and test the output is as expected. It is designed for running the built-in test scenarios and aiding further analysis when these do not work as expected, and thus is sometimes more convenient than [running scenarios directly](UtilsRunning).
+This script can run one or more scenarios in a temporary directory with various options and test the output is as expected. It is designed for running the built-in test scenarios and aiding further analysis when these do not work as expected, and thus is sometimes more convenient than [running scenarios directly](UserGuide).
 
 Scenarios to be run must be in the `test` directory and named `scenarioX.xml` for some `X`. Passing run.py the argument `ABC` will then run `scenarioABC.xml` etc. — multiple names may be passed, or none, in which case run.py will attempt to run all XML files of this form in the `test` dir.
 
-The run.py script in the test directory cannot be run directly but is translated by cmake into the build directory. Thus, after [building OpenMalaria](BuildSystem), from the build directory, run.py can be run as
+The run.py script in the test directory cannot be run directly but is translated by cmake into the build directory. Thus, after [building OpenMalaria](BuildingOpenMalaria), from the build directory, run.py can be run as
 
 ```
 # run scenarios 1, 2 and 3.
@@ -60,7 +60,7 @@ Various options can also be given to run.py:
 
 As an example, `test/run.py Cohort -c` runs the Cohort scenario, but doesn't delete expected temporary files from the output directory so you can inspect what's there (or run OpenMalaria directly from there). Note that any unexpected files and output files which are different from expectation are not deleted in any case.
 
-After running scenarios, the generated output ([output.txt](OutputFiles#surveys) and [ctsout.txt](OutputFiles#continuous_monitoring)) is compared against that in [`OMROOT/test/expected`](https://github.com/OpenMalaria-org/openmalaria/tree/master/test/expected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
+After running scenarios, the generated output ([output.txt](MonitoringOutput#surveys) and [ctsout.txt](MonitoringOutput#continuous-monitoring)) is compared against that in [`OMROOT/test/expected`](https://github.com/OpenMalaria-org/openmalaria/tree/master/test/expected) using the compareOutput.py and compareCtsout.py scripts in `OMROOT/util`. See below for how to interpret their output.
 
 ## compareOutput.py ##
 
