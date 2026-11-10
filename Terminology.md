@@ -4,11 +4,11 @@ Some of the terminology used by **OpenMalaria** project is quite specific. A qui
 
 | [A-B](Terminology#a-b) | [C](Terminology#c) | [D-F](Terminology#d-f) | [G-J](Terminology#g-j) | [K-M](Terminology#k-m) | [N-R](Terminology#n-r) | [S](Terminology#s) | [T-Z](Terminology#t-z) |
 
-### <a name="a-b"/> [A-B](Terminology#a-b) ([back to top](Terminology#glossary))
+### <a name="a-b"/> [A-B](Terminology#a-b) ([back to top](Terminology#glossary--index))
 
 ##### Applying OpenMalaria to field sites
 
-[See this article](Instructions).
+[See this article](Application-to-specific-geographic-settings).
 
 ##### Arm
 
@@ -20,9 +20,9 @@ A "bout of sickness" describes a fever, malarial or otherwise, or period of seve
 
 ##### Building OpenMalaria
 
-[The process of converting source code to binary code that a CPU can run](BuildSystem) (also known as compiling).
+[The process of converting source code to binary code that a CPU can run](BuildingOpenMalaria) (also known as compiling).
 
-### <a name="c"/> [C](Terminology#c) ([back to top](Terminology#glossary))
+### <a name="c"/> [C](Terminology#c) ([back to top](Terminology#glossary--index))
 
 ##### Case fatality rate
 
@@ -51,11 +51,11 @@ Encompasses anything related to [case management](Terminology#case-management), 
 
 ##### Code
 
-See [this page for information about the OpenMalaria code](Code).
+See [this page for information about the OpenMalaria code](https://github.com/OpenMalaria-Org/openmalaria).
 
 ##### Cohort
 
-A **cohort** is a sub-population which can be monitored separately and can used to target intervention deployment. [See sub-populations](SubPopulations).
+A **cohort** is a sub-population which can be monitored separately and can used to target intervention deployment. [See sub-populations](ModelDemography#subpopulations).
 
 ##### Component
 
@@ -65,7 +65,7 @@ The simulator is divided up into several **components**: e.g. within-host, trans
 
 Determination of (financial) costs associated with deploying an intervention. This is calculated outside OpenMalaria. [Some information](ScenarioHealthSystem#costing)
 
-### <a name="d-f"/> [D-F](Terminology#d-f) ([back to top](Terminology#glossary))
+### <a name="d-f"/> [D-F](Terminology#d-f) ([back to top](Terminology#glossary--index))
 
 ##### Decay functions
 
@@ -105,11 +105,11 @@ Largely synonymous with a study, an **experiment** has a base scenario with one 
 
 A **full factorial** experiment is one where all possible scenarios are generated: all combinations of one arm per sweep are used.
 
-### <a name="g-j"/> [G-J](Terminology#g-j) ([back to top](Terminology#glossary))
+### <a name="g-j"/> [G-J](Terminology#g-j) ([back to top](Terminology#glossary--index))
 
 ##### Generated (schema) documentation
 
-[Wiki pages generated from the internal documentation](schema-Index) in the [schema](Terminology#schema).
+[Wiki pages generated from the internal documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html) in the [schema](Terminology#schema).
 
 ##### Health system memory
 
@@ -121,11 +121,11 @@ Each *component* needs at least one **implementation**, describing how the relev
 
 ##### Installation
 
-[Help on installing the OpenMalaria simulator](Installation).
+[Help on installing the OpenMalaria simulator](UserGuide).
 
 ##### Intervention period
 
-The final [phase](Transimssion#phase) of the simulation during which interventions may be deployed and monitoring happens. [See here](ModelTimeUpdates#intervention-period).
+The final [phase](ModelTimeUpdates#simulation-phases) of the simulation during which interventions may be deployed and monitoring happens. [See here](ModelTimeUpdates#intervention-period).
 
 ##### Intervention
 
@@ -136,11 +136,11 @@ During the a simulation of a *scenario*, some type of **intervention** may be us
 
 Case management and treatment is also an intervention in the sense that it intervenes on the natural state of the system, but also not an intervention in that it may already be present in the initial state of the modelled system (however, *changing* CM/treatment is still an intervention). Much of the model code is written with the latter convention.
 
-### <a name="k-m"/> [K-M](Terminology#k-m) ([back to top](Terminology#glossary))
+### <a name="k-m"/> [K-M](Terminology#k-m) ([back to top](Terminology#glossary--index))
 
 ##### LiveGraph
 
-[LiveGraph](LiveGraph) is a tool which can be used to visualise live outputs of running simulations via [continuous monitoring](Monitoring#continuous).
+LiveGraph is a tool which can be used to visualise live outputs of running simulations via [continuous monitoring](Monitoring#continuous).
 
 ##### Model
 
@@ -150,9 +150,9 @@ In the past, both *components* and *implementations* have been referred to as **
 
 ##### Monitoring
 
-The component of OpenMalaria responsible for [surveys](Terminology#survey) and tracking events such as treatment seeking and intervention deployment. [See here](Monitoring) or, [for configuration options, here](XmlMonitoring)
+The component of OpenMalaria responsible for [surveys](Terminology#survey) and tracking events such as treatment seeking and intervention deployment. [See here](Monitoring) or, [for configuration options, here](MonitoringOptions)
 
-### <a name="n-r"/> [N-R](Terminology#n-r) ([back to top](Terminology#glossary))
+### <a name="n-r"/> [N-R](Terminology#n-r) ([back to top](Terminology#glossary--index))
 
 ##### Non-malarial fever
 
@@ -192,17 +192,17 @@ A script which allows some simple visualisations of one or a few scenario output
 
 ##### Running simulations
 
-See [this page for help on running simulations](UserGuide) and [this page for more instructions](UtilsRunning).
+See [this page for help on running simulations](UserGuide) and [this page for more instructions](UtilsRunScripts).
 
 ##### `run.py`
 
 A script used to run OpenMalaria's test scenarios (and potentially other simulations). See [this page](UtilsRunScripts#runpy).
 
-### <a name="s"/> [S](Terminology#s) ([back to top](Terminology#glossary))
+### <a name="s"/> [S](Terminology#s) ([back to top](Terminology#glossary--index))
 
 ##### Scenario
 
-A scenario is a single simulation run by the model.  Encoded in [XML](ScenarioXML), the [**scenario** file](ScenarioDesign) includes a description of what exactly **OpenMalaria** should the simulate: the *model* and  its *parameterization*,the *demographic_setting,*interventions*applied, and information about the healthsystem, if relevant to the*study*.*
+A scenario is a single simulation run by the model.  Encoded in XML, the [**scenario** file](ScenarioDesign) includes a description of what exactly **OpenMalaria** should simulate: the *model* and  its *parameterization*, the *demographic_setting*, *interventions* applied, and information about the healthsystem, if relevant to the *study*.
 
 ##### Schema
 
@@ -216,7 +216,7 @@ The schema serves several purposes:
 
 ##### Schema translator
 
-A tool previously used to [update XML files to a more recent OpenMalaria version](XmlUpdateScenario).
+A tool previously used to [update XML files to a more recent OpenMalaria version](SchemaUpdateGuide).
 
 ##### Seed
 
@@ -228,7 +228,7 @@ Clinical malaria illness that is life-threatening if left untreated.
 
 ##### Snippet library
 
-There has been some effort put into collecting "template" *snippets* of XML to ease writing new XML files. See [this page](snippets).
+There has been some effort put into collecting "template" *snippets* of XML to ease writing new XML files. See [this page](https://github.com/SwissTPH/openmalaria.snippets).
 
 ##### Study
 
@@ -236,13 +236,13 @@ A simulation **study** comprises a set of scenarios used to make a specific set 
 
 ##### Survey
 
-A monitoring "event" which reports on the state of the simulation (e.g. number of infected humans) and statistics accumulated since the last reporting "event" (e.g. number of fevers). See [here for a description](Monitoring#surveys) or [here for a list of measures available](XmlMonitoring#survey-measures).
+A monitoring "event" which reports on the state of the simulation (e.g. number of infected humans) and statistics accumulated since the last reporting "event" (e.g. number of fevers). See [here for a description](Monitoring#surveys) or [here for a list of measures available](MonitoringOptions#survey-measures).
 
 ##### Sweep
 
 A **sweep** is one factor (parameter) which varies in an experiment.
 
-### <a name="t-z"/> [T-Z](Terminology#t-z) ([back to top](Terminology#glossary))
+### <a name="t-z"/> [T-Z](Terminology#t-z) ([back to top](Terminology#glossary--index))
 
 ##### Time step
 
@@ -283,7 +283,7 @@ These are models of parasite replication (and thus density) within humans. [See 
 
 ##### XML
 
-A data storage format defined by the World Wide Web Consortium (W3C), which is used to describe OpenMalaria scenarios. [XML basics](ScenarioXML).
+A data storage format defined by the World Wide Web Consortium (W3C), which is used to describe OpenMalaria scenarios. [XML basics](https://www.w3.org/TR/REC-xml/).
 
 ##### XSD
 
