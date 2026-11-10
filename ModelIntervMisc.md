@@ -8,7 +8,7 @@ The following table lists these pseudo-interventions and the deployment methods 
 | [Import infections](ModelIntervMisc#import-infections) | yes | no |
 | [InsertR\_0Case](ModelIntervMisc#insert-r_0-case) | yes | no |
 | [immuneSuppression](ModelIntervMisc#immune-suppression) | yes | no |
-| [recruitmentOnly (sub-populations)](SubPopulations#restriction-of-intervention-deployment) | yes | yes |
+| [recruitmentOnly (sub-populations)](ModelDemography#restriction-of-intervention-deployment) | yes | yes |
 
 ## Import Infections ##
 
