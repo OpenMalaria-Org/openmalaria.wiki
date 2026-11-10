@@ -1,6 +1,6 @@
 # Case management #
 
-**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure) to decide at each time step whether the host has uncomplicated malaria, severe malaria, or non-malaria fever. Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [[incidence of malaria disease|ModelClinical]], but affects this indirectly (by eliminating or reducing parasitaemia). 
+**OpenMalaria** simulates the occurrence of disease via [pathogenesis models](ModelClinical#pathogenesis) that take into account parasite densities and the age of the host (and hence indirectly immunity induced by previous exposure) to decide at each time step whether the host has uncomplicated malaria, severe malaria, or non-malaria fever. Each simulation also requires specification of case management parameters that hold during the warm-up phase of the simulation and during the main simulation unless/until they are replaced by a [change in case management](ScenarioHealthSystem#change-health-system). These determine the coverage of case management, the simulated drugs used and their pharmacokinetic/pharmacodynamic characteristics.  The parameters of the case management model are configured by the `<healthSystem>` element (and may be reconfigured by `<changeHS>` intervention elements). The case management system has no direct effect on the [incidence of malaria disease](ModelClinical), but affects this indirectly (by eliminating or reducing parasitaemia). 
 
 Model specifications are required for:
 
@@ -22,7 +22,7 @@ From the [Glossary](Terminology):
 
 ## Health System Memory ##
 
-The "healthSystemMemory" parameter specifies the duration of the period for which a recurrent bout of illness counts as the same episode (see above).  This is part of the [`<model>` element](ScenarioDesign#model-of-natural-history) of the XML.
+The "healthSystemMemory" parameter specifies the duration of the period for which a recurrent bout of illness counts as the same episode (see above).  This is part of the [`<model>` element](ScenarioDesign#model-parameters-model) of the XML.
 
 ## Diagnostics ##
 
@@ -30,7 +30,7 @@ The same (or different) diagnostics can be specified for use in case management,
 
 ## Treatment actions ##
 
-From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#treatment) except without multiple options.
+From schema 32, the action of treatments can be configured (see below under PK/PD for use of drug properties). Prior to this, treatment action (on effective treatment) is to clear all infections (including liver stage) retrospectively. This is the same as in the [specification of test and treat interventions](ModelInterventions#test-and-treat) except without multiple options.
 
 #### ImmediateOutcomes case management model
 
@@ -51,9 +51,9 @@ The `clearInfections` element has two parameters: `stage` (must be one of `blood
 
 #### DecisionTree5Day programmable model
 
-This model was added in schema v33 to allow pharmacokinetics and pharmacodynamics to be simulated on either 5-day or a 1-day base timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [[tracking of drug levels|ModelDrug]] and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
+This model was added in schema v33 to allow pharmacokinetics and pharmacodynamics to be simulated on either 5-day or a 1-day base timestep. This allows simulation of effects of immunity on drug action and selection of resistant parasites.  It entails [tracking of drug levels](ModelDrug) and consequences of treatment on parasite densities and hence clinical outcomes and transmission. Limitations are:
 
-*   This functions only with the [[Molineaux within-host model|ModelWithinHost]].
+*   This functions only with the [Molineaux within-host model](ModelWithinHost).
 *   Only treatment of uncomplicated malaria is included in the PK/PD modeling.  Hospital treatment and outcomes of severe disease are handled as in earlier versions.
 
 The model is a generalisation of the older `ImmediateOutcomes` model, thus all scenarios can, if desired, be changed to use the `DecisionTree5Day` model instead.
@@ -104,8 +104,8 @@ Since collecting fatality-rate data for cases outside of hospital, the "communit
 
 In practice, we always use the same data-set here. Some graphs, showing non-interpolated data in green and a linear interpolation in blue:
 
-[[img/graphs/CFR_age.png|img/graphs/CFR_age.png]]
-[[img/graphs/prob_sequelae_age.png|img/graphs/prob_sequelae_age.png]]
+![img/graphs/CFR_age.png](img/graphs/CFR_age.png)
+![img/graphs/prob_sequelae_age.png](img/graphs/prob_sequelae_age.png)
 
 ## Five-day timestep decision tree ##
 
@@ -500,7 +500,7 @@ The `schedule` element describes the base schedule of medications taken: a list 
 medicate drug="XX" hour="0" mg="1" duration="8"/>
 ```
 
-Drug codes available are those specified in the [[drug library|ScenarioDesign#drug-library]].
+Drug codes available are those specified in the [drug library](ScenarioDesign#drug-parameters-drug).
 
 Since one base schedule may be well or poorly adhered to in several variations, we have `modifier` elements. Each modifier corresponds to one `decision` and has one of three types (see table below). Each of these consists of a list of sub-elements, each of which have attributes `value` (the decision's outcome), `effect` (effect of the modifier per drug-code prescribed; of the form `DRUG1(x),DRUG2(y)` where x and y are effects as described below), and optionally the boolean attribute `affectsCost` (whether costs are modified in the same way as the doses administered; defaults to one if not present; can be used to simulate low-quality drugs at standard cost and vomited doses).
 
@@ -594,4 +594,4 @@ This intervention updates the case management system by providing an entirely ne
 </interventions>
 ```
 
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [[healthSystem|ScenarioHealthSystem]] element used to describe the initial health system.
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [healthSystem](ScenarioHealthSystem) element used to describe the initial health system.
