@@ -57,7 +57,7 @@ The XML description accepts no configuration other than time:
 
 The `immuneSuppression` intervention removes all natural immunity (though not vaccine effects) from humans. It does not prevent development of new immunity.  This functionality can be used in estimating the [Basic Reproduction Number, R<sub>0</sub>.](https://en.wikipedia.org/wiki/Basic_reproduction_number)
 
-It is described with standard [timed deployment](ModelInterventions#timed-descriptions):
+It is described with standard [timed deployment](ModelInterventions#deployment-programmes):
 ```xml
 <immuneSuppression>
   <timed coverage="1" time="78"/>
@@ -105,7 +105,7 @@ The `changeEIR` intervention is used to override the default transmission settin
 
 The new EIR is always matched to the whole intervention period, thus must contain enough entries to cover from the _beginning_ of the intervention period to the _end_, even if not deployed at time 0 or replaced before the end of the simulation. Values are, however, only used from the time of deployment (with some values potentially going unused).
 
-Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#non-vector-parameters-nonvector) element used to describe the initial transmission.
+Any number of `timedDeployment` elements may be used, each of which specifies a `time` of deployment (in timesteps) and has the same type of content as the [nonVector](ScenarioTransmission#specifying-the-nonvector-model-variant) element used to describe the initial transmission.
 
 Deploying a `<changeEIR>` intervention changes the transmission `mode` parameter to force EIR (human infectiousness to mosquitoes has no further effect on EIR).
 
