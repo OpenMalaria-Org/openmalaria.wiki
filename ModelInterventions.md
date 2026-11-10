@@ -581,7 +581,7 @@ Example:
 
 Note that this example is no more complex than that done with a `screen` component above, but that many more decisions are available. TODO: link to description of trees.
 
-The decision tree or screening require separate specification of the diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes, in particular, the different specifications of Treatment, namely ["treatSimple"](ModelIntervHuman#treatsimple) or ["treatPKPD"](ModelIntervHuman#treatpkpd). 
+The decision tree or screening require separate specification of the diagnostic and optionally triggers deployment of one or more other components on positive and/or negative outcomes, in particular, the different specifications of Treatment, namely ["treatSimple"](#treatsimple) or ["treatPKPD"](#treatpkpd). 
 
 Each component has a corresponding 'deployment' element, so that overall, the specification for MSAT might read:
 
@@ -1027,9 +1027,9 @@ Since Schema 38, it is possible to model effect of ITNs on fecundity of mosquito
 
 ## Indoor residual spraying (IRS) ##
 
-IRS acts via the same [three factors described above](ModelIntervVector#net--indoor-spraying-interventions), and is also deployed as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
+IRS acts via the same [three factors described above](ModelInterventions#insecticide-treated-nets-itns), and is also deployed as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
 
-IRS can be modelled via a simple model (see [GVI](ModelIntervVector#generic-vector-intervention-gvi)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
+IRS can be modelled via a simple model (see [GVI](ModelInterventions#generic-vector-intervention-gvi)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
 
 The description is as follows:
 ```xml
@@ -1061,7 +1061,7 @@ Since Schema 38, it is possible to model effect of IRS on fecundity of mosquitoe
 Several different approaches can be used in **OpenMalaria** for simulation of interventions that make use of non-human hosts or use static trapping method se.g. larviciding, insecticidal baits, zoo-prophylaxis,  odour-baited traps, or insecticidal barriers:  
 
 1. When the objective is to estimate the public health impact of known changes in transmission rate, the [`changeEIR`](ModelIntervMisc#change-eir) specification can be used with the [non-Vector](ScenarioTransmission#specifying-the-nonvector-model-variant) entomological model variant. 
-1. An approach that could be used for simulating e.g. zoo-prophylaxis or odour-baited traps is to include in the simulation a [sub-population](SubPopulations#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelInterventions#generic-vector-intervention-gvi) is applied. 
+1. An approach that could be used for simulating e.g. zoo-prophylaxis or odour-baited traps is to include in the simulation a [sub-population](ModelDemography#subpopulations) of dummy hosts that have zero susceptibility to infection and to which a [generic vector intervention](ModelInterventions#generic-vector-intervention-gvi) is applied. 
 1. The effects can be simulated as in increase in mosquito mortality at a specific stage in the oviposition cycle. effects that can be modified are: [death rate while host seeking](ModelInterventions#death-rate-increase-or-decrease-while-host-seeking) , the [probability of death while ovipositing](ModelInterventions#probability-of-death-while-ovipositing), and the [rate of emergence](ModelInterventions#emergence-reduction-or-increase).  Together these provide a flexible framework for simulating the impact of environmental changes on vector ecology.  These interventions are described as `vectorPop` interventions. This element takes one or more `intervention` elements:
 
 ```xml
