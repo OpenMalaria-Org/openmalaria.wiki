@@ -7,7 +7,7 @@
 ## Survey measures ##
 
 See here [for a description of survey measures](Monitoring#survey-measures). 
-Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/OpenMalaria-org/openmalaria/blob/master/model/mon/OutputMeasures.h).
+Measures are defined in this code file: [`model/mon/OutputMeasures.h`](https://github.com/OpenMalaria-org/openmalaria/blob/schema-49.0/model/mon/OutputMeasures.h).
 
 Below is a table listing the measures available for monitoring OpenMalaria simulations.
 The "second column" column indicates the meaning of the contents of the second column of [output files](MonitoringOutput) and indicates whether per-cohort, per-species or per-drug outputs are enabled. The output measure is then reported separately for each age group/cohort/species/drug (if the measure is compatible and if the corresponding option is enabled, which is the default). The table below also indicates whether the measure is aggregated over the survey period (aggregated) or is the current number when the survey is taken (snapshot), as well as if the number is a real number or an integer.
