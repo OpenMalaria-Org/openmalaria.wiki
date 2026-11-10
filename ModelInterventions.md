@@ -14,7 +14,7 @@ Up to and including version 32, each intervention was separately specified withi
 From Version 33 onwards, the primary distinction in the description of interventions is between 
   * [interventions allocated to individual humans](ModelInterventions#human-allocated-interventions) which are specified within the `<human>` sub-element of the `<interventions>` element. (Other assignments to simulated humans, e.g. sub-population membership are also specified within the `<human>` sub-element).  
   * [vector control interventions that are allocated at the population level](ModelInterventions#host-independent-vector-interventions) which are specified within the `<vectorPop>` sub-element of `<interventions>`.
-  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#Insert_R_0_case).
+  * other interventions and [utilities or pseudo-interventions](ModelIntervMisc) (e.g. clearing immunity), which retain their own sub-elements within `<interventions>` are [change the health system](ScenarioHealthSystem#change-health-system), [change EIR (non-vector model)](ModelIntervMisc#change-eir), [uninfect vectors](ModelInterventions#uninfect-vectors), [import infections](ModelIntervMisc#import-infections), [special R\_0 intervention](ModelIntervMisc#insert-r_0-case).
 
 From version 43.0 onwards, it is possible to add new non human hosts, or to modify existing non human hosts using either `<addNonHumanHosts>` or `<nonHumanHostsModifications>` intervention blocks. See [Non-human hosts interventions](ModelInterventions#non-human-hosts-interventions).
 
@@ -41,16 +41,16 @@ where each sub-element is optional and the sub-elements can be in any order.
 
 The following table lists interventions which have been implemented in **OpenMalaria**, the different ways in which deployment may be simulated and where to find the XML for doing this.  In addition to version-dependence, in some cases there is more than one way of simulating the intervention. For further details follow the links under software version you are using:
 
-| Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | Timed deployment  |  Age-based deployment  |  Compatible with [vector](ModelTransmission#vector-transmission)  |  Compatible with [non-vector](ModelTransmission#non-vector-transmission) |
+| Intervention | XML element | v33+ sub-elements  |  XML element (earlier versions | Timed deployment  |  Age-based deployment  |  Compatible with [vector](ScenarioTransmission#specifying-transmission-in-the-vector-model)  |  Compatible with [non-vector](ScenarioTransmission#specifying-the-nonvector-model-variant) |
 |:------------- |:-------------|:------------- |:------------- |:----------- |:--------- |:----------|:----------|
 | Case Management | <healthSystem> | see [healthSystem](ScenarioHealthSystem)  |  [healthSystem](ScenarioHealthSystem) |  yes  |  no  |  yes  | yes | 
 | Change case management  |  [changeHS](ScenarioHealthSystem#change-health-system)  | see [healthSystem](ScenarioHealthSystem)  |  [changeHS](ScenarioHealthSystem#change-health-system)  |  yes  |  no  |  yes  | yes | 
 | Vaccination | `<human>` | [`<vaccine>`](ModelInterventions#vaccines)  |[`<vaccine>`](InterventionsDeprecated#vaccines) | yes  | yes |  yes  | yes |
-| Mass drug administration  | `<human>` | [`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration) |  [MDA](InterventionsDeprecated#mass-drug-administration-deprecated), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
+| Mass drug administration  | `<human>` | [`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration) |  [MDA](InterventionsDeprecated#mass-drug-deployment-interventions-mdamsatttipt), [MDA1D](InterventionsDeprecated#mda1d) |  yes  |  from version 32  |  yes  | yes | 
 |Intermittent Preventive Treatment |`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>`](ModelInterventions#mass-drug-administration)| [IPT](InterventionsDeprecated#intermittent-preventive-treatment-ipt) | yes | yes | yes |yes|
-|Test and Treat|`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-drug-administration), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
-|Insecticide Treated Nets (ITNs) |`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
-|Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [ITN](InterventionsDeprecated#insecticide-treated-nets-itns)| yes | from version 32 | yes |no|
+|Test and Treat|`<human>`|[`<treatSimple ... />``<treatPKPD ... />``<treatment>` `<screen>` `<diagnostic>`](ModelInterventions#test-and-treat)| [MDA](InterventionsDeprecated#mass-screen-and-treat-and-diagnostics), [MDA1D](InterventionsDeprecated#mda1d)| yes | yes | yes |yes|
+|Insecticide Treated Nets (ITNs) |`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | ITN (deprecated)| yes | from version 32 | yes |no|
+|Long-Lasting Insecticide Treated Nets (LLINs)|`<human>`|[`<ITN>`](ModelInterventions#insecticide-treated-nets-itns),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | ITN (deprecated)| yes | from version 32 | yes |no|
 |Indoor Residual Spraying (IRS)               |`<human>`|[`<IRS>`](ModelInterventions#indoor-residual-spraying-irs),  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  `<IRS>`,  [`<GVI>`](ModelInterventions#generic-vector-intervention-gvi)  | [`<IRS>`](InterventionsDeprecated#irs)| yes | from version 32 | yes |no|
 |Deterrents                                    |`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
 |Repellents|`<human>`| [GVI](ModelInterventions#generic-vector-intervention-gvi) || yes |no| yes |no|
@@ -215,7 +215,7 @@ Timed intervention deployments always happen before continuous intervention depl
 
 ## Vaccines ##
 
-These are [[human-targeting interventions|ModelInterventions#human-targeting-interventions]].
+These are [human-targeting interventions](ModelInterventions#human-allocated-interventions).
 
 Three vaccine types are simulated. From version 32, multiple descriptions for each vaccine type are allowed and each vaccine description may be administered independently. Types of vaccine:
 
@@ -225,7 +225,7 @@ Three vaccine types are simulated. From version 32, multiple descriptions for ea
 
 ### Efficacy ###
 
-Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
+Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [configuration](ModelDecayFunctions#configuration)).
 
 The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
 
@@ -273,7 +273,7 @@ When VACCINE_GENOTYPE is set, **nExpected** is no longer affected by the **PEV**
 
 ### Doses and schedules ###
 
-Use standard [[continuous|ModelInterventions#continuous-descriptions]] and [[mass deployment|ModelInterventions#timed-descriptions]] descriptions.
+Use standard [continuous](ModelInterventions#deployment-programmes) and [mass deployment](ModelInterventions#deployment-programmes) descriptions.
 
 Prior to schema 32, mass deployments select a different portion of the population each time according to the coverage given, as with any other intervention. Continuous deployments work in the same way, except that after selecting individuals according to the coverage described, any individuals who either missed a previous continuous dose (unless receiving a campaign dose to catch up) or have already received this scheduled dose (through campaign) will not receive their dose. (Thus true coverage may be less than the coverage requested.)
 
@@ -281,7 +281,7 @@ From schema 32, both mass and continuous deployments act, by default, like any o
 
 ### Description in XML (from version 32) ###
 
-For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [[ModelDecayFunctions|ModelDecayFunctions]]). The '<initialEfficacy>' element(s) specify the simulated efficacy immediately after receipt of each dose (i.e. the first such element corresponds to 1st dose, the 2nd to 2nd dose etc...).
+For each of these vaccine types, any positive number of doses can be simulated.  Vaccine efficacy is assigned to the host depending on how many previous vaccinations they have received and the time since the last of these vaccinations (with efficacy decaying as described in [ModelDecayFunctions](ModelDecayFunctions)). The '<initialEfficacy>' element(s) specify the simulated efficacy immediately after receipt of each dose (i.e. the first such element corresponds to 1st dose, the 2nd to 2nd dose etc...).
 
 Vaccines need to be configured per-scenario. From schema 32, each vaccine effect is described separately, then deployed within one or more interventions:
 
@@ -441,7 +441,7 @@ Only hosts within the availability percentile range will be considered. If not s
 
 ## Mass drug Administration ##
 
-From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment and [Mass Screen and Treat and other Test-and-Treat](ModelInterventions#test-and-treat)  strategies are all simulated as [[human-targeting intervention|ModelInterventions#human-targeting-interventions]], requiring specification of population deployment of drugs, (with or without Screening) via `<component>` sub-elements of the `<human>` element of the XML.  
+From Version 32,  Mass Drug Administration, Intermittent Preventive Treatment and [Mass Screen and Treat and other Test-and-Treat](ModelInterventions#test-and-treat)  strategies are all simulated as [human-targeting intervention](ModelInterventions#human-allocated-interventions), requiring specification of population deployment of drugs, (with or without Screening) via `<component>` sub-elements of the `<human>` element of the XML.  
 
 There are several ways of simulating mass drug administration regimens;
 1. [treatSimple](#treatsimple) elements: this is the most straightforward approach.
@@ -458,7 +458,7 @@ There are several ways of simulating mass drug administration regimens;
 </component>
 ```
 
-The duration parameters are described [[here|ScenarioHealthSystem#treatment-actions]] (note that the syntax is slightly different). In addition, transmission blocking vaccine  [TBV](ModelInterventions#tbv) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes (note that humans can harbour gametocytes up to 20 days following "parasite clearance"), and [PEV](ModelInterventions#pev) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
+The duration parameters are described [here](ScenarioHealthSystem#treatment-actions) (note that the syntax is slightly different). In addition, transmission blocking vaccine  [TBV](ModelInterventions#vaccines) elements can be used to simulate gametocytocidal effects, preventing onward transmission to mosquitoes (note that humans can harbour gametocytes up to 20 days following "parasite clearance"), and [PEV](ModelInterventions#vaccines) elements can be used to simulate the prophylactic effects of drugs, preventing acquisition of new infections. Example:
 
 ```xml
 <component id="AQ-SP-PEV">
@@ -472,7 +472,7 @@ The duration parameters are described [[here|ScenarioHealthSystem#treatment-acti
 
 #### treatPKPD ####
 
-This component uses [[PK & PD modeling of treatment|ScenarioHealthSystem#pkpd-models]] (only available on a 1-day time step) and requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements.
+This component uses [PK & PD modeling of treatment](ScenarioPharmacology#explicit-pharmacokinetic-and-pharmacodynamic-pkpd-models) (only available on a 1-day time step) and requires specification of the PKPD model corresponding to the chosen drug schedule and dosage, which are specified in the [pharmacology](ScenarioPharmacology) elements.
 
 Example:
 
@@ -484,7 +484,7 @@ Example:
 
 #### Configurable Treatment ####
 
-From schema 32, treatment is configurable. This allows the same actions as [[health system treatment|ScenarioHealthSystem#treatment-actions]], but adding stochastic selection from multiple options. A simple example:
+From schema 32, treatment is configurable. This allows the same actions as [health system treatment](ScenarioHealthSystem#treatment-actions), but adding stochastic selection from multiple options. A simple example:
 ```xml
 <component id="mda" name="example with screening">
   <MDA>
@@ -843,7 +843,7 @@ Since Schema 38, it is possible to model effect of GVI on fecundity of mosquitoe
 
 ## Insecticide treated nets (ITNs) ##
 
-ITNs act via the [three factors described above](ModelInterventions#generic-vector-intervention-GVI), and can therefore be specified as a generic vector intervention (GVI).  Alternatively, there is a dedicated ITN specification available within the [`<human>`](ModelInterventions#human-targeting-interventions) element from schema v32 onwards.
+ITNs act via the [three factors described above](ModelInterventions#generic-vector-intervention-GVI), and can therefore be specified as a generic vector intervention (GVI).  Alternatively, there is a dedicated ITN specification available within the [`<human>`](ModelInterventions#human-allocated-interventions) element from schema v32 onwards.
 
 From schema 29 onwards, the ITN physical state (measured through a hole index) and chemical state (measured through insecticide concentration) decay with time. The hole index does this through formation of holes, the insecticide concentration through wear and aging. The effects of the net, depending on its state, are calculated using functions describing the relationship between effect and state.
 
@@ -884,7 +884,7 @@ Description of parameters:
 | initialInsecticide: mean, SD, distr | Units: mg/m²; min: 0 |
 The insecticide concentration of new nets is fixed (`distr="const"`) or Gaussian distributed (`distr="normal"`) according to this mean and SD (standard deviation). Negative sampled values are set to 0. The `insecticideScalingFactor` under `anophelesParams` should be adjusted depending on the size of mu. The deltamethrin declared content is 1.8 g/kg corresponding to 68.4 mg/msq for long-lasting (incorporated into filaments) insecticidal nets according to [WHO interim specification 333/LN/3 (August 2010)](http://www.who.int/whopes/quality/Deltamethrin_LN_incorporated_into_filaments_WHO_spec_eval_Aug_2010.pdf) 
 | insecticideDecay | Units: years | A [decay function](ModelDecayFunctions) describing the decay of insecticide. "exponential" is suggested as a decay function. |
-| attritionOfNets | Units: years | A [decay function](ModelDecayFunctions) describing how nets are discarded by users. Note also that humans who are ["outmigrated" by the demography model](ScenarioDesign#Demography) and humans who die **also** remove nets from the population since there is no redistribution or sharing of nets in the model. Currently, this is independent of net state, and the time until disappearance is predefined according to the decay function when a net is first distributed. |
+| attritionOfNets | Units: years | A [decay function](ModelDecayFunctions) describing how nets are discarded by users. Note also that humans who are ["outmigrated" by the demography model](ScenarioDesign#demography-element-demography) and humans who die **also** remove nets from the population since there is no redistribution or sharing of nets in the model. Currently, this is independent of net state, and the time until disappearance is predefined according to the decay function when a net is first distributed. |
 
 Parameters described per anopheles species/subspecies:
 
@@ -1027,7 +1027,7 @@ Since Schema 38, it is possible to model effect of ITNs on fecundity of mosquito
 
 ## Indoor residual spraying (IRS) ##
 
-IRS acts via the same [three factors described above](ModelInterventions#insecticide-treated-nets-itns), and is also deployed as a [human-targeting intervention](ModelInterventions#human-targeting-interventions).
+IRS acts via the same [three factors described above](ModelInterventions#insecticide-treated-nets-itns), and is also deployed as a [human-targeting intervention](ModelInterventions#human-allocated-interventions).
 
 IRS can be modelled via a simple model (see [GVI](ModelInterventions#generic-vector-intervention-gvi)) or a model with indirect decay, similar to the ITN model but without hole factors. This is a description of the latter, previously called IRS version 2.
 
@@ -1113,7 +1113,7 @@ Effects are described per anopheles species; there must be exactly one `anophele
 
 ## Death rate increase (or decrease) while host seeking ##
 
-The [vector model](ModelTransmission#vector-transmission) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
+The [vector model](ScenarioTransmission#specifying-transmission-in-the-vector-model) specifies a rate of mosquito death while host seeking; this intervention gives a temporary increase in that rate. The rate becomes `"old rate" × (1 + increase)`, where `increase` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the increase will decay towards 0). Example:
 
 ```xml
 <anopheles mosquito="...">
@@ -1127,7 +1127,7 @@ Initial must be greater than or equal to -1; a (post-decay) value of -1 implies 
 
 ## Probability of death while ovipositing ##
 
-The [vector model](ModelTransmission#vector-transmission) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
+The [vector model](ScenarioTransmission#specifying-transmission-in-the-vector-model) describes a base probability of a mosquito surviving ovipositing to return to the host seeking population; this intervention describes an additional killing factor. The probability of surviving ovipositing becomes `"old probability" × (1 − factor)`, where `factor` starts at `initial` and decays according to the [decay function given](ModelDecayFunctions) (thus with any decay function except `constant` the factor will decay towards 0). Example:
 
 ```xml
 <anopheles mosquito="...">
