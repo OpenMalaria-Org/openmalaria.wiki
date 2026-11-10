@@ -57,7 +57,7 @@ Primaquine acts by blocking transmission stages.  This effect is equivalent to t
 
 #### Mass screen and treat and diagnostics ####
 
-From schema version 29, a diagnostic can be used with the 5-day time-step model to simulate mass screen-and-treat. For example, the below uses a diagnostic simulating an RDT for Plasmodium falciparum in Africa [source: Murray et al (Clinical Microbiological Reviews, Jan. 2008)](data), e.g. in General:
+From schema version 29, a diagnostic can be used with the 5-day time-step model to simulate mass screen-and-treat. For example, the below uses a diagnostic simulating an RDT for Plasmodium falciparum in Africa source: Murray et al (Clinical Microbiological Reviews, Jan. 2008), e.g. in General:
 
 ```xml
 <MDA>
