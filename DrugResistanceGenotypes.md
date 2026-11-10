@@ -2,7 +2,7 @@ This page is about adding drug resistance modelling (via multiple genotypes) to 
 
 ### Interaction with other models
 
-Transmission must be described by the [vector model variant](ScenarioTransmission#levels-of-transmission), and the simulation must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
+Transmission must be described by the [vector model variant](ScenarioTransmission#specifying-transmission-in-the-vector-model), and the simulation must be in [dynamic mode](ModelTransmission#simulation-mode) (i.e. not simply repeating the initial annual cycle).
 
 New infections are assigned genotypes randomly based on the initial frequencies chosen for this model until the end of the warm-up/initialisation phase. During the intervention period, genotypes are sampled according to the model outlined below (assuming `samplingMode="tracking"`; if `samplingMode="initial"` then initial frequencies are still used).
 
@@ -80,7 +80,7 @@ To monitor the effects on parasite gene frequencies and parasite load, three dif
 | 70 | nPatentByGenotype | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
 | 71 | logDensByGenotype | The number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities | 
 
-Records in the `output.txt` file appear for each genotype, which is identified by an integer value (multiple of 1,000,000) added to the [age group number](Monitoring#survey-age-groups) (and to the number identifying the [cohort](Monitoring#monitoring-of-sub-populations-and-cohorts), if present) in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UserGuide) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
+Records in the `output.txt` file appear for each genotype, which is identified by an integer value (multiple of 1,000,000) added to the [age group number](Monitoring#survey-age-groups) (and to the number identifying the [cohort](MonitoringCohorts), if present) in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UserGuide) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
 
 ```xml
   <parasiteGenetics samplingMode="tracking">
