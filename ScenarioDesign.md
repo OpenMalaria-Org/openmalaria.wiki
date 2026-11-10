@@ -92,7 +92,7 @@ quantities without a process in view of the diagram.
 
 ### Population-oriented views ###
 
-Some perspectives for looking at model processes are those of [human population](ModelDemography) processes or of [mosquito population](ModelTransmission#vector-transmission) processes.
+Some perspectives for looking at model processes are those of [human population](ModelDemography) processes or of [mosquito population](ScenarioTransmission#specifying-transmission-in-the-vector-model) processes.
 
 ### Infection cycle ###
 
