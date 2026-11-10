@@ -2,7 +2,7 @@
 
 ## Mass drug deployment interventions (MDA/MSAT/T&T/IPT) ##
 
-From version 33 onwards MDA or IPT is simulated using `<treatSimple>` (or `<treatPKPD>`) sub-elements of `<component>`. By including  `<screen>` and ["decisionTree"](ModelInterventions#decisiontree) elements test and treat strategies can be simulated within this general framework. In earlier versions separate elements for MDA and IPT were used. The following is applicable to 5-day and 1-day time step models, up to schema version 32.
+From version 33 onwards MDA or IPT is simulated using `<treatSimple>` (or `<treatPKPD>`) sub-elements of `<component>`. By including  `<screen>` and ["decisionTree"](ModelInterventions#the-decisiontree) elements test and treat strategies can be simulated within this general framework. In earlier versions separate elements for MDA and IPT were used. The following is applicable to 5-day and 1-day time step models, up to schema version 32.
 
 #### MDA (versions <= 32) ####
 
@@ -166,7 +166,7 @@ Configuration: an MDA Description element must be included, as, for example, bel
 </component>
 ```
 
-This has the same format as part of the [[EventScheduler complicated/uncomplicated trees|ScenarioHealthSystem#1-day-timestep-eventscheduler]]. The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
+This has the same format as part of the [EventScheduler complicated/uncomplicated trees](ScenarioHealthSystem#1-day-timestep-eventscheduler). The above example is fairly minimal: the `test` decision indicates that no malaria diagnostic is used, and the `treatment` decision indicates that the treatment schedule called `1` is used. Note that it may be preferable to specify dosing by age as with health-system treatment of uncomplicated malaria.
 
 #### Intermittent Preventive Treatment (IPT) ####
 
@@ -202,7 +202,7 @@ Prior to schema version 25, the vaccine type codes were 1, 2, 3 instead of `PEV,
 
 #### Efficacy ####
 
-Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [[configuration|ModelDecayFunctions#configuration]]).
+Vaccine efficacy is calculated as `initialEff * decayFactor`, where `initialEff` is sampled from a Beta distribution, and `decayFactor` is described by the `decay` element and time since last deployment (see `DecayFunction` [configuration](ModelDecayFunctions#configuration)).
 
 The Beta distribution takes two parameters: β, set by `efficacyB`, and α, set as "β × μ / (1 - μ)". `μ` is set to one of the given `initialEfficacy` values: the first value the first time this vaccine component is administered, the second the second time, etc. (repeating the last value if necessary). Any number of `initialEfficacy` values can be given.
 
