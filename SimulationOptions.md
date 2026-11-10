@@ -12,7 +12,7 @@ GUI-driven simulation designer and job submission systems, capable of deploying 
 
   * the [OpenMalaria Portal](https://om.vecnet.org/) (on the [Vector-Borne Disease Network (VecNet)](https://www.vecnet.org/) website) includes a Graphical User Interface (GUI) for running OpenMalaria.
 
-  * [OpenMalariaTools](openmalariaTools) provides a GUI for running OpenMalaria in a Windows or Linux environment. **However this is not being maintained and we cannot guarantee that it will work**.  This includes facilities for updating configuration files and running small simulation experiments comprising multiple scenarios.  The [UtilsRunning](UtilsRunning) page explains how to continue once you have installed **OpenMalaria** and to test small numbers of scenarios via the GUI. 
+  * [OpenMalariaTools](openmalariaTools) provides a GUI for running OpenMalaria in a Windows or Linux environment. **However this is not being maintained and we cannot guarantee that it will work**.  This includes facilities for updating configuration files and running small simulation experiments comprising multiple scenarios.  The [UtilsRunScripts](UtilsRunScripts) page explains how to continue once you have installed **OpenMalaria** and to test small numbers of scenarios via the GUI. 
 
 ## Simulation Experiments ##
 Usually, users will need to run many distinct simulations to compare the effects of changes in model structure or Parameters, and hence to run [simulation experiments](ExperimentDesign) comprising many _scenarios_. The following tools are available to facilitate this:
@@ -23,14 +23,14 @@ Usually, users will need to run many distinct simulations to compare the effects
 
 ## Contributing to **OpenMalaria** development ##
 
-  * If you want to join the development effort, you can find more information [here](DeveloperGuide).
-  * To build the OpenMalaria executable from source, go [here](ExpertGuide)
+  * If you want to join the development effort, you can find more information [here](Contributing).
+  * To build the OpenMalaria executable from source, go [here](BuildingOpenMalaria)
 
 ## Resources ##
 
-  * The [XML snippet library](snippets) provides standard ways of specifying different interventions or settings for simulation.
+  * The [XML snippet library](https://github.com/SwissTPH/openmalaria.snippets) provides standard ways of specifying different interventions or settings for simulation.
   * [Monitoring measures](MonitoringOptions)
-  * A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ... ](XmlUpdateScenario)
+  * A scenario updater tool, SchemaTranslator, is integrated into OpenMalariaTools and used automatically when running old scenario files. [more ...](SchemaUpdateGuide)
 
 ## Troubleshooting ##
 
