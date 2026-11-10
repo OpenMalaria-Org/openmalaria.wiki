@@ -1,4 +1,4 @@
-Effects on fecundity of bloodmeal source and insecticide
+# Effects on fecundity of bloodmeal source and insecticide
 
 
 New combination long-lasting insecticidal nets are being developed that are treated with a pyrethroid and pyriproxyfen, an insect growth regulator that disrupts the maturation of oocytes in mosquitoes exposed to the net. Resistant mosquitoes don't die but take a blood meal, yet have a reduced number of viable eggs.
