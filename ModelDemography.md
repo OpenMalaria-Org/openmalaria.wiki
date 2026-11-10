@@ -4,7 +4,7 @@
 
 **OpenMalaria** does not explicitly simulate the sex or gender of the simulated humans. 
 
-**OpenMalaria** simulations may also need to divide the human population into sub-populations that are treated differently in the simulations. This is especially useful for simulating a field trials of interventions, where the intervention is applied only to a cohort of individuals, who are treated differently from the rest of the population or monitored differently.  The definition of sub-populations and cohorts is explained [here](ModelDemography#SubPopulations). 
+**OpenMalaria** simulations may also need to divide the human population into sub-populations that are treated differently in the simulations. This is especially useful for simulating a field trials of interventions, where the intervention is applied only to a cohort of individuals, who are treated differently from the rest of the population or monitored differently.  The definition of sub-populations and cohorts is explained [here](#subpopulations). 
 
 ## Age distributions, birth and death rates ##
 
@@ -46,7 +46,7 @@ Our standard set of demography data comes from Ifakara, Tanzania:
 </demography>
 ```
 
-If you need to change the age distribution, you can find other tested `demography` XML elements in the [snippet library](snippets). 
+If you need to change the age distribution, you can find other tested `demography` XML elements in the [snippet library](https://github.com/SwissTPH/openmalaria.snippets). 
 
 The only aspect of the demography element we commonly change is the population size. 
 
@@ -78,7 +78,7 @@ Overall our recommendation is to start with a smaller population for testing and
 
 **Interventions targetting animals or physical objects**: many interventions targetting humans (such as repellent or insecticide treatment) can be applied to animal mosquito hosts or to physical objects (e.g. synthetic baits). **OpenMalaria** currently supports explicit modeling of only a limited set of interventions applied to non-human hosts but this functionality can be achieved by assigning the required characteristics and interventions to a sub-population of simulated `humans` (while adjusting the characteristics of the rest of the population accordingly). 
 
-To address these issues, **OpenMalaria** (from version 32) supports definition of multiple **sub-populations**.  This section describes the corresponding specification of sub-population [recruitment](SubPopulations#recruitment-of-subpopulations-version-32-on), [expiry](Subpopulations#expiry-of-subpopulation-membership),[restriction of intervention deployment to existing sub-populations](Subpopulations#restriction-of-intervention-deployment), and links to information on [Monitoring of outputs](Monitoring#monitoring-of-sub-populations-and-cohorts) by sub-population.
+To address these issues, **OpenMalaria** (from version 32) supports definition of multiple **sub-populations**.  This section describes the corresponding specification of sub-population [recruitment](#recruitment-of-subpopulations-version-32-on), [expiry](#expiry-of-subpopulation-membership),[restriction of intervention deployment to existing sub-populations](#restriction-of-intervention-deployment), and links to information on [Monitoring of outputs](MonitoringCohorts) by sub-population.
 
 ### Recruitment of subpopulations (Version 32 on) ###
 
@@ -92,7 +92,7 @@ ModelInterventions#deployment-programmes). Each human receiving an intervention 
 ### Expiry of subpopulation membership ###
 
 A human's membership in the sub-population _expires_ when any of the following happens:
-  * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelIntervVector#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
+  * Attrition of bed-nets: when owners dispose of nets using the [ITN model](ModelInterventions#insecticide-treated-nets-itns), they also lose membership in the linked sub-population
   * Intervention age: if the time since the last deployment of the associated intervention component exceeds a given number of years, membership expires. This only applies if configured for the intervention component.
   * On first bout/treatment/infection: an intervention component can also be configured to expire membership the first time some event happens to the target human since intervention deployment.
 
@@ -116,7 +116,7 @@ Following the intervention model parameters (in this case, `PEV`, but the same a
 | _First treatment only_  | remove individuals from the sub-population when they first seek treatment after recruitment into the sub-population| Intended for measuring time to first episode with passive case detection |
 | _First infection only_  | Remove individuals from the cohort at completion of the first survey in which they present with a patent infection after recruitment into the sub-population | Intended for measuring time to first infection, using active case detection |
 
-These are enabled via the `afterYears`, `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](SubPopulations#expiry-of-subpopulation-membership). None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
+These are enabled via the `afterYears`, `onFirstBout`,`onFirstTreatment`, or `onFirstInfection` options of [`subPopRemoval`](#expiry-of-subpopulation-membership). None of these options prevent re-recruitment in the case that recruitment settings could conceivably recruit the same individual twice.
 
 ### Restriction of intervention deployment ###
 
