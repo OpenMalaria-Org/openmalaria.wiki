@@ -154,7 +154,7 @@ Used on this page:
 | **`tI`**| TimeStep::interventionPeriod | Before the intervention period, **`tI < 0`**; during this period **`tI = t + tI₀`** |
 | **`tWL`** | humanWarmupLength | Length of first phase and time of its end |
 | **`tI₀`** | (none) | **`t`** at the start of the intervention period (only known when **`t ≥ tI₀ `**) |
-| **`tEnd`** | totalSimDuration | Time at which the simulation ends (only known when **`t ≥ tI₀`**; Note, this value is determined as **`tI₀`** + largest surveyTime element value - [see description of surveyTime element](XmlScenario)) |
+| **`tEnd`** | totalSimDuration | Time at which the simulation ends (only known when **`t ≥ tI₀`**; Note, this value is determined as **`tI₀`** + largest surveyTime element value - [see description of surveyTime element](Monitoring#survey-time-points)) |
 
 In the code (`include/util/TimeStep.h` or `model/SimTime.h`, depending on version):
 
