@@ -41,7 +41,7 @@
 - [Pharmacology and PKPD](ScenarioPharmacology)
 
 ### Model
-- [Human to mosquito transmisison](ModelTransmission)
+- [Human to mosquito transmission](ModelTransmission)
 - [Parasite dynamics within humans](ModelWithinHost)
 - [<i> P vivax </i> dynamics](ModelVivax)
 - [Clinical (illness) models](ModelClinical)
@@ -49,7 +49,7 @@
 - [Mosquito population dynamics](ModelMosqPopDynamics)
 - [Elimination](Elimination)
 
-### [How to apply OpenMalaria to field sites](ApplicationtoFieldSites) ###
+### [How to apply OpenMalaria to field sites](Application-to-specific-geographic-settings) ###
 
 ### [Publications on OpenMalaria](References) ###
 
