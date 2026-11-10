@@ -72,7 +72,7 @@ Overall our recommendation is to start with a smaller population for testing and
 
 ### Applications ###
 
-**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.  A special case of such cohort studies are time-to-first event studies, which can be simulated as described [here](Subpopulations#time-to-first-event)  
+**Cohort studies**: field trials of interventions generally enroll only a defined sub-group of the human population (a cohort) into a study, and consider only data collected on those individuals (even though events in other individuals will affect transmission to the cohort, so equivalent functionality is needed for simulation models.  A special case of such cohort studies are time-to-first event studies, which can be simulated as described [here](#expiry-of-subpopulation-membership)  
 
 **Heterogeneity of deployment**: when multiple interventions are deployed at a given coverage level or are renewed at a later date, it is possible that either the same subset of the population or a different, randomly chosen subset receive the intervention.  This can be achieved by defining different sub-populations with different intervention patterns.
 
