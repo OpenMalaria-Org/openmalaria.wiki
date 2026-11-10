@@ -152,7 +152,7 @@ The `ageGroup` element describes which age-groups human-specific data is segrega
 ```
 Here the upper bound is inclusive, so exact age 1 is included under age group 4 (with upper bound 1), but exact age 0 is always included in the first age group. Note also that this is no implicit catch-all last age group, so if the upper bound on the last age group is less than the oldest age allowed, then humans who are older than the last upper bound will simply not be included in surveys.
 
-By default, survey data comes from the whole simulated population. It is also possible to specify monitoring only for [defined subpopulations](Monitoring#monitoring-of-sub-populations-and-cohorts).  
+By default, survey data comes from the whole simulated population. It is also possible to specify monitoring only for [defined subpopulations](MonitoringCohorts).  
 
 ## Continuous ##
 
