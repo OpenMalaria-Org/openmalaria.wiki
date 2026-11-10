@@ -82,7 +82,7 @@ To address these issues, **OpenMalaria** (from version 32) supports definition o
 
 ### Recruitment of subpopulations (Version 32 on) ###
 
-Sub-populations are declared within the `<human>` element of the XML as part of the specification of [human-targeting intervention](ModelInterventions#human-targeting-interventions).  
+Sub-populations are declared within the `<human>` element of the XML as part of the specification of [human-targeting intervention](ModelInterventions#human-allocated-interventions).  
  
 The [`restrictToSubPop` pseudo-intervention](ModelIntervMisc#recruitment-only) can be used to specify sub-populations without changing any of their other properties. In addition, every human-targeting intervention component defines a sub-population which is identified by the same `id` (identifier) as the intervention component. Corresponding to each of these sub-populations is its complement (i.e. the sub-population of individuals who did not receive the intervention). 
 
