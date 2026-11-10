@@ -105,7 +105,7 @@ __Note: The following instruction are outdated__
 
 If you use some scenarios working with an older schema version, these can be updated with the schema translator. The translation may not work for all scenarios, but it will point out the area where it detects an  ambiguous situation, by either asking you to specify the value of a certain flag and then rerun the translator, or by pointing out where a manual edit in the scenario is required.
 
-The schema translator can be used within [openmalariaTools](openmalariaTools) or as a stand-alone tool. Alternately ask your local software developer for help.
+The schema translator can be used as a stand-alone tool. Alternately ask your local software developer for help.
 
 #### Stand-alone
 
