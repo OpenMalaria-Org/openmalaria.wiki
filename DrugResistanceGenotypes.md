@@ -18,7 +18,7 @@ With the options for modeling [explicit pharmacokinetics and pharmacodynamics] (
 
 #### Declaration of multiple parasite genotypes ####
 
-Genotypes are specified in the [parasiteGenetics element](schema-34#elt-parasiteGenetics) (if multiple genotypes are not required, this element may be omitted from the XML).
+Genotypes are specified in the [parasiteGenetics element](https://openmalaria-org.github.io/openmalaria/schema-latest.html) (if multiple genotypes are not required, this element may be omitted from the XML).
 
 An example:
 
@@ -36,7 +36,7 @@ The "fitness" multiplies the within-host multiplication rate of the parasites, s
 
 #### Assignment of drug resistance phenotypes ####
 
-Each set of PD parameters is labelled a ["phenotype"](schema-34#elt-phenotype). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](schema-34#elt-restriction) elements, i.e. the "restriction" specifies to which allele of which locus the specified pharmacodynamics apply.  The "restriction" elements are part of the "drug" specification:
+Each set of PD parameters is labelled a ["phenotype"](https://openmalaria-org.github.io/openmalaria/schema-latest.html). When there are multiple phenotypes, each phenotype must specify how genotypes are mapped to the phenotype via ["restriction"](https://openmalaria-org.github.io/openmalaria/schema-latest.html) elements, i.e. the "restriction" specifies to which allele of which locus the specified pharmacodynamics apply.  The "restriction" elements are part of the "drug" specification:
 
 An example:
 ```xml
@@ -80,7 +80,7 @@ To monitor the effects on parasite gene frequencies and parasite load, three dif
 | 70 | nPatentByGenotype | The number of human hosts whose total (blood-stage) parasite density, for each genotype, is above the detection threshold |
 | 71 | logDensByGenotype | The number of hosts positive for each genotype and the sum of the logarithm of the corresponding parasite densities | 
 
-Records in the `output.txt` file appear for each genotype, which is identified by an integer value (multiple of 1,000,000) added to the [age group number](Monitoring#survey-age-groups) (and to the number identifying the [cohort](Monitoring#monitoring-of-sub-populations-and-cohorts), if present) in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UtilsRunning#command-line-options-of-openmalaria) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
+Records in the `output.txt` file appear for each genotype, which is identified by an integer value (multiple of 1,000,000) added to the [age group number](Monitoring#survey-age-groups) (and to the number identifying the [cohort](Monitoring#monitoring-of-sub-populations-and-cohorts), if present) in the 2nd column of each record. From version 34, to decode these genotype identifiers, **OpenMalaria** should be run from the [command line](UserGuide) with the `--print-genotypes`  option.  A decode table then appears on the screen. For example, if the XML specification of the parasite genetics is as follows:
 
 ```xml
   <parasiteGenetics samplingMode="tracking">
