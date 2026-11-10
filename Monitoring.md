@@ -77,7 +77,7 @@ The timing of these is described as in the XML fragment below. The first valid t
 </surveys>
 ```
 
-This example describes four quarterly surveys; these are reported in the [output.txt](OutputFiles#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element. [More on diagnostics.](ScenarioHealthSystem#diagnostics))
+This example describes four quarterly surveys; these are reported in the [output.txt](MonitoringOutput#surveys) file as surveys 1, 2, 3 and 4. (The `diagnostic` attribute references a diagnostic that needs to be separately specified within the `<diagnostics>` element. [More on diagnostics.](ScenarioHealthSystem#diagnostics))
 
 By convention, timestep 0 corresponds to the first of January (up to 5th Jan with a 5-day timestep). Years are always modelled as 365 days long. [Caveat: prior to schema 22, when the `maximumAgeYrs` attribute of demography was not a whole number of years timestep values may well have been offset relative to transmission seasonality.]
 
