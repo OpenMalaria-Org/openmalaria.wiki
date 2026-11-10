@@ -25,6 +25,6 @@ Measure 2 is the "expected number of infected hosts", so this record specifies t
 
 Some properties of the simulation can also be monitored continuously. The [continuous monitoring system](Monitoring#continuous) writes output to the `ctsout.txt` file in real-time (while the simulation is still running). This file can be monitored while a simulation is running from LiveGraph and read from most spread-sheet programs.
 
-This file starts with a line specifying the column separator (a tab) to make the files readable by [LiveGraph](LiveGraph). The next line is a header, giving a title for each column (note: spaces may occur within column names, whereas tab characters separate columns). Following this, each line corresponds to a time point.
+This file starts with a line specifying the column separator (a tab) to make the files readable by LiveGraph. The next line is a header, giving a title for each column (note: spaces may occur within column names, whereas tab characters separate columns). Following this, each line corresponds to a time point.
 
-Available outputs are listed [here](MonitoringOptions#continuous_measures); note that some of these output a single value while others output multiple values (using titles of the format "measure (subcategory)").
+Available outputs are listed [here](MonitoringOptions#continuous-measures); note that some of these output a single value while others output multiple values (using titles of the format "measure (subcategory)").
