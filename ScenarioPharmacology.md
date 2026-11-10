@@ -199,7 +199,7 @@ IN THIS ORDER:
 ```
 
 Some of these parameters are required for only a subset of the four different PK models. 
-More documentation is given below separately for each of the the models.  The [automatically generated documentation](schema-36#-drug-parameters-pk-pd-and-usage) also provides additional details.
+More documentation is given below separately for each of the the models.  The [automatically generated documentation](https://openmalaria-org.github.io/openmalaria/schema-latest.html) also provides additional details.
 
 #### One-compartment PK model 
 
