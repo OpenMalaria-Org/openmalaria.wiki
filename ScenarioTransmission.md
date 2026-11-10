@@ -12,11 +12,11 @@
 
 	- The "Vector" variant comprises discrete-time population models that simulate how many mosquitoes belong in each of several categories at each time. The models assume that the infectious (sporozoite positive) mosquitoes act to distribute infections at random to the human population (with human exposure proportionate to availability). Entomological interventions modify the vectorial capacity and require the "vector" transmission model variant. The simulations that include non-periodic changes in the vectorial capacity use a seasonally forced version of the difference equation model for vector dynamics of [Chitnis et al (2008)Journal of Biological Dynamics Vol. 2, No. 3, July 2008, 259–285](http://dx.doi.org/10.1080/17513750701769857), further described in [Chitnis et al (2010) American Journal of Tropical Medicine and Hygiene Vol. 83, No. 2, 230--240](http://www.ajtmh.org/cgi/content/full/83/2/230).
 
-	The "Vector" transmission model is required for modeling interventions that have effects on mosquitoes, and hence change the vectorial capacity. The XML parameters for specifying this sub-model are described [below](ScenarioTransmission#specifying-transmission-in-the-vector-model) and the parameterisation of mosquito lifecycles and behaviour [here](XMLEntoVector#mosquito-lifecycle-and-behaviour).
+	The "Vector" transmission model is required for modeling interventions that have effects on mosquitoes, and hence change the vectorial capacity. The XML parameters for specifying this sub-model are described [below](ScenarioTransmission#specifying-transmission-in-the-vector-model) and the parameterisation of mosquito lifecycles and behaviour [here](XmlEntoVector#mosquito-lifecycle-and-behaviour).
 
 The default use of both the "non-Vector" and "Vector" model variants follows the original Ross-Macdonald model in assuming that intervention-induced reductions in adult mosquitoes do not affect the numbers of emerging females, (which depend on local carrying-capacity of the breeding sites).  **OpenMalaria** also supports an extension of the "Vector" model variant that incorporates a full-life cycle model that can capture effects of adulticiding on emergence, described [here](ModelMosqPopDynamics).
 
-All **OpenMalaria** simulations begin with an [initialisation phase](modelTimeUpdates#simulation-phases) that attempts to create a steady state of both vector and human populations, with a periodicity of one year.  **With both the "non-Vector" and "Vector" model variants this initialisation will fail if a seasonal pattern of transmission is specified that is not compatible with endemic malaria (for instance if the input EIR is too low, or if transmission is extremely seasonal).  Failure at the initialisation stage is more likely with the "Vector" model because there is no check of whether the specified patterns of seasonality in transmission are compatible with the specified survival rates of the mosquitoes.**   
+All **OpenMalaria** simulations begin with an [initialisation phase](ModelTimeUpdates#simulation-phases) that attempts to create a steady state of both vector and human populations, with a periodicity of one year.  **With both the "non-Vector" and "Vector" model variants this initialisation will fail if a seasonal pattern of transmission is specified that is not compatible with endemic malaria (for instance if the input EIR is too low, or if transmission is extremely seasonal).  Failure at the initialisation stage is more likely with the "Vector" model because there is no check of whether the specified patterns of seasonality in transmission are compatible with the specified survival rates of the mosquitoes.**   
 
 
 
@@ -111,17 +111,7 @@ This is the older method (the only available method before schema version 22).
 
 The `EIR` element describes the Entomological Infection Rate for this mosquito species, which is used as a target when fitting the emergence rate of adult mosquitoes. The EIR is given via a [Fourier series](http://en.wikipedia.org/wiki/Fourier_series) and a rotation offset; more accurately, the exposed EIR, in units of bites per day, is:
 
-![img/eqns/EIR_Fourier.png](img/eqns/EIR_Fourier.png)
-
-<a href='Hidden comment: 
-Above image rendered as latex from:
- \Xi_t = \exp \left( a_0 + \sum_{n=1}^2 \left[ a_n \cos \left(n (w t - \theta) \right) + b_n \sin \left(n (w t - \theta) \right) \right] \right) 
-(Use, for example, [http://sciencesoft.at/latex/?lang=en] with the AMS maths formula template.)
-
-MathML version (not so nice and less compatible):
-<wiki:gadget url="http://mathml-gadget.googlecode.com/svn/trunk/mathml-gadget.xml" border="0" up_content="eir_t = exp ( a_0 + sum_(n=1)^2 { a_n cos(n (w t - theta)) + b_n sin(n (w t - theta)) } )"/>
-
-(Formula uses MathML. For IE, a [http://www.dessci.com/en/products/mathplayer/ plugin] is needed.)'></a>
+$$\Xi_t = \exp \left( a_0 + \sum_{n=1}^2 \left[ a_n \cos \left(n (w t - \theta) \right) + b_n \sin \left(n (w t - \theta) \right) \right] \right)$$
 
 Here, Ξ<sub>t</sub> is the number of innoculations per person per day, where `t` is the day of year (from 0 to 364), `w = 2π / 365`, `θ` is the `EIRRotateAngle` attribute and a<sub>0</sub> to a<sub>2</sub>, b<sub>1</sub> and b<sub>2</sub> are the corresponding attributes of the `EIR` element.
 
@@ -192,7 +182,7 @@ Located within the `anopheles` sub-element, the initial conditions to start the 
 | propInfected | int | proportion | Proportion of vectors infected (oocysts identified in midgut or would develop oocysts if kept alive - usually called the delayed oocyst rate in entomological literature) in the month the simulation starts|
 | propInfectious | int | proportion | Proportion of vectors infectious (sporozoites identified in salivary glands) in the month the simulation starts |
 
-Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XMLEntoVector#mosquito-lifecycle-and-behaviour).
+Complete specification of the `anopheles` sub-element also requires parameterisation of [mosquito lifecycles and behaviour](XmlEntoVector#mosquito-lifecycle-and-behaviour).
 
 ## Convert daily or monthly EIR values to Fourier coefficients
 
