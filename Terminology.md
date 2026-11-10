@@ -63,7 +63,7 @@ The simulator is divided up into several **components**: e.g. within-host, trans
 
 ##### Costing
 
-Determination of (financial) costs associated with deploying an intervention. This is calculated outside OpenMalaria. [Some information](ScenarioHealthSystem#costing)
+Determination of (financial) costs associated with deploying an intervention. This is calculated outside OpenMalaria. [Some information](ScenarioHealthSystem)
 
 ### <a name="d-f"/> [D-F](Terminology#d-f) ([back to top](Terminology#glossary--index))
 
@@ -176,7 +176,7 @@ Each *model* has several parameters. A choice of values for each of these parame
 
 ##### Pharmacology
 
-In OpenMalaria, [**pharmacology**](ScenarioPharmacology) concerns [models of drug absorption and action](ModelDrug#antimalarial-drug-modelling) within the body ([parameterising](ScenarioPharmacology#drug-pkpd-parameterisations)), [drug resistance and parasite genotypes](DrugResistanceGenotypes) and [treatment doses and schedules](ScenarioPharmacology#treatment-schedules-and-pkpd-parameterisations).
+In OpenMalaria, [**pharmacology**](ScenarioPharmacology) concerns [models of drug absorption and action](ScenarioPharmacology#antimalarial-drug-modelling) within the body ([parameterising](ScenarioPharmacology#explicit-pharmacokinetic-and-pharmacodynamic-pkpd-models)), [drug resistance and parasite genotypes](DrugResistanceGenotypes) and [treatment doses and schedules](ScenarioPharmacology#treatment-schedules).
 
 ##### Phase
 
